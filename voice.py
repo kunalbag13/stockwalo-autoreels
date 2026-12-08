@@ -3,7 +3,10 @@
 speak(lines) -> list of (samples float32 mono 48 kHz) per line, or None if no engine works.
 Each line is spoken from Devanagari text (Hindi voices read it far better than Roman Hinglish).
 
-Engines, in order:
+Engines, in order (VOICE_ORDER=clone,eleven,edge,piper changes it):
+  -1. clone     Kunal's own voice, cloned for free with Chatterbox Multilingual (MIT) on the GitHub runner CPU.
+                Reference clip comes from secret VOICE_REF_B64 (base64 of a short opus/mp3 of his voice; the repo is
+                public, so the recording itself is never committed).
   0. ElevenLabs Kunal's own voice (only if secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID are set; ~600 chars per Reel)
   1. edge-tts   Microsoft neural voice hi-IN-MadhurNeural (best quality, needs speech.platform.bing.com)
   2. piper      offline hi_IN voice (downloads ~60 MB once from the sherpa-onnx GitHub release, then cached)
@@ -44,6 +47,43 @@ def _load(path):
         a = a[max(0, loud[0] - 800): loud[-1] + 2400]
     peak = float(np.max(np.abs(a))) if len(a) else 0
     return a * (0.9 / peak) if peak > 0 else a
+
+
+def _clone_ref(tmp):
+    import base64
+    b = os.environ.get("VOICE_REF_B64", "").strip()
+    if not b:
+        raise RuntimeError("VOICE_REF_B64 not set")
+    raw = os.path.join(tmp, "ref_in")
+    open(raw, "wb").write(base64.b64decode(b))
+    ref = os.path.join(tmp, "ref.wav")
+    subprocess.run([_ff(), "-v", "error", "-y", "-i", raw, "-ac", "1", "-ar", "24000", ref], check=True)
+    return ref
+
+
+def _clone(lines, tmp):
+    import torch
+    import torchaudio as ta
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    torch.set_num_threads(os.cpu_count() or 2)
+    ref = _clone_ref(tmp)
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    outs = []
+    for i, t in enumerate(lines):
+        wav = m.generate(t, language_id="hi", audio_prompt_path=ref,
+                         exaggeration=float(os.environ.get("CLONE_EXAGGERATION") or "0.55"),
+                         cfg_weight=float(os.environ.get("CLONE_CFG") or "0.4"))
+        p = os.path.join(tmp, f"c{i}.wav")
+        ta.save(p, wav, m.sr)
+        a = _load(p)
+        sp = float(os.environ.get("CLONE_SPEED") or "1.1")
+        if abs(sp - 1) > 0.01:  # speed up without changing pitch
+            q = os.path.join(tmp, f"c{i}f.wav")
+            subprocess.run([_ff(), "-v", "error", "-y", "-i", p, "-af", f"atempo={sp}", q], check=True)
+            a = _load(q)
+        outs.append(a)
+        print(f"[VOICE] clone line {i + 1}/{len(lines)} done")
+    return outs
 
 
 def _eleven(lines, tmp):
@@ -124,11 +164,15 @@ def speak(lines):
     want = os.environ.get("VOICE_ENGINE", "").strip().lower()
     if want == "off" or not lines:
         return None, None
-    engines = [("edge", _edge), ("piper", _piper)]
-    if os.environ.get("ELEVENLABS_API_KEY", "").strip():
-        engines.insert(0, ("eleven", _eleven))
+    allx = {"clone": _clone, "eleven": _eleven, "edge": _edge, "piper": _piper}
+    order = [x.strip() for x in (os.environ.get("VOICE_ORDER") or "clone,eleven,edge,piper").split(",") if x.strip() in allx]
+    if not os.environ.get("VOICE_REF_B64", "").strip():
+        order = [x for x in order if x != "clone"]
+    if not os.environ.get("ELEVENLABS_API_KEY", "").strip():
+        order = [x for x in order if x != "eleven"]
+    engines = [(x, allx[x]) for x in order]
     if want:
-        engines = [e for e in engines if e[0] == want]
+        engines = [(want, allx[want])] if want in allx else []
     with tempfile.TemporaryDirectory() as tmp:
         for name, fn in engines:
             try:

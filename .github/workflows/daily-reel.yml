@@ -17,6 +17,12 @@ on:
         default: ''
         type: choice
         options: ['', whatif, quiz, scam, explainer, myth, history]
+      voice:
+        description: 'Force a voice engine (empty = clone, eleven, edge, piper in order)'
+        required: false
+        default: ''
+        type: choice
+        options: ['', clone, eleven, edge, piper, 'off']
 
 concurrency:
   group: stockwalo-reel
@@ -28,18 +34,22 @@ permissions:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - name: Cache offline voice (Piper fallback)
+      - name: Cache pip, voice models (Piper + Chatterbox on Hugging Face)
         uses: actions/cache@v4
         with:
-          path: ~/.cache/stockwalo-voice
-          key: stockwalo-voice-v1
+          path: |
+            ~/.cache/pip
+            ~/.cache/stockwalo-voice
+            ~/.cache/huggingface
+          key: stockwalo-voice-v2-${{ hashFiles('requirements.txt') }}
+          restore-keys: stockwalo-voice-v2-
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
       - name: Make (and maybe post) today's Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -50,6 +60,8 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
           ELEVENLABS_SPEED: ${{ vars.ELEVENLABS_SPEED }}
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_ENGINE: ${{ github.event.inputs.voice }}
           # scheduled runs post only if config/live_on exists; otherwise they make a sample
           MODE: ${{ github.event.inputs.mode || 'post' }}
           FORMAT: ${{ github.event.inputs.format }}
