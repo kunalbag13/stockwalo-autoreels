@@ -4,7 +4,7 @@ MODE (env):
   sample  -> write + render the Reel, save it as a GitHub Actions artifact, post nothing (default until live)
   test    -> sample + upload to Instagram WITHOUT publishing (checks token + upload path)
   post    -> write + render + publish. Only works when the file config/live_on exists (Kunal's OK).
-FORMAT (env, optional): quiz / explainer / myth / scam / history. Empty = weekday plan (content.WEEK).
+FORMAT (env, optional): whatif / quiz / scam (also explainer / myth / history). Empty = weekday plan (content.WEEK).
 """
 import json
 import os
@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 import content
 import ig_post
 import reel_engine
+import whatif
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
@@ -37,11 +38,17 @@ def main():
     fmt = (os.environ.get("FORMAT") or "").strip().lower() or content.WEEK[NOW.weekday()]
     st = load_state()
     os.makedirs(OUT, exist_ok=True)
-    order = [fmt] + [f for f in ("quiz", "explainer", "myth") if f != fmt]  # if a format fails, fall back
+    order = [fmt] + [f for f in ("whatif", "quiz", "scam") if f != fmt]  # if a format fails, fall back
     data = meta = None
     for f in order:
         try:
-            data, meta = content.write(f, st, NOW.date())
+            if f == "whatif":
+                data, meta = whatif.build(st, NOW.toordinal())
+                meta.setdefault("model", "template")
+                meta.setdefault("tries", 1)
+                meta.setdefault("topic", "whatif")
+            else:
+                data, meta = content.write(f, st, NOW.date())
             fmt = f
             break
         except Exception as e:
@@ -52,9 +59,9 @@ def main():
     seed = NOW.toordinal()
     path = os.path.join(OUT, f"stockwalo_{NOW:%Y%m%d}_{fmt}.mp4")
     info = reel_engine.make(fmt, data, path, seed=seed, number=no if fmt == "quiz" else None)
-    cap = content.caption(fmt, data, reel_engine.HANDLE)
+    cap = whatif.caption(data, reel_engine.HANDLE) if fmt == "whatif" else content.caption(fmt, data, reel_engine.HANDLE)
     open(path.replace(".mp4", "_caption.txt"), "w", encoding="utf-8").write(cap)
-    json.dump({"format": fmt, "data": data, "meta": {k: v for k, v in meta.items() if k != "fact"}, "video": info},
+    json.dump({"format": fmt, "data": data, "meta": {k: v for k, v in meta.items() if k != "fact" and isinstance(v, (str, int, float, list))}, "video": info},
               open(path.replace(".mp4", ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"[REEL] {fmt} #{no} | {info} | by {meta['model']} in {meta['tries']} tries | topic: {meta['topic']}")
     print(cap)

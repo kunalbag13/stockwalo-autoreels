@@ -10,7 +10,10 @@ import math
 import os
 import random
 import subprocess
+import tempfile
+import wave
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,8 +30,8 @@ C = {
     "gold": (245, 196, 81), "green": (34, 197, 94), "red": (240, 68, 82), "cyan": (56, 189, 248),
     "amber": (251, 146, 60), "card": (255, 255, 255, 16), "line": (255, 255, 255, 34),
 }
-ACCENT = {"quiz": "gold", "explainer": "cyan", "myth": "gold", "scam": "red", "history": "gold"}
-LABEL = {"quiz": "FINANCE QUIZ", "explainer": "CONCEPT CLEAR", "myth": "MYTH vs FACT", "scam": "SCAM ALERT",
+ACCENT = {"whatif": "green", "quiz": "gold", "explainer": "cyan", "myth": "gold", "scam": "red", "history": "gold"}
+LABEL = {"whatif": "WHAT IF?", "quiz": "FINANCE QUIZ", "explainer": "CONCEPT CLEAR", "myth": "MYTH vs FACT", "scam": "SCAM ALERT",
          "history": "MARKET HISTORY"}
 
 
@@ -290,12 +293,14 @@ class Reel:
         im.alpha_composite(word, (50, -2))
         return im
 
-    def add(self, dur, fn, dy=None):
-        """dy: move the scene down (most format scenes are laid out from y~520; 120 centres them better)."""
-        self.scenes.append((dur, fn, self.dy if dy is None else dy))
+    def add(self, dur, fn, dy=None, say=None, cap=True):
+        """dy: move the scene down (most format scenes are laid out from y~520; 120 centres them better).
+        say: optional (roman_caption, devanagari_voice) spoken in this scene; the scene stretches to fit the voice.
+        cap: show word-by-word captions for this scene (off when the screen already shows the same words)."""
+        self.scenes.append([dur, fn, self.dy if dy is None else dy, say, cap])
 
     # hook: words pop one by one, last line in accent
-    def hook(self, text, sub=None):
+    def hook(self, text, sub=None, say=None):
         f, ls = fit(text, BLACK, 132, TW, 4, 80)
         words, y = [], 720
         for li, line in enumerate(ls):
@@ -316,13 +321,13 @@ class Reel:
                 k = (t - 0.2 - i * tw) / 0.28
                 put(c, s, x, yy + 36 * (1 - oc(k)), scale=0.55 + 0.45 * ob(k), alpha=oc(k * 1.6))
             draw_block(c, subb, X0, y + 40, t, delay=0.3 + tw * len(words))
-        self.add(dur, fn, 0)
+        self.add(dur, fn, 0, say, cap=False)
 
-    def outro(self, line1="Roz ek naya finance concept.", line2="Bina tips. Bina hype."):
+    def outro(self, line1="Roz ek naya finance concept.", line2="Bina tips. Bina hype.", say=None, ctas=None):
         a, ah = block(line1, BLACK, 96, 3, 64, C["txt"])
         b, bh = block(line2, BLACK, 96, 1, 56, self.acc)
-        ctas = [("Follow " + HANDLE, C["txt"]), ("Save karo, baad me kaam aayega", C["mut"]),
-                ("Us dost ko bhejo jo tips ke peeche bhaagta hai", C["mut"])]
+        ctas = ctas or [("Follow " + HANDLE, C["txt"]), ("Save karo, baad me kaam aayega", C["mut"]),
+                        ("Us dost ko bhejo jo tips ke peeche bhaagta hai", C["mut"])]
         cs = [block(t, PB, 46, 2, 34, col, max_w=TW - 60) for t, col in ctas]
         dot = sprite("•", F(PB, 64), self.acc)
 
@@ -337,32 +342,118 @@ class Reel:
                 put(c, dot, X0, y - 8, alpha=oc(k))
                 draw_block(c, bl, X0 + 54, y, t, delay=0.8 + i * 0.18, rise=0)
                 y += hh + 26
-        self.add(3.4, fn, 0)
+        self.add(3.4, fn, 0, say, cap=False)
 
     # ---------------------------------------------------------------- render
+    def _voice(self):
+        """Speak every scene's line; stretch scenes to fit. Returns (voice wav path or None, caption words)."""
+        says = [s[3] for s in self.scenes if s[3]]
+        if not says:
+            return None, []
+        import voice
+        audio, _ = voice.speak([d for _, d in says])
+        if not audio:
+            return None, []
+        VOFF, it, words, t0 = 0.12, iter(audio), [], 0.0
+        for s in self.scenes:
+            if s[3]:
+                a = next(it)
+                ln = len(a) / voice.SR
+                s[0] = max(s[0], VOFF + ln + 0.3)
+                s.append((t0 + VOFF, a))
+                if not s[4]:
+                    t0 += s[0]
+                    continue
+                ws = s[3][0].split()
+                tot = sum(len(w) + 2 for w in ws)
+                tt = t0 + VOFF
+                for w in ws:  # spread the line's time over its words by length
+                    dw = ln * (len(w) + 2) / tot
+                    words.append((tt, tt + dw, w))
+                    tt += dw
+            t0 += s[0]
+        buf = np.zeros(int((t0 + 0.5) * voice.SR), dtype=np.float32)
+        for s in self.scenes:
+            if len(s) > 5:
+                st, a = s[5]
+                i = int(st * voice.SR)
+                buf[i:i + len(a)] += a[:len(buf) - i]
+        path = tempfile.mktemp(suffix=".wav")
+        with wave.open(path, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(voice.SR)
+            w.writeframes((np.clip(buf, -1, 1) * 32000).astype(np.int16).tobytes())
+        return path, words
+
+    def _captions(self, words):
+        """Groups of up to 3 words that stay on screen together; the spoken word lights up."""
+        groups, cur = [], []
+        for w in words:
+            if cur and (len(cur) == 3 or w[0] - cur[-1][1] > 0.25):
+                groups.append(cur)
+                cur = []
+            cur.append(w)
+        if cur:
+            groups.append(cur)
+        f = F(BLACK, 66)
+        out = []
+        for g in groups:
+            sprs = [(sprite(w.upper(), f, C["txt"]), sprite(w.upper(), f, self.acc)) for _, _, w in g]
+            gap = 22
+            wid = sum(a.width for a, _ in sprs) + gap * (len(sprs) - 1)
+            out.append((g[0][0], g[-1][1] + 0.15, g, sprs, wid))
+        return out
+
+    def _draw_caption(self, c, caps, t):
+        for st, en, g, sprs, wid in caps:
+            if st <= t < en:
+                y = H - SAFE_BOT - 150
+                bg = Image.new("RGBA", (wid + 70, 112), (0, 0, 0, 0))
+                ImageDraw.Draw(bg).rounded_rectangle((0, 0, wid + 69, 111), radius=30, fill=(5, 8, 15, 200))
+                c.alpha_composite(bg, ((W - wid - 70) // 2, y - 14))
+                x = (W - wid) // 2
+                for (w0, w1, _), (a, b) in zip(g, sprs):
+                    on = w0 <= t < w1 + 0.05
+                    k = (t - w0) / 0.12
+                    put(c, b if on else a, x, y, scale=1 + 0.08 * (1 - oc(k)) if on else 1)
+                    x += a.width + 22
+                return
+
     def render(self, out, music_seed=None):
         track = pick_track(self.seed if music_seed is None else music_seed)
         start, beat = analyse(track) if track else (0.0, 0.5)
+        vpath, words = self._voice()
+        caps = self._captions(words) if words else []
         total = sum(s[0] for s in self.scenes)
         bg = Background(self.acc, self.seed)
         cmd = [ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                "-r", str(FPS), "-i", "-"]
-        if track:
+        fade = f"afade=t=in:d=0.2,afade=t=out:st={total - 1.2:.2f}:d=1.2"
+        if track and vpath:  # voice on top, music ducked under it
+            cmd += ["-ss", f"{start:.2f}", "-i", track, "-i", vpath, "-filter_complex",
+                    f"[1:a]atrim=0:{total:.2f},volume=0.13[m];[2:a]aresample=48000,volume=1.0[v];"
+                    f"[m][v]amix=inputs=2:duration=first:normalize=0,{fade}[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-ar", "48000"]
+        elif vpath:
+            cmd += ["-i", vpath, "-map", "0:v", "-map", "1:a", "-af", f"apad,atrim=0:{total:.2f},{fade}",
+                    "-c:a", "aac", "-b:a", "160k", "-ar", "48000"]
+        elif track:
             cmd += ["-ss", f"{start:.2f}", "-i", track, "-map", "0:v", "-map", "1:a", "-af",
-                    f"atrim=0:{total:.2f},volume=0.85,afade=t=in:d=0.2,afade=t=out:st={total - 1.2:.2f}:d=1.2",
+                    f"atrim=0:{total:.2f},volume=0.85,{fade}",
                     "-c:a", "aac", "-b:a", "160k", "-ar", "48000"]
         cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
                 "-r", str(FPS), "-t", f"{total:.2f}", "-movflags", "+faststart", out]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         starts, acc_t = [], 0.0
-        for d, _, _ in self.scenes:
+        for d, *_ in self.scenes:
             starts.append(acc_t)
             acc_t += d
         n = len(self.scenes)
         for fi in range(int(total * FPS)):
             t = fi / FPS
             idx = max(i for i, s in enumerate(starts) if s <= t + 1e-6)
-            d, fn, dy = self.scenes[idx]
+            d, fn, dy = self.scenes[idx][:3]
             lt = t - starts[idx]
             base = bg.frame(t)
             c = base.copy()
@@ -379,12 +470,17 @@ class Reel:
             dr.rounded_rectangle((60, 150, 60 + (W - 120) * min(1.0, t / total), 157), radius=4, fill=self.acc)
             c.alpha_composite(self.brand, (X0, 186))
             c.alpha_composite(self.note, (X0, 250))
+            if caps:
+                self._draw_caption(c, caps, t)
             proc.stdin.write(c.convert("RGB").tobytes())
         proc.stdin.close()
         proc.wait()
         if proc.returncode:
             raise RuntimeError("ffmpeg failed")
-        return {"path": out, "seconds": round(total, 1), "track": os.path.basename(track) if track else None}
+        if vpath:
+            os.remove(vpath)
+        return {"path": out, "seconds": round(total, 1), "track": os.path.basename(track) if track else None,
+                "voice": bool(vpath)}
 
 
 # ------------------------------------------------------------------ formats
@@ -625,7 +721,130 @@ def history(d, out, seed=0, number=None):
     return r.render(out)
 
 
-MAKERS = {"quiz": quiz, "explainer": explainer, "myth": myth, "scam": scam, "history": history}
+def whatif(d, out, seed=0, number=None):
+    """d (built by whatif.py, every number computed from the verified fact bank):
+    hook, sub, index, start_label, start_value, end_label, end_value, amount, result, multiple,
+    options[4], correct, crash, lesson, note, source, say{hook, guess, journey, reveal, crash, lesson, outro}"""
+    r = Reel("whatif", seed, number)
+    acc, sy = r.acc, d["say"]
+    r.hook(d["hook"], d["sub"], say=sy["hook"])
+    letters = "ABCD"
+
+    # --- guess: 4 options + countdown ring
+    gq, gqh = block(d["guess_q"], BLACK, 92, 2, 64, C["txt"])
+
+    def opt(i, state):
+        h = 112
+        fill = {"n": C["card"], "r": C["green"] + (235,), "w": (255, 255, 255, 6)}[state]
+        im = card(TW - 200, h, fill=fill, outline=None if state == "r" else C["line"], r=30)
+        dd = ImageDraw.Draw(im)
+        cc = (255, 255, 255) if state == "r" else (C["mut"] if state == "w" else acc)
+        dd.ellipse((24, 22, 92, 90), outline=cc, width=4)
+        dd.text((58, 57), letters[i], font=F(BLACK, 38), fill=cc, anchor="mm")
+        tc = (255, 255, 255) if state == "r" else (C["mut"] if state == "w" else C["txt"])
+        dd.text((126, 57), d["options"][i], font=F(BLACK, 54), fill=tc, anchor="lm")
+        return im
+    norm_ = [opt(i, "n") for i in range(4)]
+    rev = [opt(i, "r" if i == d["correct"] else "w") for i in range(4)]
+    y_opt = [560 + gqh + 30 + i * 130 for i in range(4)]
+    nums = [sprite(str(n), F(BLACK, 96), acc) for n in (3, 2, 1)]
+
+    def guess(c, t):
+        draw_block(c, gq, X0, 540, t)
+        for i, b in enumerate(norm_):
+            k = (t - 0.3 - i * 0.15) / 0.3
+            put(c, b, X0, y_opt[i], scale=ob(k), alpha=oc(k * 2))
+        n = min(2, int(t / 1.0))
+        ring = Image.new("RGBA", (150, 150), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(ring)
+        rd.ellipse((6, 6, 144, 144), outline=(255, 255, 255, 40), width=8)
+        rd.arc((6, 6, 144, 144), -90, -90 + 360 * (1 - (t % 1)), fill=acc, width=8)
+        put(c, ring, W - X0 - 150, y_opt[1])
+        put(c, nums[n], W - X0 - 75, y_opt[1] + 30, anchor="c")
+    r.add(3.2, guess, 0, sy["guess"])
+
+    # --- journey: start value -> end value
+    idx = pill(d["index"].upper(), F(BOLD, 36), C["bg1"], bg=acc, pad=28, h=70)
+    sl, sv = sprite(d["start_label"], F(PB, 46), C["mut"]), sprite(d["start_value"], F(BLACK, 130), C["txt"])
+    el, ev = sprite(d["end_label"], F(PB, 46), C["mut"]), sprite(d["end_value"], F(BLACK, 130), acc)
+
+    def journey(c, t):
+        put(c, idx, X0, 470, scale=ob(t / 0.3))
+        put(c, sl, X0, 1080, alpha=oc((t - 0.2) / 0.3))
+        put(c, sv, X0, 1140, alpha=oc((t - 0.3) / 0.3), scale=0.8 + 0.2 * ob((t - 0.3) / 0.3))
+        k = oc((t - 1.0) / 0.9)
+        dr = ImageDraw.Draw(c)
+        x = X0 + 40
+        dr.line((x, 1060, x, 1060 - 230 * k), fill=acc, width=10)
+        if k > 0.95:
+            dr.polygon([(x - 26, 835), (x + 26, 835), (x, 800)], fill=acc)
+        put(c, el, X0, 590, alpha=oc((t - 1.8) / 0.3))
+        put(c, ev, X0, 650, alpha=oc((t - 1.9) / 0.3), scale=0.8 + 0.2 * ob((t - 1.9) / 0.3))
+    r.add(4.5, journey, 0, sy["journey"])
+
+    # --- reveal: money counter rolls up, right option lights up
+    amt_s = sprite(d["amount_txt"], F(PB, 56), C["mut"])
+    mult = pill(d["multiple"], F(BLACK, 64), (255, 255, 255), bg=C["green"], pad=40, h=108)
+    tick = tick_icon(64, C["green"])
+    res = d["result"]
+    small = lambda im: im.resize((int(im.width * 0.8), int(im.height * 0.8)), Image.LANCZOS)
+    small_n, small_r = [small(x) for x in norm_], [small(x) for x in rev]
+
+    def reveal(c, t):
+        put(c, amt_s, X0, 480, alpha=oc(t / 0.3))
+        k = oc((t - 0.2) / 1.6)
+        v = int(d["amount"] + (res - d["amount"]) * k)
+        put(c, sprite(inr(v), F(BLACK, 150), acc if k > 0.99 else C["txt"]), X0, 560,
+            scale=1 + 0.06 * (1 - oc((t - 1.8) / 0.3)) if t > 1.8 else 1)
+        put(c, mult, X0, 770, scale=ob((t - 1.9) / 0.3), alpha=oc((t - 1.9) / 0.2))
+        for i in range(4):
+            b = small_r[i] if t > 2.2 else small_n[i]
+            put(c, b, X0, 930 + i * 100, alpha=1 if (i == d["correct"] or t <= 2.2) else 0.5)
+        if t > 2.3:
+            put(c, tick, X0 + int((TW - 200) * 0.8) + 16, 930 + d["correct"] * 100 + 12, scale=ob((t - 2.3) / 0.3))
+    r.add(4.2, reveal, 0, sy["reveal"])
+
+    # --- reality check
+    lk = sprite("Lekin...", F(BLACK, 120), C["red"])
+    cb, ch = block(d["crash"], XB, 70, 4, 48, C["txt"])
+    nb, nh = block(d["note"], PB, 44, 3, 34, C["mut"])
+    wi = warn_icon(110, C["amber"])
+
+    def crash(c, t):
+        put(c, lk, X0, 500, alpha=oc(t / 0.3))
+        put(c, wi, W - X0 - 110, 505, scale=ob((t - 0.2) / 0.3))
+        draw_block(c, cb, X0, 680, t, delay=0.3)
+        draw_block(c, nb, X0, 700 + ch + 50, t, delay=1.2)
+    r.add(4.5, crash, 0, sy["crash"])
+
+    # --- lesson
+    lb, lh = block(d["lesson"], BLACK, 96, 4, 62, C["txt"])
+    lab = pill("SEEKH", F(BOLD, 34), C["bg1"], bg=acc, pad=26, h=66)
+    src = block("Source: " + d["source"], PM, 30, 2, 26, C["mut"])[0]
+    r.add(3.5, lambda c, t: (put(c, lab, X0, 560, scale=ob(t / 0.3)), draw_block(c, lb, X0, 680, t, delay=0.2),
+                             draw_block(c, src, X0, 720 + lh + 30, t, delay=1.0)), 0, sy["lesson"])
+    r.outro(d["outro1"], d["outro2"], say=sy["outro"],
+            ctas=[("Follow " + HANDLE, C["txt"]), ("Comment me batao: tumhara guess kya tha?", C["mut"]),
+                  ("Save karo, baad me kaam aayega", C["mut"])])
+    return r.render(out)
+
+
+def inr(n):
+    """851355 -> ₹8,51,355 (Indian grouping)."""
+    s = str(int(n))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        s = ",".join(parts) + "," + tail
+    return "₹" + s
+
+
+MAKERS = {"whatif": whatif, "quiz": quiz, "explainer": explainer, "myth": myth, "scam": scam, "history": history}
 
 
 def make(fmt, data, out, seed=0, number=None):

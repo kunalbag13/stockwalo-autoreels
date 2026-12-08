@@ -1,0 +1,56 @@
+{
+ "_note": "Verified index levels only, each with a working source. whatif.py does all the maths; nothing here is written by Gemini. Add a new end point (e.g. 31 Dec 2026 close) only with a source, and only once it is more than 30 days old.",
+ "end": {
+  "label": "31 Dec 2025",
+  "year": 2025,
+  "hi": "इकतीस दिसंबर दो हज़ार पच्चीस",
+  "values": {
+   "Sensex": 85220.6,
+   "Nifty 50": 26129.6
+  },
+  "source": "Business Today, 31 Dec 2025",
+  "url": "https://www.businesstoday.in/markets/stocks/story/sensex-rises-545-pts-nifty-tops-26100-in-2025s-final-session-markets-outlook-for-2026-508903-2025-12-31"
+ },
+ "start": [
+  {
+   "id": "w01",
+   "index": "Sensex",
+   "index_hi": "सेंसेक्स",
+   "label": "25 July 1990",
+   "year": 1990,
+   "value": 1001,
+   "roman": "25 July 1990 ko Sensex pehli baar 1,000 ke upar band hua: 1,001 par.",
+   "hi": "पच्चीस जुलाई उन्नीस सौ नब्बे को सेंसेक्स पहली बार एक हज़ार के ऊपर बंद हुआ, एक हज़ार एक पर।",
+   "source": "Wikipedia: BSE SENSEX (first close above 1,000)",
+   "url": "https://en.wikipedia.org/wiki/SENSEX"
+  },
+  {
+   "id": "w02",
+   "index": "Nifty 50",
+   "index_hi": "निफ़्टी फ़िफ़्टी",
+   "label": "3 Nov 1995",
+   "year": 1995,
+   "value": 1000,
+   "roman": "3 November 1995 ko Nifty 50 shuru hua tha: 1,000 se.",
+   "hi": "तीन नवंबर उन्नीस सौ पंचानवे को निफ़्टी फ़िफ़्टी शुरू हुआ था, एक हज़ार से।",
+   "source": "NSE Indices: Nifty 50 base value",
+   "url": "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY--50"
+  }
+ ],
+ "crash": {
+  "Sensex": {
+   "roman": "2020 me ek hi din me Sensex 3,934 points gira tha.",
+   "hi": "दो हज़ार बीस में एक ही दिन में सेंसेक्स तीन हज़ार नौ सौ चौंतीस पॉइंट्स गिरा था।"
+  },
+  "Nifty 50": {
+   "roman": "2020 me ek hi din me Nifty 1,110 points gira tha.",
+   "hi": "दो हज़ार बीस में एक ही दिन में निफ़्टी एक हज़ार एक सौ दस पॉइंट्स गिरा था।"
+  },
+  "source": "Business Today, 23 Mar 2020"
+ },
+ "amounts": [
+  10000,
+  100000,
+  5000
+ ]
+}

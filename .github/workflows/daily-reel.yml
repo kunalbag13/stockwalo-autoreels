@@ -16,7 +16,7 @@ on:
         required: false
         default: ''
         type: choice
-        options: ['', quiz, explainer, myth, scam, history]
+        options: ['', whatif, quiz, scam, explainer, myth, history]
 
 concurrency:
   group: stockwalo-reel
@@ -35,6 +35,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - name: Cache offline voice (Piper fallback)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/stockwalo-voice
+          key: stockwalo-voice-v1
       - name: Make (and maybe post) today's Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -52,6 +57,13 @@ jobs:
           name: stockwalo-reel
           path: out/
           retention-days: 14
+      - name: Publish manual samples to the 'samples' branch (so they can be watched without logging in)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'sample'
+        run: |
+          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          git init -q -b samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "sample $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples
       - name: Save state.json
         if: always()
         run: |

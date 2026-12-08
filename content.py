@@ -20,8 +20,8 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 FACTS = json.load(open(os.path.join(HERE, "content", "facts.json"), encoding="utf-8"))
 
-# Weekday -> format (Mon=0). Quiz twice a week: it brings the most comments.
-WEEK = {0: "explainer", 1: "quiz", 2: "myth", 3: "scam", 4: "quiz", 5: "history", 6: "explainer"}
+# Weekday -> format (Mon=0).
+WEEK = {0: "whatif", 1: "quiz", 2: "scam", 3: "whatif", 4: "quiz", 5: "scam", 6: "quiz"}  # Top 3 + voiceover (8 Dec)
 
 TOPICS = {
     "explainer": ["SIP kya hai", "Compounding", "P/E ratio ka matlab", "F&O me risk kyun zyada hai", "Index fund",
