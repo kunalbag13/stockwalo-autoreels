@@ -21,7 +21,7 @@ Week plan in `content.WEEK`: Mon whatif, Tue quiz, Wed scam, Thu whatif, Fri qui
 - **quiz** (`content.py` + `reel_engine.quiz`): Gemini writes, a second Gemini call must solve to the same answer.
 - **scam** (`content/facts.json` scam items, NSE/SEBI cautions): Gemini writes the script from a verified fact.
 - explainer / myth / history also exist (not in the week plan).
-- Voiceover `voice.py`: ElevenLabs (Kunal's voice, secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID) → edge-tts → Piper. Word-by-word captions, music ducked. quiz/scam do not have voice lines yet.
+- Voiceover `voice.py`: order clone → ElevenLabs → edge-tts → Piper (VOICE_ORDER / workflow input `voice` change it). clone = Chatterbox Multilingual on the free runner CPU with Kunal's own voice from secret VOICE_REF_B64 (never commit the clip, repo is public); ~30-60 s per line, whole job ~7 min. ElevenLabs secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID. Word-by-word captions, music ducked. quiz/scam do not have voice lines yet.
 
 ## Safety (`safety.py`, runs on every Gemini output)
 Rejects stock/company names, buy/sell/target/stop-loss/tips language, guaranteed-return words, broker/referral names, recent dates (< 30 days, SEBI price-data rule from 1 Jul 2026). Scam format may name the bait ("guaranteed returns"). Explainer/myth/history numbers must come from `content/facts.json`. `python safety.py` runs its self-test.
@@ -34,7 +34,7 @@ Resumable upload: MP4 bytes go straight from Actions to Meta (`rupload.facebook.
 
 ## Accounts / secrets
 - Meta business portfolio "kunal" (id 181973955982177). App "MegaNaukri Publisher". System user **Stockwalo Bot** (id 61597360830156) created 8 Dec, app assigned (Develop app).
-- GitHub secrets in this repo: GEMINI_API_KEY (NOT yet, 8 Dec), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID (added 8 Dec), IG_TOKEN (NOT yet).
+- GitHub secrets in this repo: GEMINI_API_KEY (NOT yet, 8 Dec), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID + VOICE_REF_B64 (added 8 Dec), IG_TOKEN (NOT yet).
 - Claude GitHub App has access to this repo (added 8 Dec).
 
 ## NEXT (in order)
