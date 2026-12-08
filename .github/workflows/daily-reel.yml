@@ -47,8 +47,8 @@ jobs:
             ~/.cache/pip
             ~/.cache/stockwalo-voice
             ~/.cache/huggingface
-          key: stockwalo-voice-v2-${{ hashFiles('requirements.txt') }}
-          restore-keys: stockwalo-voice-v2-
+          key: stockwalo-voice-v3-${{ hashFiles('requirements.txt') }}
+          restore-keys: stockwalo-voice-v3-
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
       - name: Make (and maybe post) today's Reel
         env:
