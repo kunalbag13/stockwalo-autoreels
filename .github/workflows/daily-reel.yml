@@ -1,0 +1,64 @@
+name: Stockwalo daily Reel
+
+on:
+  schedule:
+    - cron: '0 14 * * *'   # 14:00 UTC = 7:30 PM IST (GitHub can start it 5-30 min late)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sample = video only (no posting), test = upload but do not publish, post = publish (needs config/live_on)'
+        required: true
+        default: sample
+        type: choice
+        options: [sample, test, post]
+      format:
+        description: 'Force a format (empty = weekday plan)'
+        required: false
+        default: ''
+        type: choice
+        options: ['', quiz, explainer, myth, scam, history]
+
+concurrency:
+  group: stockwalo-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Make (and maybe post) today's Reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # scheduled runs post only if config/live_on exists; otherwise they make a sample
+          MODE: ${{ github.event.inputs.mode || 'post' }}
+          FORMAT: ${{ github.event.inputs.format }}
+        run: python daily.py
+      - name: Keep the video for 14 days (Actions -> this run -> Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stockwalo-reel
+          path: out/
+          retention-days: 14
+      - name: Save state.json
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "stockwalo-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state.json
+            git commit -m "Reel posted: update state [skip ci]"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi

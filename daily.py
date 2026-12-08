@@ -1,0 +1,80 @@
+"""Stockwalo daily run (GitHub Actions, 7:30 PM IST).
+
+MODE (env):
+  sample  -> write + render the Reel, save it as a GitHub Actions artifact, post nothing (default until live)
+  test    -> sample + upload to Instagram WITHOUT publishing (checks token + upload path)
+  post    -> write + render + publish. Only works when the file config/live_on exists (Kunal's OK).
+FORMAT (env, optional): quiz / explainer / myth / scam / history. Empty = weekday plan (content.WEEK).
+"""
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+import content
+import ig_post
+import reel_engine
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(HERE, "state.json")
+OUT = os.path.join(HERE, "out")
+NOW = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+
+
+def load_state():
+    try:
+        return json.load(open(STATE, encoding="utf-8"))
+    except Exception:
+        return {"reel_no": 0}
+
+
+def main():
+    mode = (os.environ.get("MODE") or "sample").strip().lower()
+    live = os.path.exists(os.path.join(HERE, "config", "live_on"))
+    if mode == "post" and not live:
+        print("[STOP] config/live_on missing: Kunal has not approved live posting yet. Running as sample.")
+        mode = "sample"
+    fmt = (os.environ.get("FORMAT") or "").strip().lower() or content.WEEK[NOW.weekday()]
+    st = load_state()
+    os.makedirs(OUT, exist_ok=True)
+    order = [fmt] + [f for f in ("quiz", "explainer", "myth") if f != fmt]  # if a format fails, fall back
+    data = meta = None
+    for f in order:
+        try:
+            data, meta = content.write(f, st, NOW.date())
+            fmt = f
+            break
+        except Exception as e:
+            print(f"[WARN] {f} failed: {e}")
+    if not data:
+        sys.exit("No safe content today, nothing posted.")
+    no = st.get("reel_no", 0) + 1
+    seed = NOW.toordinal()
+    path = os.path.join(OUT, f"stockwalo_{NOW:%Y%m%d}_{fmt}.mp4")
+    info = reel_engine.make(fmt, data, path, seed=seed, number=no if fmt == "quiz" else None)
+    cap = content.caption(fmt, data, reel_engine.HANDLE)
+    open(path.replace(".mp4", "_caption.txt"), "w", encoding="utf-8").write(cap)
+    json.dump({"format": fmt, "data": data, "meta": {k: v for k, v in meta.items() if k != "fact"}, "video": info},
+              open(path.replace(".mp4", ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"[REEL] {fmt} #{no} | {info} | by {meta['model']} in {meta['tries']} tries | topic: {meta['topic']}")
+    print(cap)
+    if mode in ("test", "post"):
+        pages = os.environ.get("PAGES_BASE", "").rstrip("/")
+        url = f"{pages}/{os.path.basename(path)}" if pages else None
+        ok, res = ig_post.post_reel(path, cap, public_url=url, publish=(mode == "post"))
+        print(f"[IG] {'OK' if ok else 'FAILED'}: {res}")
+        if not ok:
+            sys.exit(1)
+    if mode == "post":
+        st["reel_no"] = no
+        st.setdefault("log", []).append(f"{NOW:%Y-%m-%d} {fmt} {meta['topic']}")
+        st["log"] = st["log"][-60:]
+    if mode != "sample" or os.environ.get("SAVE_STATE_IN_SAMPLE"):
+        json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        print(ig_post.check_token())
+    else:
+        main()

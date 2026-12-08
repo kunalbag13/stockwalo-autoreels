@@ -1,0 +1,38 @@
+{
+  "_note": "Verified facts only. Gemini may use ONLY the numbers written in 'fact'. Add a new item only with a working source link.",
+  "history": [
+    {"id": "h01", "when": "23 March 2020",
+     "fact": "On 23 March 2020 (COVID lockdown news) the Sensex fell 3,934 points and the Nifty fell 1,110 points in one day, the biggest one-day point fall in their history at that time.",
+     "numbers": ["23", "2020", "3,934", "1,110"],
+     "source": "Business Today, 23 Mar 2020", "url": "https://www.businesstoday.in/markets/stocks/story/sbe-nse-sensex-worst-day-in-history-crashes-252759-2020-03-23"},
+    {"id": "h02", "when": "1978-79",
+     "fact": "The Sensex is calculated with 1978-79 as its base year, when its value was set to 100. It has 30 large companies of BSE.",
+     "numbers": ["1978", "79", "100", "30"],
+     "source": "BSE (S&P BSE Sensex methodology)", "url": "https://www.bseindia.com/sensex/IndexHighlight.html"},
+    {"id": "h03", "when": "November 1995",
+     "fact": "The Nifty 50 has a base date of 3 November 1995 with a base value of 1000. It tracks 50 large companies listed on NSE.",
+     "numbers": ["3", "1995", "1000", "1,000", "50"],
+     "source": "NSE Indices (Nifty 50 methodology)", "url": "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY--50"},
+    {"id": "h04", "when": "Sep 2024 study",
+     "fact": "A SEBI study (September 2024) found that 93% of individual traders in equity F&O made losses between FY22 and FY24, and their total losses were more than Rs 1.8 lakh crore over the three years.",
+     "numbers": ["2024", "93", "93%", "22", "24", "1.8", "three", "3"],
+     "source": "SEBI press release, Sep 2024", "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html"}
+  ],
+  "scam": [
+    {"id": "s01", "title": "Dabba trading",
+     "fact": "NSE repeatedly warns investors about dabba trading: trading outside the exchange through unauthorised people or apps. It is illegal, there is no exchange guarantee, no investor protection and no grievance redressal if something goes wrong.",
+     "source": "NSE Caution for Investors", "url": "https://www.nseindia.com/resources/caution-for-investors"},
+    {"id": "s02", "title": "Assured returns offers",
+     "fact": "NSE warns investors not to invest in any scheme or product that promises indicative, assured or guaranteed returns in the stock market, as these are prohibited by law. Investors are told to deal only through SEBI-registered brokers.",
+     "source": "NSE Caution for Investors", "url": "https://www.nseindia.com/resources/caution-for-investors"},
+    {"id": "s03", "title": "Telegram / WhatsApp tip groups",
+     "fact": "NSE has issued many cautions naming Telegram channels and social media groups that give stock tips or offer to handle trading accounts without SEBI registration. Investors should never share their trading login, password or OTP with anyone.",
+     "source": "NSE Caution for Investors", "url": "https://www.nseindia.com/resources/caution-for-investors"},
+    {"id": "s04", "title": "Fake 'SEBI registered' advisers",
+     "fact": "Anyone giving investment advice for a fee must be registered with SEBI as an Investment Adviser or Research Analyst. Investors can check the registration on the SEBI website under 'Recognised Intermediaries' before paying anyone.",
+     "source": "SEBI (Recognised Intermediaries list)", "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=13"}
+  ],
+  "stats": [
+    {"text": "SEBI study (Sep 2024): 93% of individual equity F&O traders made losses in FY22-FY24.", "numbers": ["93", "93%", "2024", "22", "24"]}
+  ]
+}
