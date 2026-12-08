@@ -34,12 +34,12 @@ Resumable upload: MP4 bytes go straight from Actions to Meta (`rupload.facebook.
 
 ## Accounts / secrets
 - Meta business portfolio "kunal" (id 181973955982177). App "MegaNaukri Publisher". System user **Stockwalo Bot** (id 61597360830156) created 8 Dec, app assigned (Develop app).
-- GitHub secrets in this repo: GEMINI_API_KEY (to check), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID (added 8 Dec), IG_TOKEN (NOT yet).
+- GitHub secrets in this repo: GEMINI_API_KEY (NOT yet, 8 Dec), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID (added 8 Dec), IG_TOKEN (NOT yet).
 - Claude GitHub App has access to this repo (added 8 Dec).
 
 ## NEXT (in order)
 1. Kunal: Meta Business Suite → kunal → Instagram profiles → Add → log in to @stockwalo. Then Claude assigns @stockwalo (Content) to Stockwalo Bot, opens "Generate token" (app MegaNaukri Publisher, Never, instagram_basic + instagram_content_publish + pages_show_list + business_management) for Kunal to click, and Kunal pastes it as secret IG_TOKEN.
-2. Check GEMINI_API_KEY secret exists (quiz/scam need it). Run `test` mode (uploads but does not publish) to prove token + resumable upload.
+2. Kunal pastes GEMINI_API_KEY (quiz/scam need it). Run `test` mode (uploads but does not publish) to prove token + resumable upload.
 3. Kunal OKs a sample of each of the 3 formats → create `config/live_on` → daily posting starts.
 4. Voice lines for quiz + scam; trim whatif to 30-40 s; more whatif start points; Stockwalo music tracks.
 5. After 2 weeks: check Insights, consider a 2nd daily Reel (12:30 PM) and Trial Reels.
