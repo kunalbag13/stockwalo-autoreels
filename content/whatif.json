@@ -19,8 +19,8 @@
    "label": "25 July 1990",
    "year": 1990,
    "value": 1001,
-   "roman": "25 July 1990 ko Sensex pehli baar 1,000 ke upar band hua: 1,001 par.",
-   "hi": "पच्चीस जुलाई उन्नीस सौ नब्बे को सेंसेक्स पहली बार एक हज़ार के ऊपर बंद हुआ, एक हज़ार एक पर।",
+   "roman": "1990 me Sensex pehli baar 1,000 ke paar band hua: 1,001.",
+   "hi": "उन्नीस सौ नब्बे में सेंसेक्स पहली बार एक हज़ार के पार बंद हुआ, एक हज़ार एक।",
    "source": "Wikipedia: BSE SENSEX (first close above 1,000)",
    "url": "https://en.wikipedia.org/wiki/SENSEX"
   },
@@ -31,8 +31,8 @@
    "label": "3 Nov 1995",
    "year": 1995,
    "value": 1000,
-   "roman": "3 November 1995 ko Nifty 50 shuru hua tha: 1,000 se.",
-   "hi": "तीन नवंबर उन्नीस सौ पंचानवे को निफ़्टी फ़िफ़्टी शुरू हुआ था, एक हज़ार से।",
+   "roman": "Nifty 50 ka base: 3 November 1995 = 1,000.",
+   "hi": "निफ़्टी फ़िफ़्टी का बेस, तीन नवंबर उन्नीस सौ पंचानवे, एक हज़ार।",
    "source": "NSE Indices: Nifty 50 base value",
    "url": "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY--50"
   }
