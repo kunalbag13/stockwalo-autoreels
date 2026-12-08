@@ -4,9 +4,10 @@ speak(lines) -> list of (samples float32 mono 48 kHz) per line, or None if no en
 Each line is spoken from Devanagari text (Hindi voices read it far better than Roman Hinglish).
 
 Engines, in order:
+  0. ElevenLabs Kunal's own voice (only if secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID are set; ~600 chars per Reel)
   1. edge-tts   Microsoft neural voice hi-IN-MadhurNeural (best quality, needs speech.platform.bing.com)
   2. piper      offline hi_IN voice (downloads ~60 MB once from the sherpa-onnx GitHub release, then cached)
-VOICE_ENGINE=edge|piper|off forces one. VOICE=<edge voice name> changes the edge voice.
+VOICE_ENGINE=eleven|edge|piper|off forces one. If ElevenLabs fails (credits over, key wrong) the next engine is used. VOICE=<edge voice name> changes the edge voice.
 """
 import os
 import shutil
@@ -43,6 +44,27 @@ def _load(path):
         a = a[max(0, loud[0] - 800): loud[-1] + 2400]
     peak = float(np.max(np.abs(a))) if len(a) else 0
     return a * (0.9 / peak) if peak > 0 else a
+
+
+def _eleven(lines, tmp):
+    import requests
+    key, vid = os.environ.get("ELEVENLABS_API_KEY", "").strip(), os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+    if not key or not vid:
+        raise RuntimeError("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID not set")
+    outs = []
+    for i, t in enumerate(lines):
+        body = {"text": t, "model_id": os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2"),
+                "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.2,
+                                   "speed": float(os.environ.get("ELEVENLABS_SPEED", "1.08"))},
+                "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+                          headers={"xi-api-key": key, "Content-Type": "application/json"}, json=body, timeout=90)
+        if r.status_code != 200:
+            raise RuntimeError(f"ElevenLabs HTTP {r.status_code}: {r.text[:200]}")
+        p = os.path.join(tmp, f"x{i}.mp3")
+        open(p, "wb").write(r.content)
+        outs.append(_load(p))
+    return outs
 
 
 def _edge(lines, tmp):
@@ -103,6 +125,8 @@ def speak(lines):
     if want == "off" or not lines:
         return None, None
     engines = [("edge", _edge), ("piper", _piper)]
+    if os.environ.get("ELEVENLABS_API_KEY", "").strip():
+        engines.insert(0, ("eleven", _eleven))
     if want:
         engines = [e for e in engines if e[0] == want]
     with tempfile.TemporaryDirectory() as tmp:

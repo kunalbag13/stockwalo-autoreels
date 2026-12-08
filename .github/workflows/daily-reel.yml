@@ -46,6 +46,10 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+          ELEVENLABS_SPEED: ${{ vars.ELEVENLABS_SPEED }}
           # scheduled runs post only if config/live_on exists; otherwise they make a sample
           MODE: ${{ github.event.inputs.mode || 'post' }}
           FORMAT: ${{ github.event.inputs.format }}
