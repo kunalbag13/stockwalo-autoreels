@@ -1,0 +1,59 @@
+{
+  "format": "quiz",
+  "data": {
+    "series": "7 Din, 7 Paisa Galtiyan",
+    "day": 7,
+    "of": 7,
+    "teaser": "Series pasand aayi? Comment me next topic batao",
+    "hook": "Galti #7: 'Abhi toh time hai'",
+    "question": "Example: ₹5,000 mahina, 12% saalana maan ke. 25 se 60 tak vs 35 se 60 tak. Fark lagbhag kitna?",
+    "options": [
+      "₹10 lakh",
+      "₹50 lakh",
+      "₹1 crore",
+      "₹2.3 crore"
+    ],
+    "correct": 3,
+    "math": "₹3.25 crore − ₹95 lakh ≈ ₹2.3 crore",
+    "explanation": "25 se shuru: ~₹3.25 crore (jama ₹21 lakh). 35 se: ~₹95 lakh (jama ₹15 lakh). Sirf 10 saal late = ~₹2.3 crore kam. Return example hai, fix nahi.",
+    "caption_hook": "Day 7/7: 10 saal ki deri ka daam",
+    "comment_q": "Aapne kis age me shuru kiya?",
+    "say": {
+      "hook": [
+        "Galti number saat, sabse badi! Abhi toh time hai, baad me shuru karenge?",
+        "ग़लती नंबर सात, सबसे बड़ी! अभी तो टाइम है, बाद में शुरू करेंगे?"
+      ],
+      "question": [
+        "Maan lo 5 hazaar mahina, 12 percent saalana. Ek ne 25 saal ki age se shuru kiya, doosre ne 35 se. 60 tak fark kitna?",
+        "मान लो पाँच हज़ार महीना, बारह परसेंट सालाना। एक ने पच्चीस साल की उम्र से शुरू किया, दूसरे ने पैंतीस से। साठ तक फ़र्क़ कितना?"
+      ],
+      "countdown": [
+        "Paanch second! Jaldi comment karo!",
+        "पाँच सेकंड! जल्दी कमेंट करो!"
+      ],
+      "answer": [
+        "Sahi jawab D! Lagbhag 2.3 crore ka fark!",
+        "सही जवाब डी! लगभग दो दशमलव तीन करोड़ का फ़र्क़!"
+      ],
+      "why": [
+        "Jama sirf 6 lakh zyada kiye, par compounding ko 10 saal extra mile. Ye return sirf example hai, fix nahi.",
+        "जमा सिर्फ़ छह लाख ज़्यादा किए, पर कंपाउंडिंग को दस साल एक्स्ट्रा मिले। ये रिटर्न सिर्फ़ उदाहरण है, फ़िक्स नहीं।"
+      ],
+      "outro": [
+        "Ye Reel us dost ko bhejo jo kehta hai abhi time hai! Series pasand aayi? Comment me next topic batao. Follow karo Stockwalo!",
+        "ये रील उस दोस्त को भेजो जो कहता है अभी टाइम है! सीरीज़ पसंद आई? कमेंट में अगला टॉपिक बताओ। फ़ॉलो करो स्टॉकवालो!"
+      ]
+    }
+  },
+  "meta": {
+    "model": "hand-written sample",
+    "tries": 1,
+    "topic": "series7/day7_quiz"
+  },
+  "video": {
+    "path": "/home/runner/work/stockwalo-autoreels/stockwalo-autoreels/out/stockwalo_20261209_quiz.mp4",
+    "seconds": 38.5,
+    "track": "TEMP_meganaukri_track02.mp3",
+    "voice": true
+  }
+}
