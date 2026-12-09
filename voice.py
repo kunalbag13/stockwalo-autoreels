@@ -91,10 +91,16 @@ def _eleven(lines, tmp):
     key, vid = os.environ.get("ELEVENLABS_API_KEY", "").strip(), os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
     if not key or not vid:
         raise RuntimeError("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID not set")
+    try:
+        nm = requests.get(f"https://api.elevenlabs.io/v1/voices/{vid}", headers={"xi-api-key": key}, timeout=30).json()
+        print(f"[VOICE] ElevenLabs voice: {nm.get('name')}")
+    except Exception:
+        pass
     outs = []
     for i, t in enumerate(lines):
         body = {"text": t, "model_id": (os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"),
-                "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.2,
+                "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or "0.46"),
+                                   "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": 0.2,
                                    "speed": float(os.environ.get("ELEVENLABS_SPEED") or "1.08")},
                 "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",

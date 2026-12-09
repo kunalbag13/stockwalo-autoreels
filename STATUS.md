@@ -21,7 +21,7 @@ Week plan in `content.WEEK`: Mon whatif, Tue quiz, Wed scam, Thu whatif, Fri qui
 - **quiz** (`content.py` + `reel_engine.quiz`): Gemini writes, a second Gemini call must solve to the same answer.
 - **scam** (`content/facts.json` scam items, NSE/SEBI cautions): Gemini writes the script from a verified fact.
 - explainer / myth / history also exist (not in the week plan).
-- Voiceover `voice.py`: order clone → ElevenLabs → edge-tts → Piper (VOICE_ORDER / workflow input `voice` change it). clone = Chatterbox Multilingual on the free runner CPU with Kunal's own voice from secret VOICE_REF_B64 (never commit the clip, repo is public); ~30-60 s per line, whole job ~7 min. ElevenLabs secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID. Word-by-word captions, music ducked. quiz/scam do not have voice lines yet.
+- Voiceover `voice.py`: default order (9 Dec) ElevenLabs voice "Aarush" → edge-tts → Piper; clone also available (VOICE_ORDER / workflow input `voice` change it). clone = Chatterbox Multilingual on the free runner CPU with Kunal's own voice from secret VOICE_REF_B64 (never commit the clip, repo is public); ~30-60 s per line, whole job ~7 min. ElevenLabs secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID. Word-by-word captions, music ducked. quiz/scam do not have voice lines yet.
 
 ## Safety (`safety.py`, runs on every Gemini output)
 Rejects stock/company names, buy/sell/target/stop-loss/tips language, guaranteed-return words, broker/referral names, recent dates (< 30 days, SEBI price-data rule from 1 Jul 2026). Scam format may name the bait ("guaranteed returns"). Explainer/myth/history numbers must come from `content/facts.json`. `python safety.py` runs its self-test.

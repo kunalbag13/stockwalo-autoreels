@@ -18,7 +18,7 @@ on:
         type: choice
         options: ['', whatif, quiz, scam, explainer, myth, history]
       voice:
-        description: 'Force a voice engine (empty = clone, eleven, edge, piper in order)'
+        description: 'Force a voice engine (empty = eleven, edge, piper in order)'
         required: false
         default: ''
         type: choice
@@ -62,6 +62,9 @@ jobs:
           ELEVENLABS_SPEED: ${{ vars.ELEVENLABS_SPEED }}
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_ENGINE: ${{ github.event.inputs.voice }}
+          VOICE_ORDER: ${{ vars.VOICE_ORDER || 'eleven,edge,piper' }}
+          ELEVENLABS_STABILITY: ${{ vars.ELEVENLABS_STABILITY }}
+          ELEVENLABS_SIMILARITY: ${{ vars.ELEVENLABS_SIMILARITY }}
           # scheduled runs post only if config/live_on exists; otherwise they make a sample
           MODE: ${{ github.event.inputs.mode || 'post' }}
           FORMAT: ${{ github.event.inputs.format }}
