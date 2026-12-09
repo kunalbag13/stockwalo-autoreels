@@ -92,8 +92,10 @@ def _eleven(lines, tmp):
     if not key or not vid:
         raise RuntimeError("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID not set")
     try:
-        nm = requests.get(f"https://api.elevenlabs.io/v1/voices/{vid}", headers={"xi-api-key": key}, timeout=30).json()
-        print(f"[VOICE] ElevenLabs voice: {nm.get('name')}")
+        r = requests.get(f"https://api.elevenlabs.io/v1/voices/{vid}", headers={"xi-api-key": key}, timeout=30)
+        nm = r.json()
+        print(f"[VOICE] ElevenLabs voice: {nm.get('name')} (voice id ends ...{vid[-4:]}, lookup HTTP {r.status_code}"
+              f"{', ' + str(nm.get('detail'))[:160] if r.status_code != 200 else ''})")
     except Exception:
         pass
     outs = []
