@@ -70,6 +70,7 @@ jobs:
           VOICE_ORDER: ${{ vars.VOICE_ORDER || 'eleven,edge,piper' }}
           ELEVENLABS_STABILITY: ${{ vars.ELEVENLABS_STABILITY }}
           ELEVENLABS_SIMILARITY: ${{ vars.ELEVENLABS_SIMILARITY }}
+          ELEVENLABS_STYLE: ${{ vars.ELEVENLABS_STYLE }}
           # scheduled runs post only if config/live_on exists; otherwise they make a sample
           MODE: ${{ github.event.inputs.mode || 'post' }}
           FORMAT: ${{ github.event.inputs.format }}

@@ -487,7 +487,8 @@ class Reel:
 def quiz(d, out, seed=0, number=None):
     """d: hook, question, options[4], correct (index), explanation"""
     r = Reel("quiz", seed, number)
-    r.hook(d.get("hook") or "5 second. Ek sawal.", "Answer comment karo, phir end tak dekho")
+    sy = d.get("say") or {}
+    r.hook(d.get("hook") or "5 second. Ek sawal.", "Answer comment karo, phir end tak dekho", say=sy.get("hook"))
     q, qh = block(d["question"], XB, 68, 5, 46, C["txt"])
     letters = "ABCD"
     acc = r.acc
@@ -530,7 +531,7 @@ def quiz(d, out, seed=0, number=None):
             k = (t - 0.5 - i * 0.22) / 0.3 if not countdown else 9
             put(c, b, X0, ys[i], scale=ob(k), alpha=oc(k * 2))
 
-    r.add(read, lambda c, t: ask(c, t))
+    r.add(read, lambda c, t: ask(c, t), say=sy.get("question"), cap=False)
 
     def countdown(c, t):
         ask(c, t, True)
@@ -544,7 +545,7 @@ def quiz(d, out, seed=0, number=None):
         rd.arc((6, 6, 164, 164), -90, -90 + 360 * (1 - (t % 1)), fill=acc, width=8)
         put(c, ring, W - X0 - 170, yc)
         put(c, nums[n], W - X0 - 85, yc + 34, scale=1.3 - 0.3 * ob(k), alpha=oc(k * 2), anchor="c")
-    r.add(5.0, countdown)
+    r.add(5.0, countdown, say=sy.get("countdown"), cap=False)
 
     ex, exh = block(d.get("explanation", ""), PB, 60, 6, 42, C["txt"])
     mth = block(d["math"], BLACK, 120, 2, 70, acc)[0] if d.get("math") else []
@@ -569,7 +570,7 @@ def quiz(d, out, seed=0, number=None):
                 put(c, revealed[i] if t > 0.15 else norm_[i], X0, ys[i])
             put(c, tick, W - X0 - 60, ys[d["correct"]] + revealed[d["correct"]].height // 2 - 35, scale=ob((t - 0.2) / 0.3))
             put(c, ans, X0, y_end + 10, scale=0.7 + 0.3 * ob((t - 0.3) / 0.3), alpha=oc((t - 0.3) / 0.2))
-        r.add(2.2, reveal1)
+        r.add(2.2, reveal1, say=sy.get("answer"), cap=False)
         why = sprite("Kyun?", F(BLACK, 96), C["mut"])
         mh = len(mth) * 140
 
@@ -578,10 +579,11 @@ def quiz(d, out, seed=0, number=None):
             for i, (s, dy) in enumerate(mth):
                 put(c, s, X0, 740 + dy * 1.15, scale=1.25 - 0.25 * ob((t - 0.15) / 0.35), alpha=oc((t - 0.15) / 0.2))
             draw_block(c, ex, X0, 760 + mh + 30, t, delay=0.5, step=0.1)
-        r.add(min(8.0, read_time(d.get("explanation", ""), 1.6, 3.2)), reveal2)
+        r.add(min(8.0, read_time(d.get("explanation", ""), 1.6, 3.2)), reveal2, say=sy.get("why"), cap=False)
     else:
-        r.add(read_time(d.get("explanation", ""), 2.0), reveal)
-    r.outro()
+        both = (sy["answer"][0] + " " + sy["why"][0], sy["answer"][1] + " " + sy["why"][1]) if sy.get("answer") and sy.get("why") else None
+        r.add(read_time(d.get("explanation", ""), 2.0), reveal, say=both, cap=False)
+    r.outro(say=sy.get("outro"))
     return r.render(out)
 
 

@@ -45,11 +45,14 @@ def main():
     if script:  # hand-written sample script (content/samples/<name>.json), still safety-checked
         import safety
         sj = json.load(open(os.path.join(HERE, "content", "samples", script + ".json"), encoding="utf-8"))
-        fmt, data = sj["format"], sj["data"]
+        fmt = sj["format"]
+        data = sj.get("data") or {k: v for k, v in sj.items() if k not in ("format", "_note", "voice_env", "fact_id")}
         bad = safety.check_all({k: v for k, v in data.items() if k != "say"}, NOW.date(), fmt)
         if bad:
             sys.exit(f"sample script failed safety: {bad}")
         meta = {"model": "hand-written sample", "tries": 1, "topic": script}
+        for k, v in (sj.get("voice_env") or {}).items():  # e.g. more energetic ElevenLabs settings for this sample
+            os.environ[k] = str(v)
         order = []
     for f in order:
         try:

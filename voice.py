@@ -102,7 +102,7 @@ def _eleven(lines, tmp):
     for i, t in enumerate(lines):
         body = {"text": t, "model_id": (os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"),
                 "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or "0.46"),
-                                   "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": 0.2,
+                                   "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": float(os.environ.get("ELEVENLABS_STYLE") or "0.2"),
                                    "speed": float(os.environ.get("ELEVENLABS_SPEED") or "1.08")},
                 "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
