@@ -1,0 +1,46 @@
+{
+ "format": "scam",
+ "series": "7 Din, 7 Paisa Galtiyan",
+ "day": 3,
+ "of": 7,
+ "teaser": "Kal Day 4: Credit card ka jaal",
+ "voice_env": {
+  "ELEVENLABS_STABILITY": "0.30",
+  "ELEVENLABS_STYLE": "0.5",
+  "ELEVENLABS_SPEED": "1.12",
+  "ELEVENLABS_SIMILARITY": "0.81"
+ },
+ "hook": "Galti #3: Telegram group par bharosa",
+ "title": "Telegram/WhatsApp stock groups",
+ "signs": [
+  "Pehle free 'profit screenshots', phir paid group",
+  "Trading account ka login ya OTP maangna",
+  "SEBI registration number na dikhana"
+ ],
+ "todo": "Login ya OTP kabhi share mat karo. SEBI website par registration check karo. Shak ho toh group chhod do.",
+ "source": "NSE investor cautions",
+ "caption_hook": "Day 3/7: Telegram wale 'sir' ka sach",
+ "comment_q": "Kya aapko bhi aisa message aaya hai?",
+ "say": {
+  "hook": [
+   "Galti number teen! Telegram group wale sir par bharosa? Ruko!",
+   "ग़लती नंबर तीन! टेलीग्राम ग्रुप वाले सर पर भरोसा? रुको!"
+  ],
+  "title": [
+   "Telegram aur WhatsApp stock groups ka khel samjho.",
+   "टेलीग्राम और व्हाट्सऐप स्टॉक ग्रुप्स का खेल समझो।"
+  ],
+  "signs": [
+   "Red flags! Pehle free profit screenshots, phir paid group. Trading account ka login ya OTP maangna. Aur SEBI registration number na dikhana.",
+   "रेड फ़्लैग्स! पहले फ़्री प्रॉफ़िट स्क्रीनशॉट्स, फिर पेड ग्रुप। ट्रेडिंग अकाउंट का लॉगिन या ओ टी पी माँगना। और सेबी रजिस्ट्रेशन नंबर न दिखाना।"
+  ],
+  "todo": [
+   "Kya karein? Login ya OTP kabhi share mat karo. SEBI website par registration check karo. Shak ho toh group chhod do!",
+   "क्या करें? लॉगिन या ओ टी पी कभी शेयर मत करो। सेबी वेबसाइट पर रजिस्ट्रेशन चेक करो। शक हो तो ग्रुप छोड़ दो!"
+  ],
+  "outro": [
+   "Ye Reel apne family group me bhejo! Kal Day 4: Credit card ka jaal. Follow karo Stockwalo!",
+   "ये रील अपने फ़ैमिली ग्रुप में भेजो! कल डे फ़ोर: क्रेडिट कार्ड का जाल। फ़ॉलो करो स्टॉकवालो!"
+  ]
+ }
+}

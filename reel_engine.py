@@ -277,11 +277,15 @@ class Reel:
         self.acc = C[ACCENT[fmt]]
         self.scenes = []  # (duration, fn(canvas, t), dy)
         self.dy = 0 if fmt == "quiz" else 120
-        lab = LABEL[fmt] + (f"  #{number}" if number else "")
+        ser = _SERIES or {}
+        self.series, self.teaser = ser.get("series"), ser.get("teaser")
+        lab = (f"DAY {ser['day']}/{ser.get('of', 7)}  ·  " if ser.get("day") else "") + LABEL[fmt] + \
+            (f"  #{number}" if number and not ser.get("day") else "")
         dark = C["bg1"] if sum(self.acc) > 450 else (255, 255, 255)
         self.tag = pill(lab, F(BOLD, 32), dark, bg=self.acc, pad=26, h=62)
         self.brand = self._brand()
         self.note = sprite("Sirf education ke liye  ·  Investment advice nahi", F(PM, 26), C["mut"])
+        self.ser_spr = sprite(self.series.upper(), F(BLACK, 46), self.acc) if self.series else None
 
     def _brand(self):
         f = F(XB, 38)
@@ -317,6 +321,8 @@ class Reel:
 
         def fn(c, t):
             put(c, self.tag, X0, SAFE_TOP + 110, scale=ob(t / 0.35), alpha=oc(t / 0.25))
+            if self.ser_spr:
+                put(c, self.ser_spr, X0, SAFE_TOP + 200, alpha=oc((t - 0.2) / 0.3))
             for i, (s, x, yy) in enumerate(words):
                 k = (t - 0.2 - i * tw) / 0.28
                 put(c, s, x, yy + 36 * (1 - oc(k)), scale=0.55 + 0.45 * ob(k), alpha=oc(k * 1.6))
@@ -324,10 +330,15 @@ class Reel:
         self.add(dur, fn, 0, say, cap=False)
 
     def outro(self, line1="Roz ek naya finance concept.", line2="Bina tips. Bina hype.", say=None, ctas=None):
+        if self.teaser and line1 == "Roz ek naya finance concept.":
+            line1, line2 = self.series + ":", "har din ek galti kam."
         a, ah = block(line1, BLACK, 96, 3, 64, C["txt"])
         b, bh = block(line2, BLACK, 96, 1, 56, self.acc)
         ctas = ctas or [("Follow " + HANDLE, C["txt"]), ("Save karo, baad me kaam aayega", C["mut"]),
                         ("Us dost ko bhejo jo tips ke peeche bhaagta hai", C["mut"])]
+        if self.teaser:
+            ctas = [(self.teaser, self.acc), ("Follow " + HANDLE + ", kal miss mat karna", C["txt"]),
+                    ("Us dost ko bhejo jo ye galti karta hai", C["mut"])]
         cs = [block(t, PB, 46, 2, 34, col, max_w=TW - 60) for t, col in ctas]
         dot = sprite("•", F(PB, 64), self.acc)
 
@@ -855,5 +866,14 @@ def inr(n):
 MAKERS = {"whatif": whatif, "quiz": quiz, "explainer": explainer, "myth": myth, "scam": scam, "history": history}
 
 
+_SERIES = None
+
+
 def make(fmt, data, out, seed=0, number=None):
-    return MAKERS[fmt](data, out, seed=seed, number=number)
+    """data may carry series info: series (title), day, of (total days), teaser ("Kal Day 3: ...")."""
+    global _SERIES
+    _SERIES = {k: data[k] for k in ("series", "day", "of", "teaser") if data.get(k)} or None
+    try:
+        return MAKERS[fmt](data, out, seed=seed, number=number)
+    finally:
+        _SERIES = None

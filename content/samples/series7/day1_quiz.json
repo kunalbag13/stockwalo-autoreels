@@ -1,0 +1,52 @@
+{
+ "format": "quiz",
+ "series": "7 Din, 7 Paisa Galtiyan",
+ "day": 1,
+ "of": 7,
+ "teaser": "Kal Day 2: Savings account ka sach",
+ "voice_env": {
+  "ELEVENLABS_STABILITY": "0.30",
+  "ELEVENLABS_STYLE": "0.5",
+  "ELEVENLABS_SPEED": "1.12",
+  "ELEVENLABS_SIMILARITY": "0.81"
+ },
+ "hook": "Galti #1: Inflation ko bhool jaana",
+ "question": "Agar inflation har saal 6% rahe, toh 20 saal baad ₹1 crore ki value aaj ke hisaab se lagbhag kitni hogi?",
+ "options": [
+  "₹80 lakh",
+  "₹50 lakh",
+  "₹31 lakh",
+  "₹1 crore hi"
+ ],
+ "correct": 2,
+ "math": "₹1 crore ÷ 3.2 ≈ ₹31 lakh",
+ "explanation": "6% inflation me 20 saal me daam lagbhag 3.2 guna ho jaate hain. Tab ₹1 crore me utna hi saman aayega jitna aaj ~₹31 lakh me aata hai.",
+ "caption_hook": "Day 1/7: ₹1 crore sunne me bada lagta hai. Par 20 saal baad?",
+ "comment_q": "Aapka answer A, B, C ya D?",
+ "say": {
+  "hook": [
+   "Galti number ek! Aapka 1 crore asli me kitna hai? Socha hai kabhi?",
+   "ग़लती नंबर एक! आपका एक करोड़ असली में कितना है? सोचा है कभी?"
+  ],
+  "question": [
+   "Agar inflation har saal 6 percent rahe, toh 20 saal baad 1 crore ki value aaj ke hisaab se kitni hogi? 80 lakh? 50 lakh? 31 lakh? Ya 1 crore hi?",
+   "अगर इन्फ़्लेशन हर साल छह परसेंट रहे, तो बीस साल बाद एक करोड़ की वैल्यू आज के हिसाब से कितनी होगी? अस्सी लाख? पचास लाख? इकतीस लाख? या एक करोड़ ही?"
+  ],
+  "countdown": [
+   "Paanch second! Jaldi comment karo!",
+   "पाँच सेकंड! जल्दी कमेंट करो!"
+  ],
+  "answer": [
+   "Sahi jawab hai C! Sirf 31 lakh!",
+   "सही जवाब है सी! सिर्फ़ इकतीस लाख!"
+  ],
+  "why": [
+   "Kyunki 20 saal me daam lagbhag 3 guna ho jaate hain. Paisa sirf rakhna kaafi nahi, use inflation se tez badhna chahiye.",
+   "क्योंकि बीस साल में दाम लगभग तीन गुना हो जाते हैं। पैसा सिर्फ़ रखना काफ़ी नहीं, उसे इन्फ़्लेशन से तेज़ बढ़ना चाहिए।"
+  ],
+  "outro": [
+   "Ye Reel us dost ko bhejo jo kehta hai 1 crore bahut hai! Kal Day 2: Savings account ka sach. Follow karo Stockwalo!",
+   "ये रील उस दोस्त को भेजो जो कहता है एक करोड़ बहुत है! कल डे टू: सेविंग्स अकाउंट का सच। फ़ॉलो करो स्टॉकवालो!"
+  ]
+ }
+}

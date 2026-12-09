@@ -1,0 +1,52 @@
+{
+ "format": "quiz",
+ "series": "7 Din, 7 Paisa Galtiyan",
+ "day": 4,
+ "of": 7,
+ "teaser": "Kal Day 5: Crash me SIP band karna",
+ "voice_env": {
+  "ELEVENLABS_STABILITY": "0.30",
+  "ELEVENLABS_STYLE": "0.5",
+  "ELEVENLABS_SPEED": "1.12",
+  "ELEVENLABS_SIMILARITY": "0.81"
+ },
+ "hook": "Galti #4: Sirf 'minimum due' bharna",
+ "question": "Example: ₹50,000 card bill, byaaj 3.5% mahina, har mahine sirf 5% minimum due. Poora chukane me kitna time?",
+ "options": [
+  "1 saal",
+  "3 saal",
+  "7 saal",
+  "15 saal"
+ ],
+ "correct": 3,
+ "math": "~185 mahine ≈ 15 saal",
+ "explanation": "Har mahine byaaj judta rehta hai aur minimum due chhota hota jaata hai. Is example me ₹50,000 ke badle lagbhag ₹1.5 lakh chukane padenge.",
+ "caption_hook": "Day 4/7: 'Minimum due' = minimum dimaag?",
+ "comment_q": "Aapka answer A, B, C ya D?",
+ "say": {
+  "hook": [
+   "Galti number chaar! Credit card ka sirf minimum due bharte ho? Ye dekho!",
+   "ग़लती नंबर चार! क्रेडिट कार्ड का सिर्फ़ मिनिमम ड्यू भरते हो? ये देखो!"
+  ],
+  "question": [
+   "Maan lo 50 hazaar ka card bill, byaaj 3.5 percent mahina, aur aap har mahine sirf 5 percent minimum due bharte ho. Poora chukane me kitna time lagega?",
+   "मान लो पचास हज़ार का कार्ड बिल, ब्याज साढ़े तीन परसेंट महीना, और आप हर महीने सिर्फ़ पाँच परसेंट मिनिमम ड्यू भरते हो। पूरा चुकाने में कितना टाइम लगेगा?"
+  ],
+  "countdown": [
+   "Paanch second! Jaldi comment karo!",
+   "पाँच सेकंड! जल्दी कमेंट करो!"
+  ],
+  "answer": [
+   "Sahi jawab D! Lagbhag 15 saal!",
+   "सही जवाब डी! लगभग पंद्रह साल!"
+  ],
+  "why": [
+   "Aur 50 hazaar ke badle lagbhag 1.5 lakh rupaye chukane padenge! Minimum due sirf bank ka faayda hai.",
+   "और पचास हज़ार के बदले लगभग डेढ़ लाख रुपये चुकाने पड़ेंगे! मिनिमम ड्यू सिर्फ़ बैंक का फ़ायदा है।"
+  ],
+  "outro": [
+   "Ye Reel us dost ko bhejo jo sirf minimum due bharta hai! Kal Day 5: Crash me SIP band karna. Follow karo Stockwalo!",
+   "ये रील उस दोस्त को भेजो जो सिर्फ़ मिनिमम ड्यू भरता है! कल डे फ़ाइव: क्रैश में एस आई पी बंद करना। फ़ॉलो करो स्टॉकवालो!"
+  ]
+ }
+}
