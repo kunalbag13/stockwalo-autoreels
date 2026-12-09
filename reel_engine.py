@@ -664,26 +664,30 @@ def myth(d, out, seed=0, number=None):
 
 
 def scam(d, out, seed=0, number=None):
-    """d: hook, title, signs[3], todo, source"""
+    """d: hook, title, signs[3], todo, source, optional say{hook,title,signs,todo,outro: (roman, devanagari)}"""
     r = Reel("scam", seed, number)
-    r.hook(d["hook"])
+    sy = d.get("say") or {}
+    r.hook(d["hook"], say=sy.get("hook"))
     tb, th = block(d["title"], BLACK, 110, 4, 70, C["txt"])
     wi = warn_icon(150, C["amber"])
     r.add(read_time(d["title"], 1.5), lambda c, t: (put(c, wi, X0, 520, scale=ob(t / 0.3) * (1 + 0.04 * math.sin(t * 8))),
-                                                     draw_block(c, tb, X0, 720, t, delay=0.2)))
+                                                     draw_block(c, tb, X0, 720, t, delay=0.2)), say=sy.get("title"), cap=False)
     lab = sprite("Red flags:", F(BLACK, 90), C["red"])
     items = [block(s, PB, 52, 3, 38, C["txt"], max_w=TW - 90) for s in d["signs"]]
     sw = warn_icon(60, C["amber"])
+    k_sig = len(r.scenes)
 
     def signs(c, t):
+        dur = r.scenes[k_sig][0]  # final length (stretched to the voice), so each flag lands while it is spoken
+        step = max(1.2, (dur - 0.8) / len(items)) if sy.get("signs") else 1.7
         put(c, lab, X0, 520, alpha=oc(t / 0.3))
         y = 680
         for i, (bl, hh) in enumerate(items):
-            dl = 0.4 + i * 1.7
+            dl = 0.4 + i * step
             put(c, sw, X0, y + 2, scale=ob((t - dl) / 0.3))
             draw_block(c, bl, X0 + 86, y, t, delay=dl)
             y += max(hh, 70) + 44
-    r.add(read_time(" ".join(d["signs"]), 2.0), signs)
+    r.add(read_time(" ".join(d["signs"]), 2.0), signs, say=sy.get("signs"), cap=False)
     kb, kh = block(d["todo"], XB, 70, 6, 46, C["txt"])
     src = sprite(("Source: " + d["source"])[:70], F(PM, 30), C["mut"]) if d.get("source") else None
     lab2 = pill("KYA KAREIN", F(BOLD, 34), (255, 255, 255), bg=C["green"], pad=26, h=66)
@@ -693,8 +697,10 @@ def scam(d, out, seed=0, number=None):
         draw_block(c, kb, X0, 700, t, delay=0.2)
         if src:
             put(c, src, X0, 720 + kh + 40, alpha=oc((t - 0.8) / 0.4))
-    r.add(read_time(d["todo"], 2.0), todo)
-    r.outro("Scam se bachna bhi", "ek skill hai.")
+    r.add(read_time(d["todo"], 2.0), todo, say=sy.get("todo"), cap=False)
+    r.outro("Scam se bachna bhi", "ek skill hai.", say=sy.get("outro"),
+            ctas=[("Ye Reel family group me bhejo", C["txt"]), ("Follow " + HANDLE, C["mut"]),
+                  ("Save karo, baad me kaam aayega", C["mut"])])
     return r.render(out)
 
 

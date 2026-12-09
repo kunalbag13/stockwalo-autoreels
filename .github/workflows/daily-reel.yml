@@ -17,6 +17,10 @@ on:
         default: ''
         type: choice
         options: ['', whatif, quiz, scam, explainer, myth, history]
+      script:
+        description: 'Optional hand-written sample script name from content/samples/ (skips Gemini)'
+        required: false
+        default: ''
       voice:
         description: 'Force a voice engine (empty = eleven, edge, piper in order)'
         required: false
@@ -62,6 +66,7 @@ jobs:
           ELEVENLABS_SPEED: ${{ vars.ELEVENLABS_SPEED }}
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_ENGINE: ${{ github.event.inputs.voice }}
+          SCRIPT: ${{ github.event.inputs.script }}
           VOICE_ORDER: ${{ vars.VOICE_ORDER || 'eleven,edge,piper' }}
           ELEVENLABS_STABILITY: ${{ vars.ELEVENLABS_STABILITY }}
           ELEVENLABS_SIMILARITY: ${{ vars.ELEVENLABS_SIMILARITY }}

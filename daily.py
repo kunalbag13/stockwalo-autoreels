@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 import content
 import ig_post
 import reel_engine
+import sayer
 import whatif
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +41,16 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     order = [fmt] + [f for f in ("whatif", "quiz", "scam") if f != fmt]  # if a format fails, fall back
     data = meta = None
+    script = (os.environ.get("SCRIPT") or "").strip()
+    if script:  # hand-written sample script (content/samples/<name>.json), still safety-checked
+        import safety
+        sj = json.load(open(os.path.join(HERE, "content", "samples", script + ".json"), encoding="utf-8"))
+        fmt, data = sj["format"], sj["data"]
+        bad = safety.check_all({k: v for k, v in data.items() if k != "say"}, NOW.date(), fmt)
+        if bad:
+            sys.exit(f"sample script failed safety: {bad}")
+        meta = {"model": "hand-written sample", "tries": 1, "topic": script}
+        order = []
     for f in order:
         try:
             if f == "whatif":
@@ -55,6 +66,8 @@ def main():
             print(f"[WARN] {f} failed: {e}")
     if not data:
         sys.exit("No safe content today, nothing posted.")
+    if fmt == "scam":
+        sayer.add_say(fmt, data)
     no = st.get("reel_no", 0) + 1
     seed = NOW.toordinal()
     path = os.path.join(OUT, f"stockwalo_{NOW:%Y%m%d}_{fmt}.mp4")

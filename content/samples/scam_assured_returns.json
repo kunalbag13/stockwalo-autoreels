@@ -1,0 +1,21 @@
+{
+ "_note": "Hand-written sample (no Gemini key yet), based only on fact s02 in content/facts.json (NSE Caution for Investors).",
+ "format": "scam",
+ "fact_id": "s02",
+ "data": {
+  "hook": "Pakka return ka message aaya hai?",
+  "title": "Assured returns wali schemes",
+  "signs": ["Guaranteed ya fixed return ka promise", "Aapka trading account login ya OTP maangna", "SEBI registration number na batana"],
+  "todo": "SEBI website pe registration check karo. OTP ya password kabhi share mat karo. Sirf SEBI-registered broker se deal karo.",
+  "source": "NSE Caution for Investors",
+  "caption_hook": "Stock market me 'pakka return'? Ye scam ka sabse bada sign hai.",
+  "comment_q": "Aapko kabhi aisa message aaya? Comment me batao.",
+  "say": {
+   "hook": ["Pakka return ka message aaya hai?", "पक्का रिटर्न का मैसेज आया है?"],
+   "title": ["Scam alert: Assured returns wali schemes", "स्कैम अलर्ट: एश्योर्ड रिटर्न वाली स्कीम्स।"],
+   "signs": ["Red flags: Guaranteed ya fixed return ka promise. Aapka trading account login ya OTP maangna. SEBI registration number na batana.", "रेड फ़्लैग्स: गारंटीड या फ़िक्स्ड रिटर्न का प्रॉमिस। आपका ट्रेडिंग अकाउंट लॉगिन या ओ टी पी माँगना। सेबी रजिस्ट्रेशन नंबर ना बताना।"],
+   "todo": ["Kya karein? SEBI website pe registration check karo. OTP ya password kabhi share mat karo. Sirf SEBI-registered broker se deal karo.", "क्या करें? सेबी की वेबसाइट पर रजिस्ट्रेशन चेक करो। ओ टी पी या पासवर्ड कभी शेयर मत करो। सिर्फ़ सेबी रजिस्टर्ड ब्रोकर से डील करो।"],
+   "outro": ["Ye Reel apne family group me bhejo. Scam se bachna bhi ek skill hai.", "ये रील अपने फ़ैमिली ग्रुप में भेजो। स्कैम से बचना भी एक स्किल है।"]
+  }
+ }
+}
