@@ -1,1 +1,6 @@
-{"reel_no": 0}
+{
+ "reel_no": 0,
+ "used_whatif": [
+  "w01:10000"
+ ]
+}
