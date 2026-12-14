@@ -69,7 +69,7 @@ def main():
             print(f"[WARN] {f} failed: {e}")
     if not data:
         sys.exit("No safe content today, nothing posted.")
-    if fmt == "scam":
+    if fmt in ("scam", "quiz"):
         sayer.add_say(fmt, data)
     no = st.get("reel_no", 0) + 1
     seed = NOW.toordinal()

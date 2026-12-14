@@ -8,7 +8,16 @@ import re
 
 import safety
 
+def _spoken(t):
+    t = re.sub(r"₹\s?([\d,.]+)(?!\s*(lakh|crore|hazaar|thousand))", r"\1 rupaye", t)
+    t = re.sub(r"₹\s?", "", t).replace(" = ", " barabar ")
+    t = t.replace("%", " percent").replace("≈", "lagbhag").replace("÷", "divided by").replace("×", "into")
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 OUTRO = {
+    "quiz": ("Apna answer comment karo aur aise sawaal ke liye Stockwalo follow karo!",
+             "अपना आंसर कमेंट करो और ऐसे सवाल के लिए स्टॉकवालो फ़ॉलो करो!"),
     "scam": ("Ye Reel apne family group me bhejo. Scam se bachna bhi ek skill hai.",
              "ये रील अपने फ़ैमिली ग्रुप में भेजो। स्कैम से बचना भी एक स्किल है।"),
 }
@@ -19,6 +28,16 @@ def roman_lines(fmt, d):
         return {"hook": d["hook"], "title": "Scam alert: " + d["title"],
                 "signs": "Red flags: " + ". ".join(s.rstrip(".") for s in d["signs"]) + ".",
                 "todo": "Kya karein? " + d["todo"]}
+    if fmt == "quiz":
+        opts = d.get("options") or []
+        letters = "ABCD"
+        c = d.get("correct", 0)
+        q = d["question"] + " " + "? ".join(f"{letters[i]}, {o}" for i, o in enumerate(opts)) + "?"
+        ro = {"hook": d.get("hook") or "5 second. Ek sawal.", "question": q,
+              "countdown": "Paanch second! Jaldi comment karo!",
+              "answer": f"Sahi jawab hai {letters[c]}! {opts[c] if c < len(opts) else ''}",
+              "why": d.get("explanation", "")}
+        return {k: _spoken(v) for k, v in ro.items() if v}
     return {}
 
 
