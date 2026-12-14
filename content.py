@@ -92,6 +92,8 @@ def numbers_in(text):
 def validate(fmt, d, fact=None, today=None):
     """Returns list of problems; empty = usable."""
     p = []
+    if fmt != "explainer" and isinstance(d.get("question"), str):
+        d["question"] = re.sub(r"^\s*(Example|Sawal|Question)\s*:\s*", "", d["question"], flags=re.I)
     need = re.findall(r'"(\w+)"', SCHEMA[fmt])
     need = [k for k in need if k not in ("working",)]
     for k in need:
