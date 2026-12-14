@@ -89,6 +89,19 @@ def numbers_in(text):
     return set(re.findall(r"\d+(?:[.,]\d+)*%?", str(text)))
 
 
+HINDI_WORDS = {"hai", "hain", "ka", "ki", "ke", "ko", "se", "me", "mein", "nahi", "karo", "kya", "aur", "ye", "yeh",
+               "agar", "toh", "kitna", "kitne", "kitni", "hota", "hoga", "apna", "apne", "kabhi", "mat", "par", "wala",
+               "wale", "jaise", "kyunki", "sirf", "lagbhag", "saal", "paisa", "kaise", "kab", "bhi", "ho", "kar"}
+
+
+def is_hinglish(text):
+    """True when enough of the words are Roman Hindi (stops fallback models writing plain English)."""
+    words = re.findall(r"[a-z]+", text.lower())
+    if len(words) < 6:
+        return True
+    return sum(w in HINDI_WORDS for w in words) / len(words) >= 0.12
+
+
 def validate(fmt, d, fact=None, today=None):
     """Returns list of problems; empty = usable."""
     p = []
@@ -114,6 +127,8 @@ def validate(fmt, d, fact=None, today=None):
             p.append("correct_index bad")
     if re.search(r"[ऀ-ॿ]", json.dumps(d, ensure_ascii=False)):
         p.append("Devanagari found (need Roman)")
+    if not is_hinglish(" ".join(str(d.get(k, "")) for k in ("hook", "title", "question", "todo", "explanation", "signs"))):
+        p.append("written in English, need Hinglish (Roman Hindi)")
     shown = {k: v for k, v in d.items() if k != "working"}
     p += safety.check_all(shown, today, fmt)
     if fmt in ("history", "scam", "explainer", "myth"):
