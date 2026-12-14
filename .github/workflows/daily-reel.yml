@@ -74,6 +74,7 @@ jobs:
           # scheduled runs post only if config/live_on exists; otherwise they make a sample
           MODE: ${{ github.event.inputs.mode || 'post' }}
           FORMAT: ${{ github.event.inputs.format }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python daily.py
       - name: Keep the video for 14 days (Actions -> this run -> Artifacts)
         if: always()

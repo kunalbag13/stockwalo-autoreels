@@ -90,18 +90,46 @@ def _container_resumable(igid, path, caption):
     if not ok:
         return False, f"resumable container: {js}"
     cid = js["id"]
+    uri = js.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}"
     size = os.path.getsize(path)
     with open(path, "rb") as f:
         data = f.read()
     try:
-        r = requests.post(f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}",
-                          headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)},
+        r = requests.post(uri, headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size),
+                                        "Content-Type": "application/octet-stream"},
                           data=data, timeout=300)
     except Exception as e:
         return False, f"upload: {e}"
     if r.status_code != 200:
         return False, f"upload {r.status_code}: {r.text[:200]}"
     return True, cid
+
+
+def public_url_for(path):
+    """Fallback host: push the MP4 to the public 'media' branch and return its raw URL.
+    Needs GITHUB_TOKEN + GITHUB_REPOSITORY (set in the workflow). Returns None if not possible."""
+    import subprocess
+    import tempfile
+    tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not tok or not repo:
+        return None
+    name = os.path.basename(path)
+    d = tempfile.mkdtemp()
+    try:
+        run = lambda *a: subprocess.run(a, cwd=d, check=True, capture_output=True)
+        run("git", "init", "-q", "-b", "media")
+        run("git", "config", "user.name", "stockwalo-bot")
+        run("git", "config", "user.email", "actions@users.noreply.github.com")
+        import shutil
+        shutil.copy(path, os.path.join(d, name))
+        run("git", "add", name)
+        run("git", "commit", "-qm", f"media {name}")
+        run("git", "push", "-qf", f"https://x-access-token:{tok}@github.com/{repo}", "media")
+    except Exception as e:
+        print(f"[IG] media branch push failed: {e}")
+        return None
+    time.sleep(15)
+    return f"https://raw.githubusercontent.com/{repo}/media/{name}"
 
 
 def _container_url(igid, url, caption):
@@ -123,6 +151,9 @@ def post_reel(path, caption, public_url=None, publish=True):
         return False, "no Instagram account id"
     ok, cid = _container_resumable(igid, path, caption)
     how = "resumable"
+    if not ok and not public_url:
+        print(f"[IG] resumable failed ({cid}), hosting the MP4 on the public 'media' branch")
+        public_url = public_url_for(path)
     if not ok and public_url:
         print(f"[IG] resumable failed ({cid}), trying public URL")
         ok, cid = _container_url(igid, public_url, caption)
