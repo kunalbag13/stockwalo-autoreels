@@ -131,6 +131,13 @@ jobs:
                               f"--props={p}", "--log=error"], cwd="remotion", check=True)
           PY
           ls -la final
+      - name: Publish to the 'long-samples' release (downloadable without login)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view long-samples -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create long-samples -R "${{ github.repository }}" --prerelease --title "Long video samples (not published)" --notes "Review samples only."
+          gh release upload long-samples final/* -R "${{ github.repository }}" --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: long-final
