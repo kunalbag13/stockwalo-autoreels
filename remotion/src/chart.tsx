@@ -119,15 +119,15 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
       <Candle x={CW / 2} c={OHLC} w={140} />
       {kb > 0 && <g opacity={kb}>
         <path d={`M${CW / 2 - 110},${y(OHLC.c)} h-22 V${y(OHLC.o)} h22`} fill="none" stroke={C.green} strokeWidth={3} />
-        <Callout x={CW / 2 - 250} y={(y(OHLC.c) + y(OHLC.o)) / 2} text="BODY = ASLI MOVE" col={C.green} k={kb} />
+        <Callout x={CW / 2 - 235} y={(y(OHLC.c) + y(OHLC.o)) / 2} text="BODY = ASLI MOVE" col={C.green} k={kb} />
       </g>}
       {kw > 0 && <g opacity={kw}>
         <path d={`M${CW / 2 + 16},${y(103.5)} H${CW / 2 + 150} V${y(104) - 50}`} fill="none" stroke={C.gold} strokeWidth={3} />
         <Callout x={CW / 2 + 160} y={y(104) - 80} text="WICK = REJECTION" col={C.gold} k={kw} />
       </g>}
     </>);
-    if (shot.focus === 'body') { zoom = 1 + 0.25 * prog(f, 4, 24); zx = CW / 2 - 120; zy = (y(OHLC.c) + y(OHLC.o)) / 2; }
-    if (shot.focus === 'wick') { zoom = 1 + 0.3 * prog(f, 4, 24); zx = CW / 2 + 60; zy = y(104); }
+    if (shot.focus === 'body') { zoom = 1 + 0.12 * prog(f, 4, 24); zx = CW / 2 - 120; zy = (y(OHLC.c) + y(OHLC.o)) / 2; }
+    if (shot.focus === 'wick') { zoom = 1 + 0.15 * prog(f, 4, 24); zx = CW / 2 + 60; zy = y(104); }
   } else if (mode === 'pair') {
     const G = {o: 100, h: 104, l: 98.5, c: 103}, R = {o: 103, h: 104, l: 98.5, c: 100};
     const kg = prog(f, 4, 14), kr = prog(f, shot.notes?.includes('red') ? 4 : 9999, 14);
@@ -177,25 +177,40 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
     zoom = 1.18 - 0.18 * prog(f, 0, dur);
     zx = lerp(X0, CW / 2, prog(f, 0, dur));
   }
+  // live price counter for the line chart (big thin numbers, like a ticker)
+  let ticker: React.ReactNode = null;
+  if (mode === 'line') {
+    const p = lin(f, 4, Math.max(20, dur - 14));
+    const n = DAY.length - 1, cur = DAY[Math.max(0, Math.floor(p * n))];
+    const up = cur >= OHLC.o;
+    ticker = (
+      <div style={{position: 'absolute', right: 70, top: 470, textAlign: 'right', fontFamily: MONT, opacity: prog(f, 4, 10)}}>
+        <div style={{fontSize: 96, fontWeight: 300, color: up ? C.green : C.red, letterSpacing: 1,
+          textShadow: `0 0 30px ${up ? C.green : C.red}66`}}>₹{cur.toFixed(1)}</div>
+        <div style={{fontSize: 22, fontWeight: 600, letterSpacing: 6, color: C.mut}}>{up ? '▲' : '▼'} {Math.abs(((cur - OHLC.o) / OHLC.o) * 100).toFixed(2)}%</div>
+      </div>
+    );
+  }
+  const S = 1.2;
   return (
-    <div style={{position: 'absolute', left: 90, top: 560, width: CW, height: CH, opacity: enter,
-      transform: `translateY(${(1 - enter) * 60}px) scale(${0.94 + 0.06 * enter})`, filter: `blur(${(1 - enter) * 10}px)`}}>
-      <div style={{position: 'absolute', inset: 0, borderRadius: 34, background: 'linear-gradient(180deg, rgba(22,26,32,.92), rgba(10,12,16,.92))',
-        border: '1.5px solid rgba(255,255,255,.10)', boxShadow: '0 40px 120px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08), 0 0 80px rgba(246,183,60,.06)', overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: 30, top: 24, right: 30, display: 'flex', justifyContent: 'space-between', fontFamily: MONT,
-          fontWeight: 600, fontSize: 20, letterSpacing: 5, color: '#8e8a82'}}>
-          <span><span style={{color: C.gold}}>●</span>&nbsp; {shot.tag || 'SHARE · 1D'}</span><span>EXAMPLE</span>
+    <>
+      {ticker}
+      <div style={{position: 'absolute', left: 0, top: 560, width: CW * S, height: CH * S, opacity: enter,
+        transform: `translateY(${(1 - enter) * 60}px) scale(${0.94 + 0.06 * enter})`, filter: `blur(${(1 - enter) * 10}px)`}}>
+        <div style={{position: 'absolute', left: 64, top: 6, fontFamily: MONT, fontWeight: 600, fontSize: 20, letterSpacing: 6, color: '#8e8a82'}}>
+          <span style={{color: C.gold}}>●</span>&nbsp; {shot.tag || 'SHARE · 1D'} · EXAMPLE
         </div>
-        <svg width={CW} height={CH} viewBox={`0 0 ${CW} ${CH}`} style={{position: 'absolute', inset: 0}}>
+        <svg width={CW * S} height={CH * S} viewBox={`0 0 ${CW} ${CH}`} style={{position: 'absolute', inset: 0}}>
           <defs>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="7" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
           </defs>
-          {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={40} x2={CW - 40} y1={100 + i * 100} y2={100 + i * 100} stroke="#ffffff10" strokeWidth={1.5} />)}
+          {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={0} x2={CW} y1={100 + i * 100} y2={100 + i * 100} stroke="#ffffff0d" strokeWidth={1.2} />)}
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <line key={'v' + i} x1={50 + i * 100} x2={50 + i * 100} y1={60} y2={620} stroke="#ffffff08" strokeWidth={1.2} />)}
           <g transform={`translate(${zx},${zy}) scale(${zoom}) translate(${-zx},${-zy})`}>{body}</g>
         </svg>
       </div>
-    </div>
+    </>
   );
 };
