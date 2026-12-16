@@ -1,0 +1,412 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 21,
+ "of": 30,
+ "topic": "Gap Up aur Gap Down",
+ "next": "Stop Loss",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "U": {
+   "c": [
+    99.85,
+    100.55,
+    100.7,
+    101.75,
+    102.08,
+    102.16,
+    102.95,
+    103,
+    107.9,
+    107.89,
+    108.31,
+    109.64,
+    110.32,
+    110.66,
+    111
+   ],
+   "o0": 100,
+   "og": {
+    "8": 106.2
+   },
+   "hl": {
+    "8": [
+     108.4,
+     105.8
+    ]
+   },
+   "v": [
+    53,
+    50,
+    55,
+    50,
+    46,
+    48,
+    43,
+    55,
+    120,
+    46,
+    58,
+    56,
+    43,
+    50,
+    44
+   ]
+  },
+  "F": {
+   "c": [
+    100.17,
+    100.06,
+    101.03,
+    101.78,
+    102.31,
+    102.27,
+    102.96,
+    103,
+    104.5,
+    104.25,
+    103.71,
+    103.1,
+    103.03,
+    102.82,
+    102.02,
+    101.8
+   ],
+   "o0": 100,
+   "og": {
+    "8": 106.0
+   },
+   "hl": {
+    "8": [
+     106.5,
+     104.2
+    ]
+   },
+   "v": [
+    54,
+    56,
+    52,
+    47,
+    53,
+    53,
+    55,
+    55,
+    110,
+    52,
+    45,
+    45,
+    53,
+    53,
+    56,
+    44
+   ]
+  },
+  "D": {
+   "c": [
+    109.8,
+    109.72,
+    109.12,
+    108.14,
+    108.32,
+    107.55,
+    106.79,
+    107,
+    102.6,
+    102.58,
+    101.67,
+    100.56,
+    99.91,
+    99.28,
+    99
+   ],
+   "o0": 110,
+   "og": {
+    "8": 103.5
+   },
+   "hl": {
+    "8": [
+     104.1,
+     102.2
+    ]
+   },
+   "v": [
+    58,
+    43,
+    44,
+    55,
+    50,
+    44,
+    47,
+    43,
+    120,
+    45,
+    43,
+    47,
+    47,
+    52,
+    45
+   ]
+  }
+ },
+ "cover": {
+  "title": "Gap Up & Gap Down",
+  "hook": "Raat bhar me kya badla?",
+  "chart": {
+   "mode": "custom",
+   "data": "U",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Kal share *103* pe band hua. Aaj seedha *106* pe khula. Beech ke teen rupaye kahan gaye?",
+    "[curious] कल शेयर एक सौ तीन पे बंद हुआ। आज सीधा एक सौ छह पे खुला। बीच के तीन रुपये कहाँ गए?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "U",
+     "heading": "Beech me *khaali* jagah?",
+     "to": 9,
+     "zoomTo": [
+      8,
+      104.5,
+      1.5
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Day twenty one. Aaj ka concept: *Gap Up aur Gap Down*.",
+    "[excited] डे ट्वेंटी वन। आज का कॉन्सेप्ट: गैप अप और गैप डाउन!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Ye hai *gap*. Market band hone ke baad raat bhar khabrein aati hain: result, global market, koi bada announcement. Subah price seedha naye level pe khulta hai.",
+    "[warmly] ये है गैप। मार्केट बंद होने के बाद रात भर ख़बरें आती हैं: रिज़ल्ट, ग्लोबल मार्केट, कोई बड़ा अनाउंसमेंट। सुबह प्राइस सीधा नए लेवल पे खुलता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "U",
+     "heading": "Gap = *raat ki khabar*",
+     "to": 9,
+     "zones": [
+      {
+       "lo": 103,
+       "hi": 106.2,
+       "col": "gold",
+       "label": "GAP"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Gap up: aaj ka open kal ke high se upar. Gap down: kal ke low se *neeche*.",
+    "[confident] गैप अप: आज का ओपन कल के हाई से ऊपर। गैप डाउन: कल के लो से नीचे।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "U",
+     "heading": "*Gap up*",
+     "zones": [
+      {
+       "lo": 103,
+       "hi": 106.2,
+       "col": "green",
+       "label": "GAP"
+      }
+     ],
+     "at": 0
+    },
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "D",
+     "heading": "*Gap down*",
+     "hstyle": "red",
+     "zones": [
+      {
+       "lo": 103.5,
+       "hi": 107,
+       "col": "red",
+       "label": "GAP"
+      }
+     ],
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab asli sawaal: gap *tika* ya *bhara*? Agar price gap ke upar tika, to buyers serious hain.",
+    "[excited] अब असली सवाल: गैप टिका या भरा? अगर प्राइस गैप के ऊपर टिका, तो बायर्स सीरियस हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "U",
+     "heading": "Gap *tika*",
+     "zones": [
+      {
+       "lo": 103,
+       "hi": 106.2,
+       "col": "green",
+       "label": "GAP"
+      }
+     ],
+     "vol": true,
+     "callouts": [
+      {
+       "i": 12,
+       "p": 112,
+       "text": "TIKA",
+       "col": "green",
+       "at": 12
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par kai baar price wapas aa ke gap ko *bhar* deta hai. Jo khulte hi kood pade, wo phans gaye. Isse gap fill kehte hain.",
+    "[serious] पर कई बार प्राइस वापस आ के गैप को भर देता है। जो खुलते ही कूद पड़े, वो फँस गए। इसे गैप फ़िल कहते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "heading": "Gap *bhar* gaya",
+     "hstyle": "red",
+     "zones": [
+      {
+       "lo": 103,
+       "hi": 106,
+       "col": "red",
+       "label": "GAP"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 12,
+       "p": 100.6,
+       "text": "GAP FILL",
+       "col": "red",
+       "at": 12
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye rule: khulte hi pehle pandrah minute *jaldi mat* karo. Dekho gap tik raha hai ya nahi.",
+    "इसलिए रूल: खुलते ही पहले पंद्रह मिनट जल्दी मत करो। देखो गैप टिक रहा है या नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehle 15 min",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "*Jaldi mat* karo",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Gap ke types ki cheat sheet chahiye? Comment karo *GAP*.",
+    "गैप के टाइप्स की चीट शीट चाहिए? कमेंट करो गैप।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "GAP",
+     "title": "Gap Trading Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Aur week three complete! Indicators ho gaye. Ab aakhri hafta, sabse zaroori. Saath ho? Comment me likho *DONE*.",
+    "[excited] और वीक थ्री कम्प्लीट! इंडिकेटर्स हो गए। अब आख़िरी हफ़्ता, सबसे ज़रूरी। साथ हो? कमेंट में लिखो डन!"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 3",
+       "s": "big",
+       "size": 140
+      },
+      {
+       "t": "*complete*",
+       "s": "acc",
+       "size": 140
+      },
+      {
+       "t": "Comment: DONE",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 3.8
+  },
+  {
+   "say": [
+    "Day twenty one complete. Kal Day twenty two: *Stop Loss*. Week four: paisa bachana. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी वन कम्प्लीट! कल, डे ट्वेंटी टू: स्टॉप लॉस। वीक फ़ोर: पैसा बचाना। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Kal 103 pe band, aaj 106 pe khula. Beech ke ₹3 kahan gaye? 🕳️\n\nDAY 21/30: GAP UP AUR GAP DOWN\n\n🌙 Gap = raat bhar ki khabar (result, global market, announcement)\n⬆️ Gap up: open kal ke high se upar, ⬇️ Gap down: kal ke low se neeche\n✅ Gap tika = buyers serious\n🔄 Gap fill = price wapas aa ke gap bhar deta hai\n⏱️ Pehle 15 minute jaldi mat karo\n✅ Week 3 complete? Comment me likho DONE\n\n📄 Gap types cheat sheet chahiye? Comment karo \"GAP\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo 9:15 pe hi kood padta hai\n➡️ Follow karo, kal Day 22: Stop Loss\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

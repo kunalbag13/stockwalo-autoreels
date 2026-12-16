@@ -1,0 +1,853 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 20,
+ "of": 30,
+ "topic": "Bollinger Bands",
+ "next": "Gap Up aur Gap Down",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "B": {
+   "c": [
+    103.9,
+    103.93,
+    102.17,
+    103.54,
+    103.07,
+    100.89,
+    102.24,
+    100.45,
+    99.61,
+    101,
+    100.84,
+    101.13,
+    101.0,
+    101.33,
+    101.28,
+    101.78,
+    102.0,
+    101.82,
+    102.08,
+    102.09,
+    102.35,
+    102.2,
+    101.82,
+    102.82,
+    104.56,
+    105.56,
+    106.8,
+    107.91,
+    108.67,
+    109.67,
+    110.29,
+    111
+   ],
+   "o0": 104
+  },
+  "W": {
+   "c": [
+    104.88,
+    105.3,
+    106.19,
+    106.65,
+    107.65,
+    107.92,
+    107.73,
+    108,
+    107.79,
+    108.12,
+    108.52,
+    109.16,
+    109.73,
+    111.01,
+    111.29,
+    111.92,
+    112.93,
+    113.74,
+    113.96,
+    114.53,
+    115.29,
+    115,
+    115.51,
+    115.48,
+    115.92,
+    116.81,
+    118.14,
+    118.77,
+    120.12,
+    120.18,
+    120.56,
+    121
+   ],
+   "o0": 103.84
+  }
+ },
+ "cover": {
+  "title": "Bollinger Bands",
+  "hook": "Volatility ka rubber band",
+  "chart": {
+   "mode": "custom",
+   "data": "B",
+   "lines": [
+    {
+     "vals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      105.23,
+      105.37,
+      105.37,
+      105.29,
+      105.28,
+      105.3,
+      105.3,
+      105.3,
+      105.03,
+      104.99,
+      104.52,
+      104.32,
+      104.03,
+      103.76,
+      103.41,
+      103.39,
+      103.22,
+      103.65,
+      104.48,
+      105.48,
+      106.6,
+      107.63,
+      108.82,
+      109.92,
+      111.02
+     ],
+     "col": "txt",
+     "w": 3,
+     "label": "UPPER"
+    },
+    {
+     "vals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      102.45,
+      102.36,
+      102.36,
+      102.41,
+      102.35,
+      102.32,
+      102.3,
+      102.3,
+      102.17,
+      102.14,
+      101.98,
+      101.9,
+      101.81,
+      101.73,
+      101.64,
+      101.63,
+      101.59,
+      101.66,
+      101.9,
+      102.13,
+      102.5,
+      102.95,
+      103.39,
+      103.86,
+      104.35
+     ],
+     "col": "gold",
+     "w": 3,
+     "dash": true
+    },
+    {
+     "vals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      99.67,
+      99.35,
+      99.35,
+      99.53,
+      99.42,
+      99.34,
+      99.3,
+      99.3,
+      99.31,
+      99.29,
+      99.44,
+      99.48,
+      99.59,
+      99.7,
+      99.87,
+      99.87,
+      99.96,
+      99.67,
+      99.32,
+      98.78,
+      98.4,
+      98.27,
+      97.96,
+      97.8,
+      97.68
+     ],
+     "col": "txt",
+     "w": 3,
+     "label": "LOWER"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Price ke dono taraf do lines. Kabhi *chaudi*, kabhi bilkul *sikud* jaati hain. Ye sikudna kya bata raha hai?",
+    "[curious] प्राइस के दोनों तरफ़ दो लाइन्स। कभी चौड़ी, कभी बिल्कुल सिकुड़ जाती हैं। ये सिकुड़ना क्या बता रहा है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "Kabhi chaudi, kabhi *patli*",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        105.23,
+        105.37,
+        105.37,
+        105.29,
+        105.28,
+        105.3,
+        105.3,
+        105.3,
+        105.03,
+        104.99,
+        104.52,
+        104.32,
+        104.03,
+        103.76,
+        103.41,
+        103.39,
+        103.22,
+        103.65,
+        104.48,
+        105.48,
+        106.6,
+        107.63,
+        108.82,
+        109.92,
+        111.02
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "UPPER"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.45,
+        102.36,
+        102.36,
+        102.41,
+        102.35,
+        102.32,
+        102.3,
+        102.3,
+        102.17,
+        102.14,
+        101.98,
+        101.9,
+        101.81,
+        101.73,
+        101.64,
+        101.63,
+        101.59,
+        101.66,
+        101.9,
+        102.13,
+        102.5,
+        102.95,
+        103.39,
+        103.86,
+        104.35
+       ],
+       "col": "gold",
+       "w": 3,
+       "dash": true
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        99.67,
+        99.35,
+        99.35,
+        99.53,
+        99.42,
+        99.34,
+        99.3,
+        99.3,
+        99.31,
+        99.29,
+        99.44,
+        99.48,
+        99.59,
+        99.7,
+        99.87,
+        99.87,
+        99.96,
+        99.67,
+        99.32,
+        98.78,
+        98.4,
+        98.27,
+        97.96,
+        97.8,
+        97.68
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "LOWER"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Day twenty. Aaj ka concept: *Bollinger Bands*.",
+    "[excited] डे ट्वेंटी। आज का कॉन्सेप्ट: बोलिंजर बैंड्स!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Beech me twenty day average. Upar aur neeche do bands, jo batate hain price kitna *uchhal-kood* kar raha hai. Isse volatility kehte hain.",
+    "[warmly] बीच में ट्वेंटी डे एवरेज। ऊपर और नीचे दो बैंड्स, जो बताते हैं प्राइस कितना उछल कूद कर रहा है। इसे वोलैटिलिटी कहते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "Bands = *volatility*",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        105.23,
+        105.37,
+        105.37,
+        105.29,
+        105.28,
+        105.3,
+        105.3,
+        105.3,
+        105.03,
+        104.99,
+        104.52,
+        104.32,
+        104.03,
+        103.76,
+        103.41,
+        103.39,
+        103.22,
+        103.65,
+        104.48,
+        105.48,
+        106.6,
+        107.63,
+        108.82,
+        109.92,
+        111.02
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "UPPER"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.45,
+        102.36,
+        102.36,
+        102.41,
+        102.35,
+        102.32,
+        102.3,
+        102.3,
+        102.17,
+        102.14,
+        101.98,
+        101.9,
+        101.81,
+        101.73,
+        101.64,
+        101.63,
+        101.59,
+        101.66,
+        101.9,
+        102.13,
+        102.5,
+        102.95,
+        103.39,
+        103.86,
+        104.35
+       ],
+       "col": "gold",
+       "w": 3,
+       "dash": true
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        99.67,
+        99.35,
+        99.35,
+        99.53,
+        99.42,
+        99.34,
+        99.3,
+        99.3,
+        99.31,
+        99.29,
+        99.44,
+        99.48,
+        99.59,
+        99.7,
+        99.87,
+        99.87,
+        99.96,
+        99.67,
+        99.32,
+        98.78,
+        98.4,
+        98.27,
+        97.96,
+        97.8,
+        97.68
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "LOWER"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jab bands *sikud* jaate hain, market shaant hai. Ye squeeze hai. Aur shaanti ke baad aksar bada move aata hai.",
+    "[confident] जब बैंड्स सिकुड़ जाते हैं, मार्केट शांत है। ये स्क्वीज़ है। और शांति के बाद अक्सर बड़ा मूव आता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "*Squeeze* = shaanti",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        105.23,
+        105.37,
+        105.37,
+        105.29,
+        105.28,
+        105.3,
+        105.3,
+        105.3,
+        105.03,
+        104.99,
+        104.52,
+        104.32,
+        104.03,
+        103.76,
+        103.41,
+        103.39,
+        103.22,
+        103.65,
+        104.48,
+        105.48,
+        106.6,
+        107.63,
+        108.82,
+        109.92,
+        111.02
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "UPPER"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.45,
+        102.36,
+        102.36,
+        102.41,
+        102.35,
+        102.32,
+        102.3,
+        102.3,
+        102.17,
+        102.14,
+        101.98,
+        101.9,
+        101.81,
+        101.73,
+        101.64,
+        101.63,
+        101.59,
+        101.66,
+        101.9,
+        102.13,
+        102.5,
+        102.95,
+        103.39,
+        103.86,
+        104.35
+       ],
+       "col": "gold",
+       "w": 3,
+       "dash": true
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        99.67,
+        99.35,
+        99.35,
+        99.53,
+        99.42,
+        99.34,
+        99.3,
+        99.3,
+        99.31,
+        99.29,
+        99.44,
+        99.48,
+        99.59,
+        99.7,
+        99.87,
+        99.87,
+        99.96,
+        99.67,
+        99.32,
+        98.78,
+        98.4,
+        98.27,
+        97.96,
+        97.8,
+        97.68
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "LOWER"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 23,
+       "p": 111.22,
+       "text": "SQUEEZE",
+       "col": "gold",
+       "at": 23
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rubber band khincho, chhodo, to wo *zor se* bhaagta hai. Squeeze ke baad bands phir chaude hote hain.",
+    "[excited] रबर बैंड खींचो, छोड़ो, तो वो ज़ोर से भागता है! स्क्वीज़ के बाद बैंड्स फिर चौड़े होते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Rubber band",
+       "s": "thin"
+      },
+      {
+       "t": "Squeeze → *Move*",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti: upper band chhua, to bech do. Strong trend me price upper band pe *chalta* rehta hai, hafton tak.",
+    "[serious] सबसे बड़ी ग़लती: अपर बैंड छुआ, तो बेच दो। स्ट्रॉन्ग ट्रेंड में प्राइस अपर बैंड पे चलता रहता है, हफ़्तों तक।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "W",
+     "heading": "Upper band = *bechna?* Nahi",
+     "hstyle": "red",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        111.03,
+        111.37,
+        111.67,
+        111.95,
+        112.34,
+        112.6,
+        112.9,
+        113.38,
+        113.95,
+        114.46,
+        115.03,
+        115.72,
+        116.22,
+        116.76,
+        117.21,
+        117.72,
+        118.29,
+        119.0,
+        119.69,
+        120.49,
+        121.11,
+        121.65,
+        122.16
+       ],
+       "col": "txt",
+       "w": 3,
+       "label": "UPPER"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        103.73,
+        104.24,
+        104.79,
+        105.33,
+        105.93,
+        106.52,
+        107.1,
+        107.68,
+        108.26,
+        108.82,
+        109.35,
+        109.87,
+        110.36,
+        110.82,
+        111.26,
+        111.68,
+        112.12,
+        112.64,
+        113.18,
+        113.8,
+        114.4,
+        115.0,
+        115.59
+       ],
+       "col": "gold",
+       "w": 3,
+       "dash": true
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        96.43,
+        97.11,
+        97.91,
+        98.71,
+        99.52,
+        100.44,
+        101.3,
+        101.98,
+        102.57,
+        103.18,
+        103.67,
+        104.02,
+        104.5,
+        104.88,
+        105.31,
+        105.64,
+        105.95,
+        106.28,
+        106.67,
+        107.11,
+        107.69,
+        108.35,
+        109.02
+       ],
+       "col": "txt",
+       "w": 3
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur squeeze direction nahi batata. Move upar bhi ho sakta hai, neeche bhi. Direction ke liye *breakout* dekho.",
+    "और स्क्वीज़ डायरेक्शन नहीं बताता। मूव ऊपर भी हो सकता है, नीचे भी। डायरेक्शन के लिए ब्रेकआउट देखो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Squeeze",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "direction *nahi* batata",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bollinger bands ki cheat sheet chahiye? Comment karo *BANDS*.",
+    "बोलिंजर बैंड्स की चीट शीट चाहिए? कमेंट करो बैंड्स।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "BANDS",
+     "title": "Bollinger Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty complete. Kal Day twenty one: *Gap Up aur Gap Down*. Raat bhar me kya badla? Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी कम्प्लीट! कल, डे ट्वेंटी वन: गैप अप और गैप डाउन। रात भर में क्या बदला? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Bands sikud gaye. Toofan aane wala hai? 🌀\n\nDAY 20/30: BOLLINGER BANDS\n\n📏 Beech me 20 MA, upar-neeche bands = volatility\n🤏 Squeeze = market shaant, aksar bade move se pehle\n🎯 Rubber band: khincho, chhodo, zor se bhaagta hai\n⚠️ Upper band chhua = bechna nahi, strong trend me band pe chalta hai\n🧭 Squeeze direction nahi batata\n\n📄 Bollinger cheat sheet chahiye? Comment karo \"BANDS\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo upper band pe bech deta hai\n➡️ Follow karo, kal Day 21: Gap Up aur Gap Down\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

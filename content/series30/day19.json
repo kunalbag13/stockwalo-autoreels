@@ -1,0 +1,533 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 19,
+ "of": 30,
+ "topic": "VWAP",
+ "next": "Bollinger Bands",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "V": {
+   "c": [
+    501.0,
+    502.12,
+    503.67,
+    504.92,
+    506,
+    505.16,
+    504.42,
+    503.42,
+    502.67,
+    500.13,
+    500.13,
+    499.83,
+    499,
+    498.19,
+    500.2,
+    500.61,
+    502.0,
+    502.47,
+    501.77,
+    503.4,
+    503,
+    502.34,
+    502.87,
+    503.57,
+    505.84,
+    507.06,
+    507.94,
+    510.06,
+    509.18,
+    510
+   ],
+   "o0": 500,
+   "v": [
+    137,
+    121,
+    150,
+    99,
+    106,
+    65,
+    58,
+    64,
+    61,
+    61,
+    67,
+    79,
+    67,
+    67,
+    57,
+    54,
+    70,
+    74,
+    61,
+    69,
+    57,
+    96,
+    100,
+    88,
+    71,
+    90,
+    110,
+    110,
+    66,
+    84
+   ]
+  },
+  "D": {
+   "c": [
+    501.69,
+    504.74,
+    506.12,
+    508,
+    507.71,
+    507.93,
+    505.64,
+    505.04,
+    503.73,
+    501.48,
+    500.88,
+    498.66,
+    497.2,
+    498,
+    498.32,
+    497.17,
+    498.56,
+    496.57,
+    496.47,
+    496.82,
+    494.65,
+    494.32,
+    493.71,
+    494.22,
+    493.71,
+    493.46,
+    492.68,
+    492.62,
+    492.8,
+    492
+   ],
+   "o0": 500,
+   "v": [
+    147,
+    131,
+    124,
+    138,
+    83,
+    77,
+    76,
+    84,
+    66,
+    89,
+    74,
+    90,
+    88,
+    89,
+    81,
+    74,
+    70,
+    67,
+    69,
+    57,
+    62,
+    64,
+    60,
+    84,
+    75,
+    78,
+    84,
+    60,
+    58,
+    75
+   ]
+  }
+ },
+ "cover": {
+  "title": "VWAP",
+  "hook": "Intraday ka fair price",
+  "chart": {
+   "mode": "custom",
+   "data": "V",
+   "lines": [
+    {
+     "vals": [
+      500.5,
+      501.0,
+      501.69,
+      502.2,
+      502.77,
+      503.04,
+      503.17,
+      503.23,
+      503.22,
+      503.1,
+      502.9,
+      502.68,
+      502.49,
+      502.27,
+      502.13,
+      502.06,
+      502.02,
+      502.03,
+      502.04,
+      502.06,
+      502.1,
+      502.13,
+      502.16,
+      502.21,
+      502.3,
+      502.47,
+      502.73,
+      503.02,
+      503.21,
+      503.43
+     ],
+     "col": "gold",
+     "label": "VWAP",
+     "w": 5
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Intraday me har bada trader ek hi line dekhta hai. Ye line batati hai aaj ka *fair price* kya hai.",
+    "[curious] इंट्राडे में हर बड़ा ट्रेडर एक ही लाइन देखता है। ये लाइन बताती है आज का फ़ेयर प्राइस क्या है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "V",
+     "heading": "Aaj ka *fair price?*",
+     "tag": "SHARE · 5 MIN",
+     "lines": [
+      {
+       "vals": [
+        500.5,
+        501.0,
+        501.69,
+        502.2,
+        502.77,
+        503.04,
+        503.17,
+        503.23,
+        503.22,
+        503.1,
+        502.9,
+        502.68,
+        502.49,
+        502.27,
+        502.13,
+        502.06,
+        502.02,
+        502.03,
+        502.04,
+        502.06,
+        502.1,
+        502.13,
+        502.16,
+        502.21,
+        502.3,
+        502.47,
+        502.73,
+        503.02,
+        503.21,
+        503.43
+       ],
+       "col": "gold",
+       "label": "VWAP",
+       "w": 5
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day nineteen. Aaj ka concept: *VWAP*.",
+    "[excited] डे नाइनटीन। आज का कॉन्सेप्ट: वी वैप!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "VWAP matlab volume weighted average price. Jis price pe zyada shares bike, us price ko *zyada wazan*.",
+    "[warmly] वी वैप मतलब वॉल्यूम वेटेड एवरेज प्राइस। जिस प्राइस पे ज़्यादा शेयर्स बिके, उस प्राइस को ज़्यादा वज़न।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "V",
+     "heading": "Volume ka *wazan*",
+     "tag": "SHARE · 5 MIN",
+     "vol": true,
+     "lines": [
+      {
+       "vals": [
+        500.5,
+        501.0,
+        501.69,
+        502.2,
+        502.77,
+        503.04,
+        503.17,
+        503.23,
+        503.22,
+        503.1,
+        502.9,
+        502.68,
+        502.49,
+        502.27,
+        502.13,
+        502.06,
+        502.02,
+        502.03,
+        502.04,
+        502.06,
+        502.1,
+        502.13,
+        502.16,
+        502.21,
+        502.3,
+        502.47,
+        502.73,
+        503.02,
+        503.21,
+        503.43
+       ],
+       "col": "gold",
+       "label": "VWAP",
+       "w": 5
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabzi mandi jaisa: aaj tamatar kis bhaav pe sabse zyada bike? Wahi aaj ka *asli bhaav*. VWAP wahi batata hai.",
+    "सब्ज़ी मंडी जैसा: आज टमाटर किस भाव पे सबसे ज़्यादा बिके? वही आज का असली भाव। वी वैप वही बताता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Mandi ka",
+       "s": "thin"
+      },
+      {
+       "t": "*Asli bhaav*",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "= VWAP",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price VWAP ke upar, to aaj buyers ka *control*. Neeche, to sellers ka. Bahut se traders isi side me trade dhoondhte hain.",
+    "[confident] प्राइस वी वैप के ऊपर, तो आज बायर्स का कंट्रोल। नीचे, तो सेलर्स का। बहुत से ट्रेडर्स इसी साइड में ट्रेड ढूँढते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "V",
+     "heading": "Upar = *buyers*",
+     "tag": "SHARE · 5 MIN",
+     "lines": [
+      {
+       "vals": [
+        500.5,
+        501.0,
+        501.69,
+        502.2,
+        502.77,
+        503.04,
+        503.17,
+        503.23,
+        503.22,
+        503.1,
+        502.9,
+        502.68,
+        502.49,
+        502.27,
+        502.13,
+        502.06,
+        502.02,
+        502.03,
+        502.04,
+        502.06,
+        502.1,
+        502.13,
+        502.16,
+        502.21,
+        502.3,
+        502.47,
+        502.73,
+        503.02,
+        503.21,
+        503.43
+       ],
+       "col": "gold",
+       "label": "VWAP",
+       "w": 5
+      }
+     ],
+     "at": 0
+    },
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "D",
+     "heading": "Neeche = *sellers*",
+     "hstyle": "red",
+     "tag": "SHARE · 5 MIN",
+     "lines": [
+      {
+       "vals": [
+        500.85,
+        501.96,
+        503.03,
+        504.06,
+        504.57,
+        504.92,
+        505.11,
+        505.13,
+        505.08,
+        504.86,
+        504.61,
+        504.24,
+        503.8,
+        503.39,
+        503.1,
+        502.84,
+        502.62,
+        502.41,
+        502.18,
+        502.0,
+        501.79,
+        501.54,
+        501.31,
+        501.01,
+        500.76,
+        500.5,
+        500.23,
+        500.04,
+        499.86,
+        499.63
+       ],
+       "col": "gold",
+       "label": "VWAP",
+       "w": 5
+      }
+     ],
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek baat zaroori: VWAP *har din subah* zero se shuru hota hai. Isliye ye sirf intraday ke liye hai, swing ke liye nahi.",
+    "[serious] एक बात ज़रूरी: वी वैप हर दिन सुबह ज़ीरो से शुरू होता है। इसलिए ये सिर्फ़ इंट्राडे के लिए है, स्विंग के लिए नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Roz subah",
+       "s": "thin"
+      },
+      {
+       "t": "*Reset*",
+       "s": "acc",
+       "size": 170
+      },
+      {
+       "t": "Sirf intraday",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: VWAP ko deewar samajhna. Strong din me price VWAP se door bhaagta hai aur *wapas nahi* aata.",
+    "[serious] ग़लती: वी वैप को दीवार समझना। स्ट्रॉन्ग दिन में प्राइस वी वैप से दूर भागता है और वापस नहीं आता।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "VWAP ≠",
+       "s": "thin"
+      },
+      {
+       "t": "*Deewar*",
+       "s": "red",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "VWAP use karne ki cheat sheet chahiye? Comment karo *VWAP*.",
+    "वी वैप यूज़ करने की चीट शीट चाहिए? कमेंट करो वी वैप।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "VWAP",
+     "title": "VWAP Cheat Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day nineteen complete. Kal Day twenty: *Bollinger Bands*. Volatility ka rubber band. Follow kar lo, miss mat karna.",
+    "[excited] डे नाइनटीन कम्प्लीट! कल, डे ट्वेंटी: बोलिंजर बैंड्स। वोलैटिलिटी का रबर बैंड। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Intraday me bade traders ek hi line dekhte hain 👀\n\nDAY 19/30: VWAP\n\n⚖️ VWAP = volume weighted average price, aaj ka fair price\n🍅 Mandi jaisa: jis bhaav pe sabse zyada bika, wahi asli bhaav\n⬆️ Price VWAP ke upar = buyers ka control, neeche = sellers ka\n🌅 Roz subah reset, sirf intraday ke liye\n⚠️ VWAP deewar nahi hai\n\n📄 VWAP cheat sheet chahiye? Comment karo \"VWAP\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo intraday me bina plan ghusta hai\n➡️ Follow karo, kal Day 20: Bollinger Bands\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

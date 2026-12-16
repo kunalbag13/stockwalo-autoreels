@@ -1,0 +1,559 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 16,
+ "of": 30,
+ "topic": "EMA Crossover",
+ "next": "RSI",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "G": {
+   "c": [
+    100.39,
+    99.63,
+    100.22,
+    98.52,
+    99.6,
+    99,
+    98.66,
+    99.0,
+    99.01,
+    100.61,
+    101.45,
+    102.35,
+    103.02,
+    103.67,
+    103.72,
+    105.07,
+    106.31,
+    107.76,
+    108.16,
+    110.05,
+    110.34,
+    110.32,
+    110.64,
+    110.9,
+    112.59,
+    112
+   ],
+   "o0": 100,
+   "v": [
+    48,
+    52,
+    47,
+    58,
+    55,
+    50,
+    44,
+    49,
+    53,
+    42,
+    50,
+    50,
+    49,
+    50,
+    44,
+    48,
+    51,
+    48,
+    50,
+    55,
+    55,
+    44,
+    44,
+    52,
+    44,
+    53
+   ]
+  },
+  "W": {
+   "c": [
+    101.68,
+    101,
+    101.61,
+    100.62,
+    102.71,
+    102.0,
+    103.68,
+    104.08,
+    103.9,
+    104,
+    103.55,
+    102.85,
+    103.69,
+    103.1,
+    100.72,
+    101.4,
+    100.72,
+    100.5,
+    100.59,
+    100.44,
+    101.52,
+    102.7,
+    102.83,
+    102.54,
+    102.97,
+    103.5
+   ],
+   "o0": 101.29
+  }
+ },
+ "cover": {
+  "title": "EMA Crossover",
+  "hook": "Golden cross ka sach",
+  "chart": {
+   "mode": "custom",
+   "data": "G",
+   "lines": [
+    {
+     "vals": [
+      101.86,
+      101.41,
+      101.17,
+      100.64,
+      100.43,
+      100.15,
+      99.85,
+      99.68,
+      99.55,
+      99.76,
+      100.1,
+      100.55,
+      101.04,
+      101.57,
+      102.0,
+      102.61,
+      103.35,
+      104.23,
+      105.02,
+      106.03,
+      106.89,
+      107.57,
+      108.19,
+      108.73,
+      109.5,
+      110.0
+     ],
+     "col": "green",
+     "label": "9 EMA"
+    },
+    {
+     "vals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      102.2,
+      101.91,
+      101.65,
+      101.55,
+      101.54,
+      101.62,
+      101.74,
+      101.92,
+      102.08,
+      102.35,
+      102.71,
+      103.17,
+      103.63,
+      104.21,
+      104.77,
+      105.27,
+      105.76,
+      106.23,
+      106.81,
+      107.28
+     ],
+     "col": "red",
+     "label": "21 EMA"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Do lines. Ek tez, ek dheemi. Jab tez wali dheemi ko *upar se kaat* de, log kehte hain golden cross. Par kya ye kaam karta hai?",
+    "[curious] दो लाइन्स। एक तेज़, एक धीमी। जब तेज़ वाली धीमी को ऊपर से काट दे, लोग कहते हैं गोल्डन क्रॉस। पर क्या ये काम करता है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "G",
+     "heading": "Golden *cross?*",
+     "lines": [
+      {
+       "vals": [
+        101.86,
+        101.41,
+        101.17,
+        100.64,
+        100.43,
+        100.15,
+        99.85,
+        99.68,
+        99.55,
+        99.76,
+        100.1,
+        100.55,
+        101.04,
+        101.57,
+        102.0,
+        102.61,
+        103.35,
+        104.23,
+        105.02,
+        106.03,
+        106.89,
+        107.57,
+        108.19,
+        108.73,
+        109.5,
+        110.0
+       ],
+       "col": "green",
+       "label": "9 EMA"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.2,
+        101.91,
+        101.65,
+        101.55,
+        101.54,
+        101.62,
+        101.74,
+        101.92,
+        102.08,
+        102.35,
+        102.71,
+        103.17,
+        103.63,
+        104.21,
+        104.77,
+        105.27,
+        105.76,
+        106.23,
+        106.81,
+        107.28
+       ],
+       "col": "red",
+       "label": "21 EMA"
+      }
+     ],
+     "marks": [
+      {
+       "i": 15,
+       "pos": "l",
+       "text": "CROSS",
+       "col": "gold"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  },
+  {
+   "say": [
+    "Day sixteen. Aaj ka concept: *EMA Crossover*.",
+    "[excited] डे सिक्सटीन। आज का कॉन्सेप्ट: ई एम ए क्रॉसओवर!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "EMA bhi average hai, par *naye* dino ko zyada wazan deta hai. Isliye ye simple average se jaldi mudta hai.",
+    "[warmly] ई एम ए भी एवरेज है, पर नए दिनों को ज़्यादा वज़न देता है। इसलिए ये सिंपल एवरेज से जल्दी मुड़ता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "EMA =",
+       "s": "thin"
+      },
+      {
+       "t": "*Naye* din, zyada wazan",
+       "s": "acc",
+       "size": 96
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek chhota EMA lo, jaise nine. Ek bada, jaise twenty one. Chhota upar se kaate, to momentum *upar* ki taraf.",
+    "[confident] एक छोटा ई एम ए लो, जैसे नाइन। एक बड़ा, जैसे ट्वेंटी वन। छोटा ऊपर से काटे, तो मोमेंटम ऊपर की तरफ़।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "G",
+     "heading": "9 ne 21 ko *kaata*",
+     "lines": [
+      {
+       "vals": [
+        101.86,
+        101.41,
+        101.17,
+        100.64,
+        100.43,
+        100.15,
+        99.85,
+        99.68,
+        99.55,
+        99.76,
+        100.1,
+        100.55,
+        101.04,
+        101.57,
+        102.0,
+        102.61,
+        103.35,
+        104.23,
+        105.02,
+        106.03,
+        106.89,
+        107.57,
+        108.19,
+        108.73,
+        109.5,
+        110.0
+       ],
+       "col": "green",
+       "label": "9 EMA"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.2,
+        101.91,
+        101.65,
+        101.55,
+        101.54,
+        101.62,
+        101.74,
+        101.92,
+        102.08,
+        102.35,
+        102.71,
+        103.17,
+        103.63,
+        104.21,
+        104.77,
+        105.27,
+        105.76,
+        106.23,
+        106.81,
+        107.28
+       ],
+       "col": "red",
+       "label": "21 EMA"
+      }
+     ],
+     "marks": [
+      {
+       "i": 15,
+       "pos": "l",
+       "text": "BULLISH",
+       "col": "green"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Neeche se kaate, to momentum *neeche*. Bade timeframe pe fifty aur two hundred ka cross, golden cross aur death cross kehlata hai.",
+    "[serious] नीचे से काटे, तो मोमेंटम नीचे। बड़े टाइमफ़्रेम पे फ़िफ़्टी और टू हंड्रेड का क्रॉस, गोल्डन क्रॉस और डेथ क्रॉस कहलाता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "50 × 200",
+       "s": "label"
+      },
+      {
+       "t": "*Golden* cross",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "Death cross",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab sach: sideways market me ye lines baar baar katti hain, aur har cross *jhootha* nikalta hai. Isse whipsaw kehte hain.",
+    "[serious] अब सच: साइडवेज़ मार्केट में ये लाइन्स बार बार कटती हैं, और हर क्रॉस झूठा निकलता है। इसे व्हिपसॉ कहते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "W",
+     "heading": "Sideways = *whipsaw*",
+     "hstyle": "red",
+     "lines": [
+      {
+       "vals": [
+        102.43,
+        102.14,
+        102.04,
+        101.75,
+        101.95,
+        101.96,
+        102.3,
+        102.66,
+        102.91,
+        103.12,
+        103.21,
+        103.14,
+        103.25,
+        103.22,
+        102.72,
+        102.45,
+        102.11,
+        101.79,
+        101.55,
+        101.33,
+        101.36,
+        101.63,
+        101.87,
+        102.01,
+        102.2,
+        102.46
+       ],
+       "col": "green",
+       "label": "9 EMA"
+      },
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        101.93,
+        101.93,
+        102.09,
+        102.27,
+        102.42,
+        102.56,
+        102.65,
+        102.67,
+        102.76,
+        102.79,
+        102.61,
+        102.5,
+        102.33,
+        102.17,
+        102.02,
+        101.88,
+        101.85,
+        101.93,
+        102.01,
+        102.06,
+        102.14,
+        102.26
+       ],
+       "col": "red",
+       "label": "21 EMA"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye crossover trend wale market me kaam ka hai. Pehle dekho trend hai ya nahi, phir *cross* pe dhyan do.",
+    "इसलिए क्रॉसओवर ट्रेंड वाले मार्केट में काम का है। पहले देखो ट्रेंड है या नहीं, फिर क्रॉस पे ध्यान दो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehle *trend*",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "phir cross",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "EMA settings aur crossover ki cheat sheet chahiye? Comment karo *CROSS*.",
+    "ई एम ए सेटिंग्स और क्रॉसओवर की चीट शीट चाहिए? कमेंट करो क्रॉस।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "CROSS",
+     "title": "EMA Crossover Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day sixteen complete. Kal Day seventeen: *RSI*. Overbought matlab girega? Ye myth todenge. Follow kar lo, miss mat karna.",
+    "[excited] डे सिक्सटीन कम्प्लीट! कल, डे सेवनटीन: आर एस आई। ओवरबॉट मतलब गिरेगा? ये मिथ तोड़ेंगे। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Golden cross dekh ke kharida… aur phir? ✂️\n\nDAY 16/30: EMA CROSSOVER\n\n⚡ EMA naye dino ko zyada wazan deta hai, jaldi mudta hai\n🟩 Chhota EMA bade ko upar se kaate = momentum upar\n🟥 Neeche se kaate = momentum neeche\n🏆 50 × 200: golden cross / death cross\n⚠️ Sideways market me cross baar baar jhoothe (whipsaw)\n\n📄 EMA crossover cheat sheet chahiye? Comment karo \"CROSS\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har cross pe trade leta hai\n➡️ Follow karo, kal Day 17: RSI\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}
