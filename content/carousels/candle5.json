@@ -1,0 +1,66 @@
+{
+ "caption": "Candle padhna aa gaya, to chart bolne lagta hai 🕯️\n\nIn 5 baaton ko save karo, chart kholte hi kaam aayengi.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #candlestick #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Candlestick* padhne ke 5 rules",
+   "hl": "Ek candle = poore din ki kahani",
+   "note": "Swipe karo →",
+   "count": 5
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Body = asli move",
+    "tag": "RULE",
+    "what": "Open se close tak ka hissa body hai, yahi din ka asli faisla hai",
+    "use": "Badi body = ek side ka zor, chhoti body = confusion",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Wick = rejection",
+    "tag": "RULE",
+    "what": "Wick batati hai price kahan tak gaya aur wapas dhakel diya gaya",
+    "use": "Lambi upar wali wick = upar sellers khade hain",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Green aur Red",
+    "wrong": "Green candle matlab kal bhi upar jaayega",
+    "right": "Green sirf batati hai aaj close, open se upar hua"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Doji = ladai barabar",
+    "wrong": "Chhoti si candle hai, ignore karo",
+    "right": "Open aur close lagbhag same = buyers sellers barabar, dhyan do"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Context sabse zaroori",
+    "wrong": "Ek candle dekh ke faisla le liya",
+    "right": "Candle kahan bani hai dekho: support, resistance ya trend ke beech"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Kaunsa rule *pehle nahi* pata tha?",
+   "share": "Us dost ko bhejo jo sirf green-red dekh ke trade karta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

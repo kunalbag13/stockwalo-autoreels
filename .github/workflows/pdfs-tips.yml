@@ -1,0 +1,39 @@
+name: Cheat-sheet PDFs for auto-DM (posts nothing)
+
+# Renders the v2 carousels that back the comment keywords and adds their PDFs to the public 'pdfs' branch.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pdfs.py', 'content/series30/keywords.json', 'content/carousels/candle5.json', '.github/workflows/pdfs-tips.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests pillow
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - name: Render carousels + PDFs
+        run: |
+          for n in $(python -c "import json;k=json.load(open('content/series30/keywords.json'));print(' '.join(sorted({v['pdf'][:-4] for v in k.values() if isinstance(v,dict) and v.get('pdf')})))"); do
+            python carousel.py "$n" out
+            python pdfs.py tips out "$n" "out/$n.pdf"
+          done
+      - name: Add PDFs to the 'pdfs' branch (keeps older PDFs)
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          mkdir /tmp/p && cd /tmp/p
+          if git clone -q -b pdfs "$url" . 2>/dev/null; then :; else git init -q -b pdfs; fi
+          git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          cp "$GITHUB_WORKSPACE"/out/*.pdf . && git add -A && (git commit -qm "cheat-sheet pdfs" || true)
+          git push -q "$url" pdfs
