@@ -7,7 +7,7 @@ on:
       episode:
         description: 'Episode files in content/series30/ (without .json), comma separated'
         required: true
-        default: day00,day03,day04,day05,day06,day07
+        default: day00,day01,day02,day03,day04,day05,day06,day07
       music:
         description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
         required: false
@@ -32,7 +32,7 @@ jobs:
     steps:
       - id: e
         run: |
-          L="${{ github.event.inputs.episode || 'day00,day03,day04,day05,day06,day07' }}"
+          L="${{ github.event.inputs.episode || 'day00,day01,day02,day03,day04,day05,day06,day07' }}"
           echo "eps=$(echo "$L" | python3 -c 'import sys,json;print(json.dumps([x.strip() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
   render:
     needs: plan

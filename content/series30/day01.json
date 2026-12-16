@@ -6,16 +6,15 @@
  "next": "Support",
  "accent": "gold",
  "voice_env": {
-  "ELEVENLABS_STABILITY": "0.38",
-  "ELEVENLABS_STYLE": "0.35",
-  "ELEVENLABS_SPEED": "1.08",
-  "ELEVENLABS_SIMILARITY": "0.81"
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
  },
  "scenes": [
   {
    "say": [
     "Market ke poore 375 minute ki ladai… sirf ek *candle* me chhupi hoti hai.",
-    "मार्केट के पूरे तीन सौ पचहत्तर मिनट की लड़ाई… सिर्फ़ एक कैंडल में छुपी होती है।"
+    "[excited] मार्केट के पूरे तीन सौ पचहत्तर मिनट की लड़ाई… सिर्फ़ एक कैंडल में छुपी होती है।"
    ],
    "min": 4.2,
    "shots": [
@@ -70,7 +69,7 @@
   {
    "say": [
     "Day one. Aaj ka concept: *candlestick*.",
-    "डे वन। आज का कॉन्सेप्ट: कैंडलस्टिक।"
+    "[excited] डे वन। आज का कॉन्सेप्ट: कैंडलस्टिक।"
    ],
    "min": 3.0,
    "shots": [
@@ -188,7 +187,7 @@
   {
    "say": [
     "Ab sabse badi galti. Lambi green candle dekhi, to kal bhi *upar* jayega?",
-    "अब सबसे बड़ी ग़लती। लंबी ग्रीन कैंडल देखी, तो कल भी ऊपर जाएगा?"
+    "[serious] अब सबसे बड़ी ग़लती। लंबी ग्रीन कैंडल देखी, तो कल भी ऊपर जाएगा?"
    ],
    "shots": [
     {
@@ -217,7 +216,7 @@
   {
    "say": [
     "*Nahi.* Candle kal ka future nahi batati. Sirf aaj ki *kahani* batati hai. Bina confirmation ke trade lena, *dangerous* hai.",
-    "नहीं। कैंडल कल का फ़्यूचर नहीं बताती। सिर्फ़ आज की कहानी बताती है। बिना कन्फ़र्मेशन के ट्रेड लेना, डेंजरस है।"
+    "[serious] नहीं। कैंडल कल का फ़्यूचर नहीं बताती। सिर्फ़ आज की कहानी बताती है। बिना कन्फ़र्मेशन के ट्रेड लेना, डेंजरस है।"
    ],
    "shots": [
     {
@@ -312,7 +311,7 @@
   {
    "say": [
     "Day one complete. Kal, Day two: *Support*. Price baar baar ek hi jagah se kyun palat-ta hai? Follow kar lo, miss mat karna.",
-    "डे वन कम्प्लीट। कल, डे टू: सपोर्ट। प्राइस बार बार एक ही जगह से क्यों पलटता है? फ़ॉलो कर लो, मिस मत करना।"
+    "[excited] डे वन कम्प्लीट। कल, डे टू: सपोर्ट। प्राइस बार बार एक ही जगह से क्यों पलटता है? फ़ॉलो कर लो, मिस मत करना।"
    ],
    "min": 5.0,
    "shots": [
