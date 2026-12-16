@@ -15,12 +15,58 @@ L3 = ["[excited] मार्केट के पूरे तीन सौ प�
       "[confident] इसे पढ़ना आ गया, तो चार्ट ख़ुद बोलने लगेगा।",
       "[firmly] नहीं! [serious] कैंडल कल का फ़्यूचर नहीं बताती। बिना कन्फ़र्मेशन के ट्रेड लेना… डेंजरस है।"]
 
-# Hindi male voices from the ElevenLabs Voice Library (found 16 Dec, searched "energetic", Hindi, male)
-LIB = {"bunty_reel_king": "FZkK3TvQ0pjyDmT8fzIW", "viraj_energetic": "iWNf11sz1GrUE4ppxTOL",
-       "rian_energetic": "IvLWq57RKibBrqZGpQrC", "vagmin_social": "grKNBjgpv2Ieen77CQvy", "akshat_influencer": "03reJ4gSgijKZDHx9KEK"}
-HYPE = {"stability": 0.32, "similarity_boost": 0.8, "style": 0.6, "speed": 1.1}
-OPTS = {f"{i + 7}_{n}": ("eleven_multilingual_v2", L, HYPE, vid) for i, (n, vid) in enumerate(LIB.items())}
-OPTS["12_bunty_v3"] = ("eleven_v3", L3, {"stability": 0.0, "similarity_boost": 0.8}, LIB["bunty_reel_king"])
+# Round 3 (16 Dec): Kunal still prefers Aarush -> push Aarush harder (new Eleven v4 + hotter settings),
+# plus the most-used Hindi male library voices of the narrator/ads type, found by name via the shared-voices API.
+WANT = ["Viraj - Energetic, Clear", "Ranga - Powerful", "Krishna - Energetic", "Rudra - Intense", "Bunty - Loud"]
+L4 = ["[excited] मार्केट के पूरे तीन सौ पचहत्तर मिनट की लड़ाई… [pause] सिर्फ़ एक कैंडल में छुपी होती है!",
+      "[confident] इसे पढ़ना आ गया… तो चार्ट ख़ुद बोलने लगेगा!",
+      "[shouting] नहीं! [serious] कैंडल कल का फ़्यूचर नहीं बताती। बिना कन्फ़र्मेशन के ट्रेड लेना… डेंजरस है।"]
+HOT = {"stability": 0.22, "similarity_boost": 0.85, "style": 0.8, "speed": 1.15, "use_speaker_boost": True}
+V3 = {"stability": 0.0, "similarity_boost": 0.85}
+
+
+def models():
+    try:
+        r = requests.get("https://api.elevenlabs.io/v1/models", headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, timeout=30)
+        ids = [m["model_id"] for m in r.json()] if r.ok else []
+        print("[VT] models:", r.status_code, ids)
+        return ids
+    except Exception as e:
+        print("[VT] models failed", e)
+        return []
+
+
+def library():
+    found = {}
+    for q in ["energetic", "narrator", "powerful", "intense", "loud", ""]:
+        try:
+            r = requests.get("https://api.elevenlabs.io/v1/shared-voices", params={"language": "hi", "gender": "male", "search": q,
+                             "sort": "cloned_by_count", "page_size": 60}, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, timeout=30)
+            if not r.ok:
+                print("[VT] shared-voices", r.status_code, r.text[:150])
+                continue
+            for v in r.json().get("voices", []):
+                found.setdefault(v["name"], v["voice_id"])
+        except Exception as e:
+            print("[VT] shared-voices failed", e)
+    print("[VT] library:", len(found), sorted(found)[:60])
+    out = {}
+    for w in WANT:
+        hit = next((n for n in found if n.startswith(w)), None)
+        if hit:
+            out[w.split(" ")[0].lower() + "_" + w.split(" ")[2].strip(",").lower()] = found[hit]
+    print("[VT] picked:", out)
+    return out
+
+
+MODELS = models()
+OPTS = {}
+v4 = next((m for m in ["eleven_v4", "eleven_v4_turbo"] if m in MODELS), None) or "eleven_v4"
+OPTS["13_aarush_v4"] = (v4, L4, V3, None)
+OPTS["14_aarush_hot"] = ("eleven_multilingual_v2", L, HOT, None)
+OPTS["15_aarush_v3_hype"] = ("eleven_v3", L4, V3, None)
+for i, (n, vid) in enumerate(library().items()):
+    OPTS[f"{16 + i}_{n}_v4"] = (v4, L4, V3, vid)
 
 
 def eleven(model, lines, vs, name, vid=None):
