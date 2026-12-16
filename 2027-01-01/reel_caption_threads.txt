@@ -1,0 +1,10 @@
+Itna shor? Ek line sab saaf kar deti hai 📈
+
+Day 15/30: Moving Average
+📏 20 MA = last 20 din ke close ka average
+🚌 MA = bus ki direction, price = passenger
+⬆️ Price upar + line upar = uptrend
+
+Aap kaunsa moving average use karte ho? 20 | 50 | 200 | Koi nahi
+
+#StockMarket

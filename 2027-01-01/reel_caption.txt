@@ -1,6 +1,7 @@
 Itna shor? Ek line sab saaf kar deti hai 📈
 
-DAY 15/30: MOVING AVERAGE
+Day 15 of 30 · Chart Padhna Seekho
+Aaj samjho: Moving Average 👇
 
 📏 20 MA = last 20 din ke close ka average
 🚌 MA = bus ki direction, price = passenger
@@ -8,11 +9,16 @@ DAY 15/30: MOVING AVERAGE
 ⬇️ Price neeche + line neeche = downtrend
 ⚠️ MA peeche chalta hai, future nahi batata
 
-📄 20/50/200 MA cheat sheet chahiye? Comment karo "MA" 👇
-🔖 Save karo, chart dekhte waqt kaam aayega
+Moving average kya hai, 20, 50 aur 200 day moving average kaise use kare, trend filter Hindi mein.
+🔖 Save kar lo, chart dekhte waqt kaam aayega.
+
+💬 Aap kaunsa moving average use karte ho? Comment karo 👇
+20 | 50 | 200 | Koi nahi
+
+📄 Cheat sheet PDF chahiye? Comment karo "MA", DM me bhej denge.
 📤 Us dost ko bhejo jo har candle pe ghabra jaata hai
-➡️ Follow karo, kal Day 16: EMA Crossover
+🔔 Follow @stockwalo, kal Day 16: EMA Crossover
 
 Sirf education ke liye. Investment advice nahi. Example prices hain.
 
-#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo
+#tradingforbeginners #stockmarketindia #movingaverage #indicators #technicalanalysis
