@@ -1,503 +1,421 @@
-/* Stockwalo cinematic Reel engine: draws one 1080x1920 frame for time t from a timeline (see cine.py).
-   Scene types: hook, day, analogy, grid, own, value, market, line, outro. Text marked *like this* is highlighted. */
+/* Stockwalo series engine v2: minimal, chart-driven trading-education Reels.
+   One frame per call: window.frame(t). Timeline comes from cine.py (scenes with start/dur, caption groups).
+   A scene = { text: [{t, s, at, y, strike}], viz: "<name>", ...params }.
+   Text styles (s): thin, label, big, acc, red, green, body, huge. *word* inside t = accent colour. */
 const W = 1080, H = 1920;
 const cv = document.getElementById("c");
 const g = cv.getContext("2d");
-const COL = { bg: "#04060c", green: "#1fe58f", gold: "#ffc23d", red: "#ff4d5e", blue: "#3db8ff", purple: "#a77bff",
-              txt: "#f4f7fb", mut: "#8b95a8", dim: "#4a5366" };
-const ACC = { hook: "gold", day: "green", analogy: "gold", grid: "blue", own: "gold", value: "green", market: "purple",
-              line: "green", outro: "gold", compare: "blue", steps: "green" };
+const C = { bg: "#070605", txt: "#f3efe6", mut: "#8d867a", dim: "#3a352d", gold: "#f2b43a", green: "#2fd38b",
+            red: "#ff4b55", blue: "#4ea8ff" };
+let ACC = C.gold;
 const cl = (x) => Math.max(0, Math.min(1, x));
 const P = (t, a, d) => cl((t - a) / d);
 const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
-const eb = (x) => { x = cl(x); const c = 1.6; const y = x - 1; return 1 + (c + 1) * y * y * y + c * y * y; };
+const eb = (x) => { x = cl(x); const c = 1.5, y = x - 1; return 1 + (c + 1) * y * y * y + c * y * y; };
 const eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const lerp = (a, b, k) => a + (b - a) * k;
-function rgba(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-}
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-let TL = null, DUST = [];
+let TL = null, DUST = [], DAYPATH = [], CANDLES = [];
+
+// ------------------------------------------------------------------ data
+const X0 = 150, X1 = 930, Y0 = 640, Y1 = 1180;     // chart box
+const PMIN = 97.6, PMAX = 104.8;
+const py = (p) => Y1 - (p - PMIN) / (PMAX - PMIN) * (Y1 - Y0);
+const OHLC = { o: 100, h: 104, l: 98.5, c: 103 };
+function buildDayPath() {
+  const keys = [100, 101.4, 100.7, 102.6, 104, 102.8, 101.2, 99.6, 98.5, 99.7, 101.5, 102.1, 101.7, 103];
+  const r = rng(21), pts = [];
+  const n = 150;
+  for (let i = 0; i <= n; i++) {
+    const u = i / n * (keys.length - 1), k = Math.floor(u), f = u - k;
+    const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)];
+    let p = lerp(a, b, (1 - Math.cos(f * Math.PI)) / 2);
+    if (i > 0 && i < n && Math.abs(p - 104) > 0.15 && Math.abs(p - 98.5) > 0.15) p += (r() - 0.5) * 0.35;
+    pts.push(p);
+  }
+  return pts;
+}
+function buildCandles(n, seed) {
+  const r = rng(seed), out = [];
+  let p = 100;
+  for (let i = 0; i < n; i++) {
+    const drift = Math.sin(i / 5) * 0.6 + 0.25;
+    const o = p, c = o + drift + (r() - 0.5) * 2.2;
+    const h = Math.max(o, c) + r() * 0.9, l = Math.min(o, c) - r() * 0.9;
+    out.push({ o, h, l, c }); p = c;
+  }
+  return out;
+}
 
 window.setup = function (tl) {
   TL = tl;
+  ACC = C[tl.accent] || C.gold;
   const r = rng(tl.seed || 7);
-  DUST = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * H, s: 1 + r() * 3, v: 10 + r() * 30, a: 0.15 + r() * 0.5 }));
-  return Promise.all(["900 40px Disp", "800 40px DispX", "700 40px Pop", "500 40px PopM", "600 40px Int"]
+  DUST = Array.from({ length: 40 }, () => ({ x: r() * W, y: r() * H, s: 0.8 + r() * 1.8, v: 6 + r() * 16, a: 0.08 + r() * 0.25 }));
+  DAYPATH = buildDayPath();
+  CANDLES = buildCandles(30, 5);
+  return Promise.all(["40px DThin", "40px DLight", "40px DSemi", "40px DBold", "40px DBlack", "40px IMed", "40px Pop", "40px PopM"]
     .map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => true);
 };
 
 // ------------------------------------------------------------------ text
-function font(size, fam = "Disp") { return `${size}px ${fam}`; }
-function segs(s) { // "a *b c* d" -> [[text, hi]]
-  const out = []; let hi = false;
-  for (const part of String(s).split("*")) { if (part) out.push([part, hi]); hi = !hi; }
-  return out;
-}
+const ST = {
+  thin:  { fam: "DLight", size: 58, ls: 12, col: () => C.mut, up: true },
+  label: { fam: "IMed", size: 30, ls: 9, col: () => C.mut, up: true },
+  big:   { fam: "DSemi", size: 116, ls: 2, col: () => C.txt, up: true },
+  acc:   { fam: "DSemi", size: 116, ls: 2, col: () => ACC, up: true, glow: 34 },
+  red:   { fam: "DBold", size: 120, ls: 2, col: () => C.red, up: true, glow: 40 },
+  green: { fam: "DBold", size: 120, ls: 2, col: () => C.green, up: true, glow: 34 },
+  body:  { fam: "DLight", size: 60, ls: 0, col: () => C.txt, up: false },
+  huge:  { fam: "DThin", size: 300, ls: 0, col: () => C.txt, up: true },
+};
+function segs(s) { const out = []; let hi = false; for (const p of String(s).split("*")) { if (p) out.push([p, hi]); hi = !hi; } return out; }
 function plain(s) { return String(s).replace(/\*/g, ""); }
-function rich(s, x, y, o = {}) {
-  const size = o.size || 60, fam = o.fam || "Disp", col = o.col || COL.txt, hic = o.hic || COL.gold;
-  g.font = font(size, fam);
-  g.letterSpacing = (o.ls || 0) + "px";
-  const parts = segs(s);
-  const wid = parts.reduce((a, [t]) => a + g.measureText(t).width, 0);
+function measure(s, st, size) { g.font = `${size}px ${st.fam}`; g.letterSpacing = st.ls + "px"; const w = g.measureText(st.up ? plain(s).toUpperCase() : plain(s)).width; g.letterSpacing = "0px"; return w; }
+function text(s, x, y, styleName, o = {}) {
+  const st = ST[styleName] || ST.big;
+  let size = o.size || st.size;
+  while (size > 26 && measure(s, st, size) > (o.maxW || 920)) size -= 2;
+  g.font = `${size}px ${st.fam}`; g.letterSpacing = st.ls + "px"; g.textBaseline = "alphabetic"; g.textAlign = "left";
+  const parts = segs(st.up ? String(s).toUpperCase() : s);
+  const wid = parts.reduce((a, [t]) => a + g.measureText(t).width, 0) - st.ls;
   let cx = o.align === "left" ? x : x - wid / 2;
-  g.textBaseline = "alphabetic";
-  g.textAlign = "left";
   for (const [t, hi] of parts) {
-    g.fillStyle = hi ? hic : col;
-    if (hi || o.glow) { g.shadowColor = hi ? hic : col; g.shadowBlur = o.glowSize || 28; }
-    g.fillText(t, cx, y);
-    g.shadowBlur = 0;
+    const col = hi ? ACC : (o.col || st.col());
+    g.fillStyle = col;
+    if (st.glow || hi) { g.shadowColor = col; g.shadowBlur = st.glow || 26; }
+    g.fillText(t, cx, y); g.shadowBlur = 0;
     cx += g.measureText(t).width;
   }
   g.letterSpacing = "0px";
-  return wid;
+  return { w: wid, size, x0: o.align === "left" ? x : x - wid / 2 };
 }
-function fitSize(s, fam, size, maxW, ls = 0) {
-  g.font = font(size, fam); g.letterSpacing = ls + "px";
-  while (size > 24 && g.measureText(plain(s)).width > maxW) { size -= 2; g.font = font(size, fam); }
-  g.letterSpacing = "0px";
-  return size;
-}
-function emoji(e, x, y, size, a = 1) {
-  g.save(); g.globalAlpha *= a; g.font = `${size}px "Noto Color Emoji"`; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText(e, x, y); g.restore();
-}
-
-// ------------------------------------------------------------------ shapes
-function glass(x, y, w, h, acc, a = 1, r = 34) {
-  g.save(); g.globalAlpha *= a;
-  const gr = g.createLinearGradient(x, y, x, y + h);
-  gr.addColorStop(0, "rgba(255,255,255,0.075)"); gr.addColorStop(1, "rgba(255,255,255,0.02)");
-  g.fillStyle = gr; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
-  const st = g.createLinearGradient(x, y, x + w, y + h);
-  st.addColorStop(0, rgba(COL[acc] || acc, 0.75)); st.addColorStop(0.5, "rgba(255,255,255,0.08)"); st.addColorStop(1, rgba(COL[acc] || acc, 0.35));
-  g.strokeStyle = st; g.lineWidth = 2.5; g.stroke();
-  g.restore();
-}
-function pill(text, x, y, col, o = {}) {
-  const size = o.size || 34;
-  g.font = font(size, o.fam || "Pop"); g.letterSpacing = (o.ls || 2) + "px";
-  const w = g.measureText(text).width + size * 1.3, h = size * 1.75;
-  const x0 = o.align === "left" ? x : x - w / 2;
-  g.fillStyle = o.solid ? col : rgba(col, 0.16);
-  g.strokeStyle = rgba(col, 0.9); g.lineWidth = 2;
-  g.beginPath(); g.roundRect(x0, y - h / 2, w, h, h / 2); g.fill(); if (!o.solid) g.stroke();
-  g.fillStyle = o.solid ? "#05070d" : col; g.textAlign = "left"; g.textBaseline = "middle";
-  g.fillText(text, x0 + size * 0.65 + (o.ls || 2) / 2, y + 2);
-  g.letterSpacing = "0px"; g.textBaseline = "alphabetic";
-  return w;
-}
-
-// ------------------------------------------------------------------ background + chrome
-function background(t, acc, acc2, mix) {
-  g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
-  const glow = (hex, a) => {
-    const x = W * 0.5 + Math.sin(t * 0.35) * 220, y = H * 0.36 + Math.cos(t * 0.27) * 120;
-    const r = g.createRadialGradient(x, y, 0, x, y, 900);
-    r.addColorStop(0, rgba(hex, 0.2 * a)); r.addColorStop(0.55, rgba(hex, 0.05 * a)); r.addColorStop(1, rgba(hex, 0));
-    g.fillStyle = r; g.fillRect(0, 0, W, H);
-    const x2 = W * 0.15 + Math.cos(t * 0.21) * 120, y2 = H * 0.86;
-    const r2 = g.createRadialGradient(x2, y2, 0, x2, y2, 700);
-    r2.addColorStop(0, rgba(hex, 0.13 * a)); r2.addColorStop(1, rgba(hex, 0));
-    g.fillStyle = r2; g.fillRect(0, 0, W, H);
-  };
-  glow(COL[acc], 1 - mix);
-  if (mix > 0) glow(COL[acc2], mix);
-  // perspective floor grid
-  g.save(); g.globalAlpha = 0.22; g.strokeStyle = COL[mix > 0.5 ? acc2 : acc]; g.lineWidth = 1.5;
-  const hz = 1280, vx = W / 2;
-  for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(vx + i * 18, hz); g.lineTo(vx + i * 260, H); g.stroke(); }
-  for (let j = 0; j < 9; j++) {
-    const k = ((j + (t * 0.5) % 1) / 9); const y = hz + Math.pow(k, 2.2) * (H - hz);
-    g.globalAlpha = 0.22 * k; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+const LINEH = { thin: 1.5, label: 1.9, big: 1.12, acc: 1.12, red: 1.12, green: 1.12, body: 1.35, huge: 1.0 };
+function drawTexts(items, lt, y0) {
+  let y = y0;
+  for (const it of items || []) {
+    const st = ST[it.s || "big"];
+    const size = it.size || st.size;
+    if (it.y) y = it.y; else y += size * (LINEH[it.s || "big"] || 1.2) * (it.gap || 1);
+    const k = P(lt, it.at || 0, 0.45);
+    if (k <= 0) continue;
+    g.save(); g.globalAlpha *= eo(k);
+    const rise = (1 - eo(k)) * 26;
+    let r;
+    if (it.s === "red") { // shake in
+      const sh = (1 - cl(k * 1.6)) * Math.sin(lt * 70) * 14;
+      r = text(it.t, W / 2 + sh, y + rise, "red", it);
+    } else r = text(it.t, W / 2, y + rise, it.s || "big", it);
+    if (it.strike !== undefined) {
+      const sk = eo(P(lt, it.strike, 0.35));
+      if (sk > 0) {
+        g.strokeStyle = C.red; g.lineWidth = Math.max(4, r.size * 0.06); g.lineCap = "round"; g.shadowColor = C.red; g.shadowBlur = 16;
+        g.beginPath(); g.moveTo(r.x0 - 10, y - r.size * 0.34); g.lineTo(r.x0 - 10 + (r.w + 20) * sk, y - r.size * 0.34); g.stroke(); g.shadowBlur = 0;
+      }
+    }
+    g.restore();
   }
-  const fade = g.createLinearGradient(0, hz - 10, 0, hz + 260);
-  fade.addColorStop(0, COL.bg); fade.addColorStop(1, "rgba(4,6,12,0)");
-  g.globalAlpha = 1; g.fillStyle = fade; g.fillRect(0, hz - 10, W, 270);
-  g.restore();
-  // dust
+}
+
+// ------------------------------------------------------------------ background + chrome + captions
+function background(t) {
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+  const gx = W / 2 + Math.sin(t * 0.25) * 140;
+  const r1 = g.createRadialGradient(gx, 260, 0, gx, 260, 1100);
+  r1.addColorStop(0, rgba(ACC, 0.11)); r1.addColorStop(0.5, rgba(ACC, 0.03)); r1.addColorStop(1, rgba(ACC, 0));
+  g.fillStyle = r1; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(255,240,220,0.028)"; g.lineWidth = 1;
+  for (let y = 0; y < H; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let x = 60; x < W; x += 80) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
   for (const d of DUST) {
     const y = ((d.y - t * d.v) % H + H) % H;
-    g.fillStyle = `rgba(255,255,255,${d.a * (0.6 + 0.4 * Math.sin(t * 2 + d.x))})`;
-    g.beginPath(); g.arc(d.x + Math.sin(t * 0.6 + d.y) * 10, y, d.s, 0, 7); g.fill();
+    g.fillStyle = rgba(ACC, d.a * (0.6 + 0.4 * Math.sin(t * 1.7 + d.x)));
+    g.beginPath(); g.arc(d.x, y, d.s, 0, 7); g.fill();
   }
-  // vignette
-  const v = g.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250);
-  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.6)");
+  const v = g.createRadialGradient(W / 2, H * 0.45, 420, W / 2, H * 0.45, 1250);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.7)");
   g.fillStyle = v; g.fillRect(0, 0, W, H);
 }
-function chrome(t, acc) {
-  const tot = TL.total;
-  g.fillStyle = "rgba(255,255,255,0.12)"; g.beginPath(); g.roundRect(70, 150, W - 140, 6, 3); g.fill();
-  g.fillStyle = COL[acc]; g.shadowColor = COL[acc]; g.shadowBlur = 14;
-  g.beginPath(); g.roundRect(70, 150, (W - 140) * cl(t / tot), 6, 3); g.fill(); g.shadowBlur = 0;
-  // brand
-  const bx = 70, by = 214;
-  [16, 26, 38].forEach((h, i) => { g.fillStyle = COL.green; g.beginPath(); g.roundRect(bx + i * 13, by - h, 8, h, 3); g.fill(); });
-  rich("STOCKWALO", bx + 52, by, { size: 36, fam: "DispX", align: "left", ls: 3 });
-  const dd = String(TL.day).padStart(2, "0"), of = String(TL.of).padStart(2, "0");
-  g.font = font(30, "Pop"); g.letterSpacing = "3px"; g.textAlign = "right"; g.fillStyle = COL.mut;
-  g.fillText(`DAY ${dd}/${of}`, W - 70, by - 2); g.letterSpacing = "0px"; g.textAlign = "left";
-  g.font = font(26, "PopM"); g.letterSpacing = "4px"; g.textAlign = "center"; g.fillStyle = "rgba(255,255,255,0.32)";
-  g.fillText(`@STOCKWALO  ·  ${TL.of} DIN  ·  ${TL.of} CONCEPTS  ·  SIRF EDUCATION`, W / 2, 1540);
+function chrome(t) {
+  g.fillStyle = "rgba(255,255,255,0.08)"; g.fillRect(0, 0, W, 5);
+  g.fillStyle = ACC; g.fillRect(0, 0, W * cl(t / TL.total), 5);
+  g.font = "24px IMed"; g.letterSpacing = "7px"; g.fillStyle = "rgba(243,239,230,0.28)";
+  g.textAlign = "left"; g.fillText("STOCKWALO", 70, 190);
+  g.textAlign = "right"; g.fillText(`DAY ${String(TL.day).padStart(2, "0")}`, W - 70, 190);
+  g.textAlign = "center"; g.fillStyle = "rgba(243,239,230,0.2)"; g.font = "22px IMed";
+  g.fillText(`${TL.of} DIN · ${TL.of} CONCEPTS · SIRF EDUCATION`, W / 2, 1560);
   g.letterSpacing = "0px"; g.textAlign = "left";
 }
-
-// ------------------------------------------------------------------ captions (word by word, keyword in a pill)
 function captions(t) {
   const grp = TL.groups.find((q) => t >= q.t0 && t < q.t1);
   if (!grp) return;
-  const size = 60;
-  g.font = font(size, "Pop");
-  const sp = 20, padX = 16;
-  const ws = grp.words.map((w) => ({ ...w, wd: g.measureText(w.w).width + (w.hi ? padX * 2 : 0) }));
+  const size = 50, sp = 16, pad = 14, y = 1440;
+  g.font = `${size}px Pop`;
+  const ws = grp.words.map((w) => ({ ...w, wd: g.measureText(w.w).width + (w.hi ? pad * 2 : 0) }));
   const tot = ws.reduce((a, w) => a + w.wd, 0) + sp * (ws.length - 1);
-  let x = (W - tot) / 2; const y = 1405;
-  const k = eb(P(t, grp.t0, 0.18));
-  g.save(); g.translate(W / 2, y); g.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); g.translate(-W / 2, -y);
+  let x = (W - tot) / 2;
+  const k = eo(P(t, grp.t0, 0.15));
+  g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 10);
   for (const w of ws) {
     const on = t >= w.t0;
     if (w.hi) {
-      g.fillStyle = on ? COL.gold : rgba(COL.gold, 0.35);
-      g.beginPath(); g.roundRect(x, y - size * 0.86, w.wd, size * 1.16, 14); g.fill();
-      g.fillStyle = "#0a0a0a"; g.fillText(w.w, x + padX, y);
+      g.fillStyle = on ? ACC : rgba(ACC, 0.4);
+      g.beginPath(); g.roundRect(x, y - size * 0.88, w.wd, size * 1.2, 12); g.fill();
+      g.fillStyle = "#120d04"; g.fillText(w.w, x + pad, y);
     } else {
-      g.fillStyle = on ? "#ffffff" : "rgba(255,255,255,0.45)";
-      g.shadowColor = "rgba(0,0,0,0.9)"; g.shadowBlur = 16; g.fillText(w.w, x, y); g.shadowBlur = 0;
+      g.fillStyle = on ? C.txt : "rgba(243,239,230,0.4)";
+      g.shadowColor = "rgba(0,0,0,0.95)"; g.shadowBlur = 14; g.fillText(w.w, x, y); g.shadowBlur = 0;
     }
     x += w.wd + sp;
   }
   g.restore();
 }
 
-// ------------------------------------------------------------------ scenes
-const S = {};
+// ------------------------------------------------------------------ chart pieces
+function guide(p, label, col, k, side = "left", value = true) {
+  const y = py(p);
+  g.save(); g.globalAlpha *= k;
+  g.strokeStyle = rgba(col, 0.55); g.lineWidth = 2; g.setLineDash([6, 10]);
+  g.beginPath(); g.moveTo(X0 - 30, y); g.lineTo(X0 - 30 + (X1 - X0 + 60) * eo(k), y); g.stroke(); g.setLineDash([]);
+  g.font = "26px IMed"; g.letterSpacing = "5px"; g.fillStyle = col;
+  const s = label + (value ? `  ₹${p}` : "");
+  if (side === "left") { g.textAlign = "left"; g.fillText(s, X0 - 30, y - 14); } else { g.textAlign = "right"; g.fillText(s, X1 + 30, y - 14); }
+  g.letterSpacing = "0px"; g.textAlign = "left";
+  g.restore();
+}
+function linePath(pts, upto, col = C.txt, width = 5, xs = X0, xe = X1) {
+  const n = pts.length - 1, m = Math.max(1, Math.floor(upto * n));
+  g.save(); g.lineJoin = "round"; g.lineCap = "round"; g.lineWidth = width; g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 14;
+  g.beginPath();
+  for (let i = 0; i <= m; i++) { const x = lerp(xs, xe, i / n), y = py(pts[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke(); g.shadowBlur = 0;
+  const hx = lerp(xs, xe, m / n), hy = py(pts[m]);
+  g.fillStyle = col; g.beginPath(); g.arc(hx, hy, 9, 0, 7); g.fill();
+  g.strokeStyle = rgba(col.startsWith("#") ? col : "#ffffff", 0.35); g.lineWidth = 2; g.beginPath(); g.arc(hx, hy, 20, 0, 7); g.stroke();
+  g.restore();
+  return [hx, hy];
+}
+function candle(x, c, w, k = 1, glow = true, alpha = 1) {
+  const up = c.c >= c.o, col = up ? C.green : C.red;
+  const yo = py(c.o), yc = py(c.c), yh = py(c.h), yl = py(c.l);
+  const mid = (yo + yc) / 2;
+  g.save(); g.globalAlpha *= alpha;
+  g.strokeStyle = col; g.lineWidth = Math.max(3, w * 0.09);
+  if (glow) { g.shadowColor = col; g.shadowBlur = 24; }
+  g.beginPath(); g.moveTo(x, lerp(mid, yh, k)); g.lineTo(x, lerp(mid, yl, k)); g.stroke();
+  g.fillStyle = col;
+  const top = lerp(mid, Math.min(yo, yc), k), bot = lerp(mid, Math.max(yo, yc), k);
+  g.beginPath(); g.roundRect(x - w / 2, top, w, Math.max(4, bot - top), Math.min(8, w * 0.12)); g.fill();
+  g.restore();
+}
+function axisTimes(k) {
+  g.save(); g.globalAlpha *= k * 0.8; g.font = "26px IMed"; g.letterSpacing = "4px"; g.fillStyle = C.mut;
+  g.fillText("9:15", X0 - 10, Y1 + 70); g.textAlign = "right"; g.fillText("3:30", X1 + 10, Y1 + 70);
+  g.strokeStyle = "rgba(255,255,255,0.12)"; g.lineWidth = 2; g.beginPath(); g.moveTo(X0, Y1 + 30); g.lineTo(X1, Y1 + 30); g.stroke();
+  g.restore(); g.letterSpacing = "0px"; g.textAlign = "left";
+}
+function tag(textS, x, y, col, k = 1) {
+  g.save(); g.globalAlpha *= k;
+  g.font = "28px IMed"; g.letterSpacing = "5px";
+  const w = g.measureText(textS).width + 40;
+  g.fillStyle = rgba(col, 0.14); g.strokeStyle = rgba(col, 0.8); g.lineWidth = 2;
+  g.beginPath(); g.roundRect(x - w / 2, y - 30, w, 60, 10); g.fill(); g.stroke();
+  g.fillStyle = col; g.textAlign = "center"; g.fillText(textS, x + 2, y + 10);
+  g.restore(); g.letterSpacing = "0px"; g.textAlign = "left";
+}
 
-S.hook = (s, t, d) => {
-  const acc = COL.gold;
-  g.font = font(40, "Pop");
-  rich(s.top, W / 2, 400, { size: 40, fam: "Pop", col: COL.mut, ls: 5, glow: false });
-  const lines = s.big;
-  lines.forEach((ln, i) => {
-    const k = P(t, 0.25 + i * 0.32, 0.4);
-    if (k <= 0) return;
-    const size = fitSize(ln, "Disp", 128, 920);
-    g.save(); g.globalAlpha = cl(k * 2);
-    const y = 560 + i * 140;
-    g.translate(W / 2, y); const sc = 0.6 + 0.4 * eb(k); g.scale(sc, sc); g.translate(-W / 2, -y);
-    rich(ln, W / 2, y, { size, hic: acc, glowSize: 40 });
-    g.restore();
-  });
-  // share certificate card, floating
-  const k = eo(P(t, 0.9, 0.6));
-  if (k > 0) {
-    const cx = W / 2, cy = 1090 + Math.sin(t * 2) * 10, w = 520, h = 300;
-    g.save(); g.globalAlpha = k; g.translate(cx, cy + (1 - k) * 80); g.rotate(Math.sin(t * 1.3) * 0.04);
-    g.scale(0.85 + 0.15 * Math.abs(Math.cos(t * 0.9)) , 1);
-    g.shadowColor = acc; g.shadowBlur = 60;
-    glass(-w / 2, -h / 2, w, h, "gold", 1, 26); g.shadowBlur = 0;
-    g.strokeStyle = rgba(acc, 0.5); g.setLineDash([8, 8]); g.beginPath(); g.roundRect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36, 16); g.stroke(); g.setLineDash([]);
-    rich("SHARE", -w / 2 + 50, -h / 2 + 100, { size: 64, align: "left", col: acc, glow: true });
-    rich("1 UNIT · OWNERSHIP", -w / 2 + 50, -h / 2 + 150, { size: 28, fam: "Pop", align: "left", col: COL.mut, ls: 3 });
-    g.fillStyle = rgba(COL.mut, 0.35);
-    for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(-w / 2 + 50, -h / 2 + 190 + i * 26, 240 - i * 50, 10, 5); g.fill(); }
-    g.beginPath(); g.arc(w / 2 - 100, h / 2 - 95, 58, 0, 7); g.fillStyle = rgba(acc, 0.18); g.fill();
-    g.strokeStyle = acc; g.lineWidth = 4; g.stroke();
-    emoji("👑", w / 2 - 100, h / 2 - 95, 56);
-    g.restore();
+// ------------------------------------------------------------------ visuals
+const V = {};
+
+// hook: price line racing through the day, then collapses into one candle
+V.hookline = (s, t, d) => {
+  const draw = eio(P(t, 0.0, Math.max(1.2, d * 0.55)));
+  const col = eo(P(t, d * 0.62, 0.5));
+  if (col < 1) { g.save(); g.globalAlpha *= 1 - col; linePath(DAYPATH, draw, C.txt, 5, lerp(X0, W / 2, col), lerp(X1, W / 2, col)); g.restore(); }
+  if (col > 0) candle(W / 2, OHLC, 120, eb(col));
+};
+
+V.pricepath = (s, t, d) => {
+  const span = Math.max(2, d - 1.0);
+  const draw = eio(P(t, 0.2, span));
+  axisTimes(eo(P(t, 0, 0.4)));
+  linePath(DAYPATH, draw);
+  const n = DAYPATH.length - 1;
+  const iH = DAYPATH.indexOf(Math.max(...DAYPATH)), iL = DAYPATH.indexOf(Math.min(...DAYPATH));
+  guide(OHLC.o, "OPEN", C.txt, P(t, 0.2, 0.4));
+  if (draw * n >= iH) guide(OHLC.h, "HIGH", C.green, P(t, 0.2 + span * iH / n, 0.4), "right");
+  if (draw * n >= iL) guide(OHLC.l, "LOW", C.red, P(t, 0.2 + span * iL / n, 0.4), "right");
+  if (draw >= 0.999) guide(OHLC.c, "CLOSE", ACC, P(t, 0.2 + span, 0.4), "right");
+};
+
+V.candleform = (s, t, d) => {
+  const k = eio(P(t, 0.1, 1.2));
+  g.save(); g.globalAlpha *= 1 - k;
+  linePath(DAYPATH, 1, C.txt, 5, lerp(X0, W / 2, k), lerp(X1, W / 2, k));
+  g.restore();
+  const kb = eo(P(t, Math.min(2.2, d * 0.45), 0.4)), kw = eo(P(t, Math.min(2.9, d * 0.62), 0.4));
+  const gk = 1 - 0.8 * Math.max(kb, kw);
+  for (const [p, l, c] of [[OHLC.o, "OPEN", C.txt], [OHLC.h, "HIGH", C.green], [OHLC.l, "LOW", C.red], [OHLC.c, "CLOSE", ACC]]) guide(p, l, c, gk, l === "OPEN" ? "left" : "right");
+  const kc = eb(P(t, 0.9, 0.6));
+  if (kc > 0) candle(W / 2, OHLC, 130, kc);
+  if (kb > 0) { // body bracket
+    g.save(); g.globalAlpha *= kb; g.strokeStyle = C.green; g.lineWidth = 3;
+    const x = W / 2 - 120, a = py(OHLC.c), b = py(OHLC.o);
+    g.beginPath(); g.moveTo(x + 20, a); g.lineTo(x, a); g.lineTo(x, b); g.lineTo(x + 20, b); g.stroke();
+    g.beginPath(); g.moveTo(x, b); g.lineTo(x, Y1 + 50); g.stroke();
+    g.restore(); tag("BODY = ASLI MOVE", W / 2 - 150, Y1 + 90, C.green, kb);
+  }
+  if (kw > 0) {
+    g.save(); g.globalAlpha *= kw; g.strokeStyle = ACC; g.lineWidth = 3;
+    const y = (py(OHLC.h) + py(OHLC.c)) / 2;
+    g.beginPath(); g.moveTo(W / 2 + 20, y); g.lineTo(W / 2 + 160, y); g.lineTo(W / 2 + 160, py(OHLC.h) - 60); g.stroke(); g.restore();
+    tag("WICK = REJECTION", W / 2 + 160, py(OHLC.h) - 90, ACC, kw);
   }
 };
 
-S.day = (s, t, d) => {
-  const acc = COL.green, cx = W / 2, cy = 640, R = 170;
-  const k = eio(P(t, 0, 0.9));
-  g.save();
-  g.strokeStyle = rgba(acc, 0.18); g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
-  g.strokeStyle = acc; g.shadowColor = acc; g.shadowBlur = 30; g.lineCap = "round";
-  g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (k * TL.day / TL.of + 0.02)); g.stroke();
-  g.shadowBlur = 0;
-  for (let i = 0; i < 60; i++) {
-    const a = i / 60 * Math.PI * 2; const on = i / 60 < k;
-    g.strokeStyle = on ? rgba(acc, 0.7) : "rgba(255,255,255,0.12)"; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(cx + Math.cos(a) * (R + 26), cy + Math.sin(a) * (R + 26)); g.lineTo(cx + Math.cos(a) * (R + (i % 5 ? 36 : 46)), cy + Math.sin(a) * (R + (i % 5 ? 36 : 46))); g.stroke();
+V.pair = (s, t, d) => {
+  const kg = eb(P(t, 0.3, 0.6)), kr = eb(P(t, Math.min(2.0, d * 0.45), 0.6));
+  const G = { o: 100, h: 104, l: 98.5, c: 103 }, R = { o: 103, h: 104, l: 98.5, c: 100 };
+  if (kg > 0) {
+    candle(W / 2 - 220, G, 130, kg);
+    tag("CLOSE > OPEN", W / 2 - 220, Y1 + 40, C.green, cl(kg));
+    g.save(); g.globalAlpha *= cl(kg); text("BUYERS JEETE", W / 2 - 220, Y1 + 130, "label", { col: C.green, maxW: 420 }); g.restore();
   }
-  g.restore();
-  g.save(); g.globalAlpha = eo(P(t, 0.2, 0.4));
-  rich("DAY", cx, cy - 50, { size: 40, fam: "Pop", col: COL.mut, ls: 8 });
-  rich(String(TL.day).padStart(2, "0"), cx, cy + 80, { size: 170, col: acc, glow: true, glowSize: 50 });
-  g.restore();
-  const k2 = eo(P(t, 0.7, 0.5));
-  g.save(); g.globalAlpha = k2;
-  rich("AAJ KA TOPIC", cx, 990, { size: 34, fam: "Pop", col: COL.mut, ls: 10 });
-  const size = fitSize(s.topic, "Disp", 104, 940);
-  g.translate(0, (1 - k2) * 40);
-  rich(s.topic, cx, 1110, { size, glow: true, glowSize: 18 });
-  g.fillStyle = acc; g.beginPath(); g.roundRect(cx - 90 * k2, 1150, 180 * k2, 8, 4); g.fill();
+  if (kr > 0) {
+    candle(W / 2 + 220, R, 130, kr);
+    tag("CLOSE < OPEN", W / 2 + 220, Y1 + 40, C.red, cl(kr));
+    g.save(); g.globalAlpha *= cl(kr); text("SELLERS JEETE", W / 2 + 220, Y1 + 130, "label", { col: C.red, maxW: 420 }); g.restore();
+  }
+};
+
+V.myth = (s, t, d) => {
+  const k = eb(P(t, 0.2, 0.6));
+  const big = { o: 98.2, h: 104.3, l: 97.9, c: 104 };
+  candle(W / 2 - 120, big, 140, k);
+  // the "future" zone: dotted box with ?
+  const kf = eo(P(t, 0.8, 0.5));
+  g.save(); g.globalAlpha *= kf; g.strokeStyle = rgba(C.txt, 0.4); g.lineWidth = 3; g.setLineDash([10, 12]);
+  g.beginPath(); g.roundRect(W / 2 + 30, Y0 + 40, 300, Y1 - Y0 - 80, 20); g.stroke(); g.setLineDash([]);
+  text("KAL?", W / 2 + 180, (Y0 + Y1) / 2 + 30, "thin", { size: 70, col: C.mut, maxW: 280 });
   g.restore();
 };
 
-S.analogy = (s, t, d) => {
-  const acc = COL.gold, x = 110, y = 380, w = W - 220, h = 760;
-  const k = eo(P(t, 0, 0.5));
-  g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 60);
-  glass(x, y, w, h, "gold");
-  g.restore();
-  const ke = eb(P(t, 0.25, 0.5));
-  g.save(); g.globalAlpha = cl(ke);
-  const ey = y + 210 + Math.sin(t * 2.2) * 6;
-  const gl = g.createRadialGradient(W / 2, ey, 0, W / 2, ey, 170); gl.addColorStop(0, rgba(acc, 0.35)); gl.addColorStop(1, rgba(acc, 0));
-  g.fillStyle = gl; g.fillRect(W / 2 - 200, ey - 200, 400, 400);
-  emoji(s.emoji, W / 2, ey, 150 * (0.5 + 0.5 * ke));
-  for (let i = 0; i < 3; i++) { // steam
-    const ph = (t * 0.8 + i / 3) % 1;
-    g.strokeStyle = `rgba(255,255,255,${0.35 * (1 - ph)})`; g.lineWidth = 5; g.lineCap = "round"; g.beginPath();
-    const sx = W / 2 - 40 + i * 40; g.moveTo(sx, ey - 90 - ph * 70);
-    g.bezierCurveTo(sx - 18, ey - 110 - ph * 70, sx + 18, ey - 130 - ph * 70, sx, ey - 150 - ph * 70); g.stroke();
+V.wick = (s, t, d) => {
+  const R = { o: 100.4, h: 104.5, l: 100, c: 101 };
+  const span = Math.max(1.4, d * 0.4);
+  const up = eio(P(t, 0.2, span * 0.5)), dn = eio(P(t, 0.2 + span * 0.5, span * 0.5));
+  const cur = lerp(lerp(R.o, R.h, up), R.c, dn);
+  const hi = lerp(R.o, R.h, up);
+  const x = W / 2;
+  // live candle while price moves
+  const live = { o: R.o, h: hi, l: R.l, c: cur };
+  candle(x, live, 130, 1);
+  if (dn > 0.05) { // ghost of where it went
+    g.save(); g.globalAlpha *= 0.35 * (1 - dn * 0.4); g.setLineDash([8, 10]); g.strokeStyle = C.red; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(x - 90, py(R.h)); g.lineTo(x + 90, py(R.h)); g.stroke(); g.restore();
   }
-  g.restore();
-  g.save(); g.globalAlpha = eo(P(t, 0.45, 0.4));
-  rich(s.name, W / 2, y + 400, { size: 70, col: acc, glow: true, ls: 4 });
-  g.restore();
-  const n = s.lines.length, span = Math.max(1.2, d - 1.4);
-  s.lines.forEach((ln, i) => {
-    const kk = eo(P(t, 0.8 + i * span / n * 0.8, 0.4));
-    if (kk <= 0) return;
-    const ly = y + 520 + i * 92;
-    g.save(); g.globalAlpha = kk; g.translate((1 - kk) * -40, 0);
-    const bad = /\*/.test(ln);
-    g.beginPath(); g.arc(x + 80, ly - 18, 20, 0, 7); g.fillStyle = rgba(bad ? COL.red : COL.green, 0.2); g.fill();
-    g.strokeStyle = bad ? COL.red : COL.green; g.lineWidth = 4; g.stroke();
-    rich(bad ? "!" : "✓", x + 80, ly - 5, { size: 30, fam: "Pop", col: bad ? COL.red : COL.green });
-    rich(ln, x + 122, ly, { size: 46, fam: "Pop", align: "left", hic: COL.red });
+  const ka = eo(P(t, 0.2 + span + 0.1, 0.4));
+  if (ka > 0) {
+    g.save(); g.globalAlpha *= ka; g.strokeStyle = C.red; g.fillStyle = C.red; g.lineWidth = 6; g.shadowColor = C.red; g.shadowBlur = 20;
+    const ax = x + 150, a0 = py(R.h) - 10, a1 = py(R.h) + 170 * ka;
+    g.beginPath(); g.moveTo(ax, a0); g.lineTo(ax, a1); g.stroke();
+    g.beginPath(); g.moveTo(ax - 22, a1 - 26); g.lineTo(ax, a1 + 6); g.lineTo(ax + 22, a1 - 26); g.fill();
     g.restore();
-  });
-  if (s.tag) { g.save(); g.globalAlpha = k; pill(s.tag.toUpperCase(), x + w - 60, y + 56, COL.mut, { size: 24, ls: 3 }); g.restore(); }
+    tag("SELLERS NE DHAKKA DIYA", x + 80, py(R.h) - 70, C.red, ka);
+  }
 };
 
-function gridPos(i, cols, size, gap, x0, y0) { return [x0 + (i % cols) * (size + gap), y0 + Math.floor(i / cols) * (size + gap)]; }
-
-S.grid = (s, t, d) => {
-  const acc = COL.blue, n = s.n || 100, cols = 10, size = 54, gap = 12;
-  const gw = cols * size + (cols - 1) * gap, x0 = (W - gw) / 2, y0 = 450;
-  g.save(); g.globalAlpha = eo(P(t, 0, 0.4));
-  rich(s.title, W / 2, 400, { size: fitSize(s.title, "Disp", 76, 940, 3), col: COL.txt, ls: 3, glow: true, glowSize: 14 });
-  g.restore();
-  const pick = 44, kp = P(t, Math.min(2.2, d * 0.5), 0.5);
+V.chart = (s, t, d) => {
+  const n = CANDLES.length, k = P(t, 0.2, Math.max(1.5, d - 1.2));
+  const lo = Math.min(...CANDLES.map((c) => c.l)), hi = Math.max(...CANDLES.map((c) => c.h));
+  const map = (c) => ({ o: PMIN + (c.o - lo) / (hi - lo) * (PMAX - PMIN), h: PMIN + (c.h - lo) / (hi - lo) * (PMAX - PMIN),
+                        l: PMIN + (c.l - lo) / (hi - lo) * (PMAX - PMIN), c: PMIN + (c.c - lo) / (hi - lo) * (PMAX - PMIN) });
+  const step = (X1 - X0) / n;
   for (let i = 0; i < n; i++) {
-    const [px, py] = gridPos(i, cols, size, gap, x0, y0);
-    const wave = ((i % cols) + Math.floor(i / cols)) / 18;
-    const k = eb(P(t, 0.3 + wave * 1.1, 0.35));
-    if (k <= 0) continue;
-    const isP = i === pick && kp > 0;
-    g.save(); g.translate(px + size / 2, py + size / 2); const sc = k * (isP ? 1 + 0.25 * eb(kp) + 0.05 * Math.sin(t * 6) : 1); g.scale(sc, sc);
-    g.fillStyle = isP ? COL.gold : rgba(acc, 0.22 + 0.1 * Math.sin(t * 2 + i));
-    if (isP) { g.shadowColor = COL.gold; g.shadowBlur = 40; }
-    g.strokeStyle = isP ? COL.gold : rgba(acc, 0.7); g.lineWidth = 2;
-    g.beginPath(); g.roundRect(-size / 2, -size / 2, size, size, 12); g.fill(); g.stroke();
-    g.restore();
+    const kk = cl(k * n - i);
+    if (kk <= 0) break;
+    candle(X0 + step * (i + 0.5), map(CANDLES[i]), step * 0.62, eb(kk), i === Math.floor(k * n));
   }
-  if (kp > 0) {
-    const [px, py] = gridPos(pick, cols, size, gap, x0, y0);
-    g.save(); g.globalAlpha = eo(kp);
-    g.strokeStyle = COL.gold; g.lineWidth = 4; g.setLineDash([10, 10]);
-    const ly = y0 + 10 * (size + gap) + 30;
-    g.beginPath(); g.moveTo(px + size / 2, py + size + 10); g.lineTo(px + size / 2, ly - 10); g.stroke(); g.setLineDash([]);
-    glass(W / 2 - 330, ly, 660, 120, "gold");
-    rich(s.label, W / 2, ly + 80, { size: 54, fam: "Disp" });
+};
+
+V.pdf = (s, t, d) => {
+  const k = eb(P(t, 0.3, 0.6));
+  const cx = W / 2, cy = 900 + Math.sin(t * 1.6) * 8, w = 400, h = 520;
+  g.save(); g.translate(cx, cy + (1 - cl(k)) * 80); g.rotate(-0.05 + Math.sin(t * 1.1) * 0.015); g.globalAlpha *= cl(k);
+  g.shadowColor = rgba(ACC, 0.6); g.shadowBlur = 60;
+  g.fillStyle = "#17130c"; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 18); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = rgba(ACC, 0.9); g.lineWidth = 3; g.stroke();
+  g.fillStyle = ACC; g.beginPath(); g.roundRect(-w / 2 + 28, -h / 2 + 28, 92, 40, 8); g.fill();
+  g.fillStyle = "#120d04"; g.font = "24px Pop"; g.fillText("PDF", -w / 2 + 48, -h / 2 + 57);
+  g.fillStyle = C.txt; g.font = "48px DSemi"; g.letterSpacing = "2px";
+  (s.pdf || "CHEAT SHEET").split("\n").forEach((ln, i) => g.fillText(ln.toUpperCase(), -w / 2 + 28, -h / 2 + 140 + i * 56));
+  g.letterSpacing = "0px";
+  const mini = [{ o: 100, h: 104, l: 98.5, c: 103 }, { o: 103, h: 104, l: 98.5, c: 100 }, { o: 100.4, h: 104.5, l: 100, c: 101 }, { o: 101, h: 101.4, l: 98, c: 101.2 }];
+  g.save(); g.translate(0, 20); g.scale(0.42, 0.42); g.translate(-W / 2, -py(101.3));
+  mini.forEach((c, i) => candle(W / 2 - 330 + i * 220, c, 90, 1, false));
+  g.restore();
+  g.fillStyle = rgba(C.mut, 0.4);
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(-w / 2 + 28, h / 2 - 120 + i * 30, 300 - i * 60, 12, 6); g.fill(); }
+  g.restore();
+  // comment box typing the keyword
+  const kb = eo(P(t, 1.1, 0.4));
+  if (kb > 0) {
+    g.save(); g.globalAlpha *= kb;
+    const bx = 150, by = 1230, bw = W - 300, bh = 96;
+    g.fillStyle = "rgba(255,255,255,0.06)"; g.strokeStyle = "rgba(255,255,255,0.22)"; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(bx, by, bw, bh, 48); g.fill(); g.stroke();
+    const word = s.keyword || "CANDLE", nch = Math.floor(cl((t - 1.4) / 0.9) * word.length);
+    g.font = "40px Pop"; g.fillStyle = nch ? C.txt : C.mut;
+    g.fillText(nch ? word.slice(0, nch) : "Add a comment…", bx + 44, by + 62);
+    if (nch < word.length && Math.floor(t * 3) % 2 === 0) g.fillRect(bx + 48 + g.measureText(word.slice(0, nch)).width, by + 26, 3, 46);
+    const sent = P(t, 2.5, 0.2) > 0;
+    g.fillStyle = sent ? ACC : rgba(ACC, 0.35); g.beginPath(); g.roundRect(bx + bw - 150, by + 18, 126, 60, 30); g.fill();
+    g.fillStyle = "#120d04"; g.font = "30px Pop"; g.fillText("Post", bx + bw - 120, by + 59);
     g.restore();
   }
 };
 
-S.own = (s, t, d) => {
-  const acc = COL.gold, cols = 10, size = 30, gap = 8;
-  const gw = cols * size + (cols - 1) * gap, x0 = 150, y0 = 480;
-  g.save(); g.globalAlpha = eo(P(t, 0, 0.4));
-  rich(s.title, W / 2, 400, { size: fitSize(s.title, "Disp", 76, 940, 3), ls: 3, glow: true, glowSize: 14 });
-  g.restore();
-  const kp = eo(P(t, 0.5, 0.7));
-  for (let i = 0; i < 100; i++) {
-    const [px, py] = gridPos(i, cols, size, gap, x0, y0);
-    const me = i === 0;
-    g.save(); g.globalAlpha = eo(P(t, 0.1 + i * 0.004, 0.3));
-    let ox = 0, oy = 0, sc = 1;
-    if (me) { ox = kp * (760 - px); oy = kp * (660 - py); sc = 1 + kp * 6.2; }
-    g.translate(px + size / 2 + ox, py + size / 2 + oy); g.scale(sc, sc);
-    g.fillStyle = me ? acc : "rgba(255,255,255,0.12)";
-    if (me) { g.shadowColor = acc; g.shadowBlur = 14; }
-    g.beginPath(); g.roundRect(-size / 2, -size / 2, size, size, 6); g.fill();
-    g.restore();
-  }
-  if (kp > 0.6) {
-    const k = eb(P(t, 1.0, 0.5));
-    emoji("👑", 760, 490 + Math.sin(t * 3) * 6, 90 * k);
-    g.save(); g.globalAlpha = cl(k);
-    rich("TUM", 760, 680, { size: 54, col: "#1a1000", fam: "Disp" });
-    g.restore();
-  }
-  g.save(); g.globalAlpha = eo(P(t, 1.2, 0.4));
-  rich("100 HISSE", x0 + gw / 2, y0 + gw + 60, { size: 34, fam: "Pop", col: COL.mut, ls: 4 });
-  const pk = P(t, 1.3, 0.8);
-  rich(s.pct, W / 2, 1140, { size: 200, col: acc, glow: true, glowSize: 60 });
-  rich(s.label, W / 2, 1250, { size: fitSize(s.label, "Pop", 50, 960), fam: "Pop", hic: acc });
-  g.restore();
-};
-
-S.value = (s, t, d) => {
-  const x = 100, y = 380, w = W - 200, h = 800;
+V.daytitle = (s, t, d) => {
   const k = eo(P(t, 0, 0.5));
-  g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 60);
-  glass(x, y, w, h, "green");
-  rich(s.title, x + 50, y + 90, { size: 44, align: "left", ls: 3 });
-  rich("RAJU CHAI · 1 HISSA", x + 50, y + 140, { size: 26, fam: "Pop", align: "left", col: COL.mut, ls: 3 });
-  pill("EXAMPLE", x + w - 140, y + 80, COL.mut, { size: 22, ls: 3 });
-  // chart area
-  const cx0 = x + 50, cy0 = y + 200, cw = w - 100, ch = 470;
-  g.strokeStyle = "rgba(255,255,255,0.07)"; g.lineWidth = 2;
-  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(cx0, cy0 + i * ch / 4); g.lineTo(cx0 + cw, cy0 + i * ch / 4); g.stroke(); }
+  g.save(); g.globalAlpha *= k;
+  text("LEARNING", W / 2, 700, "thin");
   g.restore();
-  // path: rises (munafa) then dips (ghaata) then recovers a bit
-  const pts = [];
-  const r = rng(11);
-  for (let i = 0; i <= 60; i++) {
-    const u = i / 60;
-    let v = u < 0.55 ? 0.15 + u / 0.55 * 0.7 : 0.85 - (u - 0.55) / 0.3 * 0.45;
-    if (u > 0.85) v = 0.4 + (u - 0.85) / 0.15 * 0.08;
-    v += (r() - 0.5) * 0.06;
-    pts.push([cx0 + u * cw, cy0 + ch - v * ch]);
-  }
-  const prog = eio(P(t, 0.5, Math.max(1.5, d - 1.4)));
-  const m = Math.max(1, Math.floor(prog * (pts.length - 1)));
-  const peak = 33;
-  g.save(); g.globalAlpha = k; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round";
-  for (let i = 1; i <= m; i++) {
-    const c = i <= peak ? COL.green : COL.red;
-    g.strokeStyle = c; g.shadowColor = c; g.shadowBlur = 18;
-    g.beginPath(); g.moveTo(...pts[i - 1]); g.lineTo(...pts[i]); g.stroke();
-  }
-  g.shadowBlur = 0;
-  const [hx, hy] = pts[m]; const hc = m <= peak ? COL.green : COL.red;
-  g.fillStyle = hc; g.beginPath(); g.arc(hx, hy, 12 + 3 * Math.sin(t * 8), 0, 7); g.fill();
-  g.strokeStyle = rgba(hc, 0.4); g.lineWidth = 3; g.beginPath(); g.arc(hx, hy, 26 + 6 * Math.sin(t * 8), 0, 7); g.stroke();
+  const k2 = eo(P(t, 0.2, 0.6));
+  g.save(); g.globalAlpha *= k2; g.translate(0, (1 - k2) * 30);
+  text(`DAY ${String(TL.day).padStart(2, "0")}`, W / 2, 870, "big", { size: 170 });
+  g.fillStyle = ACC; g.shadowColor = ACC; g.shadowBlur = 16; g.fillRect(W / 2 - 120 * k2, 920, 240 * k2, 4); g.shadowBlur = 0;
   g.restore();
-  // tags
-  const tagUp = P(t, 0.5 + 0.45 * Math.max(1.5, d - 1.4), 0.4), tagDn = P(t, 0.5 + 0.85 * Math.max(1.5, d - 1.4), 0.4);
-  if (tagUp > 0) { g.save(); g.globalAlpha = eo(tagUp); pill("▲ " + s.up.toUpperCase(), pts[peak][0] - 40, pts[peak][1] - 60, COL.green, { size: 30 }); g.restore(); }
-  if (tagDn > 0) { g.save(); g.globalAlpha = eo(tagDn); pill("▼ " + s.down.toUpperCase(), pts[52][0] - 60, pts[52][1] + 70, COL.red, { size: 30 }); g.restore(); }
-  g.save(); g.globalAlpha = k;
-  const by = y + h - 70;
-  pill("DUKAAN ACHHI = VALUE ▲", x + w / 2 - 205, by, COL.green, { size: 23, ls: 1 });
-  pill("DUKAAN KAMZOR = VALUE ▼", x + w / 2 + 205, by, COL.red, { size: 23, ls: 1 });
+  const k3 = eo(P(t, 0.7, 0.5));
+  g.save(); g.globalAlpha *= k3;
+  text(s.topic || TL.topic, W / 2, 1040, "acc", { size: 96 });
+  text(`${TL.series}`, W / 2, 1120, "label");
   g.restore();
 };
 
-S.market = (s, t, d) => {
-  const acc = COL.purple, cx = W / 2, cy = 820;
-  g.save(); g.globalAlpha = eo(P(t, 0, 0.4));
-  rich(s.title, cx, 430, { size: fitSize(s.title, "Disp", 110, 880, 2), col: acc, glow: true, glowSize: 40, ls: 2 });
-  rich(s.sub, cx, 510, { size: fitSize(s.sub, "Pop", 44, 960), fam: "Pop", col: COL.mut });
-  g.restore();
-  const k = eb(P(t, 0.4, 0.5));
-  // flows
-  const r = rng(5);
-  for (let i = 0; i < 26; i++) {
-    const left = i % 2 === 0, ph = (t * 0.45 + r()) % 1, yy = cy - 160 + r() * 320;
-    const sx = left ? 60 : W - 60, x = lerp(sx, cx, eo(ph)), y = lerp(yy, cy, eo(ph));
-    g.fillStyle = rgba(left ? COL.green : COL.red, 0.85 * (1 - ph) * cl(k));
-    g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
-  }
-  g.save(); g.globalAlpha = cl(k);
-  g.font = font(30, "Pop"); g.letterSpacing = "4px"; g.textAlign = "left"; g.fillStyle = COL.green; g.fillText("KHAREEDO", 70, cy - 200);
-  g.textAlign = "right"; g.fillStyle = COL.red; g.fillText("BECHO", W - 70, cy - 200); g.letterSpacing = "0px"; g.textAlign = "left";
-  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, 220); gl.addColorStop(0, rgba(acc, 0.45)); gl.addColorStop(1, rgba(acc, 0));
-  g.fillStyle = gl; g.fillRect(cx - 230, cy - 230, 460, 460);
-  g.beginPath(); g.arc(cx, cy, 120 * k, 0, 7); g.fillStyle = "rgba(10,8,20,0.9)"; g.fill(); g.strokeStyle = acc; g.lineWidth = 5; g.stroke();
-  emoji("🏛️", cx, cy + 4, 120 * k);
-  g.restore();
-  (s.chips || []).forEach((c, i) => {
-    const kk = eb(P(t, Math.min(d * 0.55, 3.2) + i * 0.25, 0.45));
-    if (kk <= 0) return;
-    const x = cx + (i ? 190 : -190), y = 1130;
-    g.save(); g.translate(x, y); g.scale(kk, kk);
-    g.shadowColor = acc; g.shadowBlur = 30; glass(-160, -70, 320, 140, "purple"); g.shadowBlur = 0;
-    rich(c, 0, 26, { size: 76, col: COL.txt, glow: true, glowSize: 16 });
-    g.restore();
-  });
-};
-
-S.line = (s, t, d) => {
-  const acc = COL.green;
-  g.save(); g.globalAlpha = eo(P(t, 0, 0.4));
-  emoji("📌", W / 2, 400, 80);
-  rich("EK LINE YAAD RAKHO", W / 2, 520, { size: 40, fam: "Pop", col: COL.mut, ls: 8 });
-  g.restore();
-  const k = eo(P(t, 0.3, 0.5));
-  g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 50);
-  glass(90, 590, W - 180, 520, "green");
-  g.fillStyle = acc; g.shadowColor = acc; g.shadowBlur = 20; g.beginPath(); g.roundRect(90, 630, 10, 440, 5); g.fill(); g.shadowBlur = 0;
-  rich("“", 170, 740, { size: 160, col: rgba(acc, 0.5), align: "left" });
-  rich(s.a, W / 2, 770, { size: fitSize(s.a, "Disp", 76, 820), col: COL.txt });
-  rich(s.b, W / 2, 870, { size: fitSize(s.b, "Disp", 90, 820), hic: acc, glowSize: 36 });
-  g.restore();
-  const k2 = eo(P(t, Math.min(1.6, d * 0.55), 0.4));
+V.daydone = (s, t, d) => {
+  const k = eo(P(t, 0, 0.4));
+  g.save(); g.globalAlpha *= k * (1 - eo(P(t, 1.6, 0.4)) * 0.75);
+  const r = text(`DAY ${String(TL.day).padStart(2, "0")}`, W / 2 - 50, 760, "thin", { size: 120 });
+  const ck = eo(P(t, 0.4, 0.4));
+  g.strokeStyle = ACC; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round"; g.shadowColor = ACC; g.shadowBlur = 20;
+  const cx = r.x0 + r.w + 70, cy = 720;
+  g.beginPath(); g.moveTo(cx - 30, cy); g.lineTo(cx - 30 + 22 * cl(ck * 2), cy + 22 * cl(ck * 2));
+  if (ck > 0.5) g.lineTo(cx - 8 + 50 * (ck - 0.5) * 2, cy + 22 - 54 * (ck - 0.5) * 2);
+  g.stroke(); g.restore();
+  const k2 = eo(P(t, 1.7, 0.5));
   if (k2 > 0) {
-    g.save(); g.globalAlpha = k2;
-    g.font = font(56, "Pop"); const wd0 = g.measureText(plain(s.c)).width;
-    emoji("🎟️", W / 2 + 40 - wd0 / 2 - 60, 992, 64);
-    const wd = rich(s.c, W / 2 + 40, 1012, { size: 56, fam: "Pop", col: COL.mut });
-    const sk = eo(P(t, Math.min(1.6, d * 0.55) + 0.35, 0.35));
-    g.strokeStyle = COL.red; g.lineWidth = 7; g.lineCap = "round"; g.shadowColor = COL.red; g.shadowBlur = 14;
-    g.beginPath(); g.moveTo(W / 2 + 40 - wd / 2 - 10, 992); g.lineTo(W / 2 + 40 - wd / 2 - 10 + (wd + 20) * sk, 992); g.stroke();
-    g.restore();
-  }
-};
-
-S.outro = (s, t, d) => {
-  const acc = COL.gold;
-  g.save(); g.globalAlpha = eo(P(t, 0, 0.35));
-  rich(s.ask, W / 2, 440, { size: 100, glow: true, glowSize: 20 });
-  g.restore();
-  // comment box typing
-  const k = eo(P(t, 0.4, 0.4));
-  g.save(); g.globalAlpha = k;
-  const bx = 120, by = 520, bw = W - 240, bh = 120;
-  g.fillStyle = "rgba(255,255,255,0.08)"; g.strokeStyle = "rgba(255,255,255,0.25)"; g.lineWidth = 2;
-  g.beginPath(); g.roundRect(bx, by, bw, bh, 60); g.fill(); g.stroke();
-  g.beginPath(); g.arc(bx + 60, by + 60, 34, 0, 7); g.fillStyle = COL.green; g.fill();
-  rich("S", bx + 60, by + 76, { size: 40, col: "#04110a" });
-  const full = s.comment, nch = Math.floor(cl((t - 0.7) / 1.0) * [...full].length);
-  const typed = [...full].slice(0, nch).join("");
-  g.font = font(46, "Pop"); g.fillStyle = typed ? COL.txt : COL.mut; g.textAlign = "left";
-  g.fillText(typed || "Add a comment…", bx + 120, by + 76);
-  if (Math.floor(t * 2.5) % 2 === 0 && nch < [...full].length) { const tw = g.measureText(typed).width; g.fillRect(bx + 124 + tw, by + 36, 4, 52); }
-  const tap = P(t, 1.9, 0.3);
-  g.fillStyle = tap > 0 ? COL.blue : rgba(COL.blue, 0.5);
-  g.beginPath(); g.roundRect(bx + bw - 170, by + 24, 140, 72, 36); g.fill();
-  rich("Post", bx + bw - 100, by + 72, { size: 36, fam: "Pop" });
-  g.restore();
-  // next day
-  const k3 = eb(P(t, Math.min(2.4, d * 0.4), 0.5));
-  if (k3 > 0) {
-    g.save(); g.globalAlpha = cl(k3);
-    rich("KAL MILTE HAIN", W / 2, 790, { size: 40, fam: "Pop", col: COL.mut, ls: 8 });
-    g.translate(W / 2, 930); g.scale(k3, k3); g.translate(-W / 2, -930);
-    rich(`DAY ${String(TL.day + 1).padStart(2, "0")}`, W / 2, 960, { size: 150, col: acc, glow: true, glowSize: 50 });
-    g.restore();
-    g.save(); g.globalAlpha = eo(P(t, Math.min(2.4, d * 0.4) + 0.3, 0.4));
-    rich(TL.next || "", W / 2, 1050, { size: 56, fam: "Pop" });
-    g.restore();
-  }
-  // follow button
-  const k4 = eb(P(t, Math.min(3.4, d * 0.6), 0.45));
-  if (k4 > 0) {
-    const pressed = P(t, Math.min(3.4, d * 0.6) + 0.9, 0.15) > 0;
-    g.save(); g.translate(W / 2, 1190); g.scale(k4 * (pressed ? 0.96 : 1), k4 * (pressed ? 0.96 : 1));
-    g.fillStyle = pressed ? "rgba(255,255,255,0.15)" : "#4b5cf0";
-    g.beginPath(); g.roundRect(-250, -55, 500, 110, 26); g.fill();
-    rich(pressed ? "Following ✓" : "Follow @stockwalo", 0, 16, { size: 44, fam: "Pop" });
+    g.save(); g.globalAlpha *= k2; g.translate(0, (1 - k2) * 30);
+    text(`LEARNING DAY ${String(TL.day + 1).padStart(2, "0")}`, W / 2, 950, "thin", { size: 52 });
+    text(TL.next || "", W / 2, 1075, "acc", { size: 110 });
+    // tiny zig-zag preview that bounces off a floor (support)
+    g.strokeStyle = C.txt; g.lineWidth = 4; g.shadowColor = C.txt; g.shadowBlur = 10; g.beginPath();
+    const pts = [[-260, -40], [-170, 60], [-90, -20], [-10, 60], [80, -60], [160, 60], [260, -90]];
+    const m = Math.floor(eo(P(t, 2.0, 1.2)) * (pts.length - 1));
+    pts.slice(0, m + 1).forEach(([x, y], i) => (i ? g.lineTo(W / 2 + x, 1220 + y) : g.moveTo(W / 2 + x, 1220 + y)));
+    g.stroke(); g.shadowBlur = 0;
+    g.strokeStyle = rgba(ACC, 0.7); g.setLineDash([8, 10]); g.beginPath(); g.moveTo(W / 2 - 300, 1282); g.lineTo(W / 2 + 300, 1282); g.stroke(); g.setLineDash([]);
     g.restore();
   }
 };
@@ -508,21 +426,16 @@ window.frame = function (t, q = 0.9) {
   let i = sc.findIndex((s) => t >= s.start && t < s.start + s.dur);
   if (i < 0) i = sc.length - 1;
   const s = sc[i], lt = t - s.start, d = s.dur;
-  const acc = ACC[s.type] || "green";
-  const prev = i > 0 ? (ACC[sc[i - 1].type] || "green") : acc;
-  const mix = 1 - eo(P(lt, 0, 0.6));
-  background(t, acc, prev, i > 0 ? mix : 0);
-  // scene in/out
-  const kin = eo(P(lt, 0, 0.32)), kout = i < sc.length - 1 ? P(lt, d - 0.22, 0.22) : 0;
+  background(t);
+  const kin = eo(P(lt, 0, 0.28)), kout = i < sc.length - 1 ? P(lt, d - 0.2, 0.2) : 0;
   g.save();
   g.globalAlpha = kin * (1 - kout);
-  const z = 1 + 0.05 * (1 - kin) - 0.03 * kout;
-  g.translate(W / 2, H * 0.42); g.scale(z, z); g.translate(-W / 2, -H * 0.42);
-  (S[s.type] || (() => {}))(s, lt, d);
+  const z = 1.0 + 0.012 * lt / d + 0.03 * (1 - kin);   // slow push-in
+  g.translate(W / 2, 900); g.scale(z, z); g.translate(-W / 2, -900);
+  if (s.viz && V[s.viz]) V[s.viz](s, lt, d);
+  drawTexts(s.text, lt, s.ty || 300);
   g.restore();
-  // flash on cut
-  if (lt < 0.12 && i > 0) { g.fillStyle = `rgba(255,255,255,${0.08 * (1 - lt / 0.12)})`; g.fillRect(0, 0, W, H); }
-  chrome(t, acc);
+  chrome(t);
   captions(t);
   return cv.toDataURL("image/jpeg", q).split(",")[1];
 };

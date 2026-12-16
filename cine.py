@@ -20,7 +20,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 SR = 48000
-MIN_DUR = {"hook": 3.2, "day": 2.8, "outro": 4.6}
+MIN_DUR = {"hookline": 3.6, "daytitle": 2.8, "daydone": 4.8, "pdf": 4.0, "candleform": 4.5, "pricepath": 4.5,
+           "wick": 4.0, "pair": 3.8, "chart": 3.5}
 VOFF = 0.15  # voice starts this long after the cut
 
 
@@ -91,7 +92,7 @@ def build(ep, silent=False):
             ln = len(a) / SR
         else:  # no voice: reading speed of a fast Hinglish narrator
             a, ln = None, max(1.2, len(ws) / 2.9)
-        dur = max(MIN_DUR.get(s["type"], 3.0), VOFF + ln + 0.45)
+        dur = max(MIN_DUR.get(s.get("viz") or s.get("type", ""), 2.6), VOFF + ln + 0.45)
         sc = {k: v for k, v in s.items() if k != "say"}
         sc.update(start=round(t0, 3), dur=round(dur, 3))
         out.append(sc)
@@ -115,7 +116,8 @@ def build(ep, silent=False):
             a["t1"] = b["t0"]
     total = round(t0 + 0.3, 3)
     tl = {"fps": FPS, "total": total, "seed": ep.get("day", 1) * 7 + 1, "day": ep["day"], "of": ep.get("of", 30),
-          "series": ep.get("series", ""), "next": ep.get("next", ""), "scenes": out, "groups": groups}
+          "series": ep.get("series", ""), "next": ep.get("next", ""), "topic": ep.get("topic", ""),
+          "accent": ep.get("accent", "gold"), "scenes": out, "groups": groups}
     whoosh, boom, pop = _sfx()
     buf = np.zeros(int((total + 1) * SR), np.float32)
 
@@ -124,12 +126,15 @@ def build(ep, silent=False):
         j = min(len(buf), i + len(clip))
         buf[i:j] += clip[:j - i] * gain
 
-    add(0.05, boom, 0.9)
     for sc in out[1:]:
         add(max(0, sc["start"] - 0.3), whoosh)
-    oc = out[-1]
-    add(oc["start"] + 1.9, pop)
-    add(oc["start"] + min(3.4, oc["dur"] * 0.6) + 0.9, pop)
+    for sc in out:
+        if sc.get("viz") == "pdf":
+            add(sc["start"] + 2.5, pop)
+        if sc.get("viz") == "daydone":
+            add(sc["start"] + 0.45, pop)
+        if sc.get("viz") == "hookline" or (sc.get("text") and any(x.get("s") == "red" for x in sc["text"])):
+            add(sc["start"] + 0.05, boom, 0.7)
     for at, a in clips:
         add(at, a, 1.0)
     return tl, buf
