@@ -22,6 +22,18 @@ def _num(s):
     return int(re.sub(r"[^\d]", "", s)) if s and re.search(r"\d", s) else None
 
 
+def inr(n):
+    s = str(int(round(n)))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    return ",".join(([head] if head else []) + parts + [tail])
+
+
 def fetch():
     h = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=40).text
     lab = {k: re.sub(r"<[^>]+>", "", v).strip() for k, v in re.findall(r'id="(lbl[^"]+)"[^>]*>(.*?)</', h, flags=re.S)}
@@ -91,12 +103,12 @@ def main(out_jpg):
         if not p["last"] or not p["last"].get(k) or not p["cur"].get(k):
             return ""
         dlt = p["cur"][k] - p["last"][k]
-        return f" ({'🔺' if dlt > 0 else '🔻' if dlt < 0 else '➖'} ₹{abs(dlt):,})"
+        return f" ({'🔺' if dlt > 0 else '🔻' if dlt < 0 else '➖'} ₹{inr(abs(dlt))})"
     c = p["cur"]
     cap = (f"Aaj ka Gold & Silver rate, {props['date']} 🪙\n\n"
-           f"🟡 24K Gold (999): ₹{c['g24']:,} / 10g{chg('g24')}\n"
-           f"🟡 22K Gold (916): ₹{c['g22']:,} / 10g{chg('g22')}\n"
-           + (f"⚪ Silver (999): ₹{c['silver']:,} / kg{chg('silver')}\n" if c.get("silver") else "")
+           f"🟡 24K Gold (999): ₹{inr(c['g24'])} / 10g{chg('g24')}\n"
+           f"🟡 22K Gold (916): ₹{inr(c['g22'])} / 10g{chg('g22')}\n"
+           + (f"⚪ Silver (999): ₹{inr(c['silver'])} / kg{chg('silver')}\n" if c.get("silver") else "")
            + f"\nSource: IBJA {'closing' if p['session'] == 'PM' else 'opening'} rate. GST aur making charges alag.\n"
            "City aur jeweller ke hisaab se rate thoda alag ho sakta hai.\n\n"
            "🔔 Roz ka rate dekhne ke liye follow karo @stockwalo\n📤 Us dost ko bhejo jo gold khareedne ka soch raha hai\n\n"
