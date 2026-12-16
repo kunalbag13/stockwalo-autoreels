@@ -1,7 +1,7 @@
 name: Auto-DM for comment keywords
 
 # Every 15 min. Scheduled runs use live mode, which sends nothing until config/live_on exists.
-# Manual run: mode dry (just list matches) or test (DM only the usernames in 'allow').
+# Push to a claude/ branch: dry run. Manual run: mode dry (just list matches) or test (DM only the usernames in 'allow').
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -15,6 +15,9 @@ on:
         description: 'test mode: Instagram usernames that may get a DM (comma separated)'
         required: false
         default: ''
+  push:
+    branches: ['claude/**']
+    paths: ['dm_bot.py', '.github/workflows/dm-bot.yml']
 
 permissions:
   contents: write
@@ -34,5 +37,5 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-          DM_MODE: ${{ github.event.inputs.mode || 'live' }}
+          DM_MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'live' || 'dry') }}
           DM_ALLOW: ${{ github.event.inputs.allow }}
