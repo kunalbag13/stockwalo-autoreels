@@ -204,7 +204,9 @@ def _gemini_call(text, model, vname, key):
         r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=300)
         if r.status_code == 200:
             return base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-        print(f"[VOICE] gemini HTTP {r.status_code}: {r.text[:160]}")
+        print(f"[VOICE] gemini {model} HTTP {r.status_code}: {r.text[:400]}", flush=True)
+        if r.status_code == 429 and "PerDay" in r.text:
+            raise RuntimeError(f"Gemini TTS daily free limit reached for {model}")
         if r.status_code in (429, 500, 503):
             time.sleep(30 * (attempt + 1))
             continue

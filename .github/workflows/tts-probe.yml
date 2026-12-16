@@ -1,0 +1,13 @@
+name: Gemini TTS quota probe
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/tts_probe.py', '.github/workflows/tts-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python tools/tts_probe.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
