@@ -50,6 +50,18 @@ def send(kind, path, caption="", cover=None):
     return res
 
 
+def album(paths, caption=""):
+    """Up to 10 photos as one album (carousel)."""
+    import json
+    files, media = {}, []
+    for i, p in enumerate(paths[:10]):
+        files[f"f{i}"] = open(p, "rb")
+        media.append({"type": "photo", "media": f"attach://f{i}", **({"caption": caption[:1024]} if i == 0 else {})})
+    res = call("sendMediaGroup", data={"chat_id": CHAN, "media": json.dumps(media)}, files=files)
+    print(f"[TG] posted album of {len(res)}")
+    return res
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] == "check":

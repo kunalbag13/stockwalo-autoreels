@@ -146,6 +146,8 @@ def ig_story(path, publish=True, url=None):
 
 
 def ig_reel(path, caption, publish=True, url=None):
+    if DRY:
+        return True, f"[DRY] IG reel {path}"
     url = url or (host([path]) or {}).get(path)
     return ig_post.post_reel(path, caption, public_url=url, publish=publish)
 
