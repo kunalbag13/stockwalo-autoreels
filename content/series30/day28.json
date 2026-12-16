@@ -1,0 +1,290 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 28,
+ "of": 30,
+ "topic": "Paper Trading aur Backtest",
+ "next": "Tips Group Scam",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "P": {
+   "c": [
+    99.69,
+    100.38,
+    100.25,
+    100.95,
+    101.39,
+    101.59,
+    101.91,
+    102.31,
+    102.74,
+    103,
+    103.09,
+    102.32,
+    101.25,
+    100.97,
+    100.6,
+    101.22,
+    101.86,
+    103.68,
+    104.1,
+    104.8,
+    104.46,
+    104.21,
+    103.33,
+    103.2,
+    103.87,
+    104.21,
+    104.66,
+    105.79,
+    107.13,
+    107.85,
+    108.6,
+    109
+   ],
+   "o0": 100,
+   "v": [
+    44,
+    45,
+    49,
+    45,
+    55,
+    45,
+    46,
+    58,
+    58,
+    44,
+    50,
+    53,
+    46,
+    44,
+    42,
+    52,
+    50,
+    46,
+    49,
+    45,
+    43,
+    55,
+    48,
+    46,
+    56,
+    45,
+    54,
+    53,
+    42,
+    57,
+    53,
+    54
+   ]
+  }
+ },
+ "cover": {
+  "title": "Paper Trading & Backtest",
+  "hook": "Bina paisa practice",
+  "chart": {
+   "mode": "custom",
+   "data": "P",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Driving test se pehle koi highway pe gaadi nahi chalata. Par trading me log *pehle din* asli paisa laga dete hain.",
+    "[curious] ड्राइविंग टेस्ट से पहले कोई हाईवे पे गाड़ी नहीं चलाता। पर ट्रेडिंग में लोग पहले दिन असली पैसा लगा देते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehle din",
+       "s": "thin"
+      },
+      {
+       "t": "*Asli paisa?*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty eight. Aaj ka concept: *Paper Trading aur Backtest*.",
+    "[excited] डे ट्वेंटी एट। आज का कॉन्सेप्ट: पेपर ट्रेडिंग और बैकटेस्ट!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Backtest matlab purane chart pe apna setup *check* karna. Chart ko peeche le jao, aur ek ek candle aage badhao.",
+    "[warmly] बैकटेस्ट मतलब पुराने चार्ट पे अपना सेटअप चेक करना। चार्ट को पीछे ले जाओ, और एक एक कैंडल आगे बढ़ाओ।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "P",
+     "heading": "Purana chart, *ek ek candle*",
+     "to": 16,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har baar setup dikhe, likho: entry yahan, SL yahan. Phir aage badha ke dekho, kya hua. *Imaandari* se.",
+    "[confident] हर बार सेटअप दिखे, लिखो: एंट्री यहाँ, एस एल यहाँ। फिर आगे बढ़ा के देखो, क्या हुआ। ईमानदारी से।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "P",
+     "heading": "Entry, SL, *phir dekho*",
+     "hlines": [
+      {
+       "p": 101.2,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      },
+      {
+       "p": 99.9,
+       "col": "red",
+       "label": "SL",
+       "at": 16
+      }
+     ],
+     "callouts": [
+      {
+       "i": 30,
+       "p": 109.6,
+       "text": "LIKHO",
+       "col": "green",
+       "at": 28
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kam se kam *pachaas* example. Tab pata chalega ye setup kitni baar chalta hai, aur average risk reward kya hai.",
+    "कम से कम पचास एग्ज़ाम्पल। तब पता चलेगा ये सेटअप कितनी बार चलता है, और एवरेज रिस्क रिवॉर्ड क्या है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Min *50* examples",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "Kitni baar chala?",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paper trading matlab live market me, par *bina paisa*. Kai platforms pe practice ya virtual mode milta hai. Ya ek notebook.",
+    "[warmly] पेपर ट्रेडिंग मतलब लाइव मार्केट में, पर बिना पैसा। कई प्लेटफ़ॉर्म्स पे प्रैक्टिस या वर्चुअल मोड मिलता है। या एक नोटबुक।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Live market,",
+       "s": "thin"
+      },
+      {
+       "t": "*Bina paisa*",
+       "s": "acc",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par yaad rakho, paper me darr nahi hota. Isliye asli paise pe aao to *chhoti quantity* se shuru karo.",
+    "[serious] पर याद रखो, पेपर में डर नहीं होता। इसलिए असली पैसे पे आओ तो छोटी क्वांटिटी से शुरू करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Paper me",
+       "s": "thin"
+      },
+      {
+       "t": "*Darr nahi*",
+       "s": "red",
+       "size": 140
+      },
+      {
+       "t": "Asli me: chhoti quantity",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Backtest karne ka step by step format chahiye? Comment karo *PRACTICE*.",
+    "बैकटेस्ट करने का स्टेप बाय स्टेप फ़ॉर्मेट चाहिए? कमेंट करो प्रैक्टिस।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "PRACTICE",
+     "title": "Backtest Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty eight complete. Kal Day twenty nine: *Tips Group Scam*. Sure shot tip? Pehle ye check karo. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी एट कम्प्लीट! कल, डे ट्वेंटी नाइन: टिप्स ग्रुप स्कैम। श्योर शॉट टिप? पहले ये चेक करो। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Driving test se pehle highway? Trading me log yahi karte hain 🚗\n\nDAY 28/30: PAPER TRADING AUR BACKTEST\n\n⏪ Backtest = purane chart pe ek ek candle aage badha ke setup check\n📝 Har setup pe entry, SL likho, phir dekho kya hua\n🔢 Min 50 examples, tab pata chalega setup kaisa hai\n📄 Paper trading = live market, bina paisa\n⚠️ Paper me darr nahi hota, asli me chhoti quantity se shuru\n\n📄 Backtest format chahiye? Comment karo \"PRACTICE\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo pehle din F&O me ghus gaya\n➡️ Follow karo, kal Day 29: Tips Group Scam\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

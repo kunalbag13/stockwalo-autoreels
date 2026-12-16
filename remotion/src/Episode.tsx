@@ -220,7 +220,7 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
           </svg>}
         </div>
         {f > 40 && <div style={{marginTop: -10, textAlign: 'center'}}>
-          <Words text={tl.day === 0 ? 'Day 01 shuru' : `Learning Day ${String(tl.day + 1).padStart(2, '0')}`} f={f - 44} style="thin" size={46} />
+          <Words text={tl.day === 0 ? 'Day 01 shuru' : tl.day >= tl.of ? 'Chart Padhna Seekho' : `Learning Day ${String(tl.day + 1).padStart(2, '0')}`} f={f - 44} style="thin" size={46} />
           <div style={{marginTop: 18}}><Words text={`*${tl.next}*`} f={f - 44} style="acc" size={130} delay={4} /></div>
           <div style={{marginTop: 22}}><Words text={`${tl.of} din · ${tl.of} concepts`} f={f - 44} style="label" size={26} delay={10} /></div>
         </div>}

@@ -1,0 +1,365 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 22,
+ "of": 30,
+ "topic": "Stop Loss",
+ "next": "Risk Reward",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "S": {
+   "c": [
+    100.61,
+    100.11,
+    100.92,
+    102.15,
+    103.15,
+    103.87,
+    103.95,
+    104,
+    104.07,
+    102.67,
+    102.24,
+    101.22,
+    101.2,
+    102.4,
+    102.44,
+    102.0,
+    101.5,
+    101.1,
+    100.17,
+    98.94,
+    98.3,
+    97.55,
+    97.29,
+    95.2,
+    93.59,
+    92.57,
+    91.11,
+    90.82,
+    90
+   ],
+   "o0": 100,
+   "og": {
+    "13": 101.0
+   },
+   "hl": {
+    "13": [
+     102.6,
+     100.6
+    ]
+   },
+   "v": [
+    44,
+    58,
+    44,
+    48,
+    46,
+    47,
+    57,
+    53,
+    53,
+    56,
+    47,
+    56,
+    51,
+    70,
+    54,
+    51,
+    53,
+    46,
+    47,
+    57,
+    52,
+    55,
+    45,
+    51,
+    57,
+    50,
+    53,
+    47,
+    48
+   ]
+  }
+ },
+ "cover": {
+  "title": "Stop Loss",
+  "hook": "Wapas aa jayega? Nahi.",
+  "chart": {
+   "mode": "custom",
+   "data": "S",
+   "hlines": [
+    {
+     "p": 102.4,
+     "col": "gold",
+     "label": "ENTRY",
+     "at": 0
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Share *102* pe liya. Socha thoda gira hai, wapas aa jayega. Phir *95*. Phir *90*. Ab kya karoge?",
+    "[curious] शेयर एक सौ दो पे लिया। सोचा थोड़ा गिरा है, वापस आ जाएगा। फिर पंचानवे। फिर नब्बे। अब क्या करोगे?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "S",
+     "heading": "Wapas *aa jayega?*",
+     "hstyle": "red",
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  },
+  {
+   "say": [
+    "Week four. Sabse zaroori hafta. Ab chart nahi, *paisa bachana* seekhenge.",
+    "[serious] वीक फ़ोर। सबसे ज़रूरी हफ़्ता। अब चार्ट नहीं, पैसा बचाना सीखेंगे।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 4",
+       "s": "label"
+      },
+      {
+       "t": "Paisa",
+       "s": "big",
+       "size": 130
+      },
+      {
+       "t": "*bachana*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day twenty two. Aaj ka concept: *Stop Loss*.",
+    "[excited] डे ट्वेंटी टू। आज का कॉन्सेप्ट: स्टॉप लॉस!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Stop loss matlab trade lene se *pehle* tay karna: price yahan aaya, to main galat hoon, aur main nikal jaunga.",
+    "[warmly] स्टॉप लॉस मतलब ट्रेड लेने से पहले तय करना: प्राइस यहाँ आया, तो मैं ग़लत हूँ, और मैं निकल जाऊँगा।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Trade se *pehle*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "tay karo:",
+       "s": "thin"
+      },
+      {
+       "t": "Kahan galat hoon?",
+       "s": "big",
+       "size": 96
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kahan lagayein? Random nahi. Support ke *thoda neeche*. Agar support hi toot gaya, to trade ka reason khatam.",
+    "[confident] कहाँ लगाएँ? रैंडम नहीं। सपोर्ट के थोड़ा नीचे। अगर सपोर्ट ही टूट गया, तो ट्रेड का रीज़न ख़त्म।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "S",
+     "heading": "Support ke *neeche* SL",
+     "to": 17,
+     "lo": 98.5,
+     "hi": 105.5,
+     "zones": [
+      {
+       "lo": 100.6,
+       "hi": 101.4,
+       "col": "green",
+       "label": ""
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      },
+      {
+       "p": 99.8,
+       "col": "red",
+       "label": "STOP LOSS",
+       "at": 13
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dekho: SL pe nikle, to *chhota* loss. Nahi nikle, to price neeche hi chalta gaya. Chhota loss, bade loss se bachata hai.",
+    "[serious] देखो: एस एल पे निकले, तो छोटा लॉस। नहीं निकले, तो प्राइस नीचे ही चलता गया। छोटा लॉस, बड़े लॉस से बचाता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "S",
+     "heading": "Chhota loss vs *bada loss*",
+     "hstyle": "red",
+     "zones": [
+      {
+       "lo": 100.6,
+       "hi": 101.4,
+       "col": "green",
+       "label": ""
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      },
+      {
+       "p": 99.8,
+       "col": "red",
+       "label": "STOP LOSS",
+       "at": 13
+      }
+     ],
+     "callouts": [
+      {
+       "i": 28,
+       "p": 94,
+       "text": "BINA SL",
+       "col": "red",
+       "at": 25
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Car ka brake socho. Brake isliye nahi hota ki gaadi dheemi chale. Brake hai, isliye tum *tez* chala paate ho.",
+    "कार का ब्रेक सोचो। ब्रेक इसलिए नहीं होता कि गाड़ी धीमी चले। ब्रेक है, इसलिए तुम तेज़ चला पाते हो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Stop loss =",
+       "s": "thin"
+      },
+      {
+       "t": "*Brake*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti: SL lagaya, price paas aaya, aur SL *neeche khiska* diya. Ye stop loss nahi, umeed hai.",
+    "[serious] सबसे बड़ी ग़लती: एस एल लगाया, प्राइस पास आया, और एस एल नीचे खिसका दिया। ये स्टॉप लॉस नहीं, उम्मीद है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "SL khiskana",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "= *Umeed*",
+       "s": "red",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Stop loss kahan lagayein, uski cheat sheet chahiye? Comment karo *STOPLOSS*.",
+    "स्टॉप लॉस कहाँ लगाएँ, उसकी चीट शीट चाहिए? कमेंट करो स्टॉपलॉस।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "STOPLOSS",
+     "title": "Stop Loss Guide",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty two complete. Kal Day twenty three: *Risk Reward*. Aadhe trade haar ke bhi profit kaise? Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी टू कम्प्लीट! कल, डे ट्वेंटी थ्री: रिस्क रिवॉर्ड। आधे ट्रेड हार के भी प्रॉफ़िट कैसे? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "102 pe liya… 95… 90… 'wapas aa jayega' 😶\n\nDAY 22/30: STOP LOSS\n\n🛑 Stop loss = trade se PEHLE tay karo kahan galat ho\n📍 Random nahi, support ke thoda neeche\n✂️ Chhota loss, bade loss se bachata hai\n🚗 SL = brake. Brake hai isliye tez chala paate ho\n⚠️ SL neeche khiskana = umeed, stop loss nahi\n\n📄 Stop loss cheat sheet chahiye? Comment karo \"STOPLOSS\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo 'wapas aa jayega' bolta hai\n➡️ Follow karo, kal Day 23: Risk Reward\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}
