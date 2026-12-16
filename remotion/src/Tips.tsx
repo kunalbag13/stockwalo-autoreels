@@ -7,7 +7,7 @@ import {Chart} from './chart';
 // dark chalkboard, big Hindi + English text, number promise on the cover, one idea per slide, swipe cue.
 const K = {bg1: '#2b2d2c', bg2: '#151716', chalk: '#f3f1e8', mut: '#a9a79e', yel: '#f2d95c', grn: '#3ecf6e', red: '#ff5d5d', line: 'rgba(243,241,232,.18)'};
 
-export type TipItem = {name: string; what: string; use: string; mock?: 'chart' | 'quote' | 'bars' | 'scan' | 'calendar'; tag?: string};
+export type TipItem = {name: string; what?: string; use?: string; wrong?: string; right?: string; mock?: 'chart' | 'quote' | 'bars' | 'scan' | 'calendar'; tag?: string};
 export type TipsProps = {
   kind: 'cover' | 'item' | 'cta';
   idx: number; of: number;
@@ -121,10 +121,22 @@ export const Tips: React.FC<TipsProps> = (p) => (
           <div style={{color: K.chalk, fontWeight: 800, fontSize: p.item.name.length > 14 ? 76 : 92, lineHeight: 1}}>{p.item.name}</div>
         </div>
         {p.item.tag && <div style={{display: 'inline-block', marginTop: 22, padding: '6px 20px', borderRadius: 10, background: K.grn, color: '#06140b', fontWeight: 800, fontSize: 28}}>{p.item.tag}</div>}
-        <div style={{color: K.chalk, fontWeight: 600, fontSize: 48, lineHeight: 1.3, marginTop: 26}}>{p.item.what}</div>
-        <div style={{color: K.yel, fontWeight: 700, fontSize: 40, lineHeight: 1.3, marginTop: 20}}>➜ {p.item.use}</div>
+        {p.item.what && <div style={{color: K.chalk, fontWeight: 600, fontSize: 48, lineHeight: 1.3, marginTop: 26}}>{p.item.what}</div>}
+        {p.item.use && <div style={{color: K.yel, fontWeight: 700, fontSize: 40, lineHeight: 1.3, marginTop: 20}}>➜ {p.item.use}</div>}
       </div>
-      <Window title={p.item.name} mock={p.item.mock} />
+      {p.item.mock && <Window title={p.item.name} mock={p.item.mock} />}
+      {p.item.wrong && <div style={{position: 'absolute', left: 80, right: 80, top: 400}}>
+        {[['GALAT', p.item.wrong, K.red, '✕'], ['SAHI', p.item.right, K.grn, '✓']].map(([lbl, txt, c, ic]) => (
+          <div key={lbl} style={{display: 'flex', gap: 30, alignItems: 'flex-start', padding: '50px 44px', borderRadius: 28, marginBottom: 44,
+            border: `3px solid ${c}`, background: `${c}14`}}>
+            <div style={{minWidth: 84, height: 84, borderRadius: 42, background: c, color: '#111', fontSize: 52, fontWeight: 800,
+              display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{ic}</div>
+            <div>
+              <div style={{color: c, fontWeight: 800, fontSize: 30, letterSpacing: 6}}>{lbl}</div>
+              <div style={{color: K.chalk, fontWeight: 700, fontSize: 50, lineHeight: 1.25, marginTop: 8}}>{txt}</div>
+            </div>
+          </div>))}
+      </div>}
     </>}
 
     {p.kind === 'cta' && <>
