@@ -200,7 +200,7 @@ def render(ep_path, out_path, silent=False, stills=None):
         for s_ in stills.split(","):
             subprocess.run([_ff(), "-v", "error", "-y", "-ss", s_, "-i", prev, "-frames:v", "1", os.path.join(out_path, f"still_{s_}.jpg")], check=True)
         return {"stills": out_path, "seconds": tl["total"], "preview": prev}
-    cover(ep, os.path.splitext(out_path)[0] + "_cover.jpg", rdir, rcmd)
+    cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_cover.jpg"), rdir, rcmd)
     silent_mp4 = os.path.join(tmp, "video.mp4")
     subprocess.run(rcmd[:5] + [silent_mp4] + rcmd[5:], cwd=rdir, check=True)
     wav = os.path.join(tmp, "fx.wav")

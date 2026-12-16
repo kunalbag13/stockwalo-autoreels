@@ -125,11 +125,15 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
       {heading}
       <div style={{position: 'absolute', left: 90, right: 90, top: 560, fontFamily: MONT}}>
         <div style={{position: 'absolute', left: 30, top: 20, bottom: 40, width: 4, background: 'rgba(255,255,255,.12)', borderRadius: 2}}>
-          <div style={{width: 4, height: `${100 * prog(f, 6, 14 * items.length + 10)}%`, background: COL.gold, boxShadow: `0 0 16px ${COL.gold}`, borderRadius: 2}} />
+          <div style={{width: 4, height: `${100 * prog(f, 6, Math.max(30, dur * 0.82))}%`, background: COL.gold, boxShadow: `0 0 16px ${COL.gold}`, borderRadius: 2}} />
         </div>
         {items.map((it, i) => {
-          const k = prog(f, 8 + i * 14, 14);
-          return <div key={i} style={{position: 'relative', marginBottom: 46, paddingLeft: 90, opacity: k, transform: `translateX(${(1 - k) * 60}px)`}}>
+          const gap = Math.max(14, (dur * 0.82 - 10) / items.length), st = 6 + i * gap;
+          const k = prog(f, st, 14), act = f >= st && (i === items.length - 1 || f < st + gap);
+          const pulse = act ? 1 + 0.03 * Math.sin((f - st) / 5) : 1;
+          return <div key={i} style={{position: 'relative', marginBottom: 46, paddingLeft: 90, opacity: k * (act ? 1 : 0.45),
+            transform: `translateX(${(1 - k) * 60}px) scale(${pulse * (act ? 1.04 : 0.97)})`, transformOrigin: 'left center',
+            filter: act ? `drop-shadow(0 0 18px ${COL.gold}55)` : undefined}}>
             <div style={{position: 'absolute', left: 14, top: 18, width: 36, height: 36, borderRadius: 18, background: k > 0.9 ? COL.gold : '#222',
               boxShadow: k > 0.9 ? `0 0 24px ${COL.gold}` : undefined}} />
             <div style={{color: COL.gold, fontWeight: 700, fontSize: 26, letterSpacing: 8}}>{it.w}</div>
