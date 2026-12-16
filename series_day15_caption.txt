@@ -1,0 +1,18 @@
+Itna shor? Ek line sab saaf kar deti hai 📈
+
+DAY 15/30: MOVING AVERAGE
+
+📏 20 MA = last 20 din ke close ka average
+🚌 MA = bus ki direction, price = passenger
+⬆️ Price upar + line upar = uptrend
+⬇️ Price neeche + line neeche = downtrend
+⚠️ MA peeche chalta hai, future nahi batata
+
+📄 20/50/200 MA cheat sheet chahiye? Comment karo "MA" 👇
+🔖 Save karo, chart dekhte waqt kaam aayega
+📤 Us dost ko bhejo jo har candle pe ghabra jaata hai
+➡️ Follow karo, kal Day 16: EMA Crossover
+
+Sirf education ke liye. Investment advice nahi. Example prices hain.
+
+#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo

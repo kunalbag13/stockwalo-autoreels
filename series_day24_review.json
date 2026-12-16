@@ -1,0 +1,48 @@
+{
+ "score": 6.8,
+ "voice": {
+  "clarity": 9.0,
+  "naturalness": 7.0,
+  "energy": 7.2,
+  "mispronounced": [],
+  "notes": "Voiceover is clear, well-enunciated AI narration with good pacing and correct Hindi pronunciation (including 'bhaag' for divide), but lacks human micro-inflections, emotional urgency, and dynamic punch."
+ },
+ "sync": {
+  "captions_match_voice": 9.2,
+  "visuals_match_voice": 8.5,
+  "notes": "Bottom subtitle sync is tight with speech. Key headline cards transition accurately in step with the spoken sections."
+ },
+ "audio_mix": {
+  "music": "fits",
+  "sfx": "Subtle swooshes and clicks are present, but lack tactile impact/bass hits on key reveals (like numbers appearing, '100 SHARES', and the 1% rule)."
+ },
+ "visuals": {
+  "score": 6.2,
+  "empty_or_boring_moments": [
+   "00:22-00:31 Static calculation card held for nearly 9 seconds with minimal visual evolution",
+   "00:33-00:40 Math formula card is purely static text without dynamic step-by-step drawing or highlighter effects",
+   "00:50-00:59 'CONFIDENCE != QUANTITY' card stays on screen too long without supporting graphics or b-roll"
+  ],
+  "notes": "Clean aesthetic and particle background, but fails the benchmark requirement of having a chart demonstration. Showing position sizing without an actual candlestick chart depicting Entry and Stop Loss makes it feel like a slideshow rather than an engaging trading breakdown."
+ },
+ "pacing": {
+  "score": 7.0,
+  "slow_parts": [
+   "00:22-00:31",
+   "00:50-00:58"
+  ],
+  "notes": "Several cards stay static for 7-9 seconds without shot changes or visual motion, violating the 2-3 second shot change rule."
+ },
+ "hook": {
+  "score": 7.2,
+  "notes": "The dual-trader contrast premise ('Ek ka chhota loss, doosre ka aadha account saaf') is strong conceptually, but visually it is just text lines appearing on black, which is easy to scroll past in the first 1.5 seconds."
+ },
+ "top_fixes": [
+  "Add a live candlestick chart visual with visual Entry line, Stop Loss line, and dynamic risk box highlighting instead of purely text-based slides.",
+  "Cut shot length to 2-3 seconds maximum: animate formulas step-by-step (reveal 1,000 / 10 = 100 shares sequentially rather than all at once).",
+  "Punch up the hook visually: show split visual representations (e.g. green P&L vs blowing up red account graphic) during the first 3 seconds.",
+  "Add punchier SFX (sub-bass boom, digital cash register/calculator clicks, typewriter hits) on numbers and key takeaway cards.",
+  "Use a more dynamic human or expressive voice modulation with distinct emphasis on crucial risk rules ('1%', 'formula se lo')."
+ ],
+ "model": "gemini-3.8-flash"
+}

@@ -1,0 +1,41 @@
+{
+ "score": 9.2,
+ "voice": {
+  "clarity": 9.5,
+  "naturalness": 9.0,
+  "energy": 9.3,
+  "mispronounced": [],
+  "notes": "Crisp, authoritative studio voiceover with excellent Hindi/Hinglish cadence and clear English terminology pronunciation."
+ },
+ "sync": {
+  "captions_match_voice": 9.5,
+  "visuals_match_voice": 9.5,
+  "notes": "Word-by-word highlighted captions align smoothly with speech throughout the video."
+ },
+ "audio_mix": {
+  "music": "fits",
+  "sfx": "Subtle UI pops and click sounds enrich visual transitions without overpowering the voice track."
+ },
+ "visuals": {
+  "score": 9.2,
+  "empty_or_boring_moments": [],
+  "notes": "Slick dark-mode UI graphics, clean candlestick chart animations, gold emphasis highlights, and high aesthetic consistency."
+ },
+ "pacing": {
+  "score": 9.2,
+  "slow_parts": [],
+  "notes": "Excellent timing with clear visual breakdowns of both candlestick patterns and zero filler."
+ },
+ "hook": {
+  "score": 9.0,
+  "notes": "Starts directly with a price chart dropping visual and a question ('Lambi poonchh = ?'), capturing attention immediately."
+ },
+ "top_fixes": [
+  "Add subtle subtle chart overlay highlights when describing the 2x wick-to-body ratio for extra clarity.",
+  "Include a brief live-chart real-world example alongside the animated grid chart.",
+  "Increase the visual contrast on the support line text slightly for faster readability.",
+  "Make the 'Jagah + Confirmation' slide show a split comparison visual of a fake breakout vs real confirmation.",
+  "Add a countdown sticker for Day 10 to boost story retention."
+ ],
+ "model": "gemini-3.6-flash"
+}
