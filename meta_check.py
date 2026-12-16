@@ -35,7 +35,7 @@ for pg in (acc or {}).get("data", []):
         if m and m.get("data"):
             c, e = get(f"{m['data'][0]['id']}/comments", fields="id,text,username", limit=2)
             print("[META] IG comments read:", "ok" if c is not None else e)
-        r = requests.get(f"{G}/{pg['id']}/conversations", params={"access_token": pg.get("access_token"), "platform": "instagram", "limit": 1}, timeout=40).json()
+        r = requests.get(f"{G}/{pg['id']}/conversations", params={"access_token": pg.get("access_token"), "platform": "instagram", "limit": 1, "fields": "id,updated_time"}, timeout=90).json()
         print("[META] IG DMs (conversations, page token):", "ok" if "data" in r else r.get("error", {}).get("message", "")[:200])
     ptok = pg.get("access_token")
     if ptok:
