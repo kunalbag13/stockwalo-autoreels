@@ -1,0 +1,61 @@
+{
+ "caption": "Golden cross dekh ke kharida… aur phir? ✂️\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#ema #crossover #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*EMA Crossover* ka sach",
+   "hl": "Golden cross, death cross",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "EMA",
+    "tag": "RULE",
+    "what": "Naye dino ko zyada wazan wala average",
+    "use": "Simple MA se jaldi mudta hai",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Crossover",
+    "tag": "SIGNAL",
+    "what": "Chhota EMA bade ko upar se kaate = momentum upar",
+    "use": "Neeche se kaate = momentum neeche",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Golden / Death",
+    "tag": "NAAM",
+    "what": "50 aur 200 ka cross bade timeframe pe",
+    "use": "Golden = upar, Death = neeche",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Whipsaw",
+    "wrong": "Sideways me bhi cross pe trade",
+    "right": "Sideways me cross baar baar jhoothe, pehle trend dekho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Golden cross pe kabhi trade liya?",
+   "share": "Us dost ko bhejo jo har cross pe trade leta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

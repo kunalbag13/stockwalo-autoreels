@@ -1,0 +1,58 @@
+{
+ "caption": "Ek candle ne doosri ko kha liya. Matlab? 🍽️\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#engulfing #candlestick #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Engulfing* pattern cheat sheet",
+   "hl": "Badi candle ne chhoti ko kha liya",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Bullish Engulfing",
+    "tag": "RULE",
+    "what": "Red candle ke baad badi green candle, poori body dhak le",
+    "use": "Control sellers se buyers ke paas",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Bearish Engulfing",
+    "tag": "PATTERN",
+    "what": "Green ke baad badi red, poori body dhak le",
+    "use": "Control buyers se sellers ke paas",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume",
+    "wrong": "Volume ignore",
+    "right": "Engulfing candle pe volume zyada = zyada dum"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Location",
+    "wrong": "Beech market me engulfing",
+    "right": "Support pe bullish, resistance pe bearish hi kaam ka"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Engulfing pe pehle trade kiya hai?",
+   "share": "Us dost ko bhejo jo candle patterns seekh raha hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

@@ -1,0 +1,55 @@
+{
+ "caption": "Driving test se pehle highway? Nahi na 🚗\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#backtesting #papertrading #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Backtest* aur *Paper Trade* steps",
+   "hl": "Bina paisa lagaye practice",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Backtest",
+    "tag": "STEP 1",
+    "what": "Purana chart, ek ek candle aage badhao",
+    "use": "Har setup pe entry, SL likho, phir dekho",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "50 examples",
+    "wrong": "5 trade dekh ke setup pakka",
+    "right": "Kam se kam 50 examples, tab bharosa"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Paper trade",
+    "wrong": "Seedha asli paisa",
+    "right": "Live market me practice / virtual mode ya notebook"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Asli paisa",
+    "wrong": "Paper me jeete, full quantity",
+    "right": "Paper me darr nahi hota, chhoti quantity se shuru"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aapne backtest kabhi kiya hai?",
+   "share": "Us dost ko bhejo jo pehle din F&O me ghus gaya",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

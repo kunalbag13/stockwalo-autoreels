@@ -1,0 +1,52 @@
+{
+ "caption": "Har mahine wahi galti? Likhna shuru karo ✍️\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#tradingjournal #tradingpsychology #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Trading Journal* format",
+   "hl": "Apni galtiyan pakdo",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Columns",
+    "wrong": "Sirf profit/loss likha",
+    "right": "Date, share, setup, entry, SL, target, result"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Feeling",
+    "wrong": "Emotion ka koi column nahi",
+    "right": "Trade lete waqt: darr, laalach ya bore?"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Review",
+    "wrong": "Likh ke bhool gaye",
+    "right": "Har weekend padho, pattern dhoondo"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Loss bhi",
+    "wrong": "Sirf achhe trade likhe",
+    "right": "Loss wale trade sabse zyada sikhate hain"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap journal likhte ho?",
+   "share": "Us dost ko bhejo jo har mahine wahi galti karta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

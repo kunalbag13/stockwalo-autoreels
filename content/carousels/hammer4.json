@@ -1,0 +1,58 @@
+{
+ "caption": "Lambi poonchh wali candle kya bolti hai? 🔨\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#hammer #candlestick #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Hammer* aur *Shooting Star*",
+   "hl": "Lambi poonchh ka matlab",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Hammer",
+    "tag": "RULE",
+    "what": "Chhoti body upar, lambi wick neeche (body se 2x)",
+    "use": "Neeche sellers ko reject kiya gaya",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Shooting Star",
+    "tag": "PATTERN",
+    "what": "Chhoti body neeche, lambi wick upar",
+    "use": "Upar buyers ko reject kiya gaya",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Location",
+    "wrong": "Kahin bhi bana, trade le liya",
+    "right": "Hammer support pe, shooting star resistance pe hi kaam ka"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Confirmation",
+    "wrong": "Pattern bante hi entry",
+    "right": "Agli candle hammer ka high tode, tab confirm"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Hammer ya Shooting Star, kaunsa zyada dikhta hai?",
+   "share": "Us dost ko bhejo jo candle ka naam yaad karta hai, jagah nahi",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

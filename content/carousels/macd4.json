@@ -1,0 +1,61 @@
+{
+ "caption": "Do lines aur bars. Samajh aaye to kaam ka 📊\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#macd #indicators #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*MACD* simple bhasha me",
+   "hl": "Momentum ka meter",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "MACD line",
+    "tag": "RULE",
+    "what": "12 EMA minus 26 EMA",
+    "use": "Fark badha = momentum badha",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Signal line",
+    "tag": "LINE",
+    "what": "MACD ka 9 din ka average",
+    "use": "MACD signal ko upar se kaate = momentum upar mud raha",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Histogram",
+    "tag": "BARS",
+    "what": "Dono lines ka fark, bars me",
+    "use": "Bars lambe = tez, chhote = thak raha",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Late hai",
+    "wrong": "MACD cross = pakka signal",
+    "right": "MACD bhi average se bana, late hai, pehle price aur level"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "MACD aapki screen pe hai?",
+   "share": "Us dost ko bhejo jiski screen pe MACD hai par samajh nahi aata",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

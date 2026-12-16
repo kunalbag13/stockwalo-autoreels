@@ -1,0 +1,61 @@
+{
+ "caption": "Price simat raha hai… toofan aane wala? 🚩\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#flagpattern #triangle #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Triangle* aur *Flag* cheat sheet",
+   "hl": "Simatna, phir bhaagna",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Triangle",
+    "tag": "RULE",
+    "what": "Highs aur lows paas aate jaate hain",
+    "use": "Range chhoti, energy jama",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume",
+    "tag": "SIGN",
+    "what": "Triangle ke andar volume girta hai",
+    "use": "Breakout pe volume badhna chahiye",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Flag",
+    "tag": "PATTERN",
+    "what": "Tez move (pole), phir chhota tircha aaram (flag)",
+    "use": "Aksar agla move pole ki direction me",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Galti",
+    "wrong": "Line tootne se pehle entry",
+    "right": "Breakout + close ka wait karo, warna andaaza hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Triangle ya Flag, kaunsa zyada dikhta hai?",
+   "share": "Us dost ko bhejo jo patterns ke naam ratta maarta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

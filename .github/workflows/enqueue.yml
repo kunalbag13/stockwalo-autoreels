@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -33,7 +35,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config --global user.name "stockwalo-bot" && git config --global user.email "actions@users.noreply.github.com"
-          for f in content/schedule/*.json; do
+          # Only the schedule files this push added or changed (older weeks are already in the queue).
+          files=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'content/schedule/*.json' 2>/dev/null || ls content/schedule/*.json)
+          for f in $files; do
+            [ -f "$f" ] || continue
             python - "$f" > /tmp/plan.txt <<'PY'
           import json, sys
           for d, v in sorted(json.load(open(sys.argv[1])).items()):

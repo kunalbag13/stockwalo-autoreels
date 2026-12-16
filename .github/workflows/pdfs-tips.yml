@@ -4,7 +4,7 @@ name: Cheat-sheet PDFs for auto-DM (posts nothing)
 on:
   push:
     branches: ['claude/**']
-    paths: ['pdfs.py', 'content/series30/keywords.json', 'content/carousels/candle5.json', '.github/workflows/pdfs-tips.yml']
+    paths: ['pdfs.py', 'content/series30/keywords.json', 'content/carousels/**', '.github/workflows/pdfs-tips.yml']
 
 permissions:
   contents: write

@@ -1,0 +1,58 @@
+{
+ "caption": "Teen pahaad, ek neckline ⛰️\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#headandshoulders #chartpatterns #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Head & Shoulders* step by step",
+   "hl": "Teen pahaad, ek neckline",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Shape",
+    "tag": "RULE",
+    "what": "Left shoulder, beech me head (sabse uncha), right shoulder",
+    "use": "Trend ke top pe thakaan ka pattern",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Neckline",
+    "tag": "STEP",
+    "what": "Dono shoulders ke neeche ke points ko jodo",
+    "use": "Yahi asli level hai",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Confirmation",
+    "wrong": "Head bante hi short",
+    "right": "Neckline tootne pe hi pattern pura"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Ulta bhi",
+    "wrong": "Sirf top pe dhoondha",
+    "right": "Inverse H&S neeche banta hai, upar ka signal"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Head & Shoulders kabhi pakda hai?",
+   "share": "Us dost ko bhejo jo chart patterns seekh raha hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

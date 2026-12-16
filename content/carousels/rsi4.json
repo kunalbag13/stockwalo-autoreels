@@ -1,0 +1,58 @@
+{
+ "caption": "RSI 70 ke upar… girega? Myth todo 🚀\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#rsi #indicators #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*RSI* ke 4 sach",
+   "hl": "Overbought = girega? Nahi",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kya hai",
+    "tag": "RULE",
+    "what": "0 se 100 ka meter, price ki taqat",
+    "use": "Setting aam taur pe 14",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "70 / 30",
+    "wrong": "70+ matlab ab girega",
+    "right": "70+ matlab tez chadha, bas itna"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Strong trend",
+    "wrong": "Har 70 pe short",
+    "right": "Strong uptrend me RSI hafton 70+ reh sakta hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Divergence",
+    "tag": "USE",
+    "what": "Price naya high, RSI naya high nahi",
+    "use": "Taqat kam ho rahi hai, dhyan do",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "RSI ka kaunsa myth aap maante the?",
+   "share": "Us dost ko bhejo jo har 70 pe short karta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

@@ -22,5 +22,107 @@
  "VOLUME": {
   "day": 6,
   "pdf": "volume4.pdf"
+ },
+ "DAILY": {
+  "day": 5,
+  "pdf": "timeframe3.pdf"
+ },
+ "DOJI": {
+  "day": 8,
+  "pdf": "doji4.pdf"
+ },
+ "HAMMER": {
+  "day": 9,
+  "pdf": "hammer4.pdf"
+ },
+ "ENGULF": {
+  "day": 10,
+  "pdf": "engulf4.pdf"
+ },
+ "INSIDE": {
+  "day": 11,
+  "pdf": "inside4.pdf"
+ },
+ "DOUBLE": {
+  "day": 12,
+  "pdf": "double4.pdf"
+ },
+ "HEAD": {
+  "day": 13,
+  "pdf": "head4.pdf"
+ },
+ "FLAG": {
+  "day": 14,
+  "pdf": "flag4.pdf"
+ },
+ "MA": {
+  "day": 15,
+  "pdf": "ma4.pdf"
+ },
+ "CROSS": {
+  "day": 16,
+  "pdf": "cross4.pdf"
+ },
+ "RSI": {
+  "day": 17,
+  "pdf": "rsi4.pdf"
+ },
+ "MACD": {
+  "day": 18,
+  "pdf": "macd4.pdf"
+ },
+ "VWAP": {
+  "day": 19,
+  "pdf": "vwap4.pdf"
+ },
+ "BANDS": {
+  "day": 20,
+  "pdf": "bands4.pdf"
+ },
+ "GAP": {
+  "day": 21,
+  "pdf": "gap4.pdf"
+ },
+ "STOPLOSS": {
+  "day": 22,
+  "pdf": "stoploss4.pdf"
+ },
+ "RR": {
+  "day": 23,
+  "pdf": "rr4.pdf"
+ },
+ "SIZE": {
+  "day": 24,
+  "pdf": "size4.pdf"
+ },
+ "OVER": {
+  "day": 25,
+  "pdf": "over4.pdf"
+ },
+ "FOMO": {
+  "day": 26,
+  "pdf": "fomo4.pdf"
+ },
+ "JOURNAL": {
+  "day": 27,
+  "pdf": "journal4.pdf"
+ },
+ "PRACTICE": {
+  "day": 28,
+  "pdf": "practice4.pdf"
+ },
+ "SCAM": {
+  "day": 29,
+  "pdf": "scam4.pdf"
+ },
+ "CHECKLIST": {
+  "day": 30,
+  "pdf": "checklist7.pdf"
+ },
+ "DONE": {
+  "text": "Shabaash! 🔥 Ek aur hafta complete. Roz 7:30 PM naya concept aata hai, streak mat todna. Koi doubt ho to yahin DM karo."
+ },
+ "THIRTY": {
+  "text": "30/30 complete! 🏆 Bahut badhiya. Ab practice karo: backtest + journal. CHECKLIST comment karke poori checklist PDF le lo."
  }
 }

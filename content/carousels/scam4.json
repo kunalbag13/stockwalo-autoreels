@@ -1,0 +1,52 @@
+{
+ "caption": "'Sure shot tip, roz 2% pakka' 🚩 Pehle ye check karo\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#scamalert #sebi #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Tips Group* scam kaise pakdein",
+   "hl": "Sure shot tip? Pehle check",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Red flags",
+    "wrong": "Roz 2% pakka",
+    "right": "Guaranteed return = red flag, market me pakka kuch nahi"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kaun de sakta hai",
+    "wrong": "Koi bhi Telegram admin",
+    "right": "Paid stock advice sirf SEBI registered IA / RA"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Check kaise",
+    "wrong": "Screenshot pe bharosa",
+    "right": "sebi.gov.in → Recognised Intermediaries me reg. no. + naam match"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kabhi mat do",
+    "wrong": "Personal UPI pe fees, OTP share",
+    "right": "Registration nahi mila = ek rupaya mat bhejo"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aapko kabhi aisa message aaya hai?",
+   "share": "Us dost ko bhejo jo VIP tips group me paisa dene wala hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

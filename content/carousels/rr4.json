@@ -1,0 +1,52 @@
+{
+ "caption": "10 me se 6 haare… phir bhi profit? 🤯\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#riskreward #riskmanagement #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Risk Reward* calculator",
+   "hl": "Haar ke bhi profit kaise",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Formula",
+    "wrong": "Bas target socha",
+    "right": "Risk = Entry − SL, Reward = Target − Entry"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "1 : 2",
+    "wrong": "₹8 risk ke liye ₹4 reward",
+    "right": "Kam se kam 1:2, yani ₹4 risk pe ₹8 reward"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Maths",
+    "wrong": "Zyada trade jeetna zaroori",
+    "right": "10 trade, 4 jeete ×2 = +8, 6 haare ×1 = −6, net +2"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Pehle hisaab",
+    "wrong": "Trade ke baad RR dekha",
+    "right": "Entry se pehle RR nahi bana to trade skip"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aapka average RR kitna hai?",
+   "share": "Us dost ko bhejo jo bina target trade leta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

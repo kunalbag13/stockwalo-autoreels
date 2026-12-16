@@ -1,0 +1,52 @@
+{
+ "caption": "Top pe kharida, phir gusse me double? 😤\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#fomo #tradingpsychology #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*FOMO* aur *Revenge* control",
+   "hl": "Dimaag ka sabse bada dushman",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "FOMO",
+    "wrong": "Bhaag gaya, abhi le lo",
+    "right": "Chhoot gaya to chhoot gaya, kal naya mauka"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Group tip",
+    "wrong": "Group me sab le rahe, main bhi",
+    "right": "Apna setup nahi to trade nahi"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Revenge",
+    "wrong": "Loss hua, double quantity",
+    "right": "Loss ke baad 15 minute break, screen se door"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Plan",
+    "wrong": "Market me aa ke sochenge",
+    "right": "Likha hua plan, usi se trade"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "FOMO ya Revenge, aapka dushman kaun?",
+   "share": "Us dost ko bhejo jo group ki tip pe kood padta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}
