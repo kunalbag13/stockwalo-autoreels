@@ -1,0 +1,56 @@
+{
+ "caption": "Trend kaise pehchaane? 4 simple tareeke 📈\n\nSave karo, chart kholte hi ye checklist chalao.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHECKLIST",
+   "title": "Trend pehchaanne ke *4 tareeke*",
+   "hl": "Upar, neeche ya side? 10 second mein pata karo",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Highs aur Lows",
+    "tag": "TAREEKA",
+    "what": "Higher High + Higher Low = uptrend. Lower High + Lower Low = downtrend",
+    "use": "Chart pe pichhle 3-4 swing points mark karo",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Moving average",
+    "tag": "TAREEKA",
+    "what": "Price 50 DMA ke upar aur DMA upar ki taraf = trend upar",
+    "use": "DMA flat hai to market side mein hai",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Trendline",
+    "wrong": "2 random points jod ke line bana di",
+    "right": "Kam se kam 3 touch wali line pe hi bharosa"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Bade timeframe se shuru",
+    "wrong": "Sirf 15 minute chart pe trend decide",
+    "right": "Pehle weekly/daily, phir chhota timeframe"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap trend *kaise* dekhte ho?",
+   "share": "Us dost ko bhejo jo trend ke against trade karta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

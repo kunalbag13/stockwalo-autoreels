@@ -1,0 +1,59 @@
+{
+ "caption": "Kaunsa timeframe aapke liye sahi hai? 3 tarah ke traders ⏱️\n\nAap kaunse type ho? Comment karo: 1, 2 ya 3.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "KAUNSA CHART DEKHEIN?",
+   "title": "Aapke liye kaunsa *timeframe* sahi hai?",
+   "hl": "3 tarah ke traders, 3 alag charts",
+   "note": "Swipe karo →",
+   "count": 3
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Intraday",
+    "tag": "5 MIN · 15 MIN",
+    "what": "Ek din mein position band. Screen pe poora time chahiye",
+    "use": "Trend ke liye 1 hour chart bhi saath mein dekho",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Swing",
+    "tag": "1 HOUR · DAILY",
+    "what": "Kuch din se kuch hafte tak. Naukri ke saath bhi possible",
+    "use": "Daily chart pe setup, 1 hour pe entry timing",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Positional",
+    "tag": "DAILY · WEEKLY",
+    "what": "Hafton se mahino tak. Roz screen dekhna zaroori nahi",
+    "use": "Weekly chart pe bada trend, daily pe detail",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Sabse badi galti",
+    "wrong": "Plan swing ka, par har 5 minute chart dekh ke ghabrana",
+    "right": "Jo timeframe chuna, usi pe faisla"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap kaunse type ho: *1, 2 ya 3*?",
+   "share": "Us dost ko bhejo jo din bhar chart dekhta rehta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

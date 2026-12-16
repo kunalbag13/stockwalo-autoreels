@@ -1,0 +1,81 @@
+{
+ "caption": "Week 1 recap: 6 concepts, 1-1 line mein ✅\n\nSave karo aur revision ke liye rakh lo. Agle hafte naye concepts!\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "WEEK 1 COMPLETE",
+   "title": "6 concepts, *1 line* mein",
+   "hl": "Is hafte jo seekha, 1 minute mein revision",
+   "note": "Swipe karo →",
+   "count": 6
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Candlestick",
+    "tag": "DAY 1",
+    "what": "Har candle batati hai: open, high, low, close",
+    "use": "Body = taakat, wick = rejection",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Support",
+    "tag": "DAY 2",
+    "what": "Wo zone jahan girta price baar baar ruka",
+    "use": "Line nahi, zone socho",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Resistance",
+    "tag": "DAY 3",
+    "what": "Wo zone jahan badhta price baar baar ruka",
+    "use": "Toota resistance aksar support banta hai",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Trend",
+    "tag": "DAY 4",
+    "what": "Higher highs + higher lows = uptrend",
+    "use": "Trend ke saath chalna aasan hai",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Timeframe",
+    "tag": "DAY 5",
+    "what": "Bade chart pe direction, chhote pe timing",
+    "use": "Ek plan, ek timeframe",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume",
+    "tag": "DAY 6",
+    "what": "Move ke peeche kitne log the",
+    "use": "Breakout + volume = zyada bharosa",
+    "mock": "bars"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Week 1 complete? Comment karo *DONE*",
+   "share": "Us dost ko bhejo jo chart padhna seekhna chahta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

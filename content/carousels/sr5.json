@@ -1,0 +1,66 @@
+{
+ "caption": "Support aur Resistance ke 5 rules jo har chart pe kaam aate hain 📌\n\nSave karo. Kaunsa rule pehle nahi pata tha? Number comment karo.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHART KA NAKSHA",
+   "title": "*Support & Resistance* ke 5 rules",
+   "hl": "Ye samajh gaye to chart aadha samajh gaye",
+   "note": "Swipe karo →",
+   "count": 5
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Line nahi, zone",
+    "tag": "RULE",
+    "what": "Support ek exact price nahi, ek chhota area hota hai",
+    "use": "Wicks aur bodies dono dekh ke patti banao",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Jitne touch, utna strong",
+    "tag": "RULE",
+    "what": "Jis level pe price 2-3 baar ruka, wo zyada maana jaata hai",
+    "use": "Ek touch wali line pe zyada bharosa mat karo",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Role reversal",
+    "wrong": "Support toot gaya, ab uska koi matlab nahi",
+    "right": "Toota hua support aksar naya resistance ban jaata hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Bada timeframe, bada level",
+    "wrong": "5 minute chart ki har line ko equal maanna",
+    "right": "Daily aur weekly chart ke levels zyada important"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Break ko confirm karo",
+    "wrong": "Ek candle ne line cross ki, breakout ho gaya",
+    "right": "Candle close aur volume dono dekho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Kaunsa rule *pehle nahi* pata tha?",
+   "share": "Us dost ko bhejo jo har jagah line kheench deta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

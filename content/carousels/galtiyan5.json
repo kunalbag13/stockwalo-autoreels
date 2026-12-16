@@ -2,12 +2,59 @@
  "template": "Tips",
  "caption": "Chart padhte waqt ye 5 galtiyan sabse common hain 👀\n\nAapne inmein se kaunsi galti ki hai? Number comment karo (1-5).\nSave karo, aur us dost ko bhejo jo har green candle dekh ke excited ho jata hai.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
  "slides": [
-  {"kind": "cover", "sub": "NAYE TRADERS DHYAN DO", "title": "*5 Galtiyan* jo chart padhte waqt sabse zyada hoti hain", "hl": "Number 4 sabse mehngi padti hai", "note": "Swipe karo →"},
-  {"kind": "item", "item": {"name": "Ek candle pe faisla", "wrong": "Ek badi green candle dikhi, ab upar hi jayega", "right": "Pichhli 15-20 candles ka structure dekho"}},
-  {"kind": "item", "item": {"name": "Sirf 1 timeframe", "wrong": "Sirf 5 minute chart dekh ke trade", "right": "Pehle daily chart pe trend, phir chhota timeframe"}},
-  {"kind": "item", "item": {"name": "Indicator overload", "wrong": "Chart pe 6 indicators, koi kuch bole koi kuch", "right": "1-2 indicator kaafi hain, price sabse pehle"}},
-  {"kind": "item", "item": {"name": "Stop-loss nahi", "wrong": "Setup achha hai, stop-loss ki zarurat nahi", "right": "Entry se pehle exit plan likh lo"}},
-  {"kind": "item", "item": {"name": "Volume ignore", "wrong": "Breakout dikha, volume dekha hi nahi", "right": "Breakout ke saath volume bhi badha? Tabhi dum hai"}},
-  {"kind": "cta", "question": "Aapne inmein se *kaunsi* galti ki hai?", "share": "Us dost ko bhejo jo har green candle pe excited ho jata hai", "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"}
+  {
+   "kind": "cover",
+   "sub": "NAYE TRADERS DHYAN DO",
+   "title": "*5 Galtiyan* jo chart padhte waqt sabse zyada hoti hain",
+   "hl": "Number 4 sabse mehngi padti hai",
+   "note": "Swipe karo →",
+   "count": 5
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Ek candle pe faisla",
+    "wrong": "Ek badi green candle dikhi, ab upar hi jayega",
+    "right": "Pichhli 15-20 candles ka structure dekho"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Sirf 1 timeframe",
+    "wrong": "Sirf 5 minute chart dekh ke trade",
+    "right": "Pehle daily chart pe trend, phir chhota timeframe"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Indicator overload",
+    "wrong": "Chart pe 6 indicators, koi kuch bole koi kuch",
+    "right": "1-2 indicator kaafi hain, price sabse pehle"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Stop-loss nahi",
+    "wrong": "Setup achha hai, stop-loss ki zarurat nahi",
+    "right": "Entry se pehle exit plan likh lo"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume ignore",
+    "wrong": "Breakout dikha, volume dekha hi nahi",
+    "right": "Breakout ke saath volume bhi badha? Tabhi dum hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aapne inmein se *kaunsi* galti ki hai?",
+   "share": "Us dost ko bhejo jo har green candle pe excited ho jata hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
  ]
 }

@@ -1,0 +1,59 @@
+{
+ "caption": "Volume kya batata hai? 4 signals jo chart pe dikhte hain 📊\n\nSave karo. Volume aap dekhte ho ya ignore karte ho? Comment karo.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHART KA SACH",
+   "title": "Volume ke *4 signals*",
+   "hl": "Price batata hai kya hua, volume batata hai kitna dum tha",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Breakout + volume",
+    "tag": "STRONG",
+    "what": "Level toota aur volume normal se kaafi zyada = zyada log saath",
+    "use": "Bina volume ka breakout aksar fail hota hai",
+    "mock": "bars"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Price upar, volume kam",
+    "tag": "WARNING",
+    "what": "Price badh raha hai par har din kam log khareed rahe",
+    "use": "Trend ki taakat kam ho rahi ho sakti hai",
+    "mock": "bars",
+    "bars": "down"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Achanak spike",
+    "tag": "DHYAN DO",
+    "what": "Volume ek din mein kai guna = koi badi news ya event",
+    "use": "Pehle wajah dhoondo, phir chart padho",
+    "mock": "scan"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume ko akela padhna",
+    "wrong": "Sirf volume bada dekh ke maan lena ki upar jayega",
+    "right": "Volume hamesha price ke saath padho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Volume aap *dekhte ho* ya ignore karte ho?",
+   "share": "Us dost ko bhejo jo sirf price dekhta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

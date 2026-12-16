@@ -7,12 +7,12 @@ import {Chart} from './chart';
 // dark chalkboard, big Hindi + English text, number promise on the cover, one idea per slide, swipe cue.
 const K = {bg1: '#2b2d2c', bg2: '#151716', chalk: '#f3f1e8', mut: '#a9a79e', yel: '#f2d95c', grn: '#3ecf6e', red: '#ff5d5d', line: 'rgba(243,241,232,.18)'};
 
-export type TipItem = {name: string; what?: string; use?: string; wrong?: string; right?: string; mock?: 'chart' | 'quote' | 'bars' | 'scan' | 'calendar'; tag?: string};
+export type TipItem = {name: string; what?: string; use?: string; wrong?: string; right?: string; mock?: 'chart' | 'quote' | 'bars' | 'scan' | 'calendar'; chart?: string; bars?: 'up' | 'down'; tag?: string};
 export type TipsProps = {
   kind: 'cover' | 'item' | 'cta';
   idx: number; of: number;
   title?: string; hl?: string; sub?: string; num?: number; item?: TipItem;
-  question?: string; share?: string; note?: string;
+  question?: string; share?: string; note?: string; count?: number;
 };
 
 const Board: React.FC<{children: React.ReactNode}> = ({children}) => (
@@ -44,15 +44,15 @@ const Swipe: React.FC<{size?: number}> = ({size = 120}) => (
 );
 
 // Generic tool-window mock: shapes only, no made-up numbers.
-const Window: React.FC<{title: string; mock?: TipItem['mock']}> = ({title, mock}) => {
+const Window: React.FC<{title: string; mock?: TipItem['mock']; chart?: string; bars?: 'up' | 'down'}> = ({title, mock, chart, bars}) => {
   const body = (() => {
     if (mock === 'chart') return (
       <div style={{position: 'absolute', left: -80, width: 1080, top: 0, height: 1352, transform: `translateY(${10 - 560 * 0.67}px) scale(0.67)`, transformOrigin: 'top center'}}>
-        <Chart shot={{mode: 'many'}} f={300} dur={240} bare />
+        <Chart shot={chart === 'sr' ? {mode: 'sr', to: 26, notes: ['zone', 'touches']} : {mode: chart || 'many'}} f={chart === 'sr' ? 400 : 300} dur={240} bare />
       </div>);
     if (mock === 'bars') return (
       <div style={{position: 'absolute', left: 50, right: 50, bottom: 40, top: 40, display: 'flex', alignItems: 'flex-end', gap: 18}}>
-        {[30, 38, 35, 46, 52, 50, 63, 70, 78, 90].map((h, i) => <div key={i} style={{flex: 1, height: `${h}%`, borderRadius: 8, background: i > 6 ? K.grn : 'rgba(62,207,110,.45)'}} />)}
+        {(bars === 'down' ? [90, 82, 84, 70, 64, 66, 52, 45, 38, 30] : [30, 38, 35, 46, 52, 50, 63, 70, 78, 90]).map((h, i) => <div key={i} style={{flex: 1, height: `${h}%`, borderRadius: 8, background: bars === 'down' ? (i > 6 ? K.red : 'rgba(255,93,93,.45)') : (i > 6 ? K.grn : 'rgba(62,207,110,.45)')}} />)}
       </div>);
     if (mock === 'scan') return (
       <div style={{position: 'absolute', inset: 36}}>
@@ -105,7 +105,7 @@ export const Tips: React.FC<TipsProps> = (p) => (
         <div style={{color: K.chalk, fontWeight: 600, fontSize: 40, marginTop: 30, opacity: 0.85}}>{p.hl}</div>
       </div>
       <div style={{position: 'absolute', left: 90, right: 90, top: 880, display: 'flex', gap: 22}}>
-        {[1, 2, 3, 4, 5].map((n) => <div key={n} style={{flex: 1, height: 150, borderRadius: 22, border: `3px solid ${K.line}`, background: 'rgba(243,241,232,.05)',
+        {Array.from({length: p.count || 5}, (_, i) => i + 1).map((n) => <div key={n} style={{flex: 1, height: 150, borderRadius: 22, border: `3px solid ${K.line}`, background: 'rgba(243,241,232,.05)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', color: K.yel, fontWeight: 800, fontSize: 70}}>{n}</div>)}
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1090, display: 'flex', justifyContent: 'center'}}><Swipe /></div>
@@ -124,7 +124,7 @@ export const Tips: React.FC<TipsProps> = (p) => (
         {p.item.what && <div style={{color: K.chalk, fontWeight: 600, fontSize: 48, lineHeight: 1.3, marginTop: 26}}>{p.item.what}</div>}
         {p.item.use && <div style={{color: K.yel, fontWeight: 700, fontSize: 40, lineHeight: 1.3, marginTop: 20}}>➜ {p.item.use}</div>}
       </div>
-      {p.item.mock && <Window title={p.item.name} mock={p.item.mock} />}
+      {p.item.mock && <Window title={p.item.name} mock={p.item.mock} chart={p.item.chart} bars={p.item.bars} />}
       {p.item.wrong && <div style={{position: 'absolute', left: 80, right: 80, top: 400}}>
         {[['GALAT', p.item.wrong, K.red, '✕'], ['SAHI', p.item.right, K.grn, '✓']].map(([lbl, txt, c, ic]) => (
           <div key={lbl} style={{display: 'flex', gap: 30, alignItems: 'flex-start', padding: '50px 44px', borderRadius: 28, marginBottom: 44,
