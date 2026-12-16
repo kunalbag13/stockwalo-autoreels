@@ -4,6 +4,7 @@ import {Cover} from './Cover';
 import {Rates} from './Rates';
 import {Slide} from './Slide';
 import {Tips} from './Tips';
+import {Banner} from './Banner';
 import {Episode, Timeline} from './Episode';
 
 const demo: Timeline = {fps: 30, total: 4, day: 1, of: 30, series: 'Chart Padhna Seekho', topic: 'Candlestick', next: 'Support',
@@ -18,6 +19,7 @@ export const Root: React.FC = () => (
   <Still id="Slide" component={Slide} width={1080} height={1350}
     defaultProps={{kind: 'cover', day: 4, topic: 'Trend', idx: 0, of: 7}} />
   <Still id="Tips" component={Tips} width={1080} height={1350} defaultProps={{kind: 'cover', idx: 0, of: 7, title: 'demo'}} />
+  <Still id="Banner" component={Banner} width={2560} height={1440} />
   <Composition
     id="Episode"
     component={Episode}
