@@ -1,18 +1,23 @@
 Driving test se pehle highway? Trading me log yahi karte hain 🚗
 
-DAY 28/30: PAPER TRADING AUR BACKTEST
+Day 28 of 30 · Chart Padhna Seekho
+Aaj samjho: Paper Trading aur Backtest 👇
 
 ⏪ Backtest = purane chart pe ek ek candle aage badha ke setup check
 📝 Har setup pe entry, SL likho, phir dekho kya hua
 🔢 Min 50 examples, tab pata chalega setup kaisa hai
-📄 Paper trading = live market, bina paisa
 ⚠️ Paper me darr nahi hota, asli me chhoti quantity se shuru
 
-📄 Backtest format chahiye? Comment karo "PRACTICE" 👇
-🔖 Save karo, chart dekhte waqt kaam aayega
+Backtesting kaise kare aur paper trading kya hai, bina paisa lagaye trading practice, Hindi mein.
+🔖 Save kar lo, chart dekhte waqt kaam aayega.
+
+💬 Aapne backtest kabhi kiya hai? Comment karo 👇
+Haan | Nahi | Aaj se
+
+📄 Cheat sheet PDF chahiye? Comment karo "PRACTICE", DM me bhej denge.
 📤 Us dost ko bhejo jo pehle din F&O me ghus gaya
-➡️ Follow karo, kal Day 29: Tips Group Scam
+🔔 Follow @stockwalo, kal Day 29: Tips Group Scam
 
 Sirf education ke liye. Investment advice nahi. Example prices hain.
 
-#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo
+#tradingforbeginners #stockmarketindia #backtesting #papertrading #tradingpsychology

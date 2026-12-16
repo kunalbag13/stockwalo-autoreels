@@ -1,0 +1,10 @@
+Driving test se pehle highway? Trading me log yahi karte hain 🚗
+
+Day 28/30: Paper Trading aur Backtest
+⏪ Backtest = purane chart pe ek ek candle aage badha ke setup check
+📝 Har setup pe entry, SL likho, phir dekho kya hua
+🔢 Min 50 examples, tab pata chalega setup kaisa hai
+
+Aapne backtest kabhi kiya hai? Haan | Nahi | Aaj se
+
+#StockMarket
