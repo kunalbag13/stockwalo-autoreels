@@ -250,6 +250,14 @@ def _align(pcm, lines, key, sr=24000):
     return None
 
 
+def _plausible(pieces, lines, sr=24000):
+    """Hindi narration runs at roughly 8-14 characters a second; far outside that = a wrong cut."""
+    for p, t in zip(pieces, lines):
+        if len(t) >= 15 and not (5.0 <= len(t) / max(0.1, len(p) / sr) <= 18.0):
+            return False
+    return True
+
+
 def _split_pcm(pcm, lines, sr=24000, ends=None):
     """One chunk of speech -> one piece per line, cut at the pauses closest to where each line should end."""
     a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
@@ -327,6 +335,9 @@ def _gemini(lines, tmp):
         ls = [clean[x] for x in ch]
         ends = _align(pcm, ls, key) if len(ls) > 1 else None
         pieces = _split_pcm(pcm, ls, ends=ends)
+        if ends and not _plausible(pieces, ls):
+            print(f"[VOICE] chunk {n + 1}: heard line ends look wrong, using pauses instead", flush=True)
+            pieces = _split_pcm(pcm, ls)
         print(f"[VOICE] chunk {n + 1} lines: " + ", ".join(f"{len(p) / 24000:.1f}s/{len(t)}ch" for p, t in zip(pieces, ls)), flush=True)
         for k, piece in zip(ch, pieces):
             p = os.path.join(tmp, f"g{k}.wav")
