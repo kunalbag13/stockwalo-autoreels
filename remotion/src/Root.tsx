@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {Cover} from './Cover';
+import {Rates} from './Rates';
 import {Episode, Timeline} from './Episode';
 
 const demo: Timeline = {fps: 30, total: 4, day: 1, of: 30, series: 'Chart Padhna Seekho', topic: 'Candlestick', next: 'Support',
@@ -10,6 +11,8 @@ export const Root: React.FC = () => (
   <>
   <Still id="Cover" component={Cover} width={1080} height={1920}
     defaultProps={{day: 2, of: 30, topic: 'Support', hook: '3 baar ₹100… 3 baar bounce', chart: {mode: 'sr', to: 21, notes: ['zone', 'touches']}}} />
+  <Still id="Rates" component={Rates} width={1080} height={1350}
+    defaultProps={{date: '16 Dec 2026', weekday: 'Wednesday', session: 'AM', cur: {g24: 125211, g22: 114693, silver: 146767}, last: {g24: 125956, g22: 115376, silver: 148001}}} />
   <Composition
     id="Episode"
     component={Episode}
