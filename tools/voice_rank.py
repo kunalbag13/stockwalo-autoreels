@@ -18,7 +18,7 @@ for f in files:
     parts.append({"text": f"Clip label: {lab}"})
     parts.append({"inlineData": {"mimeType": "audio/mp3",
                                  "data": base64.b64encode(open(f, "rb").read()).decode()}})
-for model in ["gemini-2.5-pro", "gemini-2.5-flash"]:
+for model in ["gemini-3.8-flash", "gemini-3.5-flash"]:
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                       headers={"x-goog-api-key": KEY}, timeout=600,
                       json={"contents": [{"parts": parts}],
