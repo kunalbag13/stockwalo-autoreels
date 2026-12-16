@@ -59,14 +59,10 @@ def library():
     return out
 
 
-MODELS = models()
-OPTS = {}
-v4 = next((m for m in ["eleven_v4", "eleven_v4_turbo"] if m in MODELS), None) or "eleven_v4"
-OPTS["13_aarush_v4"] = (v4, L4, V3, None)
-OPTS["14_aarush_hot"] = ("eleven_multilingual_v2", L, HOT, None)
-OPTS["15_aarush_v3_hype"] = ("eleven_v3", L4, V3, None)
-for i, (n, vid) in enumerate(library().items()):
-    OPTS[f"{16 + i}_{n}_v4"] = (v4, L4, V3, vid)
+# Hindi male library voices (ids read from the Voice Library page, 16 Dec; the API key can't list voices)
+LIB = {"viraj_narrator": "FmBhnvP58BK0vz65OOj7", "ranga_powerful": "d0grukerEzs069eKIauC", "krishna_energetic": "m5qndnI7u4OAdXhH0Mr5",
+       "rudra_documentary": "vIdhHAZdn1bGjKe1dFw8", "amit_explosive": "BTNeCNdXniCSbjEac5vd", "raju_clear": "zT03pEAEi0VHKciJODfn"}
+OPTS = {f"{16 + i}_{n}_v4": ("eleven_v4", L4, V3, vid) for i, (n, vid) in enumerate(LIB.items())}
 
 
 def eleven(model, lines, vs, name, vid=None):
