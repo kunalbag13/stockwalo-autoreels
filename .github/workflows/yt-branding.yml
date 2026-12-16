@@ -1,0 +1,16 @@
+name: YouTube banner set (one-off)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['yt_branding.py', 'assets/yt_banner.jpg', '.github/workflows/yt-branding.yml']
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python yt_branding.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
