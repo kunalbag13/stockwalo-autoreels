@@ -1,4 +1,4 @@
-name: Stockwalo insights (read-only)
+name: Stockwalo insights (read-only, posts nothing)
 on:
   push:
     branches: ['claude/**']
