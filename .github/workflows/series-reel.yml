@@ -12,10 +12,7 @@ on:
         description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
         required: false
         default: corporate_power
-  push:
-    branches: ['claude/**']
-    paths: ['remotion/src/**', 'cine.py', 'sfx.py', 'review.py', 'content/series30/**', '.github/workflows/series-reel.yml',
-           '!content/series30/carousel/**', '!content/series30/keywords.json', '!remotion/src/Slide.tsx', '!remotion/src/Rates.tsx']
+  # No push trigger: caption edits to content/series30 must not re-render (voice credits). Dispatch from main instead.
 
 concurrency:
   group: stockwalo-series

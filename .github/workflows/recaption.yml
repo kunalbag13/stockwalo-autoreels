@@ -1,0 +1,38 @@
+name: Refresh queued captions (caption v2, posts nothing)
+
+# Rewrites caption files of every queued date (today onwards) from the content JSONs. Media files are not touched.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/captions_v2.py', '.github/workflows/recaption.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enqueue
+  cancel-in-progress: false
+
+jobs:
+  recaption:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rewrite captions per date
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "stockwalo-bot" && git config --global user.email "actions@users.noreply.github.com"
+          python - > /tmp/plan.txt <<'PY'
+          import glob, json, datetime
+          today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+          for f in sorted(glob.glob("content/schedule/*.json")):
+              for d, v in sorted(json.load(open(f)).items()):
+                  if not d.startswith("_") and d >= today:
+                      print(d, v["reel"], v["carousel"])
+          PY
+          cat /tmp/plan.txt
+          while read d ep car; do python enqueue.py "$d" --captions "$ep" "$car"; done < /tmp/plan.txt

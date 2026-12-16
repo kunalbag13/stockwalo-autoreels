@@ -98,7 +98,8 @@ def main(kind, date):
                  ("Facebook", lambda: meta_post.fb_multi(slides, cap)),
                  ("Telegram", lambda: tg(lambda: telegram_post.album(slides, cap)))]
         if has_threads:
-            steps.append(("Threads", lambda: threads_post.carousel(cap, [] if dry else list((meta_post.host(slides) or {}).values()))))
+            tcap = read(os.path.join(d, "carousel_caption_threads.txt")) or cap
+            steps.append(("Threads", lambda: threads_post.carousel(tcap, [] if dry else list((meta_post.host(slides) or {}).values()))))
     elif kind == "reel":
         reel, cover = os.path.join(d, "reel.mp4"), os.path.join(d, "cover.jpg")
         cap = read(os.path.join(d, "reel_caption.txt"))
@@ -113,7 +114,8 @@ def main(kind, date):
             meta = json.loads(read(os.path.join(d, "reel_meta.json"), "{}") or "{}")
             steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], cap, meta.get("tags"))))
         if has_threads:
-            steps.append(("Threads", lambda: threads_post.post(cap, video_url=url)))
+            tcap = read(os.path.join(d, "reel_caption_threads.txt")) or cap
+            steps.append(("Threads", lambda: threads_post.post(tcap, video_url=url)))
     elif kind == "story":
         st = os.path.join(d, "story.jpg")
         if not os.path.exists(st):

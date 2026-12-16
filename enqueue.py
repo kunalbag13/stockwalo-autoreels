@@ -6,6 +6,7 @@ Reel: copies the mp4, its _caption.txt, _cover.jpg and _story.jpg. Carousel: cop
 Keeps everything already queued for other dates.
 """
 import glob
+import json
 import os
 import shutil
 import subprocess
@@ -13,6 +14,24 @@ import sys
 import tempfile
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def write_captions(day, ep=None, car=None):
+    """Caption v2 from the content JSONs: IG/FB/Telegram caption, a short Threads text and the YouTube title/tags."""
+    w = lambda name, txt: open(os.path.join(day, name), "w", encoding="utf-8").write(txt)
+    if ep and os.path.exists(os.path.join(HERE, "content", "series30", f"{ep}.json")):
+        e = json.load(open(os.path.join(HERE, "content", "series30", f"{ep}.json"), encoding="utf-8"))
+        w("reel_caption.txt", e["caption"])
+        if e.get("caption_threads"):
+            w("reel_caption_threads.txt", e["caption_threads"])
+        if e.get("yt"):
+            w("reel_meta.json", json.dumps(e["yt"], ensure_ascii=False))
+    if car and os.path.exists(os.path.join(HERE, "content", "carousels", f"{car}.json")):
+        c = json.load(open(os.path.join(HERE, "content", "carousels", f"{car}.json"), encoding="utf-8"))
+        w("carousel_caption.txt", c["caption"])
+        if c.get("caption_threads"):
+            w("carousel_caption_threads.txt", c["caption_threads"])
 
 
 def main(a):
@@ -42,6 +61,13 @@ def main(a):
             shutil.copy(f, os.path.join(cd, os.path.basename(f).split("_slide")[-1].join(["slide", ""])))
         if os.path.exists(os.path.join(src, f"{name}_caption.txt")):
             shutil.copy(os.path.join(src, f"{name}_caption.txt"), os.path.join(day, "carousel_caption.txt"))
+    if "--captions" in a:  # caption-only refresh: --captions <episode or -> <carousel or ->
+        i = a.index("--captions")
+        ep, car = (None if x == "-" else x for x in a[i + 1:i + 3])
+        write_captions(day, ep, car)
+    elif "--reel" in a or "--carousel" in a:
+        ep = os.path.basename(a[a.index("--reel") + 1])[7:-4] if "--reel" in a else None
+        write_captions(day, ep, a[a.index("--carousel") + 2] if "--carousel" in a else None)
     run("git", "config", "user.name", "stockwalo-bot")
     run("git", "config", "user.email", "actions@users.noreply.github.com")
     run("git", "add", "-A")
