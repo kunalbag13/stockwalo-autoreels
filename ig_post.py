@@ -149,13 +149,16 @@ def post_reel(path, caption, public_url=None, publish=True):
     igid = ig_user_id()
     if not igid:
         return False, "no Instagram account id"
-    ok, cid = _container_resumable(igid, path, caption)
-    how = "resumable"
+    if public_url:  # resumable upload keeps failing with ProcessingFailedError (Dec 2026), so a URL goes first
+        ok, cid, how = False, "skipped", "resumable"
+    else:
+        ok, cid = _container_resumable(igid, path, caption)
+        how = "resumable"
     if not ok and not public_url:
         print(f"[IG] resumable failed ({cid}), hosting the MP4 on the public 'media' branch")
         public_url = public_url_for(path)
     if not ok and public_url:
-        print(f"[IG] resumable failed ({cid}), trying public URL")
+        print(f"[IG] using public URL ({cid})")
         ok, cid = _container_url(igid, public_url, caption)
         how = "url"
     if not ok:
