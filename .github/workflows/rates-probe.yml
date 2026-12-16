@@ -15,7 +15,7 @@ jobs:
           h=open('ibja.html',encoding='utf-8',errors='ignore').read()
           t=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
           t=re.sub(r'<[^>]+>',' ',t); t=re.sub(r'\s+',' ',t)
-          for k in ['999','995','916','Silver','AM','PM','Rate','Date']:
+          for k in ["advised","OFFICIAL IBJA API","copyright","Copyright","reproduc","Disclaimer"]:
               for m in list(re.finditer(k,t))[:3]: print(k,'::',t[max(0,m.start()-120):m.start()+160])
           ids=re.findall(r'id="([^"]*(?:lbl|Gold|Silver|Rate|gold|silver)[^"]*)"',h)
           print('IDS',ids[:60])
