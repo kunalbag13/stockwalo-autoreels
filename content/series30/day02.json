@@ -19,7 +19,7 @@
    "shots": [{"at": 0, "type": "day"}]},
   {"say": ["Support ko *floor* samjho. Ball zameen pe girti hai, aur *uchhal* jaati hai. Price bhi ek level pe aake *ruk* jaata hai.",
            "[warmly] सपोर्ट को फ़्लोर समझो। बॉल ज़मीन पे गिरती है, और उछल जाती है। प्राइस भी एक लेवल पे आके रुक जाता है।"],
-   "shots": [{"at": 0, "type": "title", "lines": [{"t": "Support =", "s": "thin"}, {"t": "*Floor*", "s": "acc", "size": 170}]},
+   "shots": [{"at": 0, "type": "chart", "mode": "ball", "tag": "ANALOGY", "heading": "Support = *Floor*", "hsize": 96},
              {"at": 0.5, "type": "chart", "mode": "sr", "from": 4, "to": 13, "notes": ["line"], "heading": "Price yahan *ruk* jaata hai"}]},
   {"say": ["Kyun? Kyunki *100* pe buyers wait kar rahe hain. Unhe ye price *sasta* lagta hai. Price aate hi wo khareedte hain, aur price ko upar *dhakel* dete hain.",
            "[intrigued] क्यों? क्योंकि सौ पे बायर्स वेट कर रहे हैं। उन्हें ये प्राइस सस्ता लगता है। प्राइस आते ही वो ख़रीदते हैं, और प्राइस को ऊपर धकेल देते हैं!"],

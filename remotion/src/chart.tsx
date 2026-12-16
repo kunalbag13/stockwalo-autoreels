@@ -233,6 +233,28 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
       {notes.includes('flip') && <Callout x={cx(SR_RETEST) - 110} y={y(SR_ZONE[1]) - 60} text="SUPPORT → RESISTANCE" col={C.red} k={flip ? prog(f, 2 + (SR_RETEST + 0.6 - from) / (to - from) * Math.max(24, dur * 0.8), 10) : 0} />}
     </>);
     if (to <= 22) { zoom = 1.15; zx = X0 - 20; zy = y(SR_LVL); }
+  } else if (mode === 'ball') {
+    // analogy: a ball falls on a floor and bounces back; the floor glows like a support zone
+    const fy = y(SR_LVL), r = 34, t = Math.max(0, f - 30) / 30;
+    const T = [0.75, 0.62, 0.5, 0.4];  // shrinking bounce periods (seconds)
+    let acc = 0, h = 0, seg = 0;
+    while (seg < T.length && t > acc + T[seg]) { acc += T[seg]; seg++; }
+    const top = 430;
+    if (seg < T.length) {
+      const u = (t - acc) / T[seg], amp = seg === 0 ? 1 : Math.pow(0.62, seg);
+      h = seg === 0 ? top * (1 - u * u) : top * amp * 4 * u * (1 - u);
+    }
+    const hitK = seg > 0 && seg < T.length ? Math.max(0, 1 - (t - acc) * 6) : 0;
+    const bx = lerp(CW / 2 - 200, CW / 2 + 200, Math.min(1, t / 2.3));
+    const sq = hitK > 0 ? 1 - 0.25 * hitK : 1;
+    body = (<>
+      <rect x={X0 - 20} y={fy} width={X1 - X0 + 40} height={44} fill={C.green} fillOpacity={0.16 + 0.25 * hitK} />
+      <line x1={X0 - 20} x2={X1 + 20} y1={fy} y2={fy} stroke={C.green} strokeWidth={4} filter="url(#glow)" />
+      <text x={X0 - 8} y={fy + 32} fill={C.green} fontSize={22} fontFamily={MONT} fontWeight={800} letterSpacing={5}>FLOOR = SUPPORT</text>
+      <ellipse cx={bx} cy={fy - r * sq - h} rx={r * (2 - sq)} ry={r * sq} fill={C.gold} filter="url(#glow)" />
+      <ellipse cx={bx} cy={fy + 6} rx={r * (1.2 - 0.6 * h / top)} ry={6} fill="#000" opacity={0.5} />
+      {hitK > 0 && <circle cx={bx} cy={fy} r={30 + 70 * (1 - hitK)} fill="none" stroke={C.green} strokeWidth={4} opacity={hitK} />}
+    </>);
   } else if (mode === 'many') {
     const n = MANY.length, k = lin(f, 2, Math.max(30, dur - 10));
     const step = (X1 - X0) / n;
