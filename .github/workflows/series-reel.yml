@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: '20'
       - name: Python packages (voice + ffmpeg)
-        run: pip install requests numpy imageio-ffmpeg edge-tts piper-tts
+        run: pip install requests numpy Pillow imageio-ffmpeg edge-tts piper-tts
       - name: Headless Chromium + colour emoji font
         run: |
           npm i --no-save --no-package-lock playwright@1.49.1
