@@ -58,6 +58,84 @@ const SR = (() => {
   });
 })();
 
+
+// ------------------------------------------------------------------ data-driven chart for any episode
+// shot.data = {c: closes[], o0?: first open, hl?: {"i": [high, low]}, v?: volume[]}; overlays appear when candle index `at` is drawn.
+type Ov = {at?: number; col?: string; label?: string};
+export type CustomShot = ChartShot & {data?: {c: number[]; o0?: number; hl?: Record<string, number[]>; v?: number[]}; lo?: number; hi?: number;
+  hlines?: (Ov & {p: number; dash?: boolean})[]; zones?: (Ov & {lo: number; hi: number})[]; marks?: (Ov & {i: number; pos?: string; text: string})[];
+  callouts?: (Ov & {i: number; p: number; text: string})[]; zig?: (Ov & {pts: [number, number, string?][]}); vol?: boolean; zoomTo?: [number, number, number]};
+const COLS: Record<string, string> = {green: C.green, red: C.red, gold: C.gold, txt: C.txt, mut: C.mut};
+const col = (c?: string, d = C.gold) => (c ? COLS[c] || c : d);
+
+export function customCandles(d: NonNullable<CustomShot['data']>) {
+  let prev = d.o0 ?? d.c[0];
+  return d.c.map((c, i) => {
+    const o = prev;
+    prev = c;
+    const span = Math.max(0.6, Math.abs(c - o));
+    const fix = d.hl?.[String(i)];
+    return {o, c, h: fix ? fix[0] : Math.max(o, c) + span * (0.15 + random(`ch${i}`) * 0.35), l: fix ? fix[1] : Math.min(o, c) - span * (0.15 + random(`cl${i}`) * 0.35)};
+  });
+}
+
+function customBody(shot: CustomShot, f: number, dur: number) {
+  const d = shot.data!;
+  const cs = customCandles(d);
+  const n = cs.length, step = (X1 - X0) / n;
+  const lo = shot.lo ?? Math.min(...cs.map((c) => c.l)) - 0.5, hi = shot.hi ?? Math.max(...cs.map((c) => c.h)) + 0.5;
+  const top = 80, bot = shot.vol ? 470 : 600;
+  const Y = (p: number) => bot - (p - lo) / (hi - lo) * (bot - top);
+  const from = shot.from ?? 0, to = shot.to ?? n;
+  const k = lin(f, 2, Math.max(24, dur * 0.8));
+  const shown = from + (to - from) * k;
+  const cx = (i: number) => X0 + step * (i + 0.5);
+  const kat = (at?: number) => (at === undefined ? prog(f, 6, 12) : Math.max(0, Math.min(1, (shown - at) * 1.5)));
+  const vmax = d.v ? Math.max(...d.v) : 1;
+  const body = (<>
+    {(shot.zones || []).map((z, j) => { const kk = kat(z.at); const cc = col(z.col, C.green); return kk > 0 && <g key={'z' + j} opacity={kk}>
+      <rect x={X0 - 20} y={Y(z.hi)} width={(X1 - X0 + 40) * kk} height={Y(z.lo) - Y(z.hi)} fill={cc} fillOpacity={0.15} />
+      <line x1={X0 - 20} x2={X1 + 20} y1={Y(z.hi)} y2={Y(z.hi)} stroke={cc} strokeOpacity={0.55} strokeWidth={2} />
+      <line x1={X0 - 20} x2={X1 + 20} y1={Y(z.lo)} y2={Y(z.lo)} stroke={cc} strokeOpacity={0.55} strokeWidth={2} />
+      {z.label && <text x={X0 - 8} y={(Y(z.lo) + Y(z.hi)) / 2 + 8} fill={cc} fontSize={22} fontFamily={MONT} fontWeight={800} letterSpacing={5}>{z.label}</text>}
+    </g>; })}
+    {(shot.hlines || []).map((h, j) => { const kk = kat(h.at); const cc = col(h.col, C.txt); return kk > 0 && <g key={'h' + j} opacity={kk}>
+      <line x1={X0 - 20} x2={lerp(X0 - 20, X1 + 20, kk)} y1={Y(h.p)} y2={Y(h.p)} stroke={cc} strokeOpacity={0.8} strokeWidth={3} strokeDasharray={h.dash === false ? undefined : '10 10'} />
+      {h.label && <text x={X0 - 8} y={Y(h.p) - 14} fill={cc} fontSize={22} fontFamily={MONT} fontWeight={800} letterSpacing={5}>{h.label}</text>}
+    </g>; })}
+    {cs.map((c, i) => {
+      const kk = Math.max(0, Math.min(1, shown - i));
+      if (kk <= 0) return null;
+      const cc = c.c >= c.o ? C.green : C.red, mid = (Y(c.o) + Y(c.c)) / 2;
+      const t = lerp(mid, Math.min(Y(c.o), Y(c.c)), kk), b = lerp(mid, Math.max(Y(c.o), Y(c.c)), kk), w = step * 0.62;
+      return <g key={i} filter={i === Math.floor(shown) ? 'url(#glow)' : undefined}>
+        <line x1={cx(i)} x2={cx(i)} y1={lerp(mid, Y(c.h), kk)} y2={lerp(mid, Y(c.l), kk)} stroke={cc} strokeWidth={Math.max(2.5, w * 0.09)} strokeLinecap="round" />
+        <rect x={cx(i) - w / 2} y={t} width={w} height={Math.max(3, b - t)} rx={Math.min(6, w * 0.12)} fill={cc} />
+        {shot.vol && d.v && <rect x={cx(i) - w / 2} y={610 - (d.v[i] / vmax) * 110 * kk} width={w} height={(d.v[i] / vmax) * 110 * kk} rx={3}
+          fill={cc} fillOpacity={d.v[i] > vmax * 0.6 ? 0.95 : 0.4} />}
+      </g>;
+    })}
+    {shot.vol && <text x={X0 - 8} y={500} fill={C.mut} fontSize={20} fontFamily={MONT} fontWeight={700} letterSpacing={5}>VOLUME</text>}
+    {shot.zig && (() => { const pts = shot.zig.pts.filter((q) => q[0] <= shown); if (pts.length < 2) return null; const cc = col(shot.zig.col, C.gold);
+      return <g filter="url(#glow)">
+        <path d={pts.map((q, j) => `${j ? 'L' : 'M'}${cx(q[0])},${Y(q[1])}`).join('')} fill="none" stroke={cc} strokeWidth={4} strokeLinejoin="round" />
+        {pts.map((q, j) => q[2] ? <text key={j} x={cx(q[0])} y={Y(q[1]) + (q[2].endsWith('L') ? 46 : -22)} textAnchor="middle" fill={q[2].endsWith('L') ? C.green : C.gold}
+          fontSize={26} fontFamily={MONT} fontWeight={800}>{q[2]}</text> : null)}
+      </g>; })()}
+    {(shot.marks || []).map((m, j) => { const kk = Math.max(0, Math.min(1, (shown - m.i - 0.6) * 1.6)); if (kk <= 0) return null; const cc = col(m.col);
+      const c = cs[m.i], yy = m.pos === 'h' ? Y(c.h) : Y(c.l);
+      return <g key={'m' + j} opacity={kk}>
+        <circle cx={cx(m.i)} cy={yy} r={24 * (1 + 0.25 * (1 - kk))} fill="none" stroke={cc} strokeWidth={4} filter="url(#glow)" />
+        <text x={cx(m.i)} y={yy + (m.pos === 'h' ? -40 : 64)} textAnchor="middle" fill={cc} fontSize={34} fontFamily={MONT} fontWeight={800}>{m.text}</text>
+      </g>; })}
+    {(shot.callouts || []).map((q, j) => <Callout key={'c' + j} x={Math.min(X1 - 120, Math.max(X0 + 120, cx(q.i)))} y={Y(q.p)} text={q.text} col={col(q.col)}
+      k={q.at === undefined ? prog(f, 10, 10) : Math.max(0, Math.min(1, (shown - q.at) * 1.5))} />)}
+  </>);
+  let zoom = 1, zx = CW / 2, zy = CH / 2;
+  if (shot.zoomTo) { zoom = 1 + (shot.zoomTo[2] - 1) * prog(f, 4, 30); zx = cx(shot.zoomTo[0]); zy = Y(shot.zoomTo[1]); }
+  return {body, zoom, zx, zy, last: cs[Math.min(n - 1, Math.max(0, Math.floor(shown)))].c};
+}
+
 const Candle: React.FC<{x: number; c: {o: number; h: number; l: number; c: number}; w: number; k?: number; glow?: boolean; op?: number}> = ({x, c, w, k = 1, glow = true, op = 1}) => {
   const col = c.c >= c.o ? C.green : C.red;
   const mid = (y(c.o) + y(c.c)) / 2;
@@ -255,6 +333,9 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number; bare?: bo
       <ellipse cx={bx} cy={fy + 6} rx={r * (1.2 - 0.6 * h / top)} ry={6} fill="#000" opacity={0.5} />
       {hitK > 0 && <circle cx={bx} cy={fy} r={30 + 70 * (1 - hitK)} fill="none" stroke={C.green} strokeWidth={4} opacity={hitK} />}
     </>);
+  } else if (mode === 'custom' && (shot as CustomShot).data) {
+    const r = customBody(shot as CustomShot, f, dur);
+    body = r.body; zoom = r.zoom; zx = r.zx; zy = r.zy;
   } else if (mode === 'many') {
     const n = MANY.length, k = lin(f, 2, Math.max(30, dur - 10));
     const step = (X1 - X0) / n;

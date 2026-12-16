@@ -1,0 +1,408 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 3,
+ "of": 30,
+ "topic": "Resistance",
+ "next": "Trend",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "R": {
+   "c": [
+    104.83,
+    106.78,
+    108.88,
+    109.7,
+    109.19,
+    107.92,
+    106.74,
+    106.2,
+    106.71,
+    107.98,
+    109.08,
+    109.7,
+    109.28,
+    108.13,
+    107.31,
+    106.8,
+    107.22,
+    108.19,
+    109.21,
+    109.7,
+    109.54,
+    109.27,
+    108.75,
+    108.6,
+    109.24,
+    110.88,
+    112.35,
+    113.0,
+    112.6,
+    111.68,
+    110.61,
+    110.3,
+    110.96,
+    112.58,
+    114.23,
+    114.8
+   ],
+   "o0": 103.6,
+   "hl": {
+    "3": [
+     110.15,
+     108.58
+    ],
+    "11": [
+     110.1,
+     108.78
+    ],
+    "19": [
+     110.12,
+     108.91
+    ],
+    "31": [
+     111.01,
+     109.98
+    ]
+   }
+  }
+ },
+ "cover": {
+  "hook": "3 baar ₹110… 3 baar reject",
+  "chart": {
+   "mode": "custom",
+   "data": "R",
+   "to": 22,
+   "zones": [
+    {
+     "lo": 109.6,
+     "hi": 110.4,
+     "col": "red",
+     "label": "RESISTANCE ZONE"
+    }
+   ],
+   "marks": [
+    {
+     "i": 3,
+     "pos": "h",
+     "text": "1",
+     "col": "gold"
+    },
+    {
+     "i": 11,
+     "pos": "h",
+     "text": "2",
+     "col": "gold"
+    },
+    {
+     "i": 19,
+     "pos": "h",
+     "text": "3",
+     "col": "gold"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ye share teen baar *110* tak gaya… aur teeno baar wapas *gir* gaya. Kyun?",
+    "[excited] ये शेयर तीन बार एक सौ दस तक गया… और तीनों बार वापस गिर गया! [curious] क्यों?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 0,
+     "to": 22,
+     "heading": "*₹110* pe 3 baar *reject*",
+     "hsize": 70,
+     "marks": [
+      {
+       "i": 3,
+       "pos": "h",
+       "text": "1"
+      },
+      {
+       "i": 11,
+       "pos": "h",
+       "text": "2"
+      },
+      {
+       "i": 19,
+       "pos": "h",
+       "text": "3"
+      }
+     ]
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Kal humne floor dekha tha. Aaj dekhenge *chhat*.",
+    "[confident] कल हमने फ़्लोर देखा था। आज देखेंगे छत।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal: floor",
+       "s": "thin"
+      },
+      {
+       "t": "Aaj: *chhat*",
+       "s": "big",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day three. Aaj ka concept: *resistance*.",
+    "[excited] डे थ्री। आज का कॉन्सेप्ट: रेज़िस्टेंस!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "day"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Resistance wo level hai jahan price upar jaate jaate *ruk* jaata hai. Jaise sir chhat se *takra* jaaye.",
+    "[warmly] रेज़िस्टेंस वो लेवल है जहाँ प्राइस ऊपर जाते जाते रुक जाता है। जैसे सिर छत से टकरा जाए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 0,
+     "to": 13,
+     "heading": "Resistance = *chhat*",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "label": "RESISTANCE ₹110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyun rukta hai? Kyunki 110 pe *sellers* khade hain. Kuch profit book kar rahe hain, kuch pichhli baar yahan phanse the, aur ab *nikalna* chahte hain.",
+    "[intrigued] क्यों रुकता है? क्योंकि एक सौ दस पे सेलर्स खड़े हैं। कुछ प्रॉफ़िट बुक कर रहे हैं, कुछ पिछली बार यहाँ फँसे थे, और अब निकलना चाहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 22,
+     "to": 22,
+     "heading": "*Sellers* yahan khade hain",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "label": "RESISTANCE ₹110"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 11,
+       "p": 112.6,
+       "text": "SELLERS YAHAN BECHTE HAIN",
+       "col": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur yaad rakho, ye bhi patli line nahi, ek *zone* hai. Har baar exact 110 pe nahi rukega.",
+    "[seriously] और याद रखो, ये भी पतली लाइन नहीं, एक ज़ोन है। हर बार एग्ज़ैक्ट एक सौ दस पे नहीं रुकेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 22,
+     "to": 22,
+     "heading": "Line nahi, *zone*",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "red",
+       "label": "RESISTANCE ZONE"
+      }
+     ],
+     "marks": [
+      {
+       "i": 3,
+       "pos": "h",
+       "text": "1"
+      },
+      {
+       "i": 11,
+       "pos": "h",
+       "text": "2"
+      },
+      {
+       "i": 19,
+       "pos": "h",
+       "text": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti? Resistance ke theek neeche *kharidna*. Upar jagah hi nahi bachi, aur neeche girne ka khatra poora.",
+    "[serious] सबसे बड़ी ग़लती? रेज़िस्टेंस के ठीक नीचे ख़रीदना। ऊपर जगह ही नहीं बची, और नीचे गिरने का ख़तरा पूरा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Chhat ke *neeche*",
+       "s": "big",
+       "size": 104
+      },
+      {
+       "t": "kharidna.",
+       "s": "red",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par jab buyers bahut zyada ho jaate hain, to chhat *toot* jaati hai. Ise kehte hain *breakout*.",
+    "[excited] पर जब बायर्स बहुत ज़्यादा हो जाते हैं, तो छत टूट जाती है! इसे कहते हैं ब्रेकआउट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 20,
+     "to": 28,
+     "heading": "Chhat *tooti*",
+     "hstyle": "green",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "red",
+       "label": "RESISTANCE ZONE"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 25,
+       "p": 108.2,
+       "text": "BREAKOUT",
+       "col": "green",
+       "at": 25.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur mazedaar baat: tooti hui chhat, naya *floor* ban jaati hai. Price neeche aata hai, zone ko chhoota hai, aur phir *upar*.",
+    "[excited] और मज़ेदार बात: टूटी हुई छत, नया फ़्लोर बन जाती है! प्राइस नीचे आता है, ज़ोन को छूता है, और फिर ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "from": 25,
+     "to": 36,
+     "heading": "Resistance → *Support*",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "green",
+       "label": "AB SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 31,
+       "pos": "l",
+       "text": "RETEST",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Resistance draw karne ki step by step guide chahiye? Comment karo *RESIST*, PDF bhej denge.",
+    "[friendly] रेज़िस्टेंस ड्रॉ करने की स्टेप बाय स्टेप गाइड चाहिए? कमेंट करो रेज़िस्ट, पी डी एफ़ भेज देंगे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "keyword": "RESIST",
+     "title": "Resistance Guide"
+    }
+   ],
+   "min": 4.2
+  },
+  {
+   "say": [
+    "Day three complete. Kal Day four: *Trend*. Market kis taraf ja raha hai, kaise pehchanein? Follow kar lo.",
+    "[excited] डे थ्री कम्प्लीट! कल डे फ़ोर: ट्रेंड। मार्केट किस तरफ़ जा रहा है, कैसे पहचानें? फ़ॉलो कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "3 baar ₹110 tak gaya… 3 baar reject. Kyun? 🧱\n\nDAY 03/30: RESISTANCE\n\n🧱 Resistance = chhat. Yahan sellers khade hote hain\n📏 Ye bhi line nahi, ZONE hota hai\n⚠️ Galti: resistance ke theek neeche kharidna\n🚀 Chhat tooti = breakout\n🔄 Tooti chhat aksar naya support ban jaati hai\n\n📄 Resistance guide PDF chahiye? Comment karo \"RESIST\" 👇\n🔖 Save karo, chart pe level lagate waqt kaam aayega\n📤 Us dost ko bhejo jo hamesha top pe kharidta hai 😅\n➡️ Follow karo, kal Day 04: Trend\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#SupportAndResistance #PriceAction #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

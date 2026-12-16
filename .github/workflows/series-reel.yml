@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: 'Episode file in content/series30/ (without .json)'
+        description: 'Episode files in content/series30/ (without .json), comma separated'
         required: true
-        default: day01
+        default: day00,day03,day04,day05,day06,day07
       music:
         description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
         required: false
@@ -24,9 +24,24 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.e.outputs.eps }}
+    steps:
+      - id: e
+        run: |
+          L="${{ github.event.inputs.episode || 'day00,day03,day04,day05,day06,day07' }}"
+          echo "eps=$(echo "$L" | python3 -c 'import sys,json;print(json.dumps([x.strip() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
   render:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ep: ${{ fromJson(needs.plan.outputs.eps) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,9 +67,9 @@ jobs:
           MUSIC: ${{ github.event.inputs.music || 'corporate_power' }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
-          VOICE_ORDER: 'eleven,edge,piper'
+          VOICE_ORDER: 'eleven'
           REMOTION_CONCURRENCY: '4'
-          EP: ${{ github.event.inputs.episode || 'day02' }}
+          EP: ${{ matrix.ep }}
         run: |
           mkdir -p out
           python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"
@@ -62,12 +77,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: series-reel
+          name: series-${{ matrix.ep }}
           path: out/
           retention-days: 14
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+          pattern: series-*
+          merge-multiple: true
       - name: Publish to the 'samples' branch (watchable without login)
         run: |
-          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          mkdir -p /tmp/s && cp /tmp/a/* /tmp/s/ && cd /tmp/s
           git init -q -b samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
-          git add -A && git commit -qm "series sample $(date -u +%F_%H%M)"
+          git add -A && git commit -qm "series samples $(date -u +%F_%H%M)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples

@@ -119,6 +119,27 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
       <Chart shot={shot as any} f={f} dur={dur} />
     </>);
   }
+  if (shot.type === 'roadmap') {
+    const items: {w: string; t: string; d: string}[] = shot.items || [];
+    return (<>
+      {heading}
+      <div style={{position: 'absolute', left: 90, right: 90, top: 560, fontFamily: MONT}}>
+        <div style={{position: 'absolute', left: 30, top: 20, bottom: 40, width: 4, background: 'rgba(255,255,255,.12)', borderRadius: 2}}>
+          <div style={{width: 4, height: `${100 * prog(f, 6, 14 * items.length + 10)}%`, background: COL.gold, boxShadow: `0 0 16px ${COL.gold}`, borderRadius: 2}} />
+        </div>
+        {items.map((it, i) => {
+          const k = prog(f, 8 + i * 14, 14);
+          return <div key={i} style={{position: 'relative', marginBottom: 46, paddingLeft: 90, opacity: k, transform: `translateX(${(1 - k) * 60}px)`}}>
+            <div style={{position: 'absolute', left: 14, top: 18, width: 36, height: 36, borderRadius: 18, background: k > 0.9 ? COL.gold : '#222',
+              boxShadow: k > 0.9 ? `0 0 24px ${COL.gold}` : undefined}} />
+            <div style={{color: COL.gold, fontWeight: 700, fontSize: 26, letterSpacing: 8}}>{it.w}</div>
+            <div style={{color: COL.txt, fontWeight: 800, fontSize: 64, lineHeight: 1.1}}>{it.t}</div>
+            <div style={{color: COL.mut, fontWeight: 500, fontSize: 32, marginTop: 6}}>{it.d}</div>
+          </div>;
+        })}
+      </div>
+    </>);
+  }
   if (shot.type === 'day') {
     const k = prog(f, 4, 14);
     const sweep = interpolate(f, [10, 34], [-30, 130], clamp);
@@ -143,10 +164,18 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
     const sent = f > 52;
     return (<>
       <div style={{position: 'absolute', top: 280, left: 60, right: 60}}>
-        <Words text="Comment" f={f} style="thin" size={46} />
-        <div style={{marginTop: 18}}><Words text={`*"${word}"*`} f={f} style="acc" size={120} delay={5} /></div>
+        <Words text={shot.question || 'Comment'} f={f} style="thin" size={46} />
+        <div style={{marginTop: 18}}><Words text={shot.options ? '*Comment karo*' : `*"${word}"*`} f={f} style="acc" size={shot.options ? 96 : 120} delay={5} /></div>
       </div>
-      <div style={{position: 'absolute', left: 540 - 210, top: 650, width: 420, height: 540, perspective: 1200}}>
+      {shot.options ? <div style={{position: 'absolute', left: 90, right: 90, top: 640, display: 'flex', flexDirection: 'column', gap: 30, fontFamily: MONT}}>
+        {(shot.options as string[]).map((o, i) => {
+          const kk = prog(f, 8 + i * 6, 12), hit = i === (shot.pick ?? 0) && sent;
+          return <div key={i} style={{opacity: kk, transform: `translateY(${(1 - kk) * 40}px) scale(${hit ? interpolate(f, [52, 58, 66], [1, 1.06, 1], clamp) : 1})`,
+            borderRadius: 26, padding: '30px 44px', border: `3px solid ${hit ? COL.gold : 'rgba(255,255,255,.2)'}`, background: hit ? '#f6b73c22' : 'rgba(255,255,255,.05)',
+            boxShadow: hit ? `0 0 50px ${COL.gold}55` : undefined, color: COL.txt, fontWeight: 800, fontSize: 64, letterSpacing: 2, textAlign: 'center'}}>{o}</div>;
+        })}
+      </div> : <>
+        <div style={{position: 'absolute', left: 540 - 210, top: 650, width: 420, height: 540, perspective: 1200}}>
         <div style={{width: '100%', height: '100%', borderRadius: 22, background: 'linear-gradient(160deg,#1d1810,#0c0a07)',
           border: `2px solid ${COL.gold}`, boxShadow: `0 0 90px ${COL.gold}55, 0 40px 80px rgba(0,0,0,.7)`, opacity: k,
           transform: `translateY(${(1 - k) * 120 + Math.sin(f / 18) * 8}px) rotateY(${-18 + Math.sin(f / 40) * 6}deg) rotateX(6deg)`,
@@ -163,6 +192,7 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
           {[300, 240, 180].map((w, i) => <div key={i} style={{height: 12, width: w, background: '#ffffff22', borderRadius: 6, marginTop: 18}} />)}
         </div>
       </div>
+      </>}
       <div style={{position: 'absolute', left: 140, right: 140, top: 1240, height: 96, borderRadius: 48, background: 'rgba(255,255,255,.06)',
         border: '2px solid rgba(255,255,255,.2)', display: 'flex', alignItems: 'center', padding: '0 20px 0 44px', fontFamily: MONT,
         opacity: prog(f, 18, 10)}}>
@@ -179,14 +209,14 @@ const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = (
     return (
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: -180, fontFamily: MONT}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 30, opacity: 1 - out * 0.7, transform: `scale(${1 - out * 0.25}) translateY(${-out * 120}px)`}}>
-          <Words text={`Day ${String(tl.day).padStart(2, '0')}`} f={f} style="huge" size={150} />
-          <svg width={120} height={110} viewBox="0 0 120 110">
+          <Words text={tl.day === 0 ? 'Kal se' : `Day ${String(tl.day).padStart(2, '0')}`} f={f} style="huge" size={150} />
+          {tl.day > 0 && <svg width={120} height={110} viewBox="0 0 120 110">
             <path d="M10 58 L45 92 L110 12" fill="none" stroke={COL.gold} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ck} style={{filter: `drop-shadow(0 0 12px ${COL.gold})`}} />
-          </svg>
+          </svg>}
         </div>
         {f > 40 && <div style={{marginTop: -10, textAlign: 'center'}}>
-          <Words text={`Learning Day ${String(tl.day + 1).padStart(2, '0')}`} f={f - 44} style="thin" size={46} />
+          <Words text={tl.day === 0 ? 'Day 01 shuru' : `Learning Day ${String(tl.day + 1).padStart(2, '0')}`} f={f - 44} style="thin" size={46} />
           <div style={{marginTop: 18}}><Words text={`*${tl.next}*`} f={f - 44} style="acc" size={130} delay={4} /></div>
           <div style={{marginTop: 22}}><Words text={`${tl.of} din · ${tl.of} concepts`} f={f - 44} style="label" size={26} delay={10} /></div>
         </div>}

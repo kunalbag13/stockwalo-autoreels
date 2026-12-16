@@ -1,0 +1,501 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 7,
+ "of": 30,
+ "topic": "Breakout vs Fakeout",
+ "next": "Doji",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "F": {
+   "c": [
+    116.53,
+    117.91,
+    119.18,
+    119.6,
+    119.28,
+    118.6,
+    117.62,
+    117.4,
+    117.74,
+    118.57,
+    119.34,
+    119.7,
+    119.89,
+    120.36,
+    120.72,
+    121.0,
+    120.59,
+    119.52,
+    118.6,
+    118.2,
+    117.99,
+    117.43,
+    116.99,
+    116.8
+   ],
+   "o0": 115.6,
+   "v": [
+    50,
+    48,
+    52,
+    47,
+    45,
+    49,
+    46,
+    50,
+    48,
+    46,
+    44,
+    45,
+    52,
+    58,
+    40,
+    38,
+    60,
+    70,
+    66,
+    58,
+    50,
+    46,
+    44,
+    42
+   ],
+   "hl": {
+    "16": [
+     121.6,
+     120.8
+    ]
+   }
+  },
+  "B": {
+   "c": [
+    116.53,
+    117.81,
+    119.03,
+    119.6,
+    119.31,
+    118.69,
+    117.84,
+    117.6,
+    117.91,
+    118.65,
+    119.35,
+    119.7,
+    120.07,
+    120.93,
+    121.95,
+    122.2,
+    121.92,
+    121.15,
+    120.56,
+    120.3,
+    120.77,
+    121.83,
+    122.99,
+    123.5,
+    123.75,
+    124.47,
+    124.91,
+    125.2
+   ],
+   "o0": 115.6,
+   "v": [
+    48,
+    46,
+    50,
+    47,
+    45,
+    48,
+    44,
+    46,
+    49,
+    47,
+    52,
+    60,
+    95,
+    140,
+    120,
+    90,
+    70,
+    60,
+    55,
+    50,
+    66,
+    80,
+    88,
+    92,
+    96,
+    100,
+    98,
+    104
+   ],
+   "hl": {
+    "19": [
+     120.7,
+     119.95
+    ]
+   }
+  },
+  "Q": {
+   "c": [
+    116.51,
+    117.63,
+    118.89,
+    119.5,
+    119.21,
+    118.47,
+    117.84,
+    117.5,
+    117.81,
+    118.46,
+    119.2,
+    119.6,
+    119.79,
+    120.18,
+    120.77,
+    120.9
+   ],
+   "o0": 115.6,
+   "v": [
+    52,
+    50,
+    48,
+    51,
+    47,
+    46,
+    45,
+    44,
+    43,
+    42,
+    41,
+    40,
+    39,
+    38,
+    37,
+    36
+   ],
+   "hl": {
+    "15": [
+     121.6,
+     119.9
+    ]
+   }
+  }
+ },
+ "cover": {
+  "title": "Breakout ya Fakeout?",
+  "hook": "Sab ne kharida… aur dhadaam",
+  "chart": {
+   "mode": "custom",
+   "data": "F",
+   "zones": [
+    {
+     "lo": 119.4,
+     "hi": 120.1,
+     "col": "red"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Price ne resistance toda. Sab ne *kharida*. Aur agle hi din… *dhadaam*.",
+    "[tense] प्राइस ने रेज़िस्टेंस तोड़ा। सब ने ख़रीदा। और अगले ही दिन… [dramatic] धड़ाम!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "from": 0,
+     "to": 24,
+     "heading": "Breakout… ya *trap?*",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 16,
+       "p": 122.4,
+       "text": "SAB NE KHARIDA",
+       "col": "green",
+       "at": 16.3
+      },
+      {
+       "i": 21,
+       "p": 115.8,
+       "text": "DHADAAM",
+       "col": "red",
+       "at": 21
+      }
+     ]
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Isse kehte hain *fakeout*. Aaj seekhenge asli aur nakli breakout ka fark.",
+    "[confident] इसे कहते हैं फ़ेकआउट। आज सीखेंगे असली और नकली ब्रेकआउट का फ़र्क़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Isse kehte hain",
+       "s": "thin"
+      },
+      {
+       "t": "Fakeout",
+       "s": "red",
+       "size": 160
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day seven. Aaj ka concept: *breakout ya fakeout*.",
+    "[excited] डे सेवन। आज का कॉन्सेप्ट: ब्रेकआउट या फ़ेकआउट!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "day"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Asli breakout ki pehli pehchaan: candle zone ke *upar band* ho. Sirf wick ka upar jaana kaafi nahi.",
+    "[warmly] असली ब्रेकआउट की पहली पहचान: कैंडल ज़ोन के ऊपर बंद हो। सिर्फ़ विक का ऊपर जाना काफ़ी नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "from": 0,
+     "to": 16,
+     "heading": "Pehchaan 1: *close* upar",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red",
+       "label": "RESISTANCE"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 13,
+       "p": 123.2,
+       "text": "CLOSE ZONE KE UPAR",
+       "col": "green",
+       "at": 13.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosri pehchaan: *volume*. Breakout wale din volume normal se kaafi zyada ho.",
+    "[confident] दूसरी पहचान: वॉल्यूम। ब्रेकआउट वाले दिन वॉल्यूम नॉर्मल से काफ़ी ज़्यादा हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "from": 0,
+     "to": 16,
+     "heading": "Pehchaan 2: *volume*",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 13,
+       "p": 117.0,
+       "text": "VOLUME SPIKE",
+       "col": "green",
+       "at": 13.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesri: *retest*. Price wapas zone ko chhoota hai, aur upar hi *tikta* hai.",
+    "[excited] तीसरी: रीटेस्ट! प्राइस वापस ज़ोन को छूता है, और ऊपर ही टिकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "from": 14,
+     "to": 28,
+     "heading": "Pehchaan 3: *retest*",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "green",
+       "label": "AB SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 19,
+       "pos": "l",
+       "text": "RETEST",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur fakeout me? Kam volume, sirf wick upar, aur price turant zone ke *neeche* wapas. Jo jaldi me ghuse, wo *phans* gaye.",
+    "[serious] और फ़ेकआउट में? कम वॉल्यूम, सिर्फ़ विक ऊपर, और प्राइस तुरंत ज़ोन के नीचे वापस। जो जल्दी में घुसे, वो फँस गए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "from": 0,
+     "to": 24,
+     "heading": "Fakeout = *trap*",
+     "hstyle": "red",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 16,
+       "p": 122.4,
+       "text": "SIRF WICK",
+       "col": "red",
+       "at": 16.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab tumhari baari. Is chart me breakout *asli* hai ya *fake*? Comment karo A ya B. Jawab kal, Day eight me.",
+    "[curious] अब तुम्हारी बारी। इस चार्ट में ब्रेकआउट असली है या फ़ेक? कमेंट करो ए या बी। जवाब कल, डे एट में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "Q",
+     "from": 0,
+     "to": 16,
+     "heading": "Asli ya *fake?*",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "gold"
+      }
+     ]
+    },
+    {
+     "at": 0.55,
+     "type": "pdf",
+     "keyword": "A ya B?",
+     "question": "Asli ya fake?",
+     "options": [
+      "A · ASLI",
+      "B · FAKE"
+     ],
+     "pick": -1
+    }
+   ],
+   "min": 5.4
+  },
+  {
+   "say": [
+    "Aur week one complete! Saare saat din dekhe? Comment me likho *DONE*.",
+    "[excited] और वीक वन कम्प्लीट! सारे सात दिन देखे? कमेंट में लिखो डन!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 1",
+       "s": "big",
+       "size": 140
+      },
+      {
+       "t": "*complete*",
+       "s": "acc",
+       "size": 140
+      },
+      {
+       "t": "Comment: DONE",
+       "s": "label"
+      }
+     ]
+    }
+   ],
+   "min": 3.6
+  },
+  {
+   "say": [
+    "Kal Day eight: *Doji*, aur quiz ka jawab bhi. Follow kar lo, miss mat karna.",
+    "[excited] कल डे एट: डोजी, और क्विज़ का जवाब भी! फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Breakout dekh ke kharida… aur dhadaam? 😬\n\nDAY 07/30: BREAKOUT YA FAKEOUT\n\n✅ Asli breakout ki 3 pehchaan:\n1️⃣ Candle zone ke UPAR band ho (sirf wick nahi)\n2️⃣ Volume normal se kaafi zyada\n3️⃣ Retest ke baad upar tike\n❌ Fakeout: kam volume, sirf wick, turant wapas neeche\n\n🧩 QUIZ: reel ke end wala breakout asli hai ya fake? Comment karo A ya B 👇 Jawab kal Day 08 me\n✅ Week 1 complete? Comment me likho DONE\n🔖 Save karo\n📤 Us dost ko bhejo jo har breakout pe kood padta hai\n➡️ Follow karo, kal Day 08: Doji\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Breakout #Fakeout #PriceAction #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

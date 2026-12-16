@@ -95,6 +95,7 @@ def build(ep, silent=False):
             a, ln = None, max(1.2, len(ws) / 2.9)
         dur = max(s.get("min", MIN_DUR.get(s.get("viz") or s.get("type", ""), 2.4)), VOFF + ln + 0.4)
         sc = {k: v for k, v in s.items() if k != "say"}
+        sc["shots"] = [dict(sh, data=ep["data"][sh["data"]]) if isinstance(sh.get("data"), str) else sh for sh in s.get("shots", [])]
         sc.update(start=round(t0, 3), dur=round(dur, 3))
         out.append(sc)
         if a is not None:
@@ -167,7 +168,10 @@ def cover(ep, out_jpg, rdir, rcmd):
     """Reel cover (grid thumbnail) in the same style; failures never stop the video."""
     try:
         cv = ep.get("cover") or {}
-        props = {"day": ep["day"], "of": ep.get("of", 30), "topic": ep.get("topic", ""), "hook": cv.get("hook"), "chart": cv.get("chart")}
+        ch = cv.get("chart")
+        if ch and isinstance(ch.get("data"), str):
+            ch = dict(ch, data=ep["data"][ch["data"]])
+        props = {"day": ep["day"], "of": ep.get("of", 30), "topic": cv.get("title") or ep.get("topic", ""), "hook": cv.get("hook"), "chart": ch}
         p = os.path.join(tempfile.mkdtemp(), "cover.json")
         json.dump(props, open(p, "w", encoding="utf-8"), ensure_ascii=False)
         extra = [a for a in rcmd[5:] if a.startswith("--browser-executable")]
