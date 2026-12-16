@@ -1,0 +1,53 @@
+name: Carousel + PDF (sample, posts nothing)
+
+# Renders a day's cheat-sheet carousel, turns it into the PDF for the auto-DM and adds the PDF to the public 'pdfs' branch.
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Day file, e.g. day04'
+        required: true
+        default: 'day04'
+  push:
+    branches: ['claude/**']
+    paths: ['carousel.py', 'pdfs.py', 'content/series30/carousel/**', 'remotion/src/Slide.tsx', '.github/workflows/carousel.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DAY: ${{ github.event.inputs.day || 'day04' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests pillow
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - name: Render slides + PDF
+        run: |
+          python carousel.py "$DAY" out
+          pdf=$(python -c "import json,os;k=json.load(open('content/series30/keywords.json'));d=int(os.environ['DAY'][3:]);print(next(v['pdf'] for v in k.values() if isinstance(v,dict) and v.get('day')==d))")
+          python pdfs.py out "$DAY" "out/$pdf"
+          echo "PDF=$pdf" >> $GITHUB_ENV
+      - name: Add the PDF to the 'pdfs' branch (keeps older PDFs)
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          mkdir /tmp/p && cd /tmp/p
+          if git clone -q -b pdfs "$url" . 2>/dev/null; then :; else git init -q -b pdfs; fi
+          git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          cp "$GITHUB_WORKSPACE/out/$PDF" . && git add -A && (git commit -qm "pdf $PDF" || true)
+          git push -q "$url" pdfs
+      - name: Publish slides to the 'carousel-samples' branch
+        run: |
+          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          git init -q -b carousel-samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "carousel $DAY"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" carousel-samples
