@@ -77,6 +77,13 @@ jobs:
           path: ~/.cache/stockwalo-sfx
           key: stockwalo-sfx-v2
           restore-keys: stockwalo-sfx-
+      - name: Voice cache (lines already paid for are reused, 'voice-cache' branch)
+        run: |
+          mkdir -p ~/.cache/stockwalo-voice
+          if git clone -q --depth 1 -b voice-cache "https://github.com/${{ github.repository }}.git" /tmp/vc 2>/dev/null; then
+            cp /tmp/vc/*.mp3 ~/.cache/stockwalo-voice/ 2>/dev/null || true
+          fi
+          echo "cached lines: $(ls ~/.cache/stockwalo-voice | wc -l)"
       - name: Render episode
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -91,6 +98,21 @@ jobs:
           mkdir -p out
           python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"
           python review.py "out/series_$EP.mp4" "content/series30/$EP.json" || true
+      - name: Save new voice lines to the cache branch
+        if: always()
+        run: |
+          cd /tmp && rm -rf vcp && mkdir vcp && cd vcp
+          git init -q -b voice-cache && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for n in 1 2 3 4 5; do
+            if git fetch -q --depth 1 "$R" voice-cache 2>/dev/null; then git reset -q --hard FETCH_HEAD; fi
+            cp -n ~/.cache/stockwalo-voice/*.mp3 . 2>/dev/null || true
+            git add -A
+            git diff --cached --quiet && { echo "no new voice lines"; break; }
+            git commit -qm "voice cache: ${{ matrix.ep }}"
+            git push -q "$R" HEAD:voice-cache && { echo "voice cache saved"; break; }
+            sleep $((n * 7))
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

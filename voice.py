@@ -12,6 +12,8 @@ Engines, in order (VOICE_ORDER=clone,eleven,edge,piper changes it):
   2. piper      offline hi_IN voice (downloads ~60 MB once from the sherpa-onnx GitHub release, then cached)
 VOICE_ENGINE=eleven|edge|piper|off forces one. If ElevenLabs fails (credits over, key wrong) the next engine is used. VOICE=<edge voice name> changes the edge voice.
 """
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -87,6 +89,9 @@ def _clone(lines, tmp):
     return outs
 
 
+VOICE_CACHE = os.path.expanduser(os.environ.get("VOICE_CACHE", "~/.cache/stockwalo-voice"))
+
+
 def _eleven(lines, tmp):
     import requests
     key, vid = os.environ.get("ELEVENLABS_API_KEY", "").strip(), os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
@@ -114,13 +119,21 @@ def _eleven(lines, tmp):
                                        "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": float(os.environ.get("ELEVENLABS_STYLE") or "0.2"),
                                        "speed": float(os.environ.get("ELEVENLABS_SPEED") or "1.08")},
                     "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
+        # Voice cache: the same line with the same voice/model/settings is never paid for twice.
+        hk = hashlib.sha1(json.dumps([vid, body], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        cp = os.path.join(VOICE_CACHE, hk + ".mp3")
+        if os.path.exists(cp) and os.path.getsize(cp) > 1000:
+            outs.append(_load(cp))
+            print(f"[VOICE] cache hit line {i + 1}/{len(lines)} (0 credits)")
+            continue
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
                           headers={"xi-api-key": key, "Content-Type": "application/json"}, json=body, timeout=90)
         if r.status_code != 200:
             raise RuntimeError(f"ElevenLabs HTTP {r.status_code}: {r.text[:200]}")
-        p = os.path.join(tmp, f"x{i}.mp3")
-        open(p, "wb").write(r.content)
-        outs.append(_load(p))
+        os.makedirs(VOICE_CACHE, exist_ok=True)
+        open(cp, "wb").write(r.content)
+        print(f"[VOICE] new line {i + 1}/{len(lines)} ({len(t)} credits)")
+        outs.append(_load(cp))
     return outs
 
 
