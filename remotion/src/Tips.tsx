@@ -84,7 +84,7 @@ const Window: React.FC<{title: string; mock?: TipItem['mock']}> = ({title, mock}
       </div>);
   })();
   return (
-    <div style={{position: 'absolute', left: 80, right: 80, top: 600, height: 600, borderRadius: 26, overflow: 'hidden',
+    <div style={{position: 'absolute', left: 80, right: 80, top: 640, height: 570, borderRadius: 26, overflow: 'hidden',
       background: '#0e100f', border: `3px solid ${K.line}`, boxShadow: '0 30px 60px rgba(0,0,0,.5)'}}>
       <div style={{height: 56, display: 'flex', alignItems: 'center', gap: 10, padding: '0 22px', borderBottom: `2px solid ${K.line}`, background: '#1b1d1c'}}>
         {['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{width: 16, height: 16, borderRadius: 8, background: c}} />)}
@@ -100,7 +100,7 @@ export const Tips: React.FC<TipsProps> = (p) => (
     {p.kind === 'cover' && <>
       <div style={{position: 'absolute', left: 60, right: 60, top: 230, textAlign: 'center'}}>
         <div style={{display: 'inline-block', padding: '10px 30px', borderRadius: 40, border: `3px solid ${K.yel}`, color: K.yel, fontWeight: 700, fontSize: 34}}>{p.sub}</div>
-        <div style={{color: K.chalk, fontWeight: 800, fontSize: 104, lineHeight: 1.15, marginTop: 40}}
+        <div style={{color: K.chalk, fontWeight: 800, fontSize: 110, lineHeight: 1.1, marginTop: 40}}
           dangerouslySetInnerHTML={{__html: (p.title || '').replace(/\*(.+?)\*/g, `<span style="color:${K.yel}">$1</span>`)}} />
         <div style={{color: K.chalk, fontWeight: 600, fontSize: 40, marginTop: 30, opacity: 0.85}}>{p.hl}</div>
       </div>
@@ -132,7 +132,7 @@ export const Tips: React.FC<TipsProps> = (p) => (
       <div style={{position: 'absolute', left: 80, right: 80, top: 230, textAlign: 'center'}}>
         <div style={{color: K.chalk, fontWeight: 800, fontSize: 84, lineHeight: 1.2}}
           dangerouslySetInnerHTML={{__html: (p.question || '').replace(/\*(.+?)\*/g, `<span style="color:${K.yel}">$1</span>`)}} />
-        <div style={{color: K.mut, fontWeight: 600, fontSize: 40, marginTop: 24}}>नीचे comment में बताओ</div>
+        <div style={{color: K.mut, fontWeight: 600, fontSize: 40, marginTop: 24}}>Neeche comment mein batao</div>
         <div style={{margin: '80px auto 0', padding: '36px 40px', borderRadius: 28, border: `3px dashed ${K.chalk}`, color: K.chalk, fontWeight: 700, fontSize: 44, lineHeight: 1.35}}>{p.share}</div>
         <div style={{display: 'flex', justifyContent: 'center', gap: 40, marginTop: 70, color: K.chalk, fontWeight: 800, fontSize: 40}}>
           <span>Save</span><span style={{color: K.mut}}>·</span><span>Share</span><span style={{color: K.mut}}>·</span><span>Follow</span>
