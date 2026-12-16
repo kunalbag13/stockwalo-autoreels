@@ -3,6 +3,9 @@ name: Long-form YouTube video (16:9 sample)
 # Renders content/long/<name>.json (name = first line of content/long/next.txt, or the dispatch input) in 6 parallel pieces. Voice = Gemini TTS (free), cached on 'voice-cache'.
 # Sample only: nothing is uploaded to YouTube.
 on:
+  # daily, right after the Gemini free TTS quota resets (midnight Pacific = 08:00 UTC): next unfinished video in plan.txt
+  schedule:
+    - cron: '20 8 * * *'
   workflow_dispatch:
     inputs:
       name:
@@ -30,7 +33,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Which video
-        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -44,6 +57,9 @@ jobs:
         run: |
           mkdir -p ~/.cache/stockwalo-voice
           git clone -q --depth 1 -b voice-cache "https://github.com/${{ github.repository }}.git" /tmp/vc 2>/dev/null && cp /tmp/vc/* ~/.cache/stockwalo-voice/ 2>/dev/null || true
+      - name: Nothing to do?
+        if: env.NAME == 'none'
+        run: echo "all videos in plan.txt are done" && exit 1
       - name: Voice + timeline + audio
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -79,7 +95,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Which video
-        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -105,7 +131,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Which video
-        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
