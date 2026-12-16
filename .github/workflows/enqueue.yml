@@ -47,6 +47,7 @@ jobs:
           PY
             while read d ep car; do
               python carousel.py "$car" out
-              python enqueue.py "$d" --reel "/tmp/s/series_$ep.mp4" --carousel out "$car"
+              if [ "$ep" = "-" ]; then python enqueue.py "$d" --carousel out "$car"
+              else python enqueue.py "$d" --reel "/tmp/s/series_$ep.mp4" --carousel out "$car"; fi
             done < /tmp/plan.txt
           done
