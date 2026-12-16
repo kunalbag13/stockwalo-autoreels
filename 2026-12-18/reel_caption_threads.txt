@@ -1,0 +1,10 @@
+375 minute ki ladai… sirf 1 candle me? 🕯️
+
+Day 01/30: Candlestick
+📍 Open, High, Low, Close = 1 candle
+🟩 Close > Open = green (buyers jeete)
+🟥 Close < Open = red (sellers jeete)
+
+Aap chart pe pehle kya dekhte ho? Colour | Body | Wick
+
+#StockMarket
