@@ -1,0 +1,18 @@
+name: Rank voice samples with Gemini
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/voice_rank.py', '.github/workflows/voice-rank.yml']
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 -b voice-samples https://github.com/${{ github.repository }}.git /tmp/vs
+      - run: pip install requests
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tools/voice_rank.py /tmp/vs
