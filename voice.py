@@ -191,7 +191,7 @@ def _piper(lines, tmp):
 
 
 GEMINI_STYLE = ("Read this in Hindi like an energetic, friendly Indian YouTube teacher explaining the stock market to "
-                "beginners. Natural pace, clear words, warm and confident. Pause for about one second between paragraphs.\n\n")
+                "beginners. Natural pace, clear words, warm and confident.\n\n")
 
 
 def _gemini_call(text, model, vname, key):
@@ -260,7 +260,8 @@ def _gemini(lines, tmp):
     clean = [re.sub(r"\[[^\]]+\]\s*", "", t).strip() for t in lines]
     chunks, cur = [], []
     for k, t in enumerate(clean):
-        if cur and (len(cur) >= 9 or sum(len(clean[x]) for x in cur) + len(t) > 850):
+        # 1 line per call by default: cutting a long take at its pauses drifted out of sync (17 Dec)
+        if cur and (len(cur) >= int(os.environ.get("GEMINI_LINES_PER_CALL", "1")) or sum(len(clean[x]) for x in cur) + len(t) > 850):
             chunks.append(cur); cur = []
         cur.append(k)
     if cur:
@@ -278,7 +279,7 @@ def _gemini(lines, tmp):
             os.makedirs(VOICE_CACHE, exist_ok=True)
             open(cp, "wb").write(pcm)
             print(f"[VOICE] gemini chunk {n + 1}/{len(chunks)}: {len(ch)} lines, {len(pcm) / 48000:.1f}s")
-            time.sleep(6)
+            time.sleep(float(os.environ.get("GEMINI_GAP", "7")))
         for k, piece in zip(ch, _split_pcm(pcm, [clean[x] for x in ch])):
             p = os.path.join(tmp, f"g{k}.wav")
             with wave.open(p, "wb") as w:
