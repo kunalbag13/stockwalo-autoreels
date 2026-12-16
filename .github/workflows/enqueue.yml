@@ -1,0 +1,47 @@
+name: Enqueue approved week (posts nothing)
+
+# Copies approved reels (from the 'samples' branch) and freshly rendered carousels into the 'queue' branch, per date.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['content/schedule/*.json', 'enqueue.py', '.github/workflows/enqueue.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enqueue
+  cancel-in-progress: false
+
+jobs:
+  enqueue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests pillow
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - run: git clone -q -b samples --depth=1 "https://github.com/${{ github.repository }}" /tmp/s
+      - name: Render carousels and queue every date
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "stockwalo-bot" && git config --global user.email "actions@users.noreply.github.com"
+          for f in content/schedule/*.json; do
+            python - "$f" > /tmp/plan.txt <<'PY'
+          import json, sys
+          for d, v in sorted(json.load(open(sys.argv[1])).items()):
+              if not d.startswith("_"):
+                  print(d, v["reel"], v["carousel"])
+          PY
+            while read d ep car; do
+              python carousel.py "$car" out
+              python enqueue.py "$d" --reel "/tmp/s/series_$ep.mp4" --carousel out "$car"
+            done < /tmp/plan.txt
+          done

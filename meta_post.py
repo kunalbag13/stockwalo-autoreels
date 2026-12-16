@@ -289,7 +289,8 @@ def fb_reel(path, caption, publish=True):
 # ---------- gate ----------
 def live():
     """Real posting only when config/live_on exists in the repo."""
-    return os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "live_on"))
+    return (os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "live_on"))
+            and os.environ.get("GITHUB_REF_NAME", "main") == "main")
 
 
 if __name__ == "__main__":

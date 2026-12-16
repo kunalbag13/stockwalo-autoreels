@@ -60,7 +60,8 @@ def run_all(steps):
 
 
 def main(kind, date):
-    live = os.path.exists(os.path.join(HERE, "config", "live_on"))
+    # Live only on main (where the cron runs); runs from claude/* branches stay dry even with live_on present.
+    live = os.path.exists(os.path.join(HERE, "config", "live_on")) and os.environ.get("GITHUB_REF_NAME", "main") == "main"
     if not live:
         os.environ["DRY_RUN"] = "1"  # read by every poster module at import, so set it before importing them
     import meta_post, telegram_post, threads_post, yt_post

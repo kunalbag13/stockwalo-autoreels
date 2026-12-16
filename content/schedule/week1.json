@@ -1,0 +1,11 @@
+{
+ "_note": "Approved by Kunal 16 Dec 2026. date -> reel episode (from the 'samples' render) + carousel name (content/carousels).",
+ "2026-12-17": {"reel": "day00", "carousel": "tools5"},
+ "2026-12-18": {"reel": "day01", "carousel": "galtiyan5"},
+ "2026-12-19": {"reel": "day02", "carousel": "sr5"},
+ "2026-12-20": {"reel": "day03", "carousel": "trend4"},
+ "2026-12-21": {"reel": "day04", "carousel": "timeframe3"},
+ "2026-12-22": {"reel": "day05", "carousel": "volume4"},
+ "2026-12-23": {"reel": "day06", "carousel": "recap_week1"},
+ "2026-12-24": {"reel": "day07", "carousel": "candle5"}
+}
