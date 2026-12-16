@@ -3,6 +3,11 @@ name: Gold & silver rate post (sample)
 # Fetches today's IBJA rates and renders the post image. Sample only: nothing is posted yet.
 on:
   workflow_dispatch:
+    inputs:
+      telegram:
+        description: 'Also post to the Telegram channel (yes/no)'
+        required: false
+        default: 'no'
   push:
     branches: ['claude/**']
     paths: ['rates.py', 'remotion/src/Rates.tsx', '.github/workflows/rates.yml']
@@ -26,6 +31,14 @@ jobs:
       - run: cd remotion && npm ci --no-audit --no-fund
       - name: Render today's post
         run: python rates.py out/rates_$(TZ=Asia/Kolkata date +%F).jpg
+      - name: Post to Telegram (only when asked)
+        if: github.event.inputs.telegram == 'yes'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: |
+          f=$(ls out/rates_*.jpg | head -1)
+          python telegram_post.py photo "$f" "$(cat ${f%.jpg}_caption.txt)"
       - name: Publish to the 'rates-samples' branch
         run: |
           mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
