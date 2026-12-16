@@ -1,0 +1,13 @@
+{
+ "template": "Tips",
+ "caption": "Chart padhna seekh rahe ho? Ye 5 FREE tools save kar lo 📌\n\nKaunsa tool aap already use karte ho? Comment mein batao.\nUs dost ko bhejo jo sirf tips pe trade karta hai.\n\nSirf education ke liye. Kisi tool ya stock ki sifarish nahi, koi paid partnership nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {"kind": "cover", "sub": "100% FREE", "title": "Chart पढ़ने के लिए ये *5 Tools* हर Trader के पास होने चाहिए", "hl": "Save कर लो, रोज़ काम आएंगे", "note": "Swipe करो →"},
+  {"kind": "item", "item": {"name": "TradingView", "tag": "FREE PLAN", "what": "Free में chart, drawing tools और indicators", "use": "Support / Resistance lines खींचो, trend देखो", "mock": "chart"}},
+  {"kind": "item", "item": {"name": "NSE India", "tag": "OFFICIAL", "what": "Exchange की अपनी website: live price, option chain, company announcements", "use": "Data सीधा source से, किसी group से नहीं", "mock": "quote"}},
+  {"kind": "item", "item": {"name": "Screener.in", "tag": "FREE", "what": "किसी भी company के 10 साल के numbers एक page पर", "use": "Chart के साथ business भी समझो: sales, profit, debt", "mock": "bars"}},
+  {"kind": "item", "item": {"name": "Chartink", "tag": "FREE SCANNER", "what": "अपनी condition डालो, matching stocks की list मिलेगी", "use": "जैसे: आज जिनका volume 2 गुना हुआ", "mock": "scan"}},
+  {"kind": "item", "item": {"name": "Economic Calendar", "tag": "Investing.com", "what": "कब कौन सा बड़ा event आने वाला है: RBI policy, US data, GDP", "use": "बड़े event वाले दिन extra सावधान रहो", "mock": "calendar"}},
+  {"kind": "cta", "question": "आप इनमें से *कौन सा* tool use करते हो?", "share": "उस दोस्त को भेजो जो सिर्फ tips पर trade करता है", "note": "Sirf education ke liye · Kisi tool/stock ki sifarish nahi · @stockwalo"}
+ ]
+}

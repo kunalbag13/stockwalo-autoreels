@@ -3,6 +3,7 @@ import {Composition, Still} from 'remotion';
 import {Cover} from './Cover';
 import {Rates} from './Rates';
 import {Slide} from './Slide';
+import {Tips} from './Tips';
 import {Episode, Timeline} from './Episode';
 
 const demo: Timeline = {fps: 30, total: 4, day: 1, of: 30, series: 'Chart Padhna Seekho', topic: 'Candlestick', next: 'Support',
@@ -16,6 +17,7 @@ export const Root: React.FC = () => (
     defaultProps={{date: '16 Dec 2026', weekday: 'Wednesday', session: 'AM', cur: {g24: 125211, g22: 114693, silver: 146767}, last: {g24: 125956, g22: 115376, silver: 148001}}} />
   <Still id="Slide" component={Slide} width={1080} height={1350}
     defaultProps={{kind: 'cover', day: 4, topic: 'Trend', idx: 0, of: 7}} />
+  <Still id="Tips" component={Tips} width={1080} height={1350} defaultProps={{kind: 'cover', idx: 0, of: 7, title: 'demo'}} />
   <Composition
     id="Episode"
     component={Episode}
