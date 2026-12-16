@@ -1,0 +1,15 @@
+name: Meta token check (posts nothing)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['meta_check.py', '.github/workflows/meta-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python meta_check.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
