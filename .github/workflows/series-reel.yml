@@ -8,9 +8,13 @@ on:
         description: 'Episode file in content/series30/ (without .json)'
         required: true
         default: day01
+      music:
+        description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
+        required: false
+        default: corporate_power
   push:
     branches: ['claude/**']
-    paths: ['remotion/src/**', 'cine.py', 'sfx.py', 'content/series30/**', '.github/workflows/series-reel.yml']
+    paths: ['remotion/src/**', 'cine.py', 'sfx.py', 'review.py', 'content/series30/**', '.github/workflows/series-reel.yml']
 
 concurrency:
   group: stockwalo-series
@@ -32,17 +36,20 @@ jobs:
         with:
           node-version: '20'
       - name: Python packages (voice + ffmpeg)
-        run: pip install requests numpy Pillow imageio-ffmpeg edge-tts piper-tts
+        run: pip install requests numpy Pillow imageio-ffmpeg edge-tts piper-tts google-genai
       - name: Remotion (video engine)
         run: cd remotion && npm ci --no-audit --no-fund
       - name: Cache sound pack (made once with ElevenLabs)
         uses: actions/cache@v4
         with:
           path: ~/.cache/stockwalo-sfx
-          key: stockwalo-sfx-v1
+          key: stockwalo-sfx-v2
+          restore-keys: stockwalo-sfx-
       - name: Render episode
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MUSIC: ${{ github.event.inputs.music || 'corporate_power' }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
           VOICE_ORDER: 'eleven,edge,piper'
@@ -51,6 +58,7 @@ jobs:
         run: |
           mkdir -p out
           python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"
+          python review.py "out/series_$EP.mp4" "content/series30/$EP.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

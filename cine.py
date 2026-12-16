@@ -133,7 +133,8 @@ def build(ep, silent=False):
                 pop = _v._load(pack["click"]) * 0.6
         except Exception as e:
             print(f"[SFX] pack failed, using synthesised sounds: {e}")
-    tl["music"] = pack.get("music")
+    want = ep.get("music") or os.environ.get("MUSIC", "corporate_power")
+    tl["music"] = pack.get("music_" + want) or pack.get("music")
     buf = np.zeros(int((total + 1) * SR), np.float32)
 
     def add(at, clip, gain=1.0):
@@ -189,15 +190,16 @@ def render(ep_path, out_path, silent=False, stills=None):
         w.writeframes((np.clip(buf, -1, 1) * 32000).astype(np.int16).tobytes())
     import reel_engine
     track = tl.get("music") or reel_engine.pick_track(ep.get("day", 1))
-    music_vol = 0.16 if tl.get("music") else 0.10
+    music_vol = float(os.environ.get("MUSIC_VOL", "0.22")) if tl.get("music") else 0.10
     total = tl["total"]
     fade = f"afade=t=in:d=0.1,afade=t=out:st={total - 1.0:.2f}:d=1.0"
     cmd = [_ff(), "-y", "-v", "error", "-i", silent_mp4, "-i", wav]
     if track:
         start = 0.0 if tl.get("music") else reel_engine.analyse(track)[0]
         cmd += ["-ss", f"{start:.2f}", "-stream_loop", "-1", "-i", track, "-filter_complex",
-                f"[2:a]atrim=0:{total:.2f},volume={music_vol}[m];[1:a]aresample=48000[v];"
-                f"[m][v]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},{fade}[a]",
+                f"[2:a]atrim=0:{total:.2f},aresample=48000,volume={music_vol}[m];[1:a]aresample=48000,asplit[v][sc];"
+                f"[m][sc]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350[md];"
+                f"[md][v]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},{fade}[a]",
                 "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a", "-af", f"atrim=0:{total:.2f},{fade}"]
