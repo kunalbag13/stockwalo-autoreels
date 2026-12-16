@@ -1,0 +1,55 @@
+{
+ "caption": "102 pe liya… 95… 90… 'wapas aa jayega' 😶\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stoploss #riskmanagement #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Stop Loss* kahan lagayein",
+   "hl": "Paisa bachana pehla kaam",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Pehle tay karo",
+    "wrong": "Trade ke baad sochenge",
+    "right": "Entry se pehle likho: yahan galat hoon"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kahan?",
+    "tag": "RULE",
+    "what": "Support ke thoda neeche (buy ke liye)",
+    "use": "Level toota = trade ka reason khatam",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Khiskana mat",
+    "wrong": "Price paas aaya, SL neeche kar diya",
+    "right": "SL khiskana = umeed, stop loss nahi"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Chhota loss",
+    "wrong": "Wapas aa jayega",
+    "right": "Chhota loss bade loss se bachata hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Kabhi SL khiskaya hai? Sach batao",
+   "share": "Us dost ko bhejo jo 'wapas aa jayega' bolta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

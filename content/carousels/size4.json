@@ -1,0 +1,52 @@
+{
+ "caption": "Same trade, same SL. Fark sirf quantity ka 📏\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#positionsizing #riskmanagement #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Position Size* formula",
+   "hl": "Kitne shares lene chahiye",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "1% rule",
+    "wrong": "Pura capital ek trade me",
+    "right": "Ek trade me account ka max 1% risk"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Formula",
+    "wrong": "Andaaze se quantity",
+    "right": "Shares = Risk ₹ ÷ (Entry − SL)"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Example",
+    "wrong": "₹1 lakh account, 500 shares le liye",
+    "right": "₹1,000 risk ÷ (200 − 190) = 100 shares"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kyun?",
+    "wrong": "Confidence zyada to quantity double",
+    "right": "10 galat trade bhi = sirf ~10%, game me bane raho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap quantity kaise tay karte ho?",
+   "share": "Us dost ko bhejo jo full capital ek trade me lagata hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

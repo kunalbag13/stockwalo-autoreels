@@ -1,0 +1,58 @@
+{
+ "caption": "Ek chhota sa plus sign, par bada sawaal ➕\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#doji #candlestick #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Doji* ko kaise padhein",
+   "hl": "Open = Close… ab kya?",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Doji kya hai",
+    "tag": "RULE",
+    "what": "Open aur close lagbhag same, body bahut patli",
+    "use": "Buyers aur sellers ki ladai barabar",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kahan bana?",
+    "wrong": "Har doji pe reversal socha",
+    "right": "Trend ke top ya support pe doji = dhyan do, beech me = shor"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Confirmation",
+    "wrong": "Doji dekhte hi trade",
+    "right": "Agli candle direction batati hai, uska wait karo"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Types",
+    "tag": "TYPE",
+    "what": "Dragonfly: lambi neeche wick, Gravestone: lambi upar wick",
+    "use": "Wick batati hai kis side ko reject kiya gaya",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Doji pe aap kya karte the?",
+   "share": "Us dost ko bhejo jo har plus sign pe trade leta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

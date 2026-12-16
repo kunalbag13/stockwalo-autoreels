@@ -1,0 +1,58 @@
+{
+ "caption": "Itna shor? Ek line sab saaf kar deti hai 📈\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#movingaverage #indicators #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Moving Average* kaise use karein",
+   "hl": "Shor me asli direction",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kya hai",
+    "tag": "RULE",
+    "what": "Pichhle N din ke close ka average",
+    "use": "Line chalti rehti hai, isliye moving",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "20 / 50 / 200",
+    "tag": "SETTING",
+    "what": "20 = short term, 50 = medium, 200 = long term",
+    "use": "Bada MA = bada trend",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Trend filter",
+    "wrong": "Har cross pe trade",
+    "right": "Price MA ke upar aur MA upar ja raha = uptrend"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Late hai",
+    "wrong": "MA future batata hai",
+    "right": "MA peeche chalta hai, bas jo hua wo dikhata hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap kaunsa MA use karte ho?",
+   "share": "Us dost ko bhejo jo chart pe 10 lines laga ke baitha hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

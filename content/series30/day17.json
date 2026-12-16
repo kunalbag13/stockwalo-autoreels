@@ -1,0 +1,449 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 17,
+ "of": 30,
+ "topic": "RSI",
+ "next": "MACD",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "R": {
+   "c": [
+    99.58,
+    100.35,
+    102.38,
+    103.37,
+    105.68,
+    107.5,
+    109.07,
+    110.86,
+    111.87,
+    113.62,
+    114.94,
+    115.59,
+    115.57,
+    116,
+    116.23,
+    116.52,
+    117.19,
+    118.31,
+    118.43,
+    119,
+    119.01,
+    120.14,
+    120.32,
+    121.75,
+    122.42,
+    123.4,
+    123.62,
+    124
+   ],
+   "o0": 98.34
+  },
+  "T": {
+   "c": [
+    104.0,
+    104.85,
+    105.41,
+    106.19,
+    107.33,
+    107.98,
+    108.49,
+    109.42,
+    109.5,
+    110,
+    110.2,
+    109.37,
+    108.57,
+    107.8,
+    106.44,
+    105.77,
+    104.42,
+    103.38,
+    103.58,
+    103,
+    102.2,
+    102.81,
+    101.45,
+    101.71,
+    100.55,
+    100.93,
+    100.26,
+    100
+   ],
+   "o0": 104
+  }
+ },
+ "cover": {
+  "title": "RSI",
+  "hook": "Overbought = girega? Myth",
+  "chart": {
+   "mode": "custom",
+   "data": "R",
+   "osc": {
+    "vals": [
+     null,
+     null,
+     62.3,
+     66.1,
+     72.8,
+     76.7,
+     79.5,
+     82.1,
+     83.4,
+     85.3,
+     86.6,
+     87.2,
+     87.1,
+     87.5,
+     87.7,
+     88.0,
+     88.7,
+     89.8,
+     89.9,
+     90.4,
+     90.4,
+     91.5,
+     91.6,
+     92.7,
+     93.2,
+     93.8,
+     93.9,
+     94.2
+    ],
+    "lo": 0,
+    "hi": 100,
+    "label": "RSI 14",
+    "levels": [
+     {
+      "p": 70,
+      "col": "red",
+      "label": "70"
+     },
+     {
+      "p": 30,
+      "col": "green",
+      "label": "30"
+     }
+    ]
+   },
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "RSI seventy ke upar. Sab ne kaha overbought, ab *girega*. Aur share upar chalta gaya. Galti kahan hui?",
+    "[curious] आर एस आई सेवेंटी के ऊपर। सब ने कहा ओवरबॉट, अब गिरेगा। और शेयर ऊपर चलता गया। ग़लती कहाँ हुई?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "heading": "Overbought = *girega?*",
+     "osc": {
+      "vals": [
+       null,
+       null,
+       62.3,
+       66.1,
+       72.8,
+       76.7,
+       79.5,
+       82.1,
+       83.4,
+       85.3,
+       86.6,
+       87.2,
+       87.1,
+       87.5,
+       87.7,
+       88.0,
+       88.7,
+       89.8,
+       89.9,
+       90.4,
+       90.4,
+       91.5,
+       91.6,
+       92.7,
+       93.2,
+       93.8,
+       93.9,
+       94.2
+      ],
+      "lo": 0,
+      "hi": 100,
+      "label": "RSI 14",
+      "levels": [
+       {
+        "p": 70,
+        "col": "red",
+        "label": "70"
+       },
+       {
+        "p": 30,
+        "col": "green",
+        "label": "30"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day seventeen. Aaj ka concept: *RSI*.",
+    "[excited] डे सेवनटीन। आज का कॉन्सेप्ट: आर एस आई!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "RSI ek meter hai, zero se sau tak. Ye batata hai haal ke dino me price kitni *taqat* se upar ya neeche gaya.",
+    "[warmly] आर एस आई एक मीटर है, ज़ीरो से सौ तक। ये बताता है हाल के दिनों में प्राइस कितनी ताक़त से ऊपर या नीचे गया।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "RSI = *speed meter*",
+     "osc": {
+      "vals": [
+       null,
+       null,
+       76.8,
+       78.7,
+       81.3,
+       82.5,
+       83.5,
+       85.1,
+       85.2,
+       86.0,
+       86.3,
+       78.1,
+       71.1,
+       65.0,
+       56.0,
+       52.1,
+       45.3,
+       40.9,
+       42.1,
+       39.6,
+       36.5,
+       40.4,
+       35.2,
+       36.9,
+       32.8,
+       35.3,
+       33.0,
+       32.1
+      ],
+      "lo": 0,
+      "hi": 100,
+      "label": "RSI 14",
+      "levels": [
+       {
+        "p": 70,
+        "col": "red",
+        "label": "70"
+       },
+       {
+        "p": 30,
+        "col": "green",
+        "label": "30"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Seventy ke upar matlab bahut tez chadha. Thirty ke neeche matlab bahut tez gira. Bas itna. Ye *ulta signal* nahi hai.",
+    "[confident] सेवेंटी के ऊपर मतलब बहुत तेज़ चढ़ा। थर्टी के नीचे मतलब बहुत तेज़ गिरा। बस इतना। ये उल्टा सिग्नल नहीं है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "70+ = tez chadha",
+       "s": "big",
+       "size": 90
+      },
+      {
+       "t": "30- = tez gira",
+       "s": "big",
+       "size": 90
+      },
+      {
+       "t": "*Ulta signal nahi*",
+       "s": "red",
+       "size": 90
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Strong uptrend me RSI hafton tak seventy ke upar reh sakta hai. Jo har seventy pe short karta hai, wo *trend se ladta* hai.",
+    "[serious] स्ट्रॉन्ग अपट्रेंड में आर एस आई हफ़्तों तक सेवेंटी के ऊपर रह सकता है। जो हर सेवेंटी पे शॉर्ट करता है, वो ट्रेंड से लड़ता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "heading": "Strong trend me *70+ tikta*",
+     "hstyle": "red",
+     "osc": {
+      "vals": [
+       null,
+       null,
+       62.3,
+       66.1,
+       72.8,
+       76.7,
+       79.5,
+       82.1,
+       83.4,
+       85.3,
+       86.6,
+       87.2,
+       87.1,
+       87.5,
+       87.7,
+       88.0,
+       88.7,
+       89.8,
+       89.9,
+       90.4,
+       90.4,
+       91.5,
+       91.6,
+       92.7,
+       93.2,
+       93.8,
+       93.9,
+       94.2
+      ],
+      "lo": 0,
+      "hi": 100,
+      "label": "RSI 14",
+      "levels": [
+       {
+        "p": 70,
+        "col": "red",
+        "label": "70"
+       },
+       {
+        "p": 30,
+        "col": "green",
+        "label": "30"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Speedometer jaisa socho: gaadi sau ki speed pe hai, iska matlab ye nahi ki abhi *ruk* jayegi.",
+    "स्पीडोमीटर जैसा सोचो: गाड़ी सौ की स्पीड पे है, इसका मतलब ये नहीं कि अभी रुक जाएगी।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "100 ki speed",
+       "s": "thin"
+      },
+      {
+       "t": "≠ *ruk jayegi*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam ka use: price naya high banaye, par RSI *naya high na* banaye. Isse divergence kehte hain. Taqat kam ho rahi hai.",
+    "[confident] काम का यूज़: प्राइस नया हाई बनाए, पर आर एस आई नया हाई ना बनाए। इसे डाइवर्जेंस कहते हैं। ताक़त कम हो रही है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Price: naya high",
+       "s": "big",
+       "size": 90
+      },
+      {
+       "t": "RSI: *nahi*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "= Divergence",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "RSI settings aur divergence ki cheat sheet chahiye? Comment karo *RSI*.",
+    "आर एस आई सेटिंग्स और डाइवर्जेंस की चीट शीट चाहिए? कमेंट करो आर एस आई।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "RSI",
+     "title": "RSI Cheat Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day seventeen complete. Kal Day eighteen: *MACD*. Momentum ka meter. Follow kar lo, miss mat karna.",
+    "[excited] डे सेवनटीन कम्प्लीट! कल, डे एटीन: मैक डी। मोमेंटम का मीटर। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "RSI 70 ke upar, sab ne kaha girega… aur share chadhta gaya 🚀\n\nDAY 17/30: RSI\n\n🎚️ RSI = 0 se 100 ka meter, taqat batata hai\n📈 70+ = tez chadha, 📉 30- = tez gira\n❌ Overbought ka matlab 'abhi girega' nahi\n🏎️ Strong trend me RSI hafton 70+ reh sakta hai\n🔍 Kaam ka use: divergence (price naya high, RSI nahi)\n\n📄 RSI cheat sheet chahiye? Comment karo \"RSI\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har 70 pe short karta hai\n➡️ Follow karo, kal Day 18: MACD\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,316 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 30,
+ "of": 30,
+ "topic": "Poori Checklist",
+ "next": "Complete",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "C": {
+   "c": [
+    100.19,
+    100.1,
+    100.95,
+    101.97,
+    103.49,
+    104.42,
+    104.51,
+    105.09,
+    105.95,
+    106,
+    105.78,
+    104.41,
+    103.89,
+    102.95,
+    102.4,
+    103.1,
+    103.41,
+    103.37,
+    104.33,
+    105.86,
+    106.13,
+    107.43,
+    108.49,
+    109.14,
+    109.52,
+    110
+   ],
+   "o0": 100,
+   "og": {
+    "15": 102.0
+   },
+   "hl": {
+    "15": [
+     103.4,
+     100.9
+    ]
+   },
+   "v": [
+    47,
+    52,
+    46,
+    52,
+    49,
+    58,
+    43,
+    55,
+    57,
+    58,
+    51,
+    42,
+    53,
+    51,
+    53,
+    80,
+    56,
+    50,
+    55,
+    46,
+    46,
+    54,
+    54,
+    50,
+    52,
+    50
+   ]
+  }
+ },
+ "cover": {
+  "title": "Poori Checklist",
+  "hook": "Trade se pehle 7 sawaal",
+  "chart": {
+   "mode": "custom",
+   "data": "C",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Tees din. Candle se le ke stop loss tak. Aaj sab kuch *ek checklist* me. Trade se pehle bas ye padho.",
+    "[excited] तीस दिन। कैंडल से ले के स्टॉप लॉस तक। आज सब कुछ एक चेकलिस्ट में। ट्रेड से पहले बस ये पढ़ो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "30 din",
+       "s": "big",
+       "size": 150
+      },
+      {
+       "t": "*Ek checklist*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day thirty. Aaj ka concept: *Poori Checklist*.",
+    "[excited] डे थर्टी। आज का कॉन्सेप्ट: पूरी चेकलिस्ट!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Ek: *trend* kya hai? Bade timeframe pe higher highs, ya lower lows. Trend ke saath chalo.",
+    "[confident] एक: ट्रेंड क्या है? बड़े टाइमफ़्रेम पे हायर हाईज़, या लोअर लोज़। ट्रेंड के साथ चलो।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "1 · *Trend*",
+     "to": 10,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: *level* kahan hai? Support ya resistance ke paas ho, beech me nahi.",
+    "दो: लेवल कहाँ है? सपोर्ट या रेज़िस्टेंस के पास हो, बीच में नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "2 · *Level*",
+     "to": 15,
+     "zones": [
+      {
+       "lo": 100.9,
+       "hi": 102.2,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: *candle* confirm kar rahi hai? Hammer, engulfing, ya breakout. Aur chaar: *volume* saath hai?",
+    "[excited] तीन: कैंडल कन्फ़र्म कर रही है? हैमर, एनगल्फ़िंग, या ब्रेकआउट। और चार: वॉल्यूम साथ है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "3 · *Candle* · 4 · *Volume*",
+     "to": 16,
+     "vol": true,
+     "zones": [
+      {
+       "lo": 100.9,
+       "hi": 102.2,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 15,
+       "pos": "l",
+       "text": "CONFIRM",
+       "col": "green"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paanch: stop loss kahan? Chhe: risk reward kam se kam *ek is to do*? Saat: position size, account ka max *ek percent* risk.",
+    "[serious] पाँच: स्टॉप लॉस कहाँ? छह: रिस्क रिवॉर्ड कम से कम वन इज़ टू टू? सात: पोज़िशन साइज़, अकाउंट का मैक्स एक परसेंट रिस्क।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "5 SL · 6 *1:2* · 7 *1%*",
+     "zones": [
+      {
+       "lo": 99.8,
+       "hi": 103.1,
+       "col": "red",
+       "label": "RISK"
+      },
+      {
+       "lo": 103.1,
+       "hi": 109.7,
+       "col": "green",
+       "label": "REWARD"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur aakhri: aaj *dimaag* theek hai? FOMO, gussa, ya bore? To trade nahi. Saaton haan, tabhi trade.",
+    "और आख़िरी: आज दिमाग़ ठीक है? फ़ोमो, ग़ुस्सा, या बोर? तो ट्रेड नहीं। सातों हाँ, तभी ट्रेड।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Saaton *haan*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "tabhi trade",
+       "s": "big",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Poori checklist ek page pe chahiye, phone me save karne ke liye? Comment karo *CHECKLIST*.",
+    "पूरी चेकलिस्ट एक पेज पे चाहिए, फ़ोन में सेव करने के लिए? कमेंट करो चेकलिस्ट।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "CHECKLIST",
+     "title": "Trade Checklist",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Tees din, tees concept. Agar tum yahan tak saath the, comment me likho *THIRTY*. Aur ye series us dost ko bhejo jise sach me trading seekhni hai.",
+    "[excited] तीस दिन, तीस कॉन्सेप्ट। अगर तुम यहाँ तक साथ थे, कमेंट में लिखो थर्टी! और ये सीरीज़ उस दोस्त को भेजो जिसे सच में ट्रेडिंग सीखनी है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "30/30",
+       "s": "big",
+       "size": 170
+      },
+      {
+       "t": "*complete*",
+       "s": "acc",
+       "size": 140
+      },
+      {
+       "t": "Comment: THIRTY",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  },
+  {
+   "say": [
+    "Chart Padhna Seekho, complete. Practice jaari rakho. Follow kar lo, agli series jaldi.",
+    "[warmly] चार्ट पढ़ना सीखो, कम्प्लीट। प्रैक्टिस जारी रखो। फ़ॉलो कर लो, अगली सीरीज़ जल्दी।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "30 din, 30 concepts. Trade se pehle bas ye 7 sawaal ✅\n\nDAY 30/30: POORI CHECKLIST\n\n1️⃣ Trend kya hai?\n2️⃣ Level (support/resistance) ke paas ho?\n3️⃣ Candle confirm kar rahi hai?\n4️⃣ Volume saath hai?\n5️⃣ Stop loss kahan? 6️⃣ Risk reward min 1:2?\n7️⃣ Position size: max 1% risk\n🧠 Dimaag theek? FOMO/gussa = no trade\n🏁 30/30 complete? Comment me likho THIRTY\n\n📄 Poori checklist ek page pe chahiye? Comment karo \"CHECKLIST\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Ye series us dost ko bhejo jise sach me trading seekhni hai\n➡️ Follow karo, agli series jaldi\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

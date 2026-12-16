@@ -1,0 +1,82 @@
+{
+ "caption": "30 din ka nichod: trade se pehle ye 7 sawaal ✅\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#tradingchecklist #riskmanagement #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "SERIES FINALE",
+   "title": "Trade se pehle *7 sawaal*",
+   "hl": "30 din ka nichod, ek page",
+   "note": "Swipe karo →",
+   "count": 7
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Trend",
+    "tag": "CHECK",
+    "what": "Bade timeframe pe trend kya hai?",
+    "use": "Trend ke saath chalo",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Level",
+    "tag": "CHECK",
+    "what": "Support / resistance ke paas ho?",
+    "use": "Beech me trade = andaaza",
+    "mock": "chart",
+    "chart": "sr"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Candle",
+    "wrong": "Bas level dekh ke entry",
+    "right": "Hammer, engulfing ya breakout close se confirm"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume",
+    "wrong": "Volume ignore",
+    "right": "Move ke saath volume hai?"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Stop Loss",
+    "wrong": "Baad me sochenge",
+    "right": "Entry se pehle SL tay"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Risk Reward",
+    "wrong": "Jo mile",
+    "right": "Kam se kam 1:2"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Size + Dimaag",
+    "wrong": "FOMO / gusse me full quantity",
+    "right": "Max 1% risk, dimaag shaant, tabhi trade"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Kitne sawaal aap pehle se check karte the?",
+   "share": "Ye checklist us dost ko bhejo jise sach me trading seekhni hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

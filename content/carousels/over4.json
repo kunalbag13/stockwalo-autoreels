@@ -1,0 +1,52 @@
+{
+ "caption": "Subah se 15 trade. Shaam ko account neeche 📉\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#overtrading #tradingpsychology #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Overtrading* rokne ke 4 rules",
+   "hl": "Zyada trade ≠ zyada kamaai",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Max trades",
+    "wrong": "Jitne mauke, utne trade",
+    "right": "Din ka max trade pehle tay karo, jaise 2"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Loss limit",
+    "wrong": "Loss cover karne ke liye aur trade",
+    "right": "2 loss ke baad screen band"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Charges",
+    "wrong": "Charges chhote hain",
+    "right": "Har trade pe brokerage, tax, charges kat-te hain"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Sideways",
+    "wrong": "Har chhote move pe trade",
+    "right": "Sideways me setup nahi to trade nahi"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Din me kitne trade lete ho?",
+   "share": "Us dost ko bhejo jo din me 20 trade leta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

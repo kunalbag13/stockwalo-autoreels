@@ -1,0 +1,368 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 9,
+ "of": 30,
+ "topic": "Hammer aur Shooting Star",
+ "next": "Engulfing",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "H": {
+   "c": [
+    109.71,
+    108.72,
+    107.48,
+    106.81,
+    105.06,
+    103.26,
+    102.66,
+    101.94,
+    101.5,
+    101.6,
+    101.49,
+    102.73,
+    103.49,
+    104.5,
+    105.17,
+    106.39,
+    106.46,
+    107
+   ],
+   "o0": 110,
+   "og": {
+    "9": 101.3
+   },
+   "hl": {
+    "9": [
+     101.9,
+     97.6
+    ]
+   },
+   "v": [
+    48,
+    56,
+    50,
+    43,
+    52,
+    48,
+    49,
+    45,
+    46,
+    80,
+    50,
+    51,
+    48,
+    44,
+    53,
+    49,
+    46,
+    45
+   ]
+  },
+  "S": {
+   "c": [
+    99.92,
+    101.14,
+    102.48,
+    103.71,
+    105.25,
+    106.46,
+    107.5,
+    108.02,
+    108.5,
+    108.3,
+    107.77,
+    107.48,
+    106.51,
+    106.02,
+    104.82,
+    104.07,
+    103.15,
+    103
+   ],
+   "o0": 100,
+   "og": {
+    "9": 108.6
+   },
+   "hl": {
+    "9": [
+     112.4,
+     108.2
+    ]
+   },
+   "v": [
+    45,
+    45,
+    56,
+    49,
+    46,
+    48,
+    57,
+    54,
+    54,
+    80,
+    58,
+    51,
+    51,
+    48,
+    55,
+    53,
+    47,
+    48
+   ]
+  }
+ },
+ "cover": {
+  "title": "Hammer & Shooting Star",
+  "hook": "Lambi wick ka raaz",
+  "chart": {
+   "mode": "custom",
+   "data": "H",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Share gir raha tha. Phir ek candle aayi, jiski *neeche lambi poonchh* thi. Aur girna ruk gaya. Kyun?",
+    "[curious] शेयर गिर रहा था। फिर एक कैंडल आई, जिसकी नीचे लंबी पूँछ थी। और गिरना रुक गया। क्यों?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "Lambi poonchh = *?*",
+     "marks": [
+      {
+       "i": 9,
+       "pos": "l",
+       "text": "?",
+       "col": "gold"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Kyunki wick ek *kahani* sunati hai. Aaj seekhenge do sabse kaam ki candles.",
+    "क्योंकि विक एक कहानी सुनाती है। आज सीखेंगे दो सबसे काम की कैंडल्स।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Wick sunati hai",
+       "s": "thin"
+      },
+      {
+       "t": "*Kahani*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day nine. Aaj ka concept: *Hammer aur Shooting Star*.",
+    "[excited] डे नाइन। आज का कॉन्सेप्ट: हैमर और शूटिंग स्टार!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Hammer: chhoti body upar, aur neeche wick body se *kam se kam do guna* lambi. Sellers ne neeche dhakela, buyers ne wapas kheench liya.",
+    "[warmly] हैमर: छोटी बॉडी ऊपर, और नीचे विक बॉडी से कम से कम दो गुना लंबी। सेलर्स ने नीचे धकेला, बायर्स ने वापस खींच लिया।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "*Hammer* = neeche rejection",
+     "zoomTo": [
+      9,
+      100,
+      1.5
+     ],
+     "marks": [
+      {
+       "i": 9,
+       "pos": "l",
+       "text": "HAMMER",
+       "col": "green"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye kaam ka tab hai jab girte market ke *neeche*, support pe aaye. Wahan ye buyers ki wapsi ka ishaara hai.",
+    "[confident] ये काम का तब है जब गिरते मार्केट के नीचे, सपोर्ट पे आए। वहाँ ये बायर्स की वापसी का इशारा है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "Neeche ka hammer = *wapsi?*",
+     "zones": [
+      {
+       "lo": 97.5,
+       "hi": 98.6,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 15,
+       "p": 108.2,
+       "text": "BUYERS WAPAS",
+       "col": "green",
+       "at": 15
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Shooting star bilkul ulta: lambi wick *upar*. Teji ke top pe buyers ne upar dhakela, par sellers ne neeche patak diya.",
+    "[serious] शूटिंग स्टार बिल्कुल उल्टा: लंबी विक ऊपर। तेज़ी के टॉप पे बायर्स ने ऊपर धकेला, पर सेलर्स ने नीचे पटक दिया।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "S",
+     "heading": "*Shooting Star* = upar rejection",
+     "hstyle": "red",
+     "marks": [
+      {
+       "i": 9,
+       "pos": "h",
+       "text": "STAR",
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 15,
+       "p": 101.8,
+       "text": "SELLERS HAAVI",
+       "col": "red",
+       "at": 15
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Yaad rakhne ka tareeka: wick jis taraf lambi, price *usi taraf se bhagaya* gaya.",
+    "याद रखने का तरीक़ा: विक जिस तरफ़ लंबी, प्राइस उसी तरफ़ से भगाया गया।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "label"
+      },
+      {
+       "t": "Lambi wick =",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "*Rejection*",
+       "s": "acc",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti mat karna: hammer beech me, ya bina support ke, kuch nahi kehta. Aur hamesha *agli candle* ka confirmation dekho.",
+    "[serious] ग़लती मत करना: हैमर बीच में, या बिना सपोर्ट के, कुछ नहीं कहता। और हमेशा अगली कैंडल का कन्फ़र्मेशन देखो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Jagah",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "+",
+       "s": "thin"
+      },
+      {
+       "t": "*Confirmation*",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Hammer aur shooting star ki cheat sheet chahiye? Comment karo *HAMMER*.",
+    "हैमर और शूटिंग स्टार की चीट शीट चाहिए? कमेंट करो हैमर।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "HAMMER",
+     "title": "Hammer & Star Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day nine complete. Kal Day ten: *Engulfing*. Jab ek candle doosri ko kha jaaye. Follow kar lo, miss mat karna.",
+    "[excited] डे नाइन कम्प्लीट! कल, डे टेन: एंगल्फ़िंग। जब एक कैंडल दूसरी को खा जाए। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Ek lambi poonchh, aur girna ruk gaya. Kyun? 🔨\n\nDAY 09/30: HAMMER AUR SHOOTING STAR\n\n🔨 Hammer: neeche lambi wick, girte market ke neeche, support pe\n🌠 Shooting Star: upar lambi wick, teji ke top pe\n🧠 Wick jis taraf lambi, price usi taraf se bhagaya gaya\n⚠️ Jagah + agli candle ka confirmation zaroori\n\n📄 Hammer aur Star ki cheat sheet chahiye? Comment karo \"HAMMER\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo wick ko ignore karta hai\n➡️ Follow karo, kal Day 10: Engulfing\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,459 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 13,
+ "of": 30,
+ "topic": "Head and Shoulders",
+ "next": "Triangle aur Flag",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "H": {
+   "c": [
+    100.43,
+    102.18,
+    103.74,
+    105.22,
+    106,
+    105.03,
+    103.58,
+    103,
+    104.23,
+    106.21,
+    108.76,
+    110,
+    109.19,
+    106.75,
+    104.37,
+    103.2,
+    103.94,
+    105.49,
+    106.2,
+    105.46,
+    103.87,
+    103.4,
+    102.59,
+    101.4,
+    101.2,
+    100.18,
+    98.62,
+    97.89,
+    97.5
+   ],
+   "o0": 100,
+   "v": [
+    53,
+    56,
+    46,
+    46,
+    54,
+    51,
+    47,
+    49,
+    52,
+    46,
+    56,
+    55,
+    55,
+    57,
+    46,
+    56,
+    54,
+    49,
+    48,
+    47,
+    55,
+    55,
+    53,
+    51,
+    44,
+    49,
+    45,
+    46,
+    49
+   ]
+  }
+ },
+ "cover": {
+  "title": "Head & Shoulders",
+  "hook": "Trend thakne ka signal",
+  "chart": {
+   "mode": "custom",
+   "data": "H",
+   "to": 22,
+   "zig": {
+    "pts": [
+     [
+      0,
+      100
+     ],
+     [
+      4,
+      106.3,
+      "LEFT"
+     ],
+     [
+      7,
+      102.8
+     ],
+     [
+      11,
+      110.4,
+      "HEAD"
+     ],
+     [
+      15,
+      103.0
+     ],
+     [
+      18,
+      106.5,
+      "RIGHT"
+     ]
+    ],
+    "col": "gold"
+   },
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ye chart dhyan se dekho. Ek kandha, ek sar, aur doosra kandha. Ye *insaan* ki shakal kyun bana raha hai?",
+    "[curious] ये चार्ट ध्यान से देखो। एक कंधा, एक सर, और दूसरा कंधा। ये इंसान की शक्ल क्यों बना रहा है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "Kandha · Sar · *Kandha*",
+     "to": 20,
+     "zig": {
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        4,
+        106.3,
+        "LEFT"
+       ],
+       [
+        7,
+        102.8
+       ],
+       [
+        11,
+        110.4,
+        "HEAD"
+       ],
+       [
+        15,
+        103.0
+       ],
+       [
+        18,
+        106.5,
+        "RIGHT"
+       ]
+      ],
+      "col": "gold"
+     },
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day thirteen. Aaj ka concept: *Head and Shoulders*.",
+    "[excited] डे थर्टीन। आज का कॉन्सेप्ट: हेड एंड शोल्डर्स!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Head and shoulders: teen top. Beech wala sabse *ooncha*, yaani head. Dono taraf chhote tops, yaani shoulders.",
+    "[warmly] हेड एंड शोल्डर्स: तीन टॉप। बीच वाला सबसे ऊँचा, यानी हेड। दोनों तरफ़ छोटे टॉप्स, यानी शोल्डर्स।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "*3 top*, beech wala ooncha",
+     "to": 20,
+     "zig": {
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        4,
+        106.3,
+        "LEFT"
+       ],
+       [
+        7,
+        102.8
+       ],
+       [
+        11,
+        110.4,
+        "HEAD"
+       ],
+       [
+        15,
+        103.0
+       ],
+       [
+        18,
+        106.5,
+        "RIGHT"
+       ]
+      ],
+      "col": "gold"
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Iska matlab? Right shoulder pe buyers pichhla high bhi *nahi* tod paaye. Trend ki saans phool rahi hai.",
+    "[serious] इसका मतलब? राइट शोल्डर पे बायर्स पिछला हाई भी नहीं तोड़ पाए। ट्रेंड की साँस फूल रही है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "Buyers *thak* gaye",
+     "to": 20,
+     "zig": {
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        4,
+        106.3,
+        "LEFT"
+       ],
+       [
+        7,
+        102.8
+       ],
+       [
+        11,
+        110.4,
+        "HEAD"
+       ],
+       [
+        15,
+        103.0
+       ],
+       [
+        18,
+        106.5,
+        "RIGHT"
+       ]
+      ],
+      "col": "gold"
+     },
+     "callouts": [
+      {
+       "i": 18,
+       "p": 109.2,
+       "text": "NAYA HIGH NAHI",
+       "col": "red",
+       "at": 18
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dono neeche ke points jodo, to milti hai *neckline*. Yahi asli line hai.",
+    "दोनों नीचे के पॉइंट्स जोड़ो, तो मिलती है नेकलाइन। यही असली लाइन है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "*Neckline*",
+     "to": 21,
+     "zig": {
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        4,
+        106.3,
+        "LEFT"
+       ],
+       [
+        7,
+        102.8
+       ],
+       [
+        11,
+        110.4,
+        "HEAD"
+       ],
+       [
+        15,
+        103.0
+       ],
+       [
+        18,
+        106.5,
+        "RIGHT"
+       ]
+      ],
+      "col": "gold"
+     },
+     "hlines": [
+      {
+       "p": 102.9,
+       "col": "gold",
+       "label": "NECKLINE",
+       "at": 15
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Neckline tooti, to pattern poora. Aksar price, neckline se head ki *doori jitna* neeche ja sakta hai.",
+    "[serious] नेकलाइन टूटी, तो पैटर्न पूरा। अक्सर प्राइस, नेकलाइन से हेड की दूरी जितना नीचे जा सकता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "H",
+     "heading": "Neckline tooti = *girawat*",
+     "hstyle": "red",
+     "hlines": [
+      {
+       "p": 102.9,
+       "col": "gold",
+       "label": "NECKLINE"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 23,
+       "p": 99.8,
+       "text": "TOOTI",
+       "col": "red",
+       "at": 23.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ulta version bhi hota hai: inverse head and shoulders, girte market ke *neeche*. Wo upar jaane ka ishaara hai.",
+    "[confident] उल्टा वर्ज़न भी होता है: इनवर्स हेड एंड शोल्डर्स, गिरते मार्केट के नीचे। वो ऊपर जाने का इशारा है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ulta bhi hota hai",
+       "s": "thin"
+      },
+      {
+       "t": "*Inverse* H&S",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "= neeche se upar",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: har teen top ko head and shoulders bol dena. Pehle *trend* hona chahiye, aur neckline tootni chahiye.",
+    "[serious] ग़लती: हर तीन टॉप को हेड एंड शोल्डर्स बोल देना। पहले ट्रेंड होना चाहिए, और नेकलाइन टूटनी चाहिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehle *trend*",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Phir *neckline* tooti",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Head and shoulders ki cheat sheet chahiye? Comment karo *HEAD*.",
+    "हेड एंड शोल्डर्स की चीट शीट चाहिए? कमेंट करो हेड।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "HEAD",
+     "title": "Head & Shoulders",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day thirteen complete. Kal Day fourteen: *Triangle aur Flag*. Price ka spring dab raha hai. Follow kar lo, miss mat karna.",
+    "[excited] डे थर्टीन कम्प्लीट! कल, डे फ़ोर्टीन: ट्रायंगल और फ़्लैग। प्राइस का स्प्रिंग दब रहा है। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Chart pe insaan ki shakal? Kandha, sar, kandha 👤\n\nDAY 13/30: HEAD AND SHOULDERS\n\n👤 3 top: beech wala sabse ooncha (head), dono taraf shoulders\n😮‍💨 Right shoulder pe naya high nahi = buyers thak gaye\n📏 Neckline tooti tab pattern poora\n🔄 Inverse H&S: girte market ke neeche, upar ka ishaara\n⚠️ Har 3 top H&S nahi hota\n\n📄 H&S cheat sheet chahiye? Comment karo \"HEAD\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har chart me patterns dhoondhta hai\n➡️ Follow karo, kal Day 14: Triangle aur Flag\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,58 @@
+{
+ "caption": "Chart pe M ya W dikha? Pehle neckline dekho 〰️\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#doubletop #chartpatterns #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Double Top* aur *Double Bottom*",
+   "hl": "M aur W ka khel",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Double Top = M",
+    "tag": "RULE",
+    "what": "Do baar same high, beech me dip",
+    "use": "Upar sellers khade hain",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Double Bottom = W",
+    "tag": "PATTERN",
+    "what": "Do baar same low, beech me uchhaal",
+    "use": "Neeche buyers khade hain",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Neckline",
+    "wrong": "Doosra top bante hi short",
+    "right": "Pattern tabhi pura jab neckline tootti hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Galti",
+    "wrong": "Har do top ko M samjha",
+    "right": "Neckline nahi tooti to wo bas range hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "M ya W, aapne kaunsa dekha hai?",
+   "share": "Us dost ko bhejo jo har do top pe short karta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

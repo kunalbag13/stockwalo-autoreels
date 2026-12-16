@@ -7,7 +7,7 @@ on:
       episode:
         description: 'Episode files in content/series30/ (without .json), comma separated'
         required: true
-        default: day00,day01,day02,day03,day04,day05,day06,day07
+        default: day08,day09,day10,day11,day12,day13,day14,day15,day16,day17,day18,day19,day20,day21,day22,day23,day24,day25,day26,day27,day28,day29,day30
       music:
         description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
         required: false
@@ -30,10 +30,29 @@ jobs:
     outputs:
       eps: ${{ steps.e.outputs.eps }}
     steps:
+      - uses: actions/checkout@v4
       - id: e
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          L="${{ github.event.inputs.episode || 'day00,day01,day02,day03,day04,day05,day06,day07' }}"
+          L="${{ github.event.inputs.episode || 'day08,day09,day10,day11,day12,day13,day14,day15,day16,day17,day18,day19,day20,day21,day22,day23,day24,day25,day26,day27,day28,day29,day30' }}"
           echo "eps=$(echo "$L" | python3 -c 'import sys,json;print(json.dumps([x.strip() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
+          # Credit check: stop before any render if the voice credits can't cover the whole list.
+          python3 - "$L" <<'PY'
+          import json, os, sys, urllib.request
+          eps = [x.strip() for x in sys.argv[1].split(",") if x.strip()]
+          need = sum(len(s["say"][1]) for e in eps for s in json.load(open(f"content/series30/{e}.json", encoding="utf-8"))["scenes"])
+          try:
+              r = urllib.request.urlopen(urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription",
+                                         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}), timeout=20)
+              sub = json.load(r)
+              left = sub["character_limit"] - sub["character_count"]
+              print(f"[CREDITS] need ~{need}, left {left} of {sub['character_limit']} (tier {sub.get('tier')}, resets {sub.get('next_character_count_reset_unix')})")
+              if left < need:
+                  sys.exit(f"Not enough ElevenLabs credits: need ~{need}, left {left}")
+          except urllib.error.HTTPError as e:
+              print("[CREDITS] check not allowed for this key:", e.code)
+          PY
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -93,7 +112,10 @@ jobs:
           merge-multiple: true
       - name: Publish to the 'samples' branch (watchable without login)
         run: |
-          mkdir -p /tmp/s && cp /tmp/a/* /tmp/s/ && cd /tmp/s
-          git init -q -b samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          # Additive: keeps earlier episodes, so a re-render of one day doesn't wipe the rest.
+          git clone -q -b samples --depth=1 "$url" /tmp/s || (mkdir -p /tmp/s && cd /tmp/s && git init -q -b samples)
+          cp /tmp/a/* /tmp/s/ && cd /tmp/s
+          git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
           git add -A && git commit -qm "series samples $(date -u +%F_%H%M)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples
+          git push "$url" HEAD:samples

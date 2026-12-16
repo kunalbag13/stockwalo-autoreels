@@ -1,0 +1,332 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 23,
+ "of": 30,
+ "topic": "Risk Reward",
+ "next": "Position Size",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "R": {
+   "c": [
+    100.57,
+    100.97,
+    101.33,
+    102.1,
+    102.69,
+    103.65,
+    104.29,
+    105.64,
+    105.87,
+    106,
+    105.32,
+    104.87,
+    103.7,
+    102.29,
+    101.42,
+    101.2,
+    102.0,
+    101.99,
+    102.68,
+    103.63,
+    104.77,
+    105.57,
+    107.57,
+    108.22,
+    109.41,
+    111.04,
+    111.63,
+    112.11,
+    112.5
+   ],
+   "o0": 100,
+   "og": {
+    "16": 101.0
+   },
+   "hl": {
+    "16": [
+     102.2,
+     100.7
+    ]
+   },
+   "v": [
+    57,
+    43,
+    49,
+    44,
+    49,
+    49,
+    43,
+    49,
+    54,
+    48,
+    55,
+    53,
+    58,
+    54,
+    51,
+    53,
+    60,
+    43,
+    53,
+    49,
+    45,
+    47,
+    45,
+    44,
+    46,
+    55,
+    48,
+    47,
+    54
+   ]
+  }
+ },
+ "cover": {
+  "title": "Risk Reward",
+  "hook": "Haar ke bhi profit",
+  "chart": {
+   "mode": "custom",
+   "data": "R",
+   "zones": [
+    {
+     "lo": 98,
+     "hi": 102,
+     "col": "red",
+     "label": "RISK ₹4"
+    },
+    {
+     "lo": 102,
+     "hi": 110,
+     "col": "green",
+     "label": "REWARD ₹8"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Das me se *chhe* trade haare. Phir bhi account profit me. Ye kaise possible hai?",
+    "[curious] दस में से छह ट्रेड हारे। फिर भी अकाउंट प्रॉफ़िट में। ये कैसे पॉसिबल है?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "10 me se *6* haare",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Phir bhi *profit?*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty three. Aaj ka concept: *Risk Reward*.",
+    "[excited] डे ट्वेंटी थ्री। आज का कॉन्सेप्ट: रिस्क रिवॉर्ड!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Risk matlab SL lagne pe kitna jaayega. Reward matlab target pe kitna aayega. Example: entry *102*, SL *98*, target *110*.",
+    "[warmly] रिस्क मतलब एस एल लगने पे कितना जाएगा। रिवॉर्ड मतलब टारगेट पे कितना आएगा। एग्ज़ाम्पल: एंट्री एक सौ दो, एस एल अट्ठानवे, टारगेट एक सौ दस।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "heading": "Risk vs *Reward*",
+     "to": 17,
+     "zones": [
+      {
+       "lo": 98,
+       "hi": 102,
+       "col": "red",
+       "label": "RISK ₹4"
+      },
+      {
+       "lo": 102,
+       "hi": 110,
+       "col": "green",
+       "label": "REWARD ₹8"
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Risk chaar rupaye, reward aath. Yani ek ke badle *do*. Isse one is to two kehte hain.",
+    "[confident] रिस्क चार रुपये, रिवॉर्ड आठ। यानी एक के बदले दो। इसे वन इज़ टू टू कहते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "heading": "*1 : 2*",
+     "zones": [
+      {
+       "lo": 98,
+       "hi": 102,
+       "col": "red",
+       "label": "RISK ₹4"
+      },
+      {
+       "lo": 102,
+       "hi": 110,
+       "col": "green",
+       "label": "REWARD ₹8"
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab maths. Das trade, har trade me risk ek unit. Chaar jeete, har ek pe do unit: *plus aath*. Chhe haare: *minus chhe*.",
+    "[excited] अब मैथ्स। दस ट्रेड, हर ट्रेड में रिस्क एक यूनिट। चार जीते, हर एक पे दो यूनिट: प्लस आठ। छह हारे: माइनस छह।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "4 jeete × 2 = *+8*",
+       "s": "acc",
+       "size": 96
+      },
+      {
+       "t": "6 haare × 1 = −6",
+       "s": "red",
+       "size": 96
+      },
+      {
+       "t": "Net = +2",
+       "s": "big",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Haarne se zyada jeete nahi, phir bhi *plus*. Kyunki jeet badi thi, haar chhoti. Cricket me bhi, har ball pe six nahi chahiye.",
+    "हारने से ज़्यादा जीते नहीं, फिर भी प्लस। क्योंकि जीत बड़ी थी, हार छोटी। क्रिकेट में भी, हर बॉल पे सिक्स नहीं चाहिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Jeet *badi*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "Haar chhoti",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ulta bhi sach hai: risk aath, reward chaar? Phir das me se saat jeet ke bhi *nuksaan* ho sakta hai. Trade se pehle hisaab karo.",
+    "[serious] उल्टा भी सच है: रिस्क आठ, रिवॉर्ड चार? फिर दस में से सात जीत के भी नुक़सान हो सकता है। ट्रेड से पहले हिसाब करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Risk 2, Reward 1?",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "*Jeet ke bhi* loss",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Risk reward calculator wali cheat sheet chahiye? Comment karo *RR*.",
+    "रिस्क रिवॉर्ड कैलकुलेटर वाली चीट शीट चाहिए? कमेंट करो आर आर।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "RR",
+     "title": "Risk Reward Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty three complete. Kal Day twenty four: *Position Size*. Kitne shares lene chahiye? Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी थ्री कम्प्लीट! कल, डे ट्वेंटी फ़ोर: पोज़िशन साइज़। कितने शेयर्स लेने चाहिए? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "10 me se 6 trade haare… phir bhi profit? 🤯\n\nDAY 23/30: RISK REWARD\n\n⚖️ Risk = SL pe kitna jaayega, Reward = target pe kitna aayega\n📐 Risk ₹4, reward ₹8 = 1:2\n🧮 10 trades, 4 jeete ×2 = +8, 6 haare ×1 = −6, net +2\n⚠️ Ulta RR me jeet ke bhi loss ho sakta hai\n📝 Trade se PEHLE hisaab karo\n\n📄 Risk reward cheat sheet chahiye? Comment karo \"RR\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo bina target trade leta hai\n➡️ Follow karo, kal Day 24: Position Size\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

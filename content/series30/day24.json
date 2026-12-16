@@ -1,0 +1,248 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 24,
+ "of": 30,
+ "topic": "Position Size",
+ "next": "Overtrading",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {},
+ "cover": {
+  "title": "Position Size",
+  "hook": "Kitne shares lene chahiye?",
+  "chart": {
+   "mode": "many",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Do log. Same share, same entry, same stop loss. Ek ka chhota sa loss, doosre ka *aadha account* saaf. Fark kya tha?",
+    "[curious] दो लोग। सेम शेयर, सेम एंट्री, सेम स्टॉप लॉस। एक का छोटा सा लॉस, दूसरे का आधा अकाउंट साफ़। फ़र्क़ क्या था?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Same trade",
+       "s": "thin"
+      },
+      {
+       "t": "Ek: chhota loss",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "Doosra: *aadha account*",
+       "s": "red",
+       "size": 96
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Day twenty four. Aaj ka concept: *Position Size*.",
+    "[excited] डे ट्वेंटी फ़ोर। आज का कॉन्सेप्ट: पोज़िशन साइज़!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Fark tha *kitne shares* liye. Isse position size kehte hain. Aur ye andaaze se nahi, formula se aata hai.",
+    "[warmly] फ़र्क़ था कितने शेयर्स लिए। इसे पोज़िशन साइज़ कहते हैं। और ये अंदाज़े से नहीं, फ़ॉर्मूला से आता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kitne shares?",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "= *Position size*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehla rule: ek trade me poore account ka sirf *ek percent* risk. Example: account ek lakh, to ek trade me max hazaar rupaye ka risk.",
+    "[confident] पहला रूल: एक ट्रेड में पूरे अकाउंट का सिर्फ़ एक परसेंट रिस्क। एग्ज़ाम्पल: अकाउंट एक लाख, तो एक ट्रेड में मैक्स हज़ार रुपये का रिस्क।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "₹1,00,000 account",
+       "s": "thin"
+      },
+      {
+       "t": "*1%* risk",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "= ₹1,000 max",
+       "s": "big",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab entry do sau, SL ek sau nabbe. Ek share pe risk *das rupaye*. Hazaar ko das se bhaag do: *sau shares*. Bas.",
+    "[excited] अब एंट्री दो सौ, एस एल एक सौ नब्बे। एक शेयर पे रिस्क दस रुपये। हज़ार को दस से भाग दो: सौ शेयर्स। बस!"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Entry 200 − SL 190 = ₹10",
+       "s": "big",
+       "size": 76
+      },
+      {
+       "t": "₹1,000 ÷ ₹10",
+       "s": "thin"
+      },
+      {
+       "t": "= *100 shares*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isse kya hua? Lagatar *das* trade bhi galat gaye, to account ka bas das percent gaya. Tum game me bane rahoge.",
+    "इससे क्या हुआ? लगातार दस ट्रेड भी ग़लत गए, तो अकाउंट का बस दस परसेंट गया। तुम गेम में बने रहोगे।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "10 galat trade",
+       "s": "thin"
+      },
+      {
+       "t": "= sirf *~10%*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "Game me bane raho",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: SL bada hai, phir bhi utne hi shares. Ya zyada confidence me *double* quantity. Confidence se nahi, formula se lo.",
+    "[serious] ग़लती: एस एल बड़ा है, फिर भी उतने ही शेयर्स। या ज़्यादा कॉन्फ़िडेंस में डबल क्वांटिटी। कॉन्फ़िडेंस से नहीं, फ़ॉर्मूला से लो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Confidence ≠",
+       "s": "thin"
+      },
+      {
+       "t": "*Quantity*",
+       "s": "red",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Formula yaad rakho: risk rupaye, bhaag, ek share ka risk. *Barabar* kitne shares.",
+    "फ़ॉर्मूला याद रखो: रिस्क रुपये, भाग, एक शेयर का रिस्क। बराबर कितने शेयर्स।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Shares =",
+       "s": "thin"
+      },
+      {
+       "t": "*Risk ₹ ÷ (Entry − SL)*",
+       "s": "acc",
+       "size": 84
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Position size calculator ki cheat sheet chahiye? Comment karo *SIZE*.",
+    "पोज़िशन साइज़ कैलकुलेटर की चीट शीट चाहिए? कमेंट करो साइज़।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "SIZE",
+     "title": "Position Size Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty four complete. Kal Day twenty five: *Overtrading*. Zyada trade, zyada kamaai? Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी फ़ोर कम्प्लीट! कल, डे ट्वेंटी फ़ाइव: ओवरट्रेडिंग। ज़्यादा ट्रेड, ज़्यादा कमाई? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Same trade, same SL. Ek ka chhota loss, doosre ka aadha account saaf 😳\n\nDAY 24/30: POSITION SIZE\n\n📏 Fark = kitne shares liye (position size)\n1️⃣ Rule: ek trade me account ka max 1% risk\n🧮 Example: ₹1 lakh account, 1% = ₹1,000, entry 200, SL 190 → 100 shares\n🛡️ 10 galat trade bhi = sirf ~10% account\n⚠️ Confidence se nahi, formula se quantity lo\n\n📄 Position size calculator sheet chahiye? Comment karo \"SIZE\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo full capital ek trade me lagata hai\n➡️ Follow karo, kal Day 25: Overtrading\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,296 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 25,
+ "of": 30,
+ "topic": "Overtrading",
+ "next": "FOMO aur Revenge Trading",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "C": {
+   "c": [
+    100.25,
+    101.61,
+    101.6,
+    101.21,
+    100.49,
+    99.4,
+    99.76,
+    100.3,
+    101.2,
+    100.66,
+    99.7,
+    99.0,
+    99.53,
+    100.62,
+    101.8,
+    100.77,
+    100.05,
+    99.6,
+    99.9,
+    100.73,
+    101.0,
+    101.0,
+    99.26,
+    99.2,
+    99.46,
+    100.17,
+    100.6
+   ],
+   "o0": 100,
+   "v": [
+    57,
+    45,
+    56,
+    43,
+    46,
+    47,
+    51,
+    53,
+    55,
+    55,
+    55,
+    45,
+    50,
+    58,
+    52,
+    51,
+    45,
+    45,
+    43,
+    50,
+    44,
+    43,
+    55,
+    46,
+    51,
+    50,
+    50
+   ]
+  }
+ },
+ "cover": {
+  "title": "Overtrading",
+  "hook": "Zyada trade = zyada kamaai?",
+  "chart": {
+   "mode": "custom",
+   "data": "C",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Subah se *pandrah* trade. Har chhote move pe andar, bahar. Shaam ko dekha, account neeche. Kyun?",
+    "[curious] सुबह से पंद्रह ट्रेड। हर छोटे मूव पे अंदर, बाहर। शाम को देखा, अकाउंट नीचे। क्यों?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "15 trade, *ek din*",
+     "tag": "SHARE · 5 MIN",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty five. Aaj ka concept: *Overtrading*.",
+    "[excited] डे ट्वेंटी फ़ाइव। आज का कॉन्सेप्ट: ओवरट्रेडिंग!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Overtrading matlab plan se zyada trade lena. Bina setup ke, bas *bore* ho ke ya loss cover karne ke liye.",
+    "[warmly] ओवरट्रेडिंग मतलब प्लान से ज़्यादा ट्रेड लेना। बिना सेटअप के, बस बोर हो के या लॉस कवर करने के लिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Plan se zyada",
+       "s": "thin"
+      },
+      {
+       "t": "*Trade*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har trade pe brokerage, tax aur charges kat-te hain. Jitne zyada trade, utna zyada *kharcha*, chahe trade sahi ho ya galat.",
+    "[serious] हर ट्रेड पे ब्रोकरेज, टैक्स और चार्जेज़ कटते हैं। जितने ज़्यादा ट्रेड, उतना ज़्यादा ख़र्चा, चाहे ट्रेड सही हो या ग़लत।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har trade =",
+       "s": "thin"
+      },
+      {
+       "t": "*Charges*",
+       "s": "red",
+       "size": 150
+      },
+      {
+       "t": "Brokerage + tax",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sideways market me har chhota move *shor* hai. Har shor pe trade, matlab har baar SL.",
+    "और साइडवेज़ मार्केट में हर छोटा मूव शोर है। हर शोर पे ट्रेड, मतलब हर बार एस एल।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "C",
+     "heading": "Sideways = *shor*",
+     "hstyle": "red",
+     "tag": "SHARE · 5 MIN",
+     "zones": [
+      {
+       "lo": 99.0,
+       "hi": 101.8,
+       "col": "red",
+       "label": "NO TRADE ZONE"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "SEBI ki apni study: F and O me teen saal me *das me se nau* se zyada individual traders ne loss kiya. Zyada trade, zyada jeet nahi.",
+    "[serious] सेबी की अपनी स्टडी: एफ़ एंड ओ में तीन साल में दस में से नौ से ज़्यादा इंडिविजुअल ट्रेडर्स ने लॉस किया। ज़्यादा ट्रेड, ज़्यादा जीत नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "SEBI study",
+       "s": "label"
+      },
+      {
+       "t": "*93%*",
+       "s": "red",
+       "size": 190
+      },
+      {
+       "t": "F&O traders ko loss (FY22-24)",
+       "s": "thin",
+       "size": 46
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Shikari jaisa socho. Sher har hiran ke peeche nahi bhaagta. Wo *sahi mauke* ka wait karta hai.",
+    "शिकारी जैसा सोचो। शेर हर हिरण के पीछे नहीं भागता। वो सही मौक़े का वेट करता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har move nahi",
+       "s": "thin"
+      },
+      {
+       "t": "*Sahi mauka*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule: din ka max trade pehle tay karo, jaise do. Aur do loss ke baad, *screen band*.",
+    "[confident] रूल: दिन का मैक्स ट्रेड पहले तय करो, जैसे दो। और दो लॉस के बाद, स्क्रीन बंद।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Max 2 trade",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "2 loss = *screen band*",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Overtrading rokne ke rules ki cheat sheet chahiye? Comment karo *OVER*.",
+    "ओवरट्रेडिंग रोकने के रूल्स की चीट शीट चाहिए? कमेंट करो ओवर।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "OVER",
+     "title": "Overtrading Rules",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty five complete. Kal Day twenty six: *FOMO aur Revenge Trading*. Dimaag ka sabse bada dushman. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी फ़ाइव कम्प्लीट! कल, डे ट्वेंटी सिक्स: फ़ोमो और रिवेंज ट्रेडिंग। दिमाग़ का सबसे बड़ा दुश्मन। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Subah se 15 trade. Shaam ko account neeche. Kyun? 📉\n\nDAY 25/30: OVERTRADING\n\n🔁 Overtrading = plan se zyada trade, bina setup\n💸 Har trade pe brokerage, tax, charges\n〰️ Sideways me har chhota move shor hai\n📊 SEBI study (Sep 2024): FY22-24 me 93% individual F&O traders ko loss\n🦁 Sher har hiran ke peeche nahi bhaagta\n✋ Rule: max 2 trade, 2 loss = screen band\n\n📄 Overtrading rules sheet chahiye? Comment karo \"OVER\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo din me 20 trade leta hai\n➡️ Follow karo, kal Day 26: FOMO aur Revenge Trading\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,58 @@
+{
+ "caption": "Bands sikud gaye. Toofan aane wala? 🌀\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#bollingerbands #indicators #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Bollinger Bands* cheat sheet",
+   "hl": "Volatility ka rubber band",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Setup",
+    "tag": "RULE",
+    "what": "Beech me 20 MA, upar-neeche 2 standard deviation",
+    "use": "Bands = kitna uchhal-kood",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Squeeze",
+    "tag": "SIGN",
+    "what": "Bands sikud gaye = market shaant",
+    "use": "Aksar bade move se pehle",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Upper band",
+    "wrong": "Upper band chhua = becho",
+    "right": "Strong trend me price upper band pe chalta rehta hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Direction",
+    "wrong": "Squeeze = upar jaayega",
+    "right": "Squeeze direction nahi batata, breakout dekho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Bollinger bands use karte ho?",
+   "share": "Us dost ko bhejo jo upper band pe bech deta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

@@ -1,0 +1,378 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 8,
+ "of": 30,
+ "topic": "Doji",
+ "next": "Hammer aur Shooting Star",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "T": {
+   "c": [
+    100.02,
+    100.64,
+    101.67,
+    103.7,
+    104.81,
+    105.96,
+    106.82,
+    107.43,
+    108,
+    108.15,
+    107.75,
+    107.64,
+    106.1,
+    105.72,
+    104.34,
+    103.46,
+    102.87,
+    102.5
+   ],
+   "o0": 100,
+   "og": {
+    "9": 108.1
+   },
+   "hl": {
+    "9": [
+     109.6,
+     106.7
+    ]
+   },
+   "v": [
+    57,
+    53,
+    46,
+    45,
+    49,
+    50,
+    55,
+    46,
+    42,
+    50,
+    49,
+    48,
+    46,
+    43,
+    48,
+    47,
+    50,
+    52
+   ]
+  },
+  "M": {
+   "c": [
+    100.21,
+    100.81,
+    101.83,
+    102.2,
+    102.91,
+    103,
+    103.05,
+    102.98,
+    102.97,
+    103.79,
+    104.23,
+    105.0,
+    104.5
+   ],
+   "o0": 100,
+   "hl": {
+    "6": [
+     104.0,
+     102.0
+    ]
+   },
+   "v": [
+    49,
+    48,
+    45,
+    54,
+    56,
+    47,
+    50,
+    47,
+    43,
+    47,
+    57,
+    54,
+    47
+   ]
+  },
+  "O": {
+   "c": [
+    100.05
+   ],
+   "o0": 100,
+   "hl": {
+    "0": [
+     101.6,
+     98.4
+    ]
+   }
+  }
+ },
+ "cover": {
+  "title": "Doji",
+  "hook": "Na upar, na neeche",
+  "chart": {
+   "mode": "custom",
+   "data": "T",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Kal ke quiz ka jawab: *B, fake*. Volume gir raha tha, aur breakout ke saath *dum* nahi tha.",
+    "[excited] कल के क्विज़ का जवाब: बी, फ़ेक! वॉल्यूम गिर रहा था, और ब्रेकआउट के साथ दम नहीं था।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Quiz ka jawab",
+       "s": "label"
+      },
+      {
+       "t": "B · FAKE",
+       "s": "red",
+       "size": 170
+      },
+      {
+       "t": "Volume gir raha tha",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Ab ye candle dekho. Na upar gayi, na neeche. Ek *plus* jaisi. Iska matlab?",
+    "[curious] अब ये कैंडल देखो। ना ऊपर गई, ना नीचे। एक प्लस जैसी। इसका मतलब?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "O",
+     "heading": "Ye *plus* kya hai?",
+     "lo": 97.8,
+     "hi": 102.2,
+     "callouts": [
+      {
+       "i": 0,
+       "p": 102.0,
+       "text": "OPEN = CLOSE",
+       "col": "gold",
+       "at": 0.6
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.2
+  },
+  {
+   "say": [
+    "Day eight. Aaj ka concept: *Doji*.",
+    "[excited] डे एट। आज का कॉन्सेप्ट: डोजी!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Doji tab banta hai jab open aur close *lagbhag barabar* ho. Buyers ne upar dhakela, sellers ne neeche. Koi nahi jeeta.",
+    "[warmly] डोजी तब बनता है जब ओपन और क्लोज़ लगभग बराबर हो। बायर्स ने ऊपर धकेला, सेलर्स ने नीचे। कोई नहीं जीता।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "O",
+     "heading": "Open ≈ *Close*",
+     "lo": 97.8,
+     "hi": 102.2,
+     "hlines": [
+      {
+       "p": 100.02,
+       "col": "gold",
+       "label": "OPEN = CLOSE",
+       "at": 0.5
+      }
+     ],
+     "callouts": [
+      {
+       "i": 0,
+       "p": 101.95,
+       "text": "BUYERS",
+       "col": "green",
+       "at": 0.6
+      },
+      {
+       "i": 0,
+       "p": 98.0,
+       "text": "SELLERS",
+       "col": "red",
+       "at": 0.8
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jaise rassi khench ki ladai, jisme rassi *beech me hi* ruk gayi. Doji matlab confusion.",
+    "जैसे रस्सी खींच की लड़ाई, जिसमें रस्सी बीच में ही रुक गई। डोजी मतलब कन्फ़्यूज़न।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Rassi khench",
+       "s": "thin"
+      },
+      {
+       "t": "*Barabar*",
+       "s": "acc",
+       "size": 170
+      },
+      {
+       "t": "Doji = confusion",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab *jagah* dekho. Lambi teji ke baad top pe doji aaya. Buyers *thak* rahe hain, aur aage price gir gaya.",
+    "[serious] अब जगह देखो। लंबी तेज़ी के बाद टॉप पे डोजी आया। बायर्स थक रहे हैं, और आगे प्राइस गिर गया।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Top pe doji = *thakaan*",
+     "hstyle": "big",
+     "marks": [
+      {
+       "i": 9,
+       "pos": "h",
+       "text": "DOJI",
+       "col": "gold"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 14,
+       "p": 101.8,
+       "text": "PHIR GIRA",
+       "col": "red",
+       "at": 14
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par wahi doji beech me, bina kisi level ke? Uska *koi khaas matlab nahi*. Doji akela signal nahi hai.",
+    "[serious] पर वही डोजी बीच में, बिना किसी लेवल के? उसका कोई ख़ास मतलब नहीं। डोजी अकेला सिग्नल नहीं है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "M",
+     "heading": "Beech ka doji = *shor*",
+     "hstyle": "red",
+     "marks": [
+      {
+       "i": 6,
+       "pos": "h",
+       "text": "DOJI",
+       "col": "mut"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti: doji dekha aur turant ulta trade le liya. Pehle *agli candle* ka confirmation dekho.",
+    "[serious] सबसे बड़ी ग़लती: डोजी देखा और तुरंत उल्टा ट्रेड ले लिया। पहले अगली कैंडल का कन्फ़र्मेशन देखो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Galti",
+       "s": "label"
+      },
+      {
+       "t": "Doji = turant *trade*",
+       "s": "big",
+       "size": 92
+      },
+      {
+       "t": "Pehle confirmation",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saare doji types ki cheat sheet chahiye? Comment karo *DOJI*, PDF DM me bhej denge.",
+    "डोजी के सारे टाइप्स की चीट शीट चाहिए? कमेंट करो डोजी, पी डी एफ़ डी एम में भेज देंगे।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "DOJI",
+     "title": "Doji Cheat Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day eight complete. Kal Day nine: *Hammer aur Shooting Star*. Lambi wick kya bolti hai? Follow kar lo, miss mat karna.",
+    "[excited] डे एट कम्प्लीट! कल, डे नाइन: हैमर और शूटिंग स्टार। लंबी विक क्या बोलती है? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Na upar, na neeche. Ye ek candle kya bol rahi hai? 🤔\n\nDAY 08/30: DOJI\n\n🧩 Kal ka quiz: jawab B · FAKE (volume gir raha tha)\n➕ Doji = open aur close lagbhag barabar\n🪢 Buyers aur sellers ki ladai barabar = confusion\n📍 Top pe doji = thakaan ka ishaara\n⚠️ Doji akela signal nahi, agli candle ka confirmation dekho\n\n📄 Doji cheat sheet chahiye? Comment karo \"DOJI\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har doji pe ulta trade le leta hai\n➡️ Follow karo, kal Day 09: Hammer aur Shooting Star\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

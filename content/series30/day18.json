@@ -1,0 +1,572 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 18,
+ "of": 30,
+ "topic": "MACD",
+ "next": "VWAP",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "M": {
+   "c": [
+    101.58,
+    100.85,
+    100.34,
+    100,
+    99.58,
+    100.53,
+    100.53,
+    100.15,
+    100.22,
+    100.0,
+    100.9,
+    100.5,
+    101.2,
+    100.36,
+    101.04,
+    102.47,
+    102.97,
+    104.12,
+    104.65,
+    106.57,
+    107.26,
+    108.42,
+    109.9,
+    109.9,
+    111.37,
+    111.84,
+    111.36,
+    112,
+    112.21,
+    112.19,
+    111.77,
+    110.37,
+    110.84,
+    110.5
+   ],
+   "o0": 101.93
+  }
+ },
+ "cover": {
+  "title": "MACD",
+  "hook": "Momentum ka meter",
+  "chart": {
+   "mode": "custom",
+   "data": "M",
+   "osc": {
+    "vals": [
+     null,
+     -0.88,
+     -0.87,
+     -0.81,
+     -0.76,
+     -0.61,
+     -0.46,
+     -0.36,
+     -0.26,
+     -0.17,
+     -0.03,
+     0.05,
+     0.17,
+     0.18,
+     0.26,
+     0.39,
+     0.5,
+     0.64,
+     0.74,
+     0.9,
+     1.0,
+     1.09,
+     1.19,
+     1.2,
+     1.24,
+     1.21,
+     1.1,
+     1.01,
+     0.9,
+     0.77,
+     0.61,
+     0.37,
+     0.21,
+     0.06
+    ],
+    "bars": true,
+    "lo": -1.426,
+    "hi": 1.426,
+    "label": "HISTOGRAM",
+    "levels": [
+     {
+      "p": 0,
+      "col": "mut"
+     }
+    ]
+   },
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Neeche do lines aur kuch bars. Har trader ki screen pe hota hai, par *kam* log samajhte hain. Aaj simple bhasha me.",
+    "[curious] नीचे दो लाइन्स और कुछ बार्स। हर ट्रेडर की स्क्रीन पे होता है, पर कम लोग समझते हैं। आज सिंपल भाषा में।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "M",
+     "heading": "Ye *MACD* kya hai?",
+     "osc": {
+      "vals": [
+       -1.61,
+       -1.84,
+       -2.04,
+       -2.19,
+       -2.33,
+       -2.33,
+       -2.3,
+       -2.29,
+       -2.25,
+       -2.21,
+       -2.07,
+       -1.98,
+       -1.82,
+       -1.76,
+       -1.62,
+       -1.39,
+       -1.15,
+       -0.86,
+       -0.57,
+       -0.19,
+       0.16,
+       0.53,
+       0.93,
+       1.24,
+       1.58,
+       1.86,
+       2.02,
+       2.19,
+       2.3,
+       2.36,
+       2.36,
+       2.21,
+       2.1,
+       1.97
+      ],
+      "vals2": [
+       null,
+       -0.96,
+       -1.17,
+       -1.38,
+       -1.57,
+       -1.72,
+       -1.84,
+       -1.93,
+       -1.99,
+       -2.04,
+       -2.04,
+       -2.03,
+       -1.99,
+       -1.94,
+       -1.88,
+       -1.78,
+       -1.65,
+       -1.5,
+       -1.31,
+       -1.09,
+       -0.84,
+       -0.56,
+       -0.26,
+       0.04,
+       0.34,
+       0.65,
+       0.92,
+       1.18,
+       1.4,
+       1.59,
+       1.75,
+       1.84,
+       1.89,
+       1.91
+      ],
+      "col": "gold",
+      "col2": "txt",
+      "lo": -2.799,
+      "hi": 2.8289999999999997,
+      "label": "MACD",
+      "levels": [
+       {
+        "p": 0,
+        "col": "mut",
+        "label": "0"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day eighteen. Aaj ka concept: *MACD*.",
+    "[excited] डे एटीन। आज का कॉन्सेप्ट: मैक डी!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "MACD line: do EMA ka fark, twelve aur twenty six. Fark badh raha, to momentum *badh* raha.",
+    "[warmly] मैक डी लाइन: दो ई एम ए का फ़र्क़, ट्वेल्व और ट्वेंटी सिक्स। फ़र्क़ बढ़ रहा, तो मोमेंटम बढ़ रहा।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "M",
+     "heading": "MACD = *12 − 26* EMA",
+     "osc": {
+      "vals": [
+       -1.61,
+       -1.84,
+       -2.04,
+       -2.19,
+       -2.33,
+       -2.33,
+       -2.3,
+       -2.29,
+       -2.25,
+       -2.21,
+       -2.07,
+       -1.98,
+       -1.82,
+       -1.76,
+       -1.62,
+       -1.39,
+       -1.15,
+       -0.86,
+       -0.57,
+       -0.19,
+       0.16,
+       0.53,
+       0.93,
+       1.24,
+       1.58,
+       1.86,
+       2.02,
+       2.19,
+       2.3,
+       2.36,
+       2.36,
+       2.21,
+       2.1,
+       1.97
+      ],
+      "vals2": [
+       null,
+       -0.96,
+       -1.17,
+       -1.38,
+       -1.57,
+       -1.72,
+       -1.84,
+       -1.93,
+       -1.99,
+       -2.04,
+       -2.04,
+       -2.03,
+       -1.99,
+       -1.94,
+       -1.88,
+       -1.78,
+       -1.65,
+       -1.5,
+       -1.31,
+       -1.09,
+       -0.84,
+       -0.56,
+       -0.26,
+       0.04,
+       0.34,
+       0.65,
+       0.92,
+       1.18,
+       1.4,
+       1.59,
+       1.75,
+       1.84,
+       1.89,
+       1.91
+      ],
+      "col": "gold",
+      "col2": "txt",
+      "lo": -2.799,
+      "hi": 2.8289999999999997,
+      "label": "MACD",
+      "levels": [
+       {
+        "p": 0,
+        "col": "mut",
+        "label": "0"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosri line, signal line, MACD ka hi average hai. MACD signal ko *upar se kaate*, to momentum upar mud raha hai.",
+    "[confident] दूसरी लाइन, सिग्नल लाइन, मैक डी का ही एवरेज है। मैक डी सिग्नल को ऊपर से काटे, तो मोमेंटम ऊपर मुड़ रहा है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "M",
+     "heading": "Signal line *cross*",
+     "osc": {
+      "vals": [
+       -1.61,
+       -1.84,
+       -2.04,
+       -2.19,
+       -2.33,
+       -2.33,
+       -2.3,
+       -2.29,
+       -2.25,
+       -2.21,
+       -2.07,
+       -1.98,
+       -1.82,
+       -1.76,
+       -1.62,
+       -1.39,
+       -1.15,
+       -0.86,
+       -0.57,
+       -0.19,
+       0.16,
+       0.53,
+       0.93,
+       1.24,
+       1.58,
+       1.86,
+       2.02,
+       2.19,
+       2.3,
+       2.36,
+       2.36,
+       2.21,
+       2.1,
+       1.97
+      ],
+      "vals2": [
+       null,
+       -0.96,
+       -1.17,
+       -1.38,
+       -1.57,
+       -1.72,
+       -1.84,
+       -1.93,
+       -1.99,
+       -2.04,
+       -2.04,
+       -2.03,
+       -1.99,
+       -1.94,
+       -1.88,
+       -1.78,
+       -1.65,
+       -1.5,
+       -1.31,
+       -1.09,
+       -0.84,
+       -0.56,
+       -0.26,
+       0.04,
+       0.34,
+       0.65,
+       0.92,
+       1.18,
+       1.4,
+       1.59,
+       1.75,
+       1.84,
+       1.89,
+       1.91
+      ],
+      "col": "gold",
+      "col2": "txt",
+      "lo": -2.799,
+      "hi": 2.8289999999999997,
+      "label": "MACD",
+      "levels": [
+       {
+        "p": 0,
+        "col": "mut",
+        "label": "0"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur bars? Histogram dono lines ka fark hai. Bars *lambe* ho rahe, momentum tez. Chhote ho rahe, momentum thak raha.",
+    "[excited] और बार्स? हिस्टोग्राम दोनों लाइन्स का फ़र्क़ है। बार्स लंबे हो रहे, मोमेंटम तेज़। छोटे हो रहे, मोमेंटम थक रहा।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "M",
+     "heading": "Bars = *momentum*",
+     "osc": {
+      "vals": [
+       null,
+       -0.88,
+       -0.87,
+       -0.81,
+       -0.76,
+       -0.61,
+       -0.46,
+       -0.36,
+       -0.26,
+       -0.17,
+       -0.03,
+       0.05,
+       0.17,
+       0.18,
+       0.26,
+       0.39,
+       0.5,
+       0.64,
+       0.74,
+       0.9,
+       1.0,
+       1.09,
+       1.19,
+       1.2,
+       1.24,
+       1.21,
+       1.1,
+       1.01,
+       0.9,
+       0.77,
+       0.61,
+       0.37,
+       0.21,
+       0.06
+      ],
+      "bars": true,
+      "lo": -1.426,
+      "hi": 1.426,
+      "label": "HISTOGRAM",
+      "levels": [
+       {
+        "p": 0,
+        "col": "mut"
+       }
+      ]
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Cycle chalane jaisa: pedal tez maaro, speed badhti hai. Pedal dheema, to gaadi ruki nahi, par *dheemi* ho rahi hai.",
+    "साइकिल चलाने जैसा: पैडल तेज़ मारो, स्पीड बढ़ती है। पैडल धीमा, तो गाड़ी रुकी नहीं, पर धीमी हो रही है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bars chhote",
+       "s": "thin"
+      },
+      {
+       "t": "= *dheema*, ruka nahi",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: MACD bhi average se bana hai, to ye bhi *late* hai. Sideways market me iske cross bhi jhoothe. Price aur level pehle dekho.",
+    "[serious] ग़लती: मैक डी भी एवरेज से बना है, तो ये भी लेट है। साइडवेज़ मार्केट में इसके क्रॉस भी झूठे। प्राइस और लेवल पहले देखो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "MACD bhi",
+       "s": "thin"
+      },
+      {
+       "t": "*Late* hai",
+       "s": "red",
+       "size": 140
+      },
+      {
+       "t": "Pehle price + level",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "MACD padhne ki cheat sheet chahiye? Comment karo *MACD*.",
+    "मैक डी पढ़ने की चीट शीट चाहिए? कमेंट करो मैक डी।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "MACD",
+     "title": "MACD Cheat Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day eighteen complete. Kal Day nineteen: *VWAP*. Intraday ka fair price. Follow kar lo, miss mat karna.",
+    "[excited] डे एटीन कम्प्लीट! कल, डे नाइनटीन: वी वैप। इंट्राडे का फ़ेयर प्राइस। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Do lines aur kuch bars. Sab ki screen pe, samajhte kam log 👀\n\nDAY 18/30: MACD\n\n📏 MACD line = 12 EMA − 26 EMA\n〰️ Signal line = MACD ka average, cross = momentum mud raha\n📊 Histogram lambe = momentum tez, chhote = thak raha\n⚠️ MACD bhi late hai, sideways me jhoothe cross\n\n📄 MACD cheat sheet chahiye? Comment karo \"MACD\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jiski screen pe MACD hai par samajh nahi aata\n➡️ Follow karo, kal Day 19: VWAP\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

@@ -1,0 +1,254 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 29,
+ "of": 30,
+ "topic": "Tips Group Scam",
+ "next": "Poori Checklist",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {},
+ "cover": {
+  "title": "Tips Group Scam",
+  "hook": "Sure shot tip? Pehle check",
+  "chart": {
+   "mode": "many",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Telegram pe message: *sure shot* tip, roz ka do percent pakka, VIP group sirf paanch hazaar me. Kya karoge?",
+    "[curious] टेलीग्राम पे मैसेज: श्योर शॉट टिप, रोज़ का दो परसेंट पक्का, वी आई पी ग्रुप सिर्फ़ पाँच हज़ार में। क्या करोगे?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "*Sure shot* tip",
+       "s": "red",
+       "size": 110
+      },
+      {
+       "t": "Roz 2% pakka",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "VIP group ₹5,000",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day twenty nine. Aaj ka concept: *Tips Group Scam*.",
+    "[excited] डे ट्वेंटी नाइन। आज का कॉन्सेप्ट: टिप्स ग्रुप स्कैम!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Pehla sach: market me *pakka* kuch nahi hota. Jo guaranteed return bole, wo ya to jhooth bol raha hai, ya tumhe bech raha hai.",
+    "[serious] पहला सच: मार्केट में पक्का कुछ नहीं होता। जो गारंटीड रिटर्न बोले, वो या तो झूठ बोल रहा है, या तुम्हें बेच रहा है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Guaranteed return",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "= *Red flag*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Red flags: pakka profit, sirf winning trades ke screenshot, jaldi karo offer, aur paisa *UPI pe personal* account me.",
+    "[confident] रेड फ़्लैग्स: पक्का प्रॉफ़िट, सिर्फ़ विनिंग ट्रेड्स के स्क्रीनशॉट, जल्दी करो ऑफ़र, और पैसा यू पी आई पे पर्सनल अकाउंट में।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pakka profit",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "Sirf winning screenshot",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "Jaldi karo offer",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "*Personal UPI*",
+       "s": "red",
+       "size": 84
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam ki baat: India me paise le ke stock advice sirf SEBI registered investment adviser ya *research analyst* de sakta hai.",
+    "[warmly] काम की बात: इंडिया में पैसे ले के स्टॉक एडवाइस सिर्फ़ सेबी रजिस्टर्ड इन्वेस्टमेंट एडवाइज़र या रिसर्च एनालिस्ट दे सकता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Paid advice =",
+       "s": "thin"
+      },
+      {
+       "t": "*SEBI registered*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "IA ya RA",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Check kaise karein? SEBI ki website pe recognised intermediaries list hai. Unka *registration number* dalo, naam match karo.",
+    "[confident] चेक कैसे करें? सेबी की वेबसाइट पे रिकग्नाइज़्ड इंटरमीडियरीज़ लिस्ट है। उनका रजिस्ट्रेशन नंबर डालो, नाम मैच करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "sebi.gov.in",
+       "s": "label"
+      },
+      {
+       "t": "Recognised *Intermediaries*",
+       "s": "acc",
+       "size": 84
+      },
+      {
+       "t": "Reg. no. + naam match",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Registration number nahi diya, ya list me nahi mila? *Ek rupaya* mat bhejo. Aur group me kisi ko OTP ya app access kabhi mat do.",
+    "[serious] रजिस्ट्रेशन नंबर नहीं दिया, या लिस्ट में नहीं मिला? एक रुपया मत भेजो। और ग्रुप में किसी को ओ टी पी या ऐप एक्सेस कभी मत दो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "List me nahi?",
+       "s": "thin"
+      },
+      {
+       "t": "*Ek rupaya mat bhejo*",
+       "s": "red",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur haan, Stockwalo bhi koi tip nahi deta. Hum sirf *chart padhna* sikhate hain, taaki tumhe kisi ki tip ki zaroorat hi na pade.",
+    "और हाँ, स्टॉकवालो भी कोई टिप नहीं देता। हम सिर्फ़ चार्ट पढ़ना सिखाते हैं, ताकि तुम्हें किसी की टिप की ज़रूरत ही ना पड़े।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "No tips.",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "Sirf *chart padhna*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "SEBI registration check karne ke steps chahiye? Comment karo *SCAM*.",
+    "सेबी रजिस्ट्रेशन चेक करने के स्टेप्स चाहिए? कमेंट करो स्कैम।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "SCAM",
+     "title": "Scam Check Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty nine complete. Kal Day thirty: *Poori Checklist*. Aakhri din. Sab ek jagah. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी नाइन कम्प्लीट! कल, डे थर्टी: पूरी चेकलिस्ट। आख़िरी दिन। सब एक जगह। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "'Sure shot tip, roz 2% pakka, VIP group ₹5,000' 🚩\n\nDAY 29/30: TIPS GROUP SCAM\n\n❌ Market me guaranteed return nahi hota\n🚩 Red flags: pakka profit, sirf winning screenshots, jaldi karo, personal UPI\n🪪 Paid stock advice sirf SEBI registered IA/RA de sakta hai\n🔍 sebi.gov.in → Recognised Intermediaries me reg. no. check karo\n🔐 OTP / app access kabhi kisi ko mat do\n📚 Stockwalo tip nahi deta, chart padhna sikhata hai\n\n📄 SEBI check steps chahiye? Comment karo \"SCAM\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo VIP tips group me paisa dene wala hai\n➡️ Follow karo, kal Day 30: Poori Checklist\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

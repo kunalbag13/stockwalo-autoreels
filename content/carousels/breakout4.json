@@ -1,0 +1,58 @@
+{
+ "caption": "Breakout asli tha ya fake? Ye 4 checks karo 🚦\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#breakout #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Breakout* asli ya fake? 4 checks",
+   "hl": "Level toota… par tika ya nahi?",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Close dekho",
+    "tag": "RULE",
+    "what": "Wick se level paar hona breakout nahi hai",
+    "use": "Candle level ke upar CLOSE hui? Tabhi gino",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume saath?",
+    "tag": "CHECK",
+    "what": "Asli breakout pe volume normal se zyada hota hai",
+    "use": "Kam volume ka breakout aksar fail hota hai",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Retest",
+    "wrong": "Toot-te hi kood pade",
+    "right": "Price wapas level pe aa ke tikta hai? Wo safe entry point hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Fakeout ka nishaan",
+    "wrong": "Level ke upar gaya = pakka upar jaayega",
+    "right": "Upar ja ke turant wapas level ke neeche close = fakeout"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aapne kabhi *fakeout* pe trade liya?",
+   "share": "Us dost ko bhejo jo har breakout pe kood padta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

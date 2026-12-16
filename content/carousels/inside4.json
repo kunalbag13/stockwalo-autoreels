@@ -1,0 +1,58 @@
+{
+ "caption": "Candle andar simat gayi… ab kya? 📦\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#insidebar #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*Inside Bar* ka simple setup",
+   "hl": "Toofan se pehle ki shaanti",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Inside bar kya",
+    "tag": "RULE",
+    "what": "Candle poori pichhli (mother bar) ke andar",
+    "use": "Market saans le raha hai, faisla baaki",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Volume kam",
+    "tag": "SIGN",
+    "what": "Inside bar pe aksar volume kam hota hai",
+    "use": "Energy jama ho rahi hai",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Breakout",
+    "wrong": "Andar hi trade le liya",
+    "right": "Mother bar ka high ya low toote, tab direction pata chalti hai"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Dono taraf",
+    "wrong": "Sirf upar ka socha",
+    "right": "Neeche bhi toot sakta hai, plan dono side ka rakho"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Inside bar pe aap kya dekhte ho?",
+   "share": "Us dost ko bhejo jo sideways market me pareshaan hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}

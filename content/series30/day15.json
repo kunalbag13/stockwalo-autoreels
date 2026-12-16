@@ -1,0 +1,476 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 15,
+ "of": 30,
+ "topic": "Moving Average",
+ "next": "EMA Crossover",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "P": {
+   "c": [
+    101.2,
+    101.5,
+    102.09,
+    103.23,
+    103.02,
+    102.74,
+    104.33,
+    106.94,
+    106.86,
+    109.37,
+    107.74,
+    109,
+    109.84,
+    108.28,
+    107.18,
+    107.09,
+    106.4,
+    105.93,
+    105.66,
+    106,
+    107.31,
+    106.6,
+    107.42,
+    109.37,
+    110.18,
+    109.3,
+    112.8,
+    112.33,
+    114.16,
+    113
+   ],
+   "o0": 100.69,
+   "v": [
+    51,
+    57,
+    48,
+    58,
+    57,
+    44,
+    57,
+    54,
+    50,
+    44,
+    43,
+    49,
+    51,
+    50,
+    57,
+    46,
+    55,
+    56,
+    49,
+    43,
+    55,
+    44,
+    48,
+    57,
+    47,
+    56,
+    45,
+    50,
+    43,
+    43
+   ]
+  },
+  "D": {
+   "c": [
+    112.86,
+    111.39,
+    110.98,
+    111.12,
+    110.34,
+    109.44,
+    107.19,
+    107.51,
+    106.61,
+    107.07,
+    105.3,
+    106,
+    107.13,
+    104.58,
+    105.99,
+    104.65,
+    104.15,
+    103.54,
+    103.01,
+    102.17,
+    101.56,
+    99.27,
+    100.31,
+    100,
+    100.19,
+    100.53,
+    99.49,
+    100.72,
+    100.51,
+    101
+   ],
+   "o0": 112
+  }
+ },
+ "cover": {
+  "title": "Moving Average",
+  "hook": "Shor ke beech asli direction",
+  "chart": {
+   "mode": "custom",
+   "data": "P",
+   "lines": [
+    {
+     "vals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      102.65,
+      102.79,
+      103.07,
+      103.29,
+      103.6,
+      103.8,
+      104.12,
+      104.39,
+      104.6,
+      104.8,
+      104.92,
+      105.12,
+      105.28,
+      105.45,
+      105.72,
+      106.03,
+      106.28,
+      106.55,
+      106.85,
+      107.21,
+      107.54,
+      107.96,
+      108.23,
+      108.6,
+      108.78
+     ],
+     "col": "gold"
+    }
+   ],
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ye chart dekho. Upar, neeche, upar. Itna *shor* hai ki asli direction samajh hi nahi aati.",
+    "[curious] ये चार्ट देखो। ऊपर, नीचे, ऊपर। इतना शोर है कि असली डायरेक्शन समझ ही नहीं आती।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "P",
+     "heading": "Itna *shor*?",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Ek line is shor ko *saaf* kar deti hai. Week three, indicators shuru.",
+    "[excited] एक लाइन इस शोर को साफ़ कर देती है। वीक थ्री, इंडिकेटर्स शुरू!"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 3",
+       "s": "label"
+      },
+      {
+       "t": "Ek line",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "shor *saaf*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day fifteen. Aaj ka concept: *Moving Average*.",
+    "[excited] डे फ़िफ़्टीन। आज का कॉन्सेप्ट: मूविंग एवरेज!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Moving average matlab pichhle kuch dino ka *average* close. Twenty day average: last bees din ke close jodo, aur bees se bhaag do.",
+    "[warmly] मूविंग एवरेज मतलब पिछले कुछ दिनों का एवरेज क्लोज़। ट्वेंटी डे एवरेज: लास्ट बीस दिन के क्लोज़ जोड़ो, और बीस से भाग दो।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "P",
+     "heading": "*20 din* ka average",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.65,
+        102.79,
+        103.07,
+        103.29,
+        103.6,
+        103.8,
+        104.12,
+        104.39,
+        104.6,
+        104.8,
+        104.92,
+        105.12,
+        105.28,
+        105.45,
+        105.72,
+        106.03,
+        106.28,
+        106.55,
+        106.85,
+        107.21,
+        107.54,
+        107.96,
+        108.23,
+        108.6,
+        108.78
+       ],
+       "col": "gold",
+       "label": "20 MA"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har naye din purana din hat-ta hai, naya judta hai. Isliye line *chalti* rehti hai. Isliye naam moving.",
+    "हर नए दिन पुराना दिन हटता है, नया जुड़ता है। इसलिए लाइन चलती रहती है। इसलिए नाम मूविंग।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Naya din judta",
+       "s": "thin"
+      },
+      {
+       "t": "Line *chalti* hai",
+       "s": "acc",
+       "size": 120
+      },
+      {
+       "t": "= Moving",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Seedha use: price line ke *upar* aur line upar ja rahi, to trend upar. Line ke neeche aur line neeche, to trend neeche.",
+    "[confident] सीधा यूज़: प्राइस लाइन के ऊपर और लाइन ऊपर जा रही, तो ट्रेंड ऊपर। लाइन के नीचे और लाइन नीचे, तो ट्रेंड नीचे।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "P",
+     "heading": "Upar = *uptrend*",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        102.65,
+        102.79,
+        103.07,
+        103.29,
+        103.6,
+        103.8,
+        104.12,
+        104.39,
+        104.6,
+        104.8,
+        104.92,
+        105.12,
+        105.28,
+        105.45,
+        105.72,
+        106.03,
+        106.28,
+        106.55,
+        106.85,
+        107.21,
+        107.54,
+        107.96,
+        108.23,
+        108.6,
+        108.78
+       ],
+       "col": "gold",
+       "label": "20 MA"
+      }
+     ],
+     "at": 0
+    },
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "D",
+     "heading": "Neeche = *downtrend*",
+     "hstyle": "red",
+     "lines": [
+      {
+       "vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        110.36,
+        110.09,
+        109.83,
+        109.7,
+        109.34,
+        109.1,
+        108.77,
+        108.37,
+        107.94,
+        107.54,
+        107.05,
+        106.49,
+        105.88,
+        105.35,
+        104.79,
+        104.28,
+        103.84,
+        103.45,
+        103.11,
+        102.81,
+        102.5
+       ],
+       "col": "gold",
+       "label": "20 MA"
+      }
+     ],
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bus ki tarah socho: average line bus hai, price passenger. Passenger idhar udhar chalta hai, par bus ki *direction* ek hai.",
+    "बस की तरह सोचो: एवरेज लाइन बस है, प्राइस पैसेंजर। पैसेंजर इधर उधर चलता है, पर बस की डायरेक्शन एक है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Price = passenger",
+       "s": "thin"
+      },
+      {
+       "t": "MA = *bus*",
+       "s": "acc",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Lekin yaad rakho, average hamesha *peeche* chalta hai. Ye bata deta hai kya hua, aage kya hoga ye pakka nahi.",
+    "[serious] लेकिन याद रखो, एवरेज हमेशा पीछे चलता है। ये बता देता है क्या हुआ, आगे क्या होगा ये पक्का नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "MA hamesha",
+       "s": "thin"
+      },
+      {
+       "t": "*Peeche* chalta hai",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "20, 50, 200 day average kab use karein? Cheat sheet ke liye comment karo *MA*.",
+    "ट्वेंटी, फ़िफ़्टी, टू हंड्रेड डे एवरेज कब यूज़ करें? चीट शीट के लिए कमेंट करो एम ए।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "MA",
+     "title": "Moving Average Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day fifteen complete. Kal Day sixteen: *EMA Crossover*. Golden cross aur death cross. Follow kar lo, miss mat karna.",
+    "[excited] डे फ़िफ़्टीन कम्प्लीट! कल, डे सिक्सटीन: ई एम ए क्रॉसओवर। गोल्डन क्रॉस और डेथ क्रॉस। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Itna shor? Ek line sab saaf kar deti hai 📈\n\nDAY 15/30: MOVING AVERAGE\n\n📏 20 MA = last 20 din ke close ka average\n🚌 MA = bus ki direction, price = passenger\n⬆️ Price upar + line upar = uptrend\n⬇️ Price neeche + line neeche = downtrend\n⚠️ MA peeche chalta hai, future nahi batata\n\n📄 20/50/200 MA cheat sheet chahiye? Comment karo \"MA\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har candle pe ghabra jaata hai\n➡️ Follow karo, kal Day 16: EMA Crossover\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

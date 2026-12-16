@@ -1,0 +1,239 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 27,
+ "of": 30,
+ "topic": "Trading Journal",
+ "next": "Paper Trading aur Backtest",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {},
+ "cover": {
+  "title": "Trading Journal",
+  "hook": "Apni galtiyan pakdo",
+  "chart": {
+   "mode": "many",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Har mahine wahi galti. Wahi loss. Par yaad hi nahi rehta ki galti *thi kya*. Kyunki likha hi nahi.",
+    "[curious] हर महीने वही ग़लती। वही लॉस। पर याद ही नहीं रहता कि ग़लती थी क्या। क्योंकि लिखा ही नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har mahine",
+       "s": "thin"
+      },
+      {
+       "t": "*Wahi galti*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.2
+  },
+  {
+   "say": [
+    "Day twenty seven. Aaj ka concept: *Trading Journal*.",
+    "[excited] डे ट्वेंटी सेवन। आज का कॉन्सेप्ट: ट्रेडिंग जर्नल!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Trading journal matlab har trade ki *diary*. Ek simple sheet bhi kaafi hai. Koi app zaroori nahi.",
+    "[warmly] ट्रेडिंग जर्नल मतलब हर ट्रेड की डायरी। एक सिंपल शीट भी काफ़ी है। कोई ऐप ज़रूरी नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har trade ki",
+       "s": "thin"
+      },
+      {
+       "t": "*Diary*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kya likhna hai? Date, share, setup kya tha, entry, stop loss, target, aur *result*.",
+    "[confident] क्या लिखना है? डेट, शेयर, सेटअप क्या था, एंट्री, स्टॉप लॉस, टारगेट, और रिज़ल्ट।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Date · Share · Setup",
+       "s": "big",
+       "size": 80
+      },
+      {
+       "t": "Entry · SL · Target",
+       "s": "big",
+       "size": 80
+      },
+      {
+       "t": "*Result*",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur ek column jo log bhool jaate hain: *feeling*. Trade lete waqt darr tha, laalach tha, ya bore ho rahe the?",
+    "और एक कॉलम जो लोग भूल जाते हैं: फ़ीलिंग। ट्रेड लेते वक़्त डर था, लालच था, या बोर हो रहे थे?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "+ Ek column:",
+       "s": "thin"
+      },
+      {
+       "t": "*Feeling*",
+       "s": "acc",
+       "size": 160
+      },
+      {
+       "t": "Darr · Laalach · Bore",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Hafte ke end me padho. Pattern dikhega. Jaise, saare loss subah ke pehle pandrah minute me. Ya saare loss *FOMO* wale.",
+    "[excited] हफ़्ते के एंड में पढ़ो। पैटर्न दिखेगा। जैसे, सारे लॉस सुबह के पहले पंद्रह मिनट में। या सारे लॉस फ़ोमो वाले।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Weekend review",
+       "s": "label"
+      },
+      {
+       "t": "*Pattern* dikhega",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Cricket coach jaisa: match ki video dekh ke batata hai kaunsa shot galat tha. Journal tumhara *video replay* hai.",
+    "क्रिकेट कोच जैसा: मैच की वीडियो देख के बताता है कौनसा शॉट ग़लत था। जर्नल तुम्हारा वीडियो रिप्ले है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Journal =",
+       "s": "thin"
+      },
+      {
+       "t": "*Replay*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: sirf profit wale trade likhna. Loss wale trade hi sabse *zyada sikhate* hain.",
+    "[serious] ग़लती: सिर्फ़ प्रॉफ़िट वाले ट्रेड लिखना। लॉस वाले ट्रेड ही सबसे ज़्यादा सिखाते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Loss wale trade",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "*Sabse zyada* sikhate",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ready made journal format chahiye? Comment karo *JOURNAL*.",
+    "रेडी मेड जर्नल फ़ॉर्मेट चाहिए? कमेंट करो जर्नल।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "JOURNAL",
+     "title": "Trading Journal Format",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty seven complete. Kal Day twenty eight: *Paper Trading aur Backtest*. Bina paisa lagaye practice. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी सेवन कम्प्लीट! कल, डे ट्वेंटी एट: पेपर ट्रेडिंग और बैकटेस्ट। बिना पैसा लगाए प्रैक्टिस। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Har mahine wahi galti, wahi loss. Kyunki likha hi nahi ✍️\n\nDAY 27/30: TRADING JOURNAL\n\n📒 Journal = har trade ki diary, simple sheet kaafi hai\n🧾 Date, share, setup, entry, SL, target, result\n💭 Ek column feeling ka: darr, laalach, bore\n🔍 Weekend pe padho, pattern dikhega\n⚠️ Loss wale trade zaroor likho\n\n📄 Ready-made journal format chahiye? Comment karo \"JOURNAL\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har mahine wahi galti karta hai\n➡️ Follow karo, kal Day 28: Paper Trading aur Backtest\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

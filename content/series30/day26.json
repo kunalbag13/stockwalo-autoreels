@@ -1,0 +1,266 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 26,
+ "of": 30,
+ "topic": "FOMO aur Revenge Trading",
+ "next": "Trading Journal",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "F": {
+   "c": [
+    100.22,
+    99.86,
+    99.85,
+    100.56,
+    100.65,
+    100.76,
+    101.18,
+    101.18,
+    101.35,
+    101,
+    101.4,
+    103.87,
+    107.05,
+    109.64,
+    111.83,
+    112,
+    111.21,
+    110.09,
+    109.3,
+    107.92,
+    106.19,
+    104.78,
+    103.87,
+    103
+   ],
+   "o0": 100,
+   "v": [
+    45,
+    52,
+    54,
+    43,
+    50,
+    57,
+    49,
+    55,
+    42,
+    57,
+    95,
+    124,
+    105,
+    91,
+    102,
+    112,
+    43,
+    52,
+    55,
+    49,
+    45,
+    46,
+    48,
+    49
+   ]
+  }
+ },
+ "cover": {
+  "title": "FOMO & Revenge",
+  "hook": "Dimaag ka dushman",
+  "chart": {
+   "mode": "custom",
+   "data": "F",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Share *ten percent* bhaag gaya. Group me sab bol rahe, abhi lo, chhoot jayega. Tumne top pe kharida. Aur phir?",
+    "[curious] शेयर टेन परसेंट भाग गया। ग्रुप में सब बोल रहे, अभी लो, छूट जाएगा। तुमने टॉप पे ख़रीदा। और फिर?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "heading": "Abhi lo, *chhoot jayega!*",
+     "hstyle": "red",
+     "vol": true,
+     "marks": [
+      {
+       "i": 15,
+       "pos": "h",
+       "text": "TUM YAHAN",
+       "col": "red"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  },
+  {
+   "say": [
+    "Day twenty six. Aaj ka concept: *FOMO aur Revenge Trading*.",
+    "[excited] डे ट्वेंटी सिक्स। आज का कॉन्सेप्ट: फ़ोमो और रिवेंज ट्रेडिंग!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "FOMO matlab fear of missing out. Chhootne ka darr. Ye darr tumse *bina plan* ke, upar ke price pe kharidwata hai.",
+    "[warmly] फ़ोमो मतलब फ़ियर ऑफ़ मिसिंग आउट। छूटने का डर। ये डर तुमसे बिना प्लान के, ऊपर के प्राइस पे ख़रीदवाता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "FOMO =",
+       "s": "thin"
+      },
+      {
+       "t": "*Chhootne ka darr*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bus nikal gayi to peeche *daudte* nahi. Agli bus aayegi. Market me bhi roz naye mauke aate hain.",
+    "बस निकल गई तो पीछे दौड़ते नहीं। अगली बस आएगी। मार्केट में भी रोज़ नए मौक़े आते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bus nikal gayi?",
+       "s": "thin"
+      },
+      {
+       "t": "*Agli aayegi*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab doosra dushman: revenge trading. Loss hua, gussa aaya, turant *badi quantity* me trade, loss wapas lene ke liye.",
+    "[serious] अब दूसरा दुश्मन: रिवेंज ट्रेडिंग। लॉस हुआ, ग़ुस्सा आया, तुरंत बड़ी क्वांटिटी में ट्रेड, लॉस वापस लेने के लिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Loss → Gussa →",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "*Double quantity*",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur aksar doosra loss pehle se *bada* hota hai. Kyunki ab tum chart nahi, apna gussa trade kar rahe ho.",
+    "[serious] और अक्सर दूसरा लॉस पहले से बड़ा होता है। क्योंकि अब तुम चार्ट नहीं, अपना ग़ुस्सा ट्रेड कर रहे हो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chart nahi,",
+       "s": "thin"
+      },
+      {
+       "t": "*Gussa* trade",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ilaaj simple hai: pehle se likha plan, aur loss ke baad *pandrah minute* ka break. Screen se door, paani piyo.",
+    "[confident] इलाज सिंपल है: पहले से लिखा प्लान, और लॉस के बाद पंद्रह मिनट का ब्रेक। स्क्रीन से दूर, पानी पियो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Likha plan",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "+ Loss ke baad *15 min break*",
+       "s": "acc",
+       "size": 76
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "FOMO aur revenge trading rokne ki checklist chahiye? Comment karo *FOMO*.",
+    "फ़ोमो और रिवेंज ट्रेडिंग रोकने की चेकलिस्ट चाहिए? कमेंट करो फ़ोमो।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "FOMO",
+     "title": "FOMO Control Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twenty six complete. Kal Day twenty seven: *Trading Journal*. Apni galtiyan pakdo. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेंटी सिक्स कम्प्लीट! कल, डे ट्वेंटी सेवन: ट्रेडिंग जर्नल। अपनी ग़लतियाँ पकड़ो। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Group me sab bole 'abhi lo'… tumne top pe kharida 😬\n\nDAY 26/30: FOMO AUR REVENGE TRADING\n\n😰 FOMO = chhootne ka darr, top pe kharidwata hai\n🚌 Bus nikal gayi? Agli aayegi\n😤 Revenge trading = loss ke baad gusse me badi quantity\n📉 Doosra loss aksar pehle se bada\n🧘 Ilaaj: likha plan + loss ke baad 15 min break\n\n📄 FOMO control checklist chahiye? Comment karo \"FOMO\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo group ki tip pe kood padta hai\n➡️ Follow karo, kal Day 27: Trading Journal\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#RiskManagement #TradingPsychology #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

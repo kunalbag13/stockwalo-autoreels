@@ -1,0 +1,58 @@
+{
+ "caption": "Bade traders intraday me ek hi line dekhte hain 👀\n\nSave karo, chart kholte waqt kaam aayega. 🔖\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#vwap #intraday #technicalanalysis #stockmarket #trading #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "CHEAT SHEET",
+   "title": "*VWAP* intraday cheat sheet",
+   "hl": "Aaj ka fair price",
+   "note": "Swipe karo →",
+   "count": 4
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Kya hai",
+    "tag": "RULE",
+    "what": "Volume weighted average price",
+    "use": "Jis price pe zyada maal bika, use zyada wazan",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Upar / Neeche",
+    "tag": "USE",
+    "what": "Price VWAP ke upar = buyers ka control",
+    "use": "Neeche = sellers ka control",
+    "mock": "chart",
+    "chart": "many"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Roz reset",
+    "wrong": "Swing trade me VWAP",
+    "right": "VWAP roz subah reset hota hai, sirf intraday"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Deewar nahi",
+    "wrong": "VWAP pe pakka uchhlega",
+    "right": "Strong din me price VWAP se door bhaagta hai"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Intraday me VWAP dekhte ho?",
+   "share": "Us dost ko bhejo jo intraday me bina plan ghusta hai",
+   "note": "Sirf education ke liye · Koi buy/sell advice nahi · @stockwalo"
+  }
+ ],
+ "template": "Tips"
+}
