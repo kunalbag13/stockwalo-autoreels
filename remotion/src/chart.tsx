@@ -62,7 +62,11 @@ const SR = (() => {
 // ------------------------------------------------------------------ data-driven chart for any episode
 // shot.data = {c: closes[], o0?: first open, hl?: {"i": [high, low]}, v?: volume[]}; overlays appear when candle index `at` is drawn.
 type Ov = {at?: number; col?: string; label?: string};
-export type CustomShot = ChartShot & {data?: {c: number[]; o0?: number; hl?: Record<string, number[]>; v?: number[]}; lo?: number; hi?: number;
+type Line = {vals: (number | null)[]; col?: string; label?: string; w?: number; dash?: boolean};
+type Osc = {vals: (number | null)[]; lo: number; hi: number; col?: string; label?: string; bars?: boolean; vals2?: (number | null)[]; col2?: string;
+  levels?: {p: number; col?: string; label?: string}[]};
+export type CustomShot = ChartShot & {data?: {c: number[]; o0?: number; og?: Record<string, number>; hl?: Record<string, number[]>; v?: number[]}; lo?: number; hi?: number;
+  lines?: Line[]; osc?: Osc;
   hlines?: (Ov & {p: number; dash?: boolean})[]; zones?: (Ov & {lo: number; hi: number})[]; marks?: (Ov & {i: number; pos?: string; text: string})[];
   callouts?: (Ov & {i: number; p: number; text: string})[]; zig?: (Ov & {pts: [number, number, string?][]}); vol?: boolean; zoomTo?: [number, number, number]};
 const COLS: Record<string, string> = {green: C.green, red: C.red, gold: C.gold, txt: C.txt, mut: C.mut};
@@ -71,7 +75,7 @@ const col = (c?: string, d = C.gold) => (c ? COLS[c] || c : d);
 export function customCandles(d: NonNullable<CustomShot['data']>) {
   let prev = d.o0 ?? d.c[0];
   return d.c.map((c, i) => {
-    const o = prev;
+    const o = d.og?.[String(i)] ?? prev;
     prev = c;
     const span = Math.max(0.6, Math.abs(c - o));
     const fix = d.hl?.[String(i)];
@@ -84,7 +88,7 @@ function customBody(shot: CustomShot, f: number, dur: number) {
   const cs = customCandles(d);
   const n = cs.length, step = (X1 - X0) / n;
   const lo = shot.lo ?? Math.min(...cs.map((c) => c.l)) - 0.5, hi = shot.hi ?? Math.max(...cs.map((c) => c.h)) + 0.5;
-  const top = 80, bot = shot.vol ? 470 : 600;
+  const top = 80, bot = shot.vol || shot.osc ? 470 : 600;
   const Y = (p: number) => bot - (p - lo) / (hi - lo) * (bot - top);
   const from = shot.from ?? 0, to = shot.to ?? n;
   const k = lin(f, 2, Math.max(24, dur * 0.8));
@@ -107,9 +111,9 @@ function customBody(shot: CustomShot, f: number, dur: number) {
       const kk = Math.max(0, Math.min(1, shown - i));
       if (kk <= 0) return null;
       const cc = c.c >= c.o ? C.green : C.red, mid = (Y(c.o) + Y(c.c)) / 2;
-      const t = lerp(mid, Math.min(Y(c.o), Y(c.c)), kk), b = lerp(mid, Math.max(Y(c.o), Y(c.c)), kk), w = step * 0.62;
+      const t = lerp(mid, Math.min(Y(c.o), Y(c.c)), kk), b = lerp(mid, Math.max(Y(c.o), Y(c.c)), kk), w = Math.min(step * 0.62, 120);
       return <g key={i} filter={i === Math.floor(shown) ? 'url(#glow)' : undefined}>
-        <line x1={cx(i)} x2={cx(i)} y1={lerp(mid, Y(c.h), kk)} y2={lerp(mid, Y(c.l), kk)} stroke={cc} strokeWidth={Math.max(2.5, w * 0.09)} strokeLinecap="round" />
+        <line x1={cx(i)} x2={cx(i)} y1={lerp(mid, Y(c.h), kk)} y2={lerp(mid, Y(c.l), kk)} stroke={cc} strokeWidth={Math.min(9, Math.max(2.5, w * 0.09))} strokeLinecap="round" />
         <rect x={cx(i) - w / 2} y={t} width={w} height={Math.max(3, b - t)} rx={Math.min(6, w * 0.12)} fill={cc} />
         {shot.vol && d.v && <rect x={cx(i) - w / 2} y={610 - (d.v[i] / vmax) * 110 * kk} width={w} height={(d.v[i] / vmax) * 110 * kk} rx={3}
           fill={cc} fillOpacity={d.v[i] > vmax * 0.6 ? 0.95 : 0.4} />}
@@ -121,6 +125,24 @@ function customBody(shot: CustomShot, f: number, dur: number) {
         <path d={pts.map((q, j) => `${j ? 'L' : 'M'}${cx(q[0])},${Y(q[1])}`).join('')} fill="none" stroke={cc} strokeWidth={4} strokeLinejoin="round" />
         {pts.map((q, j) => q[2] ? <text key={j} x={cx(q[0])} y={Y(q[1]) + (q[2].endsWith('L') ? 46 : -22)} textAnchor="middle" fill={q[2].endsWith('L') ? C.green : C.gold}
           fontSize={26} fontFamily={MONT} fontWeight={800}>{q[2]}</text> : null)}
+      </g>; })()}
+    {(shot.lines || []).map((ln, j) => { const cc = col(ln.col, C.gold); let dd = '', started = false, lx = 0, ly = 0;
+      ln.vals.forEach((v, i) => { if (v === null || v === undefined || i > shown) return; dd += `${started ? 'L' : 'M'}${cx(i).toFixed(1)},${Y(v).toFixed(1)}`; started = true; lx = cx(i); ly = Y(v); });
+      return started && <g key={'ln' + j} filter="url(#glow)">
+        <path d={dd} fill="none" stroke={cc} strokeWidth={ln.w ?? 4} strokeLinejoin="round" strokeDasharray={ln.dash ? '10 8' : undefined} />
+        {ln.label && <text x={Math.min(X1 - 10, lx + 12)} y={ly - 14} fill={cc} fontSize={22} fontFamily={MONT} fontWeight={800} letterSpacing={3} textAnchor={lx > X1 - 160 ? 'end' : 'start'}>{ln.label}</text>}
+      </g>; })}
+    {shot.osc && (() => { const o = shot.osc; const OY = (v: number) => 615 - (v - o.lo) / (o.hi - o.lo) * 120; const cc = col(o.col, C.gold);
+      const pth = (vals: (number | null)[]) => { let dd = '', st = false; vals.forEach((v, i) => { if (v === null || v === undefined || i > shown) return; dd += `${st ? 'L' : 'M'}${cx(i).toFixed(1)},${OY(v).toFixed(1)}`; st = true; }); return dd; };
+      return <g>
+        <rect x={X0 - 20} y={490} width={X1 - X0 + 40} height={130} fill="#ffffff06" />
+        {(o.levels || []).map((l, j) => <g key={'lv' + j}><line x1={X0 - 20} x2={X1 + 20} y1={OY(l.p)} y2={OY(l.p)} stroke={col(l.col, C.mut)} strokeOpacity={0.7} strokeWidth={2} strokeDasharray="8 8" />
+          {l.label && <text x={X1 + 18} y={OY(l.p) - 6} textAnchor="end" fill={col(l.col, C.mut)} fontSize={18} fontFamily={MONT} fontWeight={800} letterSpacing={3}>{l.label}</text>}</g>)}
+        {o.bars ? o.vals.map((v, i) => v === null || v === undefined || i > shown ? null : <rect key={'ob' + i} x={cx(i) - step * 0.3} width={step * 0.6}
+            y={Math.min(OY(v), OY(0))} height={Math.abs(OY(v) - OY(0))} fill={v >= 0 ? C.green : C.red} fillOpacity={0.75} />)
+          : <path d={pth(o.vals)} fill="none" stroke={cc} strokeWidth={4} filter="url(#glow)" />}
+        {o.vals2 && <path d={pth(o.vals2)} fill="none" stroke={col(o.col2, C.txt)} strokeWidth={3} />}
+        {o.label && <text x={X0 - 8} y={510} fill={C.mut} fontSize={20} fontFamily={MONT} fontWeight={700} letterSpacing={5}>{o.label}</text>}
       </g>; })()}
     {(shot.marks || []).map((m, j) => { const kk = Math.max(0, Math.min(1, (shown - m.i - 0.6) * 1.6)); if (kk <= 0) return null; const cc = col(m.col);
       const c = cs[m.i], yy = m.pos === 'h' ? Y(c.h) : Y(c.l);

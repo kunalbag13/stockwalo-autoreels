@@ -1,0 +1,384 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 11,
+ "of": 30,
+ "topic": "Inside Bar",
+ "next": "Double Top aur Bottom",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "I": {
+   "c": [
+    100.19,
+    101.22,
+    101.86,
+    102.75,
+    104.25,
+    104.8,
+    105.44,
+    106,
+    108.6,
+    107.3,
+    108.0,
+    110.3,
+    110.11,
+    111.35,
+    111.74,
+    111.94,
+    112.47,
+    113
+   ],
+   "o0": 100,
+   "og": {
+    "8": 105.8,
+    "9": 108.5,
+    "11": 108.1
+   },
+   "hl": {
+    "8": [
+     109.2,
+     105.4
+    ],
+    "9": [
+     108.9,
+     106.6
+    ],
+    "10": [
+     108.4,
+     106.9
+    ],
+    "11": [
+     110.6,
+     107.9
+    ]
+   },
+   "v": [
+    51,
+    49,
+    51,
+    50,
+    55,
+    47,
+    55,
+    53,
+    90,
+    40,
+    35,
+    85,
+    58,
+    52,
+    45,
+    50,
+    45,
+    46
+   ]
+  },
+  "F": {
+   "c": [
+    100.49,
+    101.23,
+    101.77,
+    102.74,
+    104.09,
+    105.26,
+    105.68,
+    106,
+    108.6,
+    107.3,
+    104.9,
+    104.81,
+    103.81,
+    102.8,
+    101.77,
+    101.19,
+    101
+   ],
+   "o0": 100,
+   "og": {
+    "8": 105.8,
+    "9": 108.5,
+    "10": 107.2
+   },
+   "hl": {
+    "8": [
+     109.2,
+     105.4
+    ],
+    "9": [
+     108.9,
+     106.6
+    ],
+    "10": [
+     107.4,
+     104.6
+    ]
+   },
+   "v": [
+    45,
+    50,
+    52,
+    45,
+    46,
+    49,
+    46,
+    46,
+    90,
+    40,
+    80,
+    56,
+    55,
+    54,
+    51,
+    56,
+    54
+   ]
+  }
+ },
+ "cover": {
+  "title": "Inside Bar",
+  "hook": "Toofan se pehle ki shanti",
+  "chart": {
+   "mode": "custom",
+   "data": "I",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Badi candle ke baad, agli candles uske *andar hi* simat gayi. Market ruk sa gaya. Ye toofan se pehle ki shanti hai?",
+    "[curious] बड़ी कैंडल के बाद, अगली कैंडल्स उसके अंदर ही सिमट गईं। मार्केट रुक सा गया। ये तूफ़ान से पहले की शांति है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "I",
+     "heading": "Andar *simat* gaya",
+     "to": 11,
+     "zones": [
+      {
+       "lo": 105.4,
+       "hi": 109.2,
+       "col": "gold",
+       "label": ""
+      }
+     ],
+     "zoomTo": [
+      9,
+      107.5,
+      1.5
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day eleven. Aaj ka concept: *Inside Bar*.",
+    "[excited] डे इलेवन। आज का कॉन्सेप्ट: इनसाइड बार!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Inside bar: wo candle jiska high aur low, pichhli badi candle ke *andar* ho. Us badi candle ko kehte hain mother bar.",
+    "[warmly] इनसाइड बार: वो कैंडल जिसका हाई और लो, पिछली बड़ी कैंडल के अंदर हो। उस बड़ी कैंडल को कहते हैं मदर बार।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "I",
+     "heading": "*Mother bar* ke andar",
+     "to": 11,
+     "zones": [
+      {
+       "lo": 105.4,
+       "hi": 109.2,
+       "col": "gold",
+       "label": "MOTHER BAR"
+      }
+     ],
+     "marks": [
+      {
+       "i": 9,
+       "pos": "l",
+       "text": "INSIDE",
+       "col": "gold"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Matlab market *saans* le raha hai. Na buyers jaldi me, na sellers. Volume bhi kam.",
+    "मतलब मार्केट साँस ले रहा है। ना बायर्स जल्दी में, ना सेलर्स। वॉल्यूम भी कम।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "I",
+     "heading": "Market *saans* le raha",
+     "to": 11,
+     "vol": true,
+     "zones": [
+      {
+       "lo": 105.4,
+       "hi": 109.2,
+       "col": "gold",
+       "label": "MOTHER BAR"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 10,
+       "p": 103.8,
+       "text": "VOLUME KAM",
+       "col": "mut",
+       "at": 10.3
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir jab price mother bar ka *high tod* de, to wahi saans ek jhatke me nikalti hai.",
+    "[excited] फिर जब प्राइस मदर बार का हाई तोड़ दे, तो वही साँस एक झटके में निकलती है!"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "I",
+     "heading": "High toota = *move*",
+     "zones": [
+      {
+       "lo": 105.4,
+       "hi": 109.2,
+       "col": "gold",
+       "label": "MOTHER BAR"
+      }
+     ],
+     "vol": true,
+     "callouts": [
+      {
+       "i": 11,
+       "p": 111.6,
+       "text": "BREAKOUT",
+       "col": "green",
+       "at": 11.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par direction pehle se tay nahi. Yahi setup *neeche* bhi toot sakta hai. Mother bar ka low toota, to girawat.",
+    "[serious] पर डायरेक्शन पहले से तय नहीं। यही सेटअप नीचे भी टूट सकता है। मदर बार का लो टूटा, तो गिरावट।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "heading": "Neeche bhi *toot* sakta hai",
+     "hstyle": "red",
+     "zones": [
+      {
+       "lo": 105.4,
+       "hi": 109.2,
+       "col": "gold",
+       "label": "MOTHER BAR"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 10,
+       "p": 103.4,
+       "text": "LOW TOOTA",
+       "col": "red",
+       "at": 10.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye inside bar pe andaaza mat lagao. Dono line likh lo, aur jo pehle toote, *uske saath* chalo.",
+    "इसलिए इनसाइड बार पे अंदाज़ा मत लगाओ। दोनों लाइन लिख लो, और जो पहले टूटे, उसके साथ चलो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Andaaza nahi",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Jo *pehle toote*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "uske saath",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Inside bar ki cheat sheet chahiye? Comment karo *INSIDE*.",
+    "इनसाइड बार की चीट शीट चाहिए? कमेंट करो इनसाइड।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "INSIDE",
+     "title": "Inside Bar Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day eleven complete. Kal Day twelve: *Double Top aur Bottom*. Do baar same jagah se palta. Follow kar lo, miss mat karna.",
+    "[excited] डे इलेवन कम्प्लीट! कल, डे ट्वेल्व: डबल टॉप और बॉटम। दो बार सेम जगह से पलटा। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Market ruk gaya. Toofan se pehle ki shanti? 🌪️\n\nDAY 11/30: INSIDE BAR\n\n📦 Inside bar: high aur low pichhli badi candle (mother bar) ke andar\n😮‍💨 Market saans le raha hai, volume kam\n⬆️ Mother bar ka high toota = upar move\n⬇️ Low toota = neeche move\n🧭 Andaaza nahi, jo pehle toote uske saath\n\n📄 Inside bar cheat sheet chahiye? Comment karo \"INSIDE\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo har ruke market me trade ghusa deta hai\n➡️ Follow karo, kal Day 12: Double Top aur Bottom\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

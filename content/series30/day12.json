@@ -1,0 +1,405 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 12,
+ "of": 30,
+ "topic": "Double Top aur Bottom",
+ "next": "Head and Shoulders",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "T": {
+   "c": [
+    100.48,
+    102.0,
+    103.54,
+    105.95,
+    108.25,
+    109.55,
+    110,
+    109.48,
+    108.56,
+    106.95,
+    105.61,
+    105,
+    105.73,
+    106.45,
+    108.34,
+    109.95,
+    110.1,
+    109.33,
+    107.52,
+    105.68,
+    105.2,
+    104.27,
+    103.6,
+    103.25,
+    102.51,
+    101.24,
+    101.12,
+    100.5
+   ],
+   "o0": 100,
+   "v": [
+    53,
+    44,
+    48,
+    55,
+    52,
+    53,
+    44,
+    45,
+    43,
+    43,
+    47,
+    48,
+    42,
+    57,
+    43,
+    57,
+    44,
+    44,
+    52,
+    53,
+    43,
+    55,
+    48,
+    52,
+    48,
+    54,
+    58,
+    53
+   ]
+  },
+  "B": {
+   "c": [
+    109.22,
+    108.05,
+    106.19,
+    104.19,
+    102.13,
+    100.62,
+    100,
+    100.55,
+    101.39,
+    103.52,
+    104.49,
+    105,
+    104.48,
+    103.61,
+    101.81,
+    100.44,
+    100.1,
+    100.67,
+    102.62,
+    103.77,
+    104.8,
+    105.4,
+    106.4,
+    106.72,
+    107.65,
+    108.08,
+    109.12,
+    109.5
+   ],
+   "o0": 110,
+   "v": [
+    51,
+    57,
+    50,
+    47,
+    49,
+    57,
+    55,
+    55,
+    49,
+    54,
+    46,
+    48,
+    44,
+    52,
+    45,
+    49,
+    44,
+    48,
+    57,
+    44,
+    56,
+    46,
+    51,
+    45,
+    53,
+    53,
+    50,
+    51
+   ]
+  }
+ },
+ "cover": {
+  "title": "Double Top & Bottom",
+  "hook": "Do baar same jagah se palta",
+  "chart": {
+   "mode": "custom",
+   "data": "T",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Price do baar *110* tak gaya, aur dono baar wahin se gir gaya. Ye ittefaq nahi hai.",
+    "[curious] प्राइस दो बार एक सौ दस तक गया, और दोनों बार वहीं से गिर गया। ये इत्तेफ़ाक़ नहीं है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Do baar *wahi* jagah",
+     "to": 19,
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Day twelve. Aaj ka concept: *Double Top aur Bottom*.",
+    "[excited] डे ट्वेल्व। आज का कॉन्सेप्ट: डबल टॉप और बॉटम!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Double top: price ek high banata hai, girta hai, phir *wahi high* dobara chhoota hai aur fail ho jaata hai. Letter M jaisa.",
+    "[warmly] डबल टॉप: प्राइस एक हाई बनाता है, गिरता है, फिर वही हाई दोबारा छूता है और फ़ेल हो जाता है। लेटर एम जैसा।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Double top = *M*",
+     "to": 19,
+     "zig": {
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        6,
+        110.4,
+        "TOP 1"
+       ],
+       [
+        11,
+        104.8
+       ],
+       [
+        16,
+        110.4,
+        "TOP 2"
+       ]
+      ],
+      "col": "gold"
+     },
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Beech ka low hai *neckline*. Jab tak neckline nahi tooti, pattern poora nahi hua.",
+    "[serious] बीच का लो है नेकलाइन। जब तक नेकलाइन नहीं टूटी, पैटर्न पूरा नहीं हुआ।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "*Neckline* sabse zaroori",
+     "hlines": [
+      {
+       "p": 104.9,
+       "col": "gold",
+       "label": "NECKLINE",
+       "at": 11
+      }
+     ],
+     "callouts": [
+      {
+       "i": 22,
+       "p": 101.6,
+       "text": "NECKLINE TOOTI",
+       "col": "red",
+       "at": 22.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Double bottom iska ulta hai: do baar same support se uchhal, letter W. Neckline upar tooti, to buyers *jeet* gaye.",
+    "[excited] डबल बॉटम इसका उल्टा है: दो बार सेम सपोर्ट से उछाल, लेटर डब्ल्यू। नेकलाइन ऊपर टूटी, तो बायर्स जीत गए।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "Double bottom = *W*",
+     "hlines": [
+      {
+       "p": 105.1,
+       "col": "gold",
+       "label": "NECKLINE",
+       "at": 11
+      }
+     ],
+     "zig": {
+      "pts": [
+       [
+        0,
+        110
+       ],
+       [
+        6,
+        99.6,
+        "BOTTOM 1"
+       ],
+       [
+        11,
+        105.2
+       ],
+       [
+        16,
+        99.6,
+        "BOTTOM 2"
+       ]
+      ],
+      "col": "green"
+     },
+     "callouts": [
+      {
+       "i": 22,
+       "p": 108.2,
+       "text": "NECKLINE TOOTI",
+       "col": "green",
+       "at": 22.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ise aise socho: deewar pe do baar sar maara, aur dono baar *wapas* aaye. Teesri baar log koshish hi nahi karte.",
+    "इसे ऐसे सोचो: दीवार पे दो बार सर मारा, और दोनों बार वापस आए। तीसरी बार लोग कोशिश ही नहीं करते।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Do baar takkar",
+       "s": "thin"
+      },
+      {
+       "t": "*Deewar*",
+       "s": "acc",
+       "size": 170
+      },
+      {
+       "t": "= mazboot level",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse common galti: doosra top banta dekh ke hi trade le lena. *Neckline tootne* ka intezaar karo, warna ye sirf range hai.",
+    "[serious] सबसे कॉमन ग़लती: दूसरा टॉप बनता देख के ही ट्रेड ले लेना। नेकलाइन टूटने का इंतज़ार करो, वरना ये सिर्फ़ रेंज है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Galti",
+       "s": "label"
+      },
+      {
+       "t": "Neckline se *pehle*",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "trade lena",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Double top aur bottom ki cheat sheet chahiye? Comment karo *DOUBLE*.",
+    "डबल टॉप और बॉटम की चीट शीट चाहिए? कमेंट करो डबल।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "DOUBLE",
+     "title": "Double Top & Bottom",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day twelve complete. Kal Day thirteen: *Head and Shoulders*. Trend thakne ka sabse famous signal. Follow kar lo, miss mat karna.",
+    "[excited] डे ट्वेल्व कम्प्लीट! कल, डे थर्टीन: हेड एंड शोल्डर्स। ट्रेंड थकने का सबसे फ़ेमस सिग्नल। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Do baar 110 tak gaya, dono baar gira. Ittefaq? 🤔\n\nDAY 12/30: DOUBLE TOP AUR BOTTOM\n\nⓂ️ Double top: do baar same high, fail = letter M\nⓌ Double bottom: do baar same support se uchhal = letter W\n📏 Neckline = beech ka low/high, pattern tab poora jab ye toote\n⚠️ Neckline tootne se pehle trade mat lo\n\n📄 Double top/bottom cheat sheet chahiye? Comment karo \"DOUBLE\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo doosre top pe hi kood jaata hai\n➡️ Follow karo, kal Day 13: Head and Shoulders\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

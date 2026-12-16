@@ -1,0 +1,424 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 14,
+ "of": 30,
+ "topic": "Triangle aur Flag",
+ "next": "Moving Average",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "T": {
+   "c": [
+    102.34,
+    107.56,
+    110,
+    107.9,
+    104.06,
+    102,
+    103.91,
+    107.7,
+    109.8,
+    108.29,
+    105.57,
+    104,
+    105.5,
+    108.29,
+    109.9,
+    108.81,
+    106.71,
+    105.8,
+    107.05,
+    108.99,
+    110.0,
+    109.17,
+    108.03,
+    107.3,
+    108.56,
+    109.6,
+    112.0,
+    112.25,
+    113.25,
+    113.69,
+    114.43,
+    115
+   ],
+   "o0": 100,
+   "og": {
+    "26": 109.7
+   },
+   "hl": {
+    "26": [
+     112.3,
+     109.5
+    ]
+   },
+   "v": [
+    58,
+    62,
+    51,
+    44,
+    37,
+    43,
+    59,
+    51,
+    61,
+    36,
+    42,
+    34,
+    58,
+    57,
+    49,
+    33,
+    48,
+    38,
+    54,
+    61,
+    58,
+    41,
+    35,
+    34,
+    35,
+    30,
+    110,
+    65,
+    70,
+    75,
+    66,
+    62
+   ]
+  },
+  "F": {
+   "c": [
+    100.81,
+    103.14,
+    106.1,
+    108.88,
+    111.29,
+    112,
+    111.23,
+    110.6,
+    111.09,
+    111.4,
+    110.56,
+    109.8,
+    110.13,
+    110.6,
+    113.1,
+    113.31,
+    114.69,
+    115.83,
+    116.66,
+    117
+   ],
+   "o0": 100,
+   "og": {
+    "14": 110.7
+   },
+   "hl": {
+    "14": [
+     113.4,
+     110.5
+    ]
+   },
+   "v": [
+    87,
+    90,
+    87,
+    96,
+    101,
+    94,
+    38,
+    44,
+    33,
+    42,
+    32,
+    40,
+    35,
+    30,
+    100,
+    65,
+    75,
+    73,
+    71,
+    72
+   ]
+  }
+ },
+ "cover": {
+  "title": "Triangle & Flag",
+  "hook": "Price ka spring dab raha hai",
+  "chart": {
+   "mode": "custom",
+   "data": "T",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Price ka range har din *chhota* ho raha hai. Upar wahi deewar, neeche har baar ooncha floor. Jaise spring dab raha ho.",
+    "[curious] प्राइस का रेंज हर दिन छोटा हो रहा है। ऊपर वही दीवार, नीचे हर बार ऊँचा फ़्लोर। जैसे स्प्रिंग दब रहा हो।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Spring *dab* raha hai",
+     "to": 26,
+     "hlines": [
+      {
+       "p": 110.1,
+       "col": "red",
+       "at": 4
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Day fourteen. Aaj ka concept: *Triangle aur Flag*.",
+    "[excited] डे फ़ोर्टीन। आज का कॉन्सेप्ट: ट्रायंगल और फ़्लैग!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Ascending triangle: upar flat resistance, neeche *higher lows*. Buyers har baar jaldi aa rahe hain.",
+    "[warmly] असेंडिंग ट्रायंगल: ऊपर फ़्लैट रेज़िस्टेंस, नीचे हायर लोज़। बायर्स हर बार जल्दी आ रहे हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Ascending *triangle*",
+     "to": 26,
+     "hlines": [
+      {
+       "p": 110.1,
+       "col": "red",
+       "label": "RESISTANCE"
+      }
+     ],
+     "zig": {
+      "pts": [
+       [
+        5,
+        102
+       ],
+       [
+        11,
+        104
+       ],
+       [
+        17,
+        105.8
+       ],
+       [
+        23,
+        107.3
+       ]
+      ],
+      "col": "green"
+     },
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Spring jitna dabega, utna *uchhlega*. Volume sukhta hai, phir breakout pe volume ka dhamaka.",
+    "[excited] स्प्रिंग जितना दबेगा, उतना उछलेगा! वॉल्यूम सूखता है, फिर ब्रेकआउट पे वॉल्यूम का धमाका।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "T",
+     "heading": "Breakout = *dhamaka*",
+     "vol": true,
+     "hlines": [
+      {
+       "p": 110.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 26,
+       "p": 113.6,
+       "text": "BREAKOUT",
+       "col": "green",
+       "at": 26.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Flag: pehle ek tez seedha move, jaise *danda*. Phir chhota sa aaram, jaise jhanda. Phir usi direction me agla move.",
+    "[confident] फ़्लैग: पहले एक तेज़ सीधा मूव, जैसे डंडा। फिर छोटा सा आराम, जैसे झंडा। फिर उसी डायरेक्शन में अगला मूव।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "F",
+     "heading": "*Flag* = danda + jhanda",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 111.6,
+       "col": "gold",
+       "label": "FLAG",
+       "at": 6
+      }
+     ],
+     "callouts": [
+      {
+       "i": 3,
+       "p": 113.4,
+       "text": "POLE",
+       "col": "green",
+       "at": 4
+      },
+      {
+       "i": 14,
+       "p": 115.2,
+       "text": "AGLA MOVE",
+       "col": "green",
+       "at": 14.2
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Flag me aaram ke waqt volume *kam* hona chahiye. Aaram me bhaari selling ho, to wo flag nahi, khatra hai.",
+    "[serious] फ़्लैग में आराम के वक़्त वॉल्यूम कम होना चाहिए। आराम में भारी सेलिंग हो, तो वो फ़्लैग नहीं, ख़तरा है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Aaram me",
+       "s": "thin"
+      },
+      {
+       "t": "Volume *kam*",
+       "s": "acc",
+       "size": 140
+      },
+      {
+       "t": "warna khatra",
+       "s": "red",
+       "size": 90
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur breakout se pehle andar ghusna, andaaza hai. Pattern tabhi pakka jab *line toote*.",
+    "और ब्रेकआउट से पहले अंदर घुसना, अंदाज़ा है। पैटर्न तभी पक्का जब लाइन टूटे।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pattern pakka",
+       "s": "thin"
+      },
+      {
+       "t": "Jab *line toote*",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saare chart patterns ki cheat sheet chahiye? Comment karo *FLAG*.",
+    "सारे चार्ट पैटर्न्स की चीट शीट चाहिए? कमेंट करो फ़्लैग।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "FLAG",
+     "title": "Triangle & Flag Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Aur week two complete! Candle patterns aur chart patterns, dono ho gaye. Saath ho? Comment me likho *DONE*.",
+    "[excited] और वीक टू कम्प्लीट! कैंडल पैटर्न्स और चार्ट पैटर्न्स, दोनों हो गए। साथ हो? कमेंट में लिखो डन!"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 2",
+       "s": "big",
+       "size": 140
+      },
+      {
+       "t": "*complete*",
+       "s": "acc",
+       "size": 140
+      },
+      {
+       "t": "Comment: DONE",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 3.8
+  },
+  {
+   "say": [
+    "Day fourteen complete. Kal Day fifteen: *Moving Average*. Week three: indicators shuru. Follow kar lo, miss mat karna.",
+    "[excited] डे फ़ोर्टीन कम्प्लीट! कल, डे फ़िफ़्टीन: मूविंग एवरेज। वीक थ्री: इंडिकेटर्स शुरू। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Range chhota, chhota, chhota… phir dhamaka 💥\n\nDAY 14/30: TRIANGLE AUR FLAG\n\n🔺 Ascending triangle: flat resistance + higher lows\n🌀 Range dabta hai, volume sukhta hai, phir breakout pe volume ka dhamaka\n🚩 Flag: tez move (pole) + chhota aaram (flag) + agla move\n⚠️ Line tootne se pehle entry = andaaza\n✅ Week 2 complete? Comment me likho DONE\n\n📄 Chart patterns cheat sheet chahiye? Comment karo \"FLAG\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo breakout se pehle hi ghus jaata hai\n➡️ Follow karo, kal Day 15: Moving Average\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

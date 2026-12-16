@@ -1,0 +1,372 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 10,
+ "of": 30,
+ "topic": "Engulfing",
+ "next": "Inside Bar",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "B": {
+   "c": [
+    109.82,
+    109.17,
+    108.32,
+    106.97,
+    105.55,
+    104.12,
+    103.64,
+    102.88,
+    102.4,
+    101.9,
+    103.9,
+    103.93,
+    104.64,
+    105.62,
+    106.62,
+    107.6,
+    107.43,
+    108
+   ],
+   "o0": 110,
+   "og": {
+    "9": 102.6,
+    "10": 101.6
+   },
+   "hl": {
+    "9": [
+     102.9,
+     101.7
+    ],
+    "10": [
+     104.1,
+     101.4
+    ]
+   },
+   "v": [
+    49,
+    45,
+    55,
+    45,
+    47,
+    57,
+    43,
+    52,
+    48,
+    45,
+    95,
+    53,
+    53,
+    44,
+    58,
+    52,
+    42,
+    44
+   ]
+  },
+  "R": {
+   "c": [
+    100.29,
+    101.21,
+    101.88,
+    102.94,
+    104.31,
+    105.5,
+    106.41,
+    107.08,
+    107.6,
+    108.1,
+    105.9,
+    105.66,
+    105.18,
+    103.96,
+    103.05,
+    102.59,
+    101.85,
+    101.5
+   ],
+   "o0": 100,
+   "og": {
+    "9": 107.4,
+    "10": 108.4
+   },
+   "hl": {
+    "9": [
+     108.3,
+     107.2
+    ],
+    "10": [
+     108.6,
+     105.6
+    ]
+   },
+   "v": [
+    45,
+    57,
+    53,
+    46,
+    53,
+    58,
+    45,
+    54,
+    48,
+    45,
+    95,
+    47,
+    48,
+    49,
+    44,
+    53,
+    56,
+    48
+   ]
+  }
+ },
+ "cover": {
+  "title": "Engulfing",
+  "hook": "Ek candle ne doosri ko kha liya",
+  "chart": {
+   "mode": "custom",
+   "data": "B",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ek chhoti laal candle. Agle din ek *badi hari* candle, jisne poori laal candle ko dhak liya. Ye kya hua?",
+    "[curious] एक छोटी लाल कैंडल। अगले दिन एक बड़ी हरी कैंडल, जिसने पूरी लाल कैंडल को ढक लिया। ये क्या हुआ?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "Badi candle ne *kha liya*",
+     "to": 11,
+     "zoomTo": [
+      10,
+      102.8,
+      1.6
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Isse kehte hain *engulfing*. Matlab nigal jaana.",
+    "इसे कहते हैं एंगल्फ़िंग। मतलब निगल जाना।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Isse kehte hain",
+       "s": "thin"
+      },
+      {
+       "t": "Engulfing",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "= nigal jaana",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day ten. Aaj ka concept: *Engulfing*.",
+    "[excited] डे टेन। आज का कॉन्सेप्ट: एंगल्फ़िंग!"
+   ],
+   "shots": [
+    {
+     "type": "day",
+     "at": 0
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Bullish engulfing: girte trend me, hari candle ki body pichhli laal body ko *poora dhak* le. Sellers se control buyers ke paas.",
+    "[warmly] बुलिश एंगल्फ़िंग: गिरते ट्रेंड में, हरी कैंडल की बॉडी पिछली लाल बॉडी को पूरा ढक ले। सेलर्स से कंट्रोल बायर्स के पास।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "*Bullish* Engulfing",
+     "marks": [
+      {
+       "i": 10,
+       "pos": "l",
+       "text": "ENGULF",
+       "col": "green"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 15,
+       "p": 108.6,
+       "text": "CONTROL BADLA",
+       "col": "green",
+       "at": 15
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur volume dekho. Engulfing wale din volume *zyada* ho, to signal aur mazboot.",
+    "[confident] और वॉल्यूम देखो। एंगल्फ़िंग वाले दिन वॉल्यूम ज़्यादा हो, तो सिग्नल और मज़बूत।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "heading": "Volume = *dum*",
+     "vol": true,
+     "callouts": [
+      {
+       "i": 10,
+       "p": 99.0,
+       "text": "VOLUME ZYADA",
+       "col": "green",
+       "at": 10.3
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bearish engulfing ulta hai: teji ke top pe, badi laal candle pichhli hari ko *nigal* jaaye. Ab sellers haavi.",
+    "[serious] बेयरिश एंगल्फ़िंग उल्टा है: तेज़ी के टॉप पे, बड़ी लाल कैंडल पिछली हरी को निगल जाए। अब सेलर्स हावी।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "R",
+     "heading": "*Bearish* Engulfing",
+     "hstyle": "red",
+     "marks": [
+      {
+       "i": 10,
+       "pos": "h",
+       "text": "ENGULF",
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 15,
+       "p": 101.0,
+       "text": "SELLERS HAAVI",
+       "col": "red",
+       "at": 15
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Cricket jaisa socho: ek over me pichhle over se *double* run. Match ka mood badal gaya.",
+    "क्रिकेट जैसा सोचो: एक ओवर में पिछले ओवर से डबल रन। मैच का मूड बदल गया।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek over me",
+       "s": "thin"
+      },
+      {
+       "t": "*Double* run",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "= mood badla",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par dhyan do: body se body dhakni chahiye, sirf wick nahi. Aur trend ke *end* pe aaye, tabhi matlab hai.",
+    "[serious] पर ध्यान दो: बॉडी से बॉडी ढकनी चाहिए, सिर्फ़ विक नहीं। और ट्रेंड के एंड पे आए, तभी मतलब है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Body se body",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Trend ke *end* pe",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Engulfing ki cheat sheet chahiye? Comment karo *ENGULF*, PDF DM me.",
+    "एंगल्फ़िंग की चीट शीट चाहिए? कमेंट करो एंगल्फ़, पी डी एफ़ डी एम में।"
+   ],
+   "shots": [
+    {
+     "type": "pdf",
+     "keyword": "ENGULF",
+     "title": "Engulfing Cheat Sheet",
+     "at": 0
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day ten complete. Kal Day eleven: *Inside Bar*. Market saans le raha hai. Follow kar lo, miss mat karna.",
+    "[excited] डे टेन कम्प्लीट! कल, डे इलेवन: इनसाइड बार। मार्केट साँस ले रहा है। फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "type": "done",
+     "at": 0
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Ek candle ne doosri ko poora nigal liya 😮\n\nDAY 10/30: ENGULFING\n\n🟩 Bullish engulfing: girte trend ke end pe badi hari body, laal body ko dhak le\n🟥 Bearish engulfing: teji ke top pe badi laal body\n📊 Engulfing wale din volume zyada = signal mazboot\n⚠️ Body se body dhakni chahiye, sirf wick nahi\n\n📄 Engulfing cheat sheet chahiye? Comment karo \"ENGULF\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega\n📤 Us dost ko bhejo jo candle size nahi dekhta\n➡️ Follow karo, kal Day 11: Inside Bar\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#PriceAction #CandlestickPatterns #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}
