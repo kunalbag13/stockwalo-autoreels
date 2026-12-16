@@ -1,6 +1,7 @@
 Intraday me bade traders ek hi line dekhte hain 👀
 
-DAY 19/30: VWAP
+Day 19 of 30 · Chart Padhna Seekho
+Aaj samjho: VWAP 👇
 
 ⚖️ VWAP = volume weighted average price, aaj ka fair price
 🍅 Mandi jaisa: jis bhaav pe sabse zyada bika, wahi asli bhaav
@@ -8,11 +9,16 @@ DAY 19/30: VWAP
 🌅 Roz subah reset, sirf intraday ke liye
 ⚠️ VWAP deewar nahi hai
 
-📄 VWAP cheat sheet chahiye? Comment karo "VWAP" 👇
-🔖 Save karo, chart dekhte waqt kaam aayega
+VWAP indicator kya hai, intraday trading me VWAP kaise use kare, Hindi mein.
+🔖 Save kar lo, chart dekhte waqt kaam aayega.
+
+💬 Aap intraday karte ho? Comment karo 👇
+Roz | Kabhi kabhi | Nahi, swing
+
+📄 Cheat sheet PDF chahiye? Comment karo "VWAP", DM me bhej denge.
 📤 Us dost ko bhejo jo intraday me bina plan ghusta hai
-➡️ Follow karo, kal Day 20: Bollinger Bands
+🔔 Follow @stockwalo, kal Day 20: Bollinger Bands
 
 Sirf education ke liye. Investment advice nahi. Example prices hain.
 
-#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo
+#tradingforbeginners #stockmarketindia #vwap #intradaytrading #indicators
