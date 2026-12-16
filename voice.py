@@ -13,6 +13,7 @@ Engines, in order (VOICE_ORDER=clone,eleven,edge,piper changes it):
 VOICE_ENGINE=eleven|edge|piper|off forces one. If ElevenLabs fails (credits over, key wrong) the next engine is used. VOICE=<edge voice name> changes the edge voice.
 """
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -100,11 +101,19 @@ def _eleven(lines, tmp):
         pass
     outs = []
     for i, t in enumerate(lines):
-        body = {"text": t, "model_id": (os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"),
-                "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or "0.46"),
-                                   "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": float(os.environ.get("ELEVENLABS_STYLE") or "0.2"),
-                                   "speed": float(os.environ.get("ELEVENLABS_SPEED") or "1.08")},
-                "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
+        model = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
+        if model.startswith(("eleven_v3", "eleven_v4")):
+            # expressive models: [excited]/[serious] audio tags in the text drive delivery; stability 0 = most expressive
+            body = {"text": t, "model_id": model,
+                    "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or "0.0"),
+                                       "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.85")}}
+        else:
+            t = re.sub(r"\[[^\]]+\]\s*", "", t)  # older models would read tags aloud
+            body = {"text": t, "model_id": model,
+                    "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or "0.46"),
+                                       "similarity_boost": float(os.environ.get("ELEVENLABS_SIMILARITY") or "0.81"), "style": float(os.environ.get("ELEVENLABS_STYLE") or "0.2"),
+                                       "speed": float(os.environ.get("ELEVENLABS_SPEED") or "1.08")},
+                    "previous_text": lines[i - 1] if i else None, "next_text": lines[i + 1] if i + 1 < len(lines) else None}
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
                           headers={"xi-api-key": key, "Content-Type": "application/json"}, json=body, timeout=90)
         if r.status_code != 200:

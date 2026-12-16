@@ -54,7 +54,7 @@ jobs:
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
           VOICE_ORDER: 'eleven,edge,piper'
           REMOTION_CONCURRENCY: '4'
-          EP: ${{ github.event.inputs.episode || 'day01' }}
+          EP: ${{ github.event.inputs.episode || 'day02' }}
         run: |
           mkdir -p out
           python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"

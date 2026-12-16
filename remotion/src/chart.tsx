@@ -9,7 +9,7 @@ const prog = (f: number, a: number, d: number) => interpolate(f, [a, a + d], [0,
 const lin = (f: number, a: number, d: number) => interpolate(f, [a, a + d], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-export type ChartShot = {mode: string; notes?: string[]; focus?: string; labels?: boolean; tag?: string};
+export type ChartShot = {mode: string; notes?: string[]; focus?: string; labels?: boolean; tag?: string; from?: number; to?: number};
 
 const CW = 900, CH = 660, PMIN = 97.3, PMAX = 105.2, X0 = 70, X1 = 830;
 const y = (p: number) => 600 - (p - PMIN) / (PMAX - PMIN) * 500;
@@ -38,6 +38,24 @@ const MANY = (() => {
   const lo = Math.min(...out.map((c) => c.l)), hi = Math.max(...out.map((c) => c.h));
   const m = (v: number) => 98 + (v - lo) / (hi - lo) * 6.5;
   return out.map((c) => ({o: m(c.o), h: m(c.h), l: m(c.l), c: m(c.c)}));
+})();
+
+
+// Day 2: one share that bounces off ₹100 three times, then breaks it and retests it from below.
+// Closes are hand-placed; touch candles get long lower wicks (buyers defending the level).
+const SR_TOUCH = [5, 12, 19], SR_BREAK = 24, SR_RETEST = 29, SR_LVL = 100, SR_ZONE = [99.7, 100.4];
+const SR = (() => {
+  const closes = [104.3, 103.6, 102.7, 101.9, 101.0, 100.6, 101.7, 102.9, 103.6, 102.8, 101.9, 101.0, 100.7, 101.9, 103.1, 104.2, 103.3,
+    102.2, 101.2, 100.7, 101.6, 102.1, 101.4, 100.6, 98.7, 98.2, 98.6, 99.2, 99.7, 99.5, 98.8, 98.1, 97.9, 97.7];
+  let prev = 104.8;
+  return closes.map((c, i) => {
+    const o = prev;
+    prev = c;
+    let h = Math.max(o, c) + 0.15 + random(`sh${i}`) * 0.35, l = Math.min(o, c) - 0.15 - random(`sl${i}`) * 0.35;
+    if (SR_TOUCH.includes(i)) { l = 99.78 + random(`st${i}`) * 0.12; }
+    if (i === SR_RETEST) { h = 100.25; }
+    return {o, h, l, c};
+  });
 })();
 
 const Candle: React.FC<{x: number; c: {o: number; h: number; l: number; c: number}; w: number; k?: number; glow?: boolean; op?: number}> = ({x, c, w, k = 1, glow = true, op = 1}) => {
@@ -165,6 +183,56 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
         <text x={CW / 2 + 160} y={360} textAnchor="middle" fill={C.mut} fontSize={64} fontFamily={MONT} fontWeight={300} letterSpacing={6}>KAL?</text>
       </g>
     </>);
+  } else if (mode === 'sr') {
+    const notes = shot.notes || [];
+    const n = SR.length, step = (X1 - X0) / n;
+    const from = shot.from ?? 0, to = shot.to ?? n;
+    const k = lin(f, 2, Math.max(24, dur * 0.8));
+    const shown = from + (to - from) * k;
+    const cx = (i: number) => X0 + step * (i + 0.5);
+    const broken = notes.includes('broken') || (notes.includes('break') && shown > SR_BREAK + 0.6);
+    const flip = notes.includes('flip') && shown > SR_RETEST + 0.6;
+    const zc = flip ? C.red : broken ? C.red : C.green;
+    const kz = notes.includes('zone') ? prog(f, from >= 20 ? 0 : 10, 14) : 0;
+    const kl = notes.includes('line') ? prog(f, 6, 14) : 0;
+    const lab = flip ? 'RESISTANCE' : 'SUPPORT';
+    body = (<>
+      {kz > 0 && <g opacity={kz}>
+        <rect x={X0 - 20} y={y(SR_ZONE[1])} width={(X1 - X0 + 40) * kz} height={y(SR_ZONE[0]) - y(SR_ZONE[1])} fill={zc} fillOpacity={0.16} />
+        <line x1={X0 - 20} x2={X0 - 20 + (X1 - X0 + 40) * kz} y1={y(SR_ZONE[1])} y2={y(SR_ZONE[1])} stroke={zc} strokeOpacity={0.6} strokeWidth={2} />
+        <line x1={X0 - 20} x2={X0 - 20 + (X1 - X0 + 40) * kz} y1={y(SR_ZONE[0])} y2={y(SR_ZONE[0])} stroke={zc} strokeOpacity={0.6} strokeWidth={2} />
+        <text x={X0 - 8} y={(y(SR_ZONE[0]) + y(SR_ZONE[1])) / 2 + 8} fill={zc} fontSize={22} fontFamily={MONT} fontWeight={800} letterSpacing={5}>{lab} ZONE</text>
+      </g>}
+      {kl > 0 && kz === 0 && <g opacity={kl}>
+        <line x1={X0 - 20} x2={lerp(X0 - 20, X1 + 20, kl)} y1={y(SR_LVL)} y2={y(SR_LVL)} stroke={zc} strokeOpacity={0.8} strokeWidth={3} strokeDasharray="10 10" filter="url(#glow)" />
+        <text x={X0 - 20} y={y(SR_LVL) + 38} fill={zc} fontSize={24} fontFamily={MONT} fontWeight={700} letterSpacing={5}>{lab} ₹100</text>
+      </g>}
+      {SR.map((c, i) => {
+        const kk = Math.max(0, Math.min(1, shown - i));
+        return kk > 0 ? <Candle key={i} x={cx(i)} c={c} w={step * 0.62} k={kk} glow={i === Math.floor(shown) || (i === SR_BREAK && broken)} /> : null;
+      })}
+      {notes.includes('touches') && SR_TOUCH.map((ti, j) => {
+        const kt = Math.max(0, Math.min(1, (shown - ti - 0.6) * 1.6));
+        if (kt <= 0) return null;
+        const pulse = 1 + 0.25 * Math.max(0, 1 - (shown - ti - 0.6) * 1.2);
+        return <g key={ti} opacity={kt}>
+          <circle cx={cx(ti)} cy={y(SR[ti].l)} r={26 * pulse} fill="none" stroke={C.gold} strokeWidth={4} filter="url(#glow)" />
+          <text x={cx(ti)} y={y(SR[ti].l) + 70} textAnchor="middle" fill={C.gold} fontSize={40} fontFamily={MONT} fontWeight={800}>{j + 1}</text>
+        </g>;
+      })}
+      {notes.includes('buyers') && SR_TOUCH.map((ti, j) => {
+        const kb = prog(f, 8 + j * 9, 12);
+        const tip = y(SR[ti].l) + 34 + (1 - kb) * 40;
+        return <g key={'b' + ti} opacity={kb} filter="url(#glow)">
+          <line x1={cx(ti)} x2={cx(ti)} y1={y(SR[ti].l) + 104} y2={tip + 26} stroke={C.green} strokeWidth={7} strokeLinecap="round" />
+          <path d={`M${cx(ti) - 18},${tip + 30} L${cx(ti)},${tip} L${cx(ti) + 18},${tip + 30} Z`} fill={C.green} />
+        </g>;
+      })}
+      {notes.includes('buyers') && <Callout x={cx(12)} y={y(SR_LVL) + 128} text="BUYERS YAHAN KHAREEDTE HAIN" col={C.green} k={prog(f, 30, 12)} />}
+      {notes.includes('break') && <Callout x={cx(SR_BREAK) - 30} y={y(97.6) + 10} text="SUPPORT TOOTA" col={C.red} k={shown > SR_BREAK + 0.6 ? prog(f, 2 + (SR_BREAK + 0.6 - from) / (to - from) * Math.max(24, dur * 0.8), 10) : 0} />}
+      {notes.includes('flip') && <Callout x={cx(SR_RETEST) - 110} y={y(SR_ZONE[1]) - 60} text="SUPPORT → RESISTANCE" col={C.red} k={flip ? prog(f, 2 + (SR_RETEST + 0.6 - from) / (to - from) * Math.max(24, dur * 0.8), 10) : 0} />}
+    </>);
+    if (to <= 22) { zoom = 1.15; zx = X0 - 20; zy = y(SR_LVL); }
   } else if (mode === 'many') {
     const n = MANY.length, k = lin(f, 2, Math.max(30, dur - 10));
     const step = (X1 - X0) / n;
@@ -179,15 +247,21 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
   }
   // live price counter for the line chart (big thin numbers, like a ticker)
   let ticker: React.ReactNode = null;
-  if (mode === 'line') {
-    const p = lin(f, 4, Math.max(20, dur - 14));
-    const n = DAY.length - 1, cur = DAY[Math.max(0, Math.floor(p * n))];
-    const up = cur >= OHLC.o;
+  if (mode === 'line' || mode === 'sr') {
+    let cur: number, base: number;
+    if (mode === 'sr') {
+      const k = lin(f, 2, Math.max(24, dur * 0.8)), from = shot.from ?? 0, to = shot.to ?? SR.length;
+      cur = SR[Math.min(SR.length - 1, Math.max(0, Math.floor(from + (to - from) * k)))].c; base = SR_LVL;
+    } else {
+      const p = lin(f, 4, Math.max(20, dur - 14));
+      cur = DAY[Math.max(0, Math.floor(p * (DAY.length - 1)))]; base = OHLC.o;
+    }
+    const up = cur >= base;
     ticker = (
       <div style={{position: 'absolute', right: 70, top: 470, textAlign: 'right', fontFamily: MONT, opacity: prog(f, 4, 10)}}>
         <div style={{fontSize: 96, fontWeight: 300, color: up ? C.green : C.red, letterSpacing: 1,
           textShadow: `0 0 30px ${up ? C.green : C.red}66`}}>₹{cur.toFixed(1)}</div>
-        <div style={{fontSize: 22, fontWeight: 600, letterSpacing: 6, color: C.mut}}>{up ? '▲' : '▼'} {Math.abs(((cur - OHLC.o) / OHLC.o) * 100).toFixed(2)}%</div>
+        <div style={{fontSize: 22, fontWeight: 600, letterSpacing: 6, color: C.mut}}>{mode === 'sr' ? (up ? 'SUPPORT KE UPAR' : 'SUPPORT KE NEECHE') : <>{up ? '▲' : '▼'} {Math.abs(((cur - base) / base) * 100).toFixed(2)}%</>}</div>
       </div>
     );
   }

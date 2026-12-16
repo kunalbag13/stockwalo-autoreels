@@ -80,7 +80,8 @@ def build(ep, silent=False):
     if not silent:
         import voice
         for k, v in (ep.get("voice_env") or {}).items():
-            os.environ.setdefault(k, str(v))
+            if not os.environ.get(k):  # empty repo vars count as unset
+                os.environ[k] = str(v)
         audio, _ = voice.speak(lines)
     t0, groups, out = 0.0, [], []
     clips = []
