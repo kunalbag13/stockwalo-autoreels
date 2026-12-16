@@ -1,0 +1,17 @@
+Do lines aur kuch bars. Sab ki screen pe, samajhte kam log 👀
+
+DAY 18/30: MACD
+
+📏 MACD line = 12 EMA − 26 EMA
+〰️ Signal line = MACD ka average, cross = momentum mud raha
+📊 Histogram lambe = momentum tez, chhote = thak raha
+⚠️ MACD bhi late hai, sideways me jhoothe cross
+
+📄 MACD cheat sheet chahiye? Comment karo "MACD" 👇
+🔖 Save karo, chart dekhte waqt kaam aayega
+📤 Us dost ko bhejo jiski screen pe MACD hai par samajh nahi aata
+➡️ Follow karo, kal Day 19: VWAP
+
+Sirf education ke liye. Investment advice nahi. Example prices hain.
+
+#Indicators #TechnicalAnalysis #StockMarketIndia #ChartPadhnaSeekho #Stockwalo
