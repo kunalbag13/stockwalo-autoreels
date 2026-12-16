@@ -1,0 +1,2499 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Risk + Psychology",
+ "next": "Full Course",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": true,
+ "data": {
+  "d22S": {
+   "c": [
+    100.61,
+    100.11,
+    100.92,
+    102.15,
+    103.15,
+    103.87,
+    103.95,
+    104,
+    104.07,
+    102.67,
+    102.24,
+    101.22,
+    101.2,
+    102.4,
+    102.44,
+    102.0,
+    101.5,
+    101.1,
+    100.17,
+    98.94,
+    98.3,
+    97.55,
+    97.29,
+    95.2,
+    93.59,
+    92.57,
+    91.11,
+    90.82,
+    90
+   ],
+   "o0": 100,
+   "og": {
+    "13": 101.0
+   },
+   "hl": {
+    "13": [
+     102.6,
+     100.6
+    ]
+   },
+   "v": [
+    44,
+    58,
+    44,
+    48,
+    46,
+    47,
+    57,
+    53,
+    53,
+    56,
+    47,
+    56,
+    51,
+    70,
+    54,
+    51,
+    53,
+    46,
+    47,
+    57,
+    52,
+    55,
+    45,
+    51,
+    57,
+    50,
+    53,
+    47,
+    48
+   ]
+  },
+  "d23R": {
+   "c": [
+    100.57,
+    100.97,
+    101.33,
+    102.1,
+    102.69,
+    103.65,
+    104.29,
+    105.64,
+    105.87,
+    106,
+    105.32,
+    104.87,
+    103.7,
+    102.29,
+    101.42,
+    101.2,
+    102.0,
+    101.99,
+    102.68,
+    103.63,
+    104.77,
+    105.57,
+    107.57,
+    108.22,
+    109.41,
+    111.04,
+    111.63,
+    112.11,
+    112.5
+   ],
+   "o0": 100,
+   "og": {
+    "16": 101.0
+   },
+   "hl": {
+    "16": [
+     102.2,
+     100.7
+    ]
+   },
+   "v": [
+    57,
+    43,
+    49,
+    44,
+    49,
+    49,
+    43,
+    49,
+    54,
+    48,
+    55,
+    53,
+    58,
+    54,
+    51,
+    53,
+    60,
+    43,
+    53,
+    49,
+    45,
+    47,
+    45,
+    44,
+    46,
+    55,
+    48,
+    47,
+    54
+   ]
+  },
+  "d25C": {
+   "c": [
+    100.25,
+    101.61,
+    101.6,
+    101.21,
+    100.49,
+    99.4,
+    99.76,
+    100.3,
+    101.2,
+    100.66,
+    99.7,
+    99.0,
+    99.53,
+    100.62,
+    101.8,
+    100.77,
+    100.05,
+    99.6,
+    99.9,
+    100.73,
+    101.0,
+    101.0,
+    99.26,
+    99.2,
+    99.46,
+    100.17,
+    100.6
+   ],
+   "o0": 100,
+   "v": [
+    57,
+    45,
+    56,
+    43,
+    46,
+    47,
+    51,
+    53,
+    55,
+    55,
+    55,
+    45,
+    50,
+    58,
+    52,
+    51,
+    45,
+    45,
+    43,
+    50,
+    44,
+    43,
+    55,
+    46,
+    51,
+    50,
+    50
+   ]
+  },
+  "d26F": {
+   "c": [
+    100.22,
+    99.86,
+    99.85,
+    100.56,
+    100.65,
+    100.76,
+    101.18,
+    101.18,
+    101.35,
+    101,
+    101.4,
+    103.87,
+    107.05,
+    109.64,
+    111.83,
+    112,
+    111.21,
+    110.09,
+    109.3,
+    107.92,
+    106.19,
+    104.78,
+    103.87,
+    103
+   ],
+   "o0": 100,
+   "v": [
+    45,
+    52,
+    54,
+    43,
+    50,
+    57,
+    49,
+    55,
+    42,
+    57,
+    95,
+    124,
+    105,
+    91,
+    102,
+    112,
+    43,
+    52,
+    55,
+    49,
+    45,
+    46,
+    48,
+    49
+   ]
+  },
+  "d28P": {
+   "c": [
+    99.69,
+    100.38,
+    100.25,
+    100.95,
+    101.39,
+    101.59,
+    101.91,
+    102.31,
+    102.74,
+    103,
+    103.09,
+    102.32,
+    101.25,
+    100.97,
+    100.6,
+    101.22,
+    101.86,
+    103.68,
+    104.1,
+    104.8,
+    104.46,
+    104.21,
+    103.33,
+    103.2,
+    103.87,
+    104.21,
+    104.66,
+    105.79,
+    107.13,
+    107.85,
+    108.6,
+    109
+   ],
+   "o0": 100,
+   "v": [
+    44,
+    45,
+    49,
+    45,
+    55,
+    45,
+    46,
+    58,
+    58,
+    44,
+    50,
+    53,
+    46,
+    44,
+    42,
+    52,
+    50,
+    46,
+    49,
+    45,
+    43,
+    55,
+    48,
+    46,
+    56,
+    45,
+    54,
+    53,
+    42,
+    57,
+    53,
+    54
+   ]
+  },
+  "d30C": {
+   "c": [
+    100.19,
+    100.1,
+    100.95,
+    101.97,
+    103.49,
+    104.42,
+    104.51,
+    105.09,
+    105.95,
+    106,
+    105.78,
+    104.41,
+    103.89,
+    102.95,
+    102.4,
+    103.1,
+    103.41,
+    103.37,
+    104.33,
+    105.86,
+    106.13,
+    107.43,
+    108.49,
+    109.14,
+    109.52,
+    110
+   ],
+   "o0": 100,
+   "og": {
+    "15": 102.0
+   },
+   "hl": {
+    "15": [
+     103.4,
+     100.9
+    ]
+   },
+   "v": [
+    47,
+    52,
+    46,
+    52,
+    49,
+    58,
+    43,
+    55,
+    57,
+    58,
+    51,
+    42,
+    53,
+    51,
+    53,
+    80,
+    56,
+    50,
+    55,
+    46,
+    46,
+    54,
+    54,
+    50,
+    52,
+    50
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Chart padhna aadha kaam hai. Asli game hai, *paisa bachana*.",
+    "चार्ट पढ़ना आधा काम है। असली गेम है, पैसा बचाना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "many",
+     "heading": "Asli game: *paisa bachana*"
+    }
+   ],
+   "min": 4.5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   }
+  },
+  {
+   "say": [
+    "Aaj nau concepts. Risk management, aur trading *psychology*.",
+    "आज नौ कॉन्सेप्ट्स। रिस्क मैनेजमेंट, और ट्रेडिंग साइकोलॉजी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Is ek video me",
+       "s": "thin"
+      },
+      {
+       "t": "*9* concepts",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har ek, *real* chart ke saath. Aur end me ek chhota sa quiz.",
+    "हर एक, रियल चार्ट के साथ। और एंड में एक छोटा सा क्विज़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj ke *9* concepts",
+     "items": [
+      {
+       "w": "01 · 02 · 03",
+       "t": "Stop Loss + Risk Reward + Size",
+       "d": "Har trade ka hisaab"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Overtrading + FOMO",
+       "d": "Dimaag ke dushman"
+      },
+      {
+       "w": "06 · 07",
+       "t": "Journal + Practice",
+       "d": "Galti pakdo, bina paisa"
+      },
+      {
+       "w": "08 · 09",
+       "t": "Scam + Checklist",
+       "d": "Bacho, aur trade se pehle"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.",
+    "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chalo",
+       "s": "thin"
+      },
+      {
+       "t": "*Shuru* karte hain",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Share *102* pe liya. Socha thoda gira hai, wapas aa jayega. Phir *95*. Phir *90*. Ab kya karoge?",
+    "शेयर एक सौ दो पे लिया। सोचा थोड़ा गिरा है, वापस आ जाएगा। फिर पंचानवे। फिर नब्बे। अब क्या करोगे?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d22S",
+     "heading": "Wapas *aa jayega?*",
+     "hstyle": "red",
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0,
+   "chapter": {
+    "n": 1,
+    "title": "Stop Loss"
+   }
+  },
+  {
+   "say": [
+    "Week four. Sabse zaroori hafta. Ab chart nahi, *paisa bachana* seekhenge.",
+    "वीक फ़ोर। सबसे ज़रूरी हफ़्ता। अब चार्ट नहीं, पैसा बचाना सीखेंगे।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Week 4",
+       "s": "label"
+      },
+      {
+       "t": "Paisa",
+       "s": "big",
+       "size": 130
+      },
+      {
+       "t": "*bachana*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *stop loss*.",
+    "चलो, समझते हैं: स्टॉप लॉस!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Stop Loss"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Stop loss matlab trade lene se *pehle* tay karna: price yahan aaya, to main galat hoon, aur main nikal jaunga.",
+    "स्टॉप लॉस मतलब ट्रेड लेने से पहले तय करना: प्राइस यहाँ आया, तो मैं ग़लत हूँ, और मैं निकल जाऊँगा।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Trade se *pehle*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "tay karo:",
+       "s": "thin"
+      },
+      {
+       "t": "Kahan galat hoon?",
+       "s": "big",
+       "size": 96
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kahan lagayein? Random nahi. Support ke *thoda neeche*. Agar support hi toot gaya, to trade ka reason khatam.",
+    "कहाँ लगाएँ? रैंडम नहीं। सपोर्ट के थोड़ा नीचे। अगर सपोर्ट ही टूट गया, तो ट्रेड का रीज़न ख़त्म।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d22S",
+     "heading": "Support ke *neeche* SL",
+     "to": 17,
+     "lo": 98.5,
+     "hi": 105.5,
+     "zones": [
+      {
+       "lo": 100.6,
+       "hi": 101.4,
+       "col": "green",
+       "label": ""
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      },
+      {
+       "p": 99.8,
+       "col": "red",
+       "label": "STOP LOSS",
+       "at": 13
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dekho: SL pe nikle, to *chhota* loss. Nahi nikle, to price neeche hi chalta gaya. Chhota loss, bade loss se bachata hai.",
+    "देखो: एस एल पे निकले, तो छोटा लॉस। नहीं निकले, तो प्राइस नीचे ही चलता गया। छोटा लॉस, बड़े लॉस से बचाता है।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d22S",
+     "heading": "Chhota loss vs *bada loss*",
+     "hstyle": "red",
+     "zones": [
+      {
+       "lo": 100.6,
+       "hi": 101.4,
+       "col": "green",
+       "label": ""
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102.4,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 13
+      },
+      {
+       "p": 99.8,
+       "col": "red",
+       "label": "STOP LOSS",
+       "at": 13
+      }
+     ],
+     "callouts": [
+      {
+       "i": 28,
+       "p": 94,
+       "text": "BINA SL",
+       "col": "red",
+       "at": 25
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Car ka brake socho. Brake isliye nahi hota ki gaadi dheemi chale. Brake hai, isliye tum *tez* chala paate ho.",
+    "कार का ब्रेक सोचो। ब्रेक इसलिए नहीं होता कि गाड़ी धीमी चले। ब्रेक है, इसलिए तुम तेज़ चला पाते हो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Stop loss =",
+       "s": "thin"
+      },
+      {
+       "t": "*Brake*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti: SL lagaya, price paas aaya, aur SL *neeche khiska* diya. Ye stop loss nahi, umeed hai.",
+    "सबसे बड़ी ग़लती: एस एल लगाया, प्राइस पास आया, और एस एल नीचे खिसका दिया। ये स्टॉप लॉस नहीं, उम्मीद है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "SL khiskana",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "= *Umeed*",
+       "s": "red",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Das me se *chhe* trade haare. Phir bhi account profit me. Ye kaise possible hai?",
+    "दस में से छह ट्रेड हारे। फिर भी अकाउंट प्रॉफ़िट में। ये कैसे पॉसिबल है?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "10 me se *6* haare",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Phir bhi *profit?*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4,
+   "chapter": {
+    "n": 2,
+    "title": "Risk Reward"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *risk reward*.",
+    "चलो, समझते हैं: रिस्क रिवॉर्ड!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Risk Reward"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Risk matlab SL lagne pe kitna jaayega. Reward matlab target pe kitna aayega. Example: entry *102*, SL *98*, target *110*.",
+    "रिस्क मतलब एस एल लगने पे कितना जाएगा। रिवॉर्ड मतलब टारगेट पे कितना आएगा। एग्ज़ाम्पल: एंट्री एक सौ दो, एस एल अट्ठानवे, टारगेट एक सौ दस।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d23R",
+     "heading": "Risk vs *Reward*",
+     "to": 17,
+     "zones": [
+      {
+       "lo": 98,
+       "hi": 102,
+       "col": "red",
+       "label": "RISK ₹4"
+      },
+      {
+       "lo": 102,
+       "hi": 110,
+       "col": "green",
+       "label": "REWARD ₹8"
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Risk chaar rupaye, reward aath. Yani ek ke badle *do*. Isse one is to two kehte hain.",
+    "रिस्क चार रुपये, रिवॉर्ड आठ। यानी एक के बदले दो। इसे वन इज़ टू टू कहते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d23R",
+     "heading": "*1 : 2*",
+     "zones": [
+      {
+       "lo": 98,
+       "hi": 102,
+       "col": "red",
+       "label": "RISK ₹4"
+      },
+      {
+       "lo": 102,
+       "hi": 110,
+       "col": "green",
+       "label": "REWARD ₹8"
+      }
+     ],
+     "hlines": [
+      {
+       "p": 102,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab maths. Das trade, har trade me risk ek unit. Chaar jeete, har ek pe do unit: *plus aath*. Chhe haare: *minus chhe*.",
+    "अब मैथ्स। दस ट्रेड, हर ट्रेड में रिस्क एक यूनिट। चार जीते, हर एक पे दो यूनिट: प्लस आठ। छह हारे: माइनस छह।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "4 jeete × 2 = *+8*",
+       "s": "acc",
+       "size": 96
+      },
+      {
+       "t": "6 haare × 1 = −6",
+       "s": "red",
+       "size": 96
+      },
+      {
+       "t": "Net = +2",
+       "s": "big",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Haarne se zyada jeete nahi, phir bhi *plus*. Kyunki jeet badi thi, haar chhoti. Cricket me bhi, har ball pe six nahi chahiye.",
+    "हारने से ज़्यादा जीते नहीं, फिर भी प्लस। क्योंकि जीत बड़ी थी, हार छोटी। क्रिकेट में भी, हर बॉल पे सिक्स नहीं चाहिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Jeet *badi*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "Haar chhoti",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ulta bhi sach hai: risk aath, reward chaar? Phir das me se saat jeet ke bhi *nuksaan* ho sakta hai. Trade se pehle hisaab karo.",
+    "उल्टा भी सच है: रिस्क आठ, रिवॉर्ड चार? फिर दस में से सात जीत के भी नुक़सान हो सकता है। ट्रेड से पहले हिसाब करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Risk 2, Reward 1?",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "*Jeet ke bhi* loss",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do log. Same share, same entry, same stop loss. Ek ka chhota sa loss, doosre ka *aadha account* saaf. Fark kya tha?",
+    "दो लोग। सेम शेयर, सेम एंट्री, सेम स्टॉप लॉस। एक का छोटा सा लॉस, दूसरे का आधा अकाउंट साफ़। फ़र्क़ क्या था?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Same trade",
+       "s": "thin"
+      },
+      {
+       "t": "Ek: chhota loss",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "Doosra: *aadha account*",
+       "s": "red",
+       "size": 96
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.6,
+   "chapter": {
+    "n": 3,
+    "title": "Position Size"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *position size*.",
+    "चलो, समझते हैं: पोज़िशन साइज़!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Position Size"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Fark tha *kitne shares* liye. Isse position size kehte hain. Aur ye andaaze se nahi, formula se aata hai.",
+    "फ़र्क़ था कितने शेयर्स लिए। इसे पोज़िशन साइज़ कहते हैं। और ये अंदाज़े से नहीं, फ़ॉर्मूला से आता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kitne shares?",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "= *Position size*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehla rule: ek trade me poore account ka sirf *ek percent* risk. Example: account ek lakh, to ek trade me max hazaar rupaye ka risk.",
+    "पहला रूल: एक ट्रेड में पूरे अकाउंट का सिर्फ़ एक परसेंट रिस्क। एग्ज़ाम्पल: अकाउंट एक लाख, तो एक ट्रेड में मैक्स हज़ार रुपये का रिस्क।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "₹1,00,000 account",
+       "s": "thin"
+      },
+      {
+       "t": "*1%* risk",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "= ₹1,000 max",
+       "s": "big",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab entry do sau, SL ek sau nabbe. Ek share pe risk *das rupaye*. Hazaar ko das se bhaag do: *sau shares*. Bas.",
+    "अब एंट्री दो सौ, एस एल एक सौ नब्बे। एक शेयर पे रिस्क दस रुपये। हज़ार को दस से भाग दो: सौ शेयर्स। बस!"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Entry 200 − SL 190 = ₹10",
+       "s": "big",
+       "size": 76
+      },
+      {
+       "t": "₹1,000 ÷ ₹10",
+       "s": "thin"
+      },
+      {
+       "t": "= *100 shares*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isse kya hua? Lagatar *das* trade bhi galat gaye, to account ka bas das percent gaya. Tum game me bane rahoge.",
+    "इससे क्या हुआ? लगातार दस ट्रेड भी ग़लत गए, तो अकाउंट का बस दस परसेंट गया। तुम गेम में बने रहोगे।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "10 galat trade",
+       "s": "thin"
+      },
+      {
+       "t": "= sirf *~10%*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "Game me bane raho",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: SL bada hai, phir bhi utne hi shares. Ya zyada confidence me *double* quantity. Confidence se nahi, formula se lo.",
+    "ग़लती: एस एल बड़ा है, फिर भी उतने ही शेयर्स। या ज़्यादा कॉन्फ़िडेंस में डबल क्वांटिटी। कॉन्फ़िडेंस से नहीं, फ़ॉर्मूला से लो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Confidence ≠",
+       "s": "thin"
+      },
+      {
+       "t": "*Quantity*",
+       "s": "red",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Formula yaad rakho: risk rupaye, bhaag, ek share ka risk. *Barabar* kitne shares.",
+    "फ़ॉर्मूला याद रखो: रिस्क रुपये, भाग, एक शेयर का रिस्क। बराबर कितने शेयर्स।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Shares =",
+       "s": "thin"
+      },
+      {
+       "t": "*Risk ₹ ÷ (Entry − SL)*",
+       "s": "acc",
+       "size": 84
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Subah se *pandrah* trade. Har chhote move pe andar, bahar. Shaam ko dekha, account neeche. Kyun?",
+    "सुबह से पंद्रह ट्रेड। हर छोटे मूव पे अंदर, बाहर। शाम को देखा, अकाउंट नीचे। क्यों?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d25C",
+     "heading": "15 trade, *ek din*",
+     "tag": "SHARE · 5 MIN",
+     "at": 0
+    }
+   ],
+   "min": 4.4,
+   "chapter": {
+    "n": 4,
+    "title": "Overtrading"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *overtrading*.",
+    "चलो, समझते हैं: ओवरट्रेडिंग!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Overtrading"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Overtrading matlab plan se zyada trade lena. Bina setup ke, bas *bore* ho ke ya loss cover karne ke liye.",
+    "ओवरट्रेडिंग मतलब प्लान से ज़्यादा ट्रेड लेना। बिना सेटअप के, बस बोर हो के या लॉस कवर करने के लिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Plan se zyada",
+       "s": "thin"
+      },
+      {
+       "t": "*Trade*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har trade pe brokerage, tax aur charges kat-te hain. Jitne zyada trade, utna zyada *kharcha*, chahe trade sahi ho ya galat.",
+    "हर ट्रेड पे ब्रोकरेज, टैक्स और चार्जेज़ कटते हैं। जितने ज़्यादा ट्रेड, उतना ज़्यादा ख़र्चा, चाहे ट्रेड सही हो या ग़लत।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har trade =",
+       "s": "thin"
+      },
+      {
+       "t": "*Charges*",
+       "s": "red",
+       "size": 150
+      },
+      {
+       "t": "Brokerage + tax",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sideways market me har chhota move *shor* hai. Har shor pe trade, matlab har baar SL.",
+    "और साइडवेज़ मार्केट में हर छोटा मूव शोर है। हर शोर पे ट्रेड, मतलब हर बार एस एल।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d25C",
+     "heading": "Sideways = *shor*",
+     "hstyle": "red",
+     "tag": "SHARE · 5 MIN",
+     "zones": [
+      {
+       "lo": 99.0,
+       "hi": 101.8,
+       "col": "red",
+       "label": "NO TRADE ZONE"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "SEBI ki apni study: F and O me teen saal me *das me se nau* se zyada individual traders ne loss kiya. Zyada trade, zyada jeet nahi.",
+    "सेबी की अपनी स्टडी: एफ़ एंड ओ में तीन साल में दस में से नौ से ज़्यादा इंडिविजुअल ट्रेडर्स ने लॉस किया। ज़्यादा ट्रेड, ज़्यादा जीत नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "SEBI study",
+       "s": "label"
+      },
+      {
+       "t": "*93%*",
+       "s": "red",
+       "size": 190
+      },
+      {
+       "t": "F&O traders ko loss (FY22-24)",
+       "s": "thin",
+       "size": 46
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Shikari jaisa socho. Sher har hiran ke peeche nahi bhaagta. Wo *sahi mauke* ka wait karta hai.",
+    "शिकारी जैसा सोचो। शेर हर हिरण के पीछे नहीं भागता। वो सही मौक़े का वेट करता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har move nahi",
+       "s": "thin"
+      },
+      {
+       "t": "*Sahi mauka*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule: din ka max trade pehle tay karo, jaise do. Aur do loss ke baad, *screen band*.",
+    "रूल: दिन का मैक्स ट्रेड पहले तय करो, जैसे दो। और दो लॉस के बाद, स्क्रीन बंद।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Max 2 trade",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "2 loss = *screen band*",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Share *ten percent* bhaag gaya. Group me sab bol rahe, abhi lo, chhoot jayega. Tumne top pe kharida. Aur phir?",
+    "शेयर टेन परसेंट भाग गया। ग्रुप में सब बोल रहे, अभी लो, छूट जाएगा। तुमने टॉप पे ख़रीदा। और फिर?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d26F",
+     "heading": "Abhi lo, *chhoot jayega!*",
+     "hstyle": "red",
+     "vol": true,
+     "marks": [
+      {
+       "i": 15,
+       "pos": "h",
+       "text": "TUM YAHAN",
+       "col": "red"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 5.0,
+   "chapter": {
+    "n": 5,
+    "title": "FOMO aur Revenge Trading"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *fomo aur revenge trading*.",
+    "चलो, समझते हैं: फ़ोमो और रिवेंज ट्रेडिंग!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "FOMO aur Revenge Trading"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "FOMO matlab fear of missing out. Chhootne ka darr. Ye darr tumse *bina plan* ke, upar ke price pe kharidwata hai.",
+    "फ़ोमो मतलब फ़ियर ऑफ़ मिसिंग आउट। छूटने का डर। ये डर तुमसे बिना प्लान के, ऊपर के प्राइस पे ख़रीदवाता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "FOMO =",
+       "s": "thin"
+      },
+      {
+       "t": "*Chhootne ka darr*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bus nikal gayi to peeche *daudte* nahi. Agli bus aayegi. Market me bhi roz naye mauke aate hain.",
+    "बस निकल गई तो पीछे दौड़ते नहीं। अगली बस आएगी। मार्केट में भी रोज़ नए मौक़े आते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bus nikal gayi?",
+       "s": "thin"
+      },
+      {
+       "t": "*Agli aayegi*",
+       "s": "acc",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab doosra dushman: revenge trading. Loss hua, gussa aaya, turant *badi quantity* me trade, loss wapas lene ke liye.",
+    "अब दूसरा दुश्मन: रिवेंज ट्रेडिंग। लॉस हुआ, ग़ुस्सा आया, तुरंत बड़ी क्वांटिटी में ट्रेड, लॉस वापस लेने के लिए।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Loss → Gussa →",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "*Double quantity*",
+       "s": "red",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur aksar doosra loss pehle se *bada* hota hai. Kyunki ab tum chart nahi, apna gussa trade kar rahe ho.",
+    "और अक्सर दूसरा लॉस पहले से बड़ा होता है। क्योंकि अब तुम चार्ट नहीं, अपना ग़ुस्सा ट्रेड कर रहे हो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chart nahi,",
+       "s": "thin"
+      },
+      {
+       "t": "*Gussa* trade",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ilaaj simple hai: pehle se likha plan, aur loss ke baad *pandrah minute* ka break. Screen se door, paani piyo.",
+    "इलाज सिंपल है: पहले से लिखा प्लान, और लॉस के बाद पंद्रह मिनट का ब्रेक। स्क्रीन से दूर, पानी पियो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Likha plan",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "+ Loss ke baad *15 min break*",
+       "s": "acc",
+       "size": 76
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har mahine wahi galti. Wahi loss. Par yaad hi nahi rehta ki galti *thi kya*. Kyunki likha hi nahi.",
+    "हर महीने वही ग़लती। वही लॉस। पर याद ही नहीं रहता कि ग़लती थी क्या। क्योंकि लिखा ही नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har mahine",
+       "s": "thin"
+      },
+      {
+       "t": "*Wahi galti*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.2,
+   "chapter": {
+    "n": 6,
+    "title": "Trading Journal"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *trading journal*.",
+    "चलो, समझते हैं: ट्रेडिंग जर्नल!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Trading Journal"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Trading journal matlab har trade ki *diary*. Ek simple sheet bhi kaafi hai. Koi app zaroori nahi.",
+    "ट्रेडिंग जर्नल मतलब हर ट्रेड की डायरी। एक सिंपल शीट भी काफ़ी है। कोई ऐप ज़रूरी नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Har trade ki",
+       "s": "thin"
+      },
+      {
+       "t": "*Diary*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kya likhna hai? Date, share, setup kya tha, entry, stop loss, target, aur *result*.",
+    "क्या लिखना है? डेट, शेयर, सेटअप क्या था, एंट्री, स्टॉप लॉस, टारगेट, और रिज़ल्ट।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Date · Share · Setup",
+       "s": "big",
+       "size": 80
+      },
+      {
+       "t": "Entry · SL · Target",
+       "s": "big",
+       "size": 80
+      },
+      {
+       "t": "*Result*",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur ek column jo log bhool jaate hain: *feeling*. Trade lete waqt darr tha, laalach tha, ya bore ho rahe the?",
+    "और एक कॉलम जो लोग भूल जाते हैं: फ़ीलिंग। ट्रेड लेते वक़्त डर था, लालच था, या बोर हो रहे थे?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "+ Ek column:",
+       "s": "thin"
+      },
+      {
+       "t": "*Feeling*",
+       "s": "acc",
+       "size": 160
+      },
+      {
+       "t": "Darr · Laalach · Bore",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Hafte ke end me padho. Pattern dikhega. Jaise, saare loss subah ke pehle pandrah minute me. Ya saare loss *FOMO* wale.",
+    "हफ़्ते के एंड में पढ़ो। पैटर्न दिखेगा। जैसे, सारे लॉस सुबह के पहले पंद्रह मिनट में। या सारे लॉस फ़ोमो वाले।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Weekend review",
+       "s": "label"
+      },
+      {
+       "t": "*Pattern* dikhega",
+       "s": "acc",
+       "size": 120
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Cricket coach jaisa: match ki video dekh ke batata hai kaunsa shot galat tha. Journal tumhara *video replay* hai.",
+    "क्रिकेट कोच जैसा: मैच की वीडियो देख के बताता है कौनसा शॉट ग़लत था। जर्नल तुम्हारा वीडियो रिप्ले है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Journal =",
+       "s": "thin"
+      },
+      {
+       "t": "*Replay*",
+       "s": "acc",
+       "size": 170
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: sirf profit wale trade likhna. Loss wale trade hi sabse *zyada sikhate* hain.",
+    "ग़लती: सिर्फ़ प्रॉफ़िट वाले ट्रेड लिखना। लॉस वाले ट्रेड ही सबसे ज़्यादा सिखाते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Loss wale trade",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "*Sabse zyada* sikhate",
+       "s": "acc",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Driving test se pehle koi highway pe gaadi nahi chalata. Par trading me log *pehle din* asli paisa laga dete hain.",
+    "ड्राइविंग टेस्ट से पहले कोई हाईवे पे गाड़ी नहीं चलाता। पर ट्रेडिंग में लोग पहले दिन असली पैसा लगा देते हैं।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehle din",
+       "s": "thin"
+      },
+      {
+       "t": "*Asli paisa?*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4,
+   "chapter": {
+    "n": 7,
+    "title": "Paper Trading aur Backtest"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *paper trading aur backtest*.",
+    "चलो, समझते हैं: पेपर ट्रेडिंग और बैकटेस्ट!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 7,
+     "title": "Paper Trading aur Backtest"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Backtest matlab purane chart pe apna setup *check* karna. Chart ko peeche le jao, aur ek ek candle aage badhao.",
+    "बैकटेस्ट मतलब पुराने चार्ट पे अपना सेटअप चेक करना। चार्ट को पीछे ले जाओ, और एक एक कैंडल आगे बढ़ाओ।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d28P",
+     "heading": "Purana chart, *ek ek candle*",
+     "to": 16,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har baar setup dikhe, likho: entry yahan, SL yahan. Phir aage badha ke dekho, kya hua. *Imaandari* se.",
+    "हर बार सेटअप दिखे, लिखो: एंट्री यहाँ, एस एल यहाँ। फिर आगे बढ़ा के देखो, क्या हुआ। ईमानदारी से।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d28P",
+     "heading": "Entry, SL, *phir dekho*",
+     "hlines": [
+      {
+       "p": 101.2,
+       "col": "gold",
+       "label": "ENTRY",
+       "at": 16
+      },
+      {
+       "p": 99.9,
+       "col": "red",
+       "label": "SL",
+       "at": 16
+      }
+     ],
+     "callouts": [
+      {
+       "i": 30,
+       "p": 109.6,
+       "text": "LIKHO",
+       "col": "green",
+       "at": 28
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kam se kam *pachaas* example. Tab pata chalega ye setup kitni baar chalta hai, aur average risk reward kya hai.",
+    "कम से कम पचास एग्ज़ाम्पल। तब पता चलेगा ये सेटअप कितनी बार चलता है, और एवरेज रिस्क रिवॉर्ड क्या है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Min *50* examples",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "Kitni baar chala?",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paper trading matlab live market me, par *bina paisa*. Kai platforms pe practice ya virtual mode milta hai. Ya ek notebook.",
+    "पेपर ट्रेडिंग मतलब लाइव मार्केट में, पर बिना पैसा। कई प्लेटफ़ॉर्म्स पे प्रैक्टिस या वर्चुअल मोड मिलता है। या एक नोटबुक।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Live market,",
+       "s": "thin"
+      },
+      {
+       "t": "*Bina paisa*",
+       "s": "acc",
+       "size": 150
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par yaad rakho, paper me darr nahi hota. Isliye asli paise pe aao to *chhoti quantity* se shuru karo.",
+    "पर याद रखो, पेपर में डर नहीं होता। इसलिए असली पैसे पे आओ तो छोटी क्वांटिटी से शुरू करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Paper me",
+       "s": "thin"
+      },
+      {
+       "t": "*Darr nahi*",
+       "s": "red",
+       "size": 140
+      },
+      {
+       "t": "Asli me: chhoti quantity",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Telegram pe message: *sure shot* tip, roz ka do percent pakka, VIP group sirf paanch hazaar me. Kya karoge?",
+    "टेलीग्राम पे मैसेज: श्योर शॉट टिप, रोज़ का दो परसेंट पक्का, वी आई पी ग्रुप सिर्फ़ पाँच हज़ार में। क्या करोगे?"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "*Sure shot* tip",
+       "s": "red",
+       "size": 110
+      },
+      {
+       "t": "Roz 2% pakka",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "VIP group ₹5,000",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.8,
+   "chapter": {
+    "n": 8,
+    "title": "Tips Group Scam"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *tips group scam*.",
+    "चलो, समझते हैं: टिप्स ग्रुप स्कैम!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 8,
+     "title": "Tips Group Scam"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Pehla sach: market me *pakka* kuch nahi hota. Jo guaranteed return bole, wo ya to jhooth bol raha hai, ya tumhe bech raha hai.",
+    "पहला सच: मार्केट में पक्का कुछ नहीं होता। जो गारंटीड रिटर्न बोले, वो या तो झूठ बोल रहा है, या तुम्हें बेच रहा है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Guaranteed return",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "= *Red flag*",
+       "s": "red",
+       "size": 140
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Red flags: pakka profit, sirf winning trades ke screenshot, jaldi karo offer, aur paisa *UPI pe personal* account me.",
+    "रेड फ़्लैग्स: पक्का प्रॉफ़िट, सिर्फ़ विनिंग ट्रेड्स के स्क्रीनशॉट, जल्दी करो ऑफ़र, और पैसा यू पी आई पे पर्सनल अकाउंट में।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pakka profit",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "Sirf winning screenshot",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "Jaldi karo offer",
+       "s": "red",
+       "size": 84
+      },
+      {
+       "t": "*Personal UPI*",
+       "s": "red",
+       "size": 84
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam ki baat: India me paise le ke stock advice sirf SEBI registered investment adviser ya *research analyst* de sakta hai.",
+    "काम की बात: इंडिया में पैसे ले के स्टॉक एडवाइस सिर्फ़ सेबी रजिस्टर्ड इन्वेस्टमेंट एडवाइज़र या रिसर्च एनालिस्ट दे सकता है।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Paid advice =",
+       "s": "thin"
+      },
+      {
+       "t": "*SEBI registered*",
+       "s": "acc",
+       "size": 110
+      },
+      {
+       "t": "IA ya RA",
+       "s": "label"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Check kaise karein? SEBI ki website pe recognised intermediaries list hai. Unka *registration number* dalo, naam match karo.",
+    "चेक कैसे करें? सेबी की वेबसाइट पे रिकग्नाइज़्ड इंटरमीडियरीज़ लिस्ट है। उनका रजिस्ट्रेशन नंबर डालो, नाम मैच करो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "sebi.gov.in",
+       "s": "label"
+      },
+      {
+       "t": "Recognised *Intermediaries*",
+       "s": "acc",
+       "size": 84
+      },
+      {
+       "t": "Reg. no. + naam match",
+       "s": "thin"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Registration number nahi diya, ya list me nahi mila? *Ek rupaya* mat bhejo. Aur group me kisi ko OTP ya app access kabhi mat do.",
+    "रजिस्ट्रेशन नंबर नहीं दिया, या लिस्ट में नहीं मिला? एक रुपया मत भेजो। और ग्रुप में किसी को ओ टी पी या ऐप एक्सेस कभी मत दो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "List me nahi?",
+       "s": "thin"
+      },
+      {
+       "t": "*Ek rupaya mat bhejo*",
+       "s": "red",
+       "size": 100
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur haan, Stockwalo bhi koi tip nahi deta. Hum sirf *chart padhna* sikhate hain, taaki tumhe kisi ki tip ki zaroorat hi na pade.",
+    "और हाँ, स्टॉकवालो भी कोई टिप नहीं देता। हम सिर्फ़ चार्ट पढ़ना सिखाते हैं, ताकि तुम्हें किसी की टिप की ज़रूरत ही ना पड़े।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "No tips.",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "Sirf *chart padhna*",
+       "s": "acc",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Tees din. Candle se le ke stop loss tak. Aaj sab kuch *ek checklist* me. Trade se pehle bas ye padho.",
+    "तीस दिन। कैंडल से ले के स्टॉप लॉस तक। आज सब कुछ एक चेकलिस्ट में। ट्रेड से पहले बस ये पढ़ो।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "30 din",
+       "s": "big",
+       "size": 150
+      },
+      {
+       "t": "*Ek checklist*",
+       "s": "acc",
+       "size": 130
+      }
+     ],
+     "at": 0
+    }
+   ],
+   "min": 4.4,
+   "chapter": {
+    "n": 9,
+    "title": "Poori Checklist"
+   }
+  },
+  {
+   "say": [
+    "Chalo samajhte hain: *poori checklist*.",
+    "चलो, समझते हैं: पूरी चेकलिस्ट!।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 9,
+     "title": "Poori Checklist"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Ek: *trend* kya hai? Bade timeframe pe higher highs, ya lower lows. Trend ke saath chalo.",
+    "एक: ट्रेंड क्या है? बड़े टाइमफ़्रेम पे हायर हाईज़, या लोअर लोज़। ट्रेंड के साथ चलो।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d30C",
+     "heading": "1 · *Trend*",
+     "to": 10,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: *level* kahan hai? Support ya resistance ke paas ho, beech me nahi.",
+    "दो: लेवल कहाँ है? सपोर्ट या रेज़िस्टेंस के पास हो, बीच में नहीं।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d30C",
+     "heading": "2 · *Level*",
+     "to": 15,
+     "zones": [
+      {
+       "lo": 100.9,
+       "hi": 102.2,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: *candle* confirm kar rahi hai? Hammer, engulfing, ya breakout. Aur chaar: *volume* saath hai?",
+    "तीन: कैंडल कन्फ़र्म कर रही है? हैमर, एनगल्फ़िंग, या ब्रेकआउट। और चार: वॉल्यूम साथ है?"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d30C",
+     "heading": "3 · *Candle* · 4 · *Volume*",
+     "to": 16,
+     "vol": true,
+     "zones": [
+      {
+       "lo": 100.9,
+       "hi": 102.2,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 15,
+       "pos": "l",
+       "text": "CONFIRM",
+       "col": "green"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paanch: stop loss kahan? Chhe: risk reward kam se kam *ek is to do*? Saat: position size, account ka max *ek percent* risk.",
+    "पाँच: स्टॉप लॉस कहाँ? छह: रिस्क रिवॉर्ड कम से कम वन इज़ टू टू? सात: पोज़िशन साइज़, अकाउंट का मैक्स एक परसेंट रिस्क।"
+   ],
+   "shots": [
+    {
+     "type": "chart",
+     "mode": "custom",
+     "data": "d30C",
+     "heading": "5 SL · 6 *1:2* · 7 *1%*",
+     "zones": [
+      {
+       "lo": 99.8,
+       "hi": 103.1,
+       "col": "red",
+       "label": "RISK"
+      },
+      {
+       "lo": 103.1,
+       "hi": 109.7,
+       "col": "green",
+       "label": "REWARD"
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur aakhri: aaj *dimaag* theek hai? FOMO, gussa, ya bore? To trade nahi. Saaton haan, tabhi trade.",
+    "और आख़िरी: आज दिमाग़ ठीक है? फ़ोमो, ग़ुस्सा, या बोर? तो ट्रेड नहीं। सातों हाँ, तभी ट्रेड।"
+   ],
+   "shots": [
+    {
+     "type": "title",
+     "lines": [
+      {
+       "t": "Saaton *haan*",
+       "s": "acc",
+       "size": 130
+      },
+      {
+       "t": "tabhi trade",
+       "s": "big",
+       "size": 110
+      }
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 10,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 10,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Price stop loss ke paas aaya. Stop loss neeche khiska dein?",
+    "पहला सवाल। प्राइस स्टॉप लॉस के पास आया। स्टॉप लॉस नीचे खिसका दें?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "SL *khiskayein*?",
+     "options": [
+      "A · Haan",
+      "B · Nahi"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *nahi*. Khiskaya hua stop loss, stop loss nahi, umeed hai.",
+    "जवाब: नहीं। खिसकाया हुआ स्टॉप लॉस, स्टॉप लॉस नहीं, उम्मीद है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "SL *khiskayein*?",
+     "options": [
+      "A · Haan",
+      "B · Nahi"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Account ek lakh, risk ek percent. Ek trade me max kitna risk?",
+    "दूसरा। अकाउंट एक लाख, रिस्क एक परसेंट। एक ट्रेड में मैक्स कितना रिस्क?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "1 lakh ka *1%*?",
+     "options": [
+      "A · ₹1,000",
+      "B · ₹10,000"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *hazaar* rupaye. Ek lakh ka ek percent.",
+    "जवाब: हज़ार रुपये। एक लाख का एक परसेंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "1 lakh ka *1%*?",
+     "options": [
+      "A · ₹1,000",
+      "B · ₹10,000"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. WhatsApp pe sure shot tip aayi. Sabse pehle kya karein?",
+    "तीसरा। व्हाट्सऐप पे श्योर शॉट टिप आई। सबसे पहले क्या करें?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sure shot *tip*?",
+     "options": [
+      "A · Turant trade",
+      "B · SEBI check"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: SEBI pe *registration* check karo. Guaranteed return ka waada hi sabse bada red flag hai.",
+    "जवाब: सेबी पे रजिस्ट्रेशन चेक करो। गारंटीड रिटर्न का वादा ही सबसे बड़ा रेड फ़्लैग है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sure shot *tip*?",
+     "options": [
+      "A · Turant trade",
+      "B · SEBI check"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Market me sabse pehle *bache* raho. Kamaai uske baad aati hai.",
+    "एक लाइन याद रखो। मार्केट में सबसे पहले बचे रहो। कमाई उसके बाद आती है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Pehle *bache raho*",
+       "s": "big"
+      },
+      {
+       "t": "Kamaai baad me",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Agli video me: share market kaise sikhe, poora course ek video me. Subscribe kar lo, miss mat karna.",
+    "अगली वीडियो में: शेयर मार्केट कैसे सीखें, पूरा कोर्स एक वीडियो में। सब्सक्राइब कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Next video",
+       "s": "thin"
+      },
+      {
+       "t": "*Full course*",
+       "s": "big"
+      },
+      {
+       "t": "Share market kaise sikhe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Stop Loss, Risk Management aur Trading Psychology Hindi Mein",
+  "description": "Risk management aur trading psychology Hindi mein: stop loss kahan lagayein, risk reward, position size formula, overtrading, FOMO aur revenge trading, trading journal, paper trading, tips group scam se kaise bachein, aur trade se pehle ki poori checklist. SEBI study ke saath.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDF: Instagram @stockwalo pe kisi bhi reel pe STOPLOSS comment karo, DM me aa jayegi.\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#StopLoss #RiskManagement #TradingPsychology",
+  "tags": [
+   "stop loss kya hai in hindi",
+   "stop loss kaise lagaye",
+   "risk management trading hindi",
+   "trading psychology hindi",
+   "risk reward ratio hindi",
+   "position sizing hindi",
+   "overtrading",
+   "fomo trading",
+   "revenge trading",
+   "trading journal hindi",
+   "share market scam",
+   "stockwalo"
+  ],
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Paisa|Bachana|Seekho",
+    "small": "Stop loss · Risk · Psychology",
+    "tag": "RISK MANAGEMENT"
+   },
+   {
+    "variant": 2,
+    "big": "90% Log|Yahan|Haarte",
+    "small": "SEBI study · Hindi",
+    "tag": "MUST WATCH"
+   }
+  ]
+ }
+}

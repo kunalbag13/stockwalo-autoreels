@@ -82,7 +82,10 @@ def build(ep, silent=False):
         for k, v in (ep.get("voice_env") or {}).items():
             if not os.environ.get(k):  # empty repo vars count as unset
                 os.environ[k] = str(v)
-        audio, _ = voice.speak(lines)
+        if ep.get("voice_engine") and not os.environ.get("VOICE_ENGINE"):
+            os.environ["VOICE_ENGINE"] = ep["voice_engine"]
+        brk = [i for i, s in enumerate(scenes) if s.get("chapter") or s.get("vbreak")] if ep.get("chapter_chunks") else None
+        audio, _ = voice.speak(lines, brk)
     t0, groups, out = 0.0, [], []
     clips = []
     for i, s in enumerate(scenes):
@@ -120,6 +123,12 @@ def build(ep, silent=False):
     tl = {"fps": FPS, "total": total, "seed": ep.get("day", 1) * 7 + 1, "day": ep["day"], "of": ep.get("of", 30),
           "series": ep.get("series", ""), "next": ep.get("next", ""), "topic": ep.get("topic", ""),
           "accent": ep.get("accent", "gold"), "scenes": out, "groups": groups}
+    tl["voiced"] = bool(audio)
+    marks = [(sc["start"], sc["chapter"]) for sc in out if sc.get("chapter")]
+    if marks:  # long-form: chapter spans for the progress bar and the YouTube description
+        tl["chapters"] = [{"t0": a, "t1": (marks[k + 1][0] if k + 1 < len(marks) else total), "n": c["n"], "title": c["title"]}
+                          for k, (a, c) in enumerate(marks)]
+        tl["chapters"][0]["t0"] = 0
     whoosh, boom, pop = _sfx()
     pack = {}
     if not silent:
@@ -189,7 +198,8 @@ def render(ep_path, out_path, silent=False, stills=None):
     props = os.path.join(tmp, "props.json")
     json.dump({"tl": tl}, open(props, "w", encoding="utf-8"), ensure_ascii=False)
     rdir = os.path.join(HERE, "remotion")
-    rcmd = ["npx", "remotion", "render", "src/index.ts", "Episode", f"--props={props}", "--log=error",
+    comp = ep.get("composition", "Episode")
+    rcmd = ["npx", "remotion", "render", "src/index.ts", comp, f"--props={props}", "--log=error",
             f"--concurrency={os.environ.get('REMOTION_CONCURRENCY', '2')}"]
     if os.environ.get("CHROME_PATH"):
         rcmd.append(f"--browser-executable={os.environ['CHROME_PATH']}")
@@ -200,8 +210,9 @@ def render(ep_path, out_path, silent=False, stills=None):
         for s_ in stills.split(","):
             subprocess.run([_ff(), "-v", "error", "-y", "-ss", s_, "-i", prev, "-frames:v", "1", os.path.join(out_path, f"still_{s_}.jpg")], check=True)
         return {"stills": out_path, "seconds": tl["total"], "preview": prev}
-    cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_cover.jpg"), rdir, rcmd)
-    cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_story.jpg"), rdir, rcmd, story=True)
+    if comp == "Episode":
+        cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_cover.jpg"), rdir, rcmd)
+        cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_story.jpg"), rdir, rcmd, story=True)
     silent_mp4 = os.path.join(tmp, "video.mp4")
     subprocess.run(rcmd[:5] + [silent_mp4] + rcmd[5:], cwd=rdir, check=True)
     wav = os.path.join(tmp, "fx.wav")

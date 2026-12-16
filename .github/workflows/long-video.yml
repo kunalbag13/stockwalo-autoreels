@@ -1,0 +1,187 @@
+name: Long-form YouTube video (16:9 sample)
+
+# Renders content/long/<name>.json (name = first line of content/long/next.txt, or the dispatch input) in 6 parallel pieces. Voice = Gemini TTS (free), cached on 'voice-cache'.
+# Sample only: nothing is uploaded to YouTube.
+on:
+  # daily, right after the Gemini free TTS quota resets (midnight Pacific = 08:00 UTC): next unfinished video in plan.txt
+  schedule:
+    - cron: '20 8 * * *'
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'File in content/long/ (without .json)'
+        default: week1
+  push:
+    branches: ['claude/**']
+    paths: ['content/long/next.txt', 'long.py', 'remotion/src/Long.tsx', '.github/workflows/long-video.yml']
+
+concurrency:
+  group: stockwalo-long
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: '1'
+  INPUT_NAME: ${{ github.event.inputs.name }}
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy Pillow imageio-ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/stockwalo-sfx
+          key: stockwalo-sfx-v2
+          restore-keys: stockwalo-sfx-
+      - name: Voice cache
+        run: |
+          mkdir -p ~/.cache/stockwalo-voice
+          git clone -q --depth 1 -b voice-cache "https://github.com/${{ github.repository }}.git" /tmp/vc 2>/dev/null && cp /tmp/vc/* ~/.cache/stockwalo-voice/ 2>/dev/null || true
+      - name: Nothing to do?
+        if: env.NAME == 'none'
+        run: echo "all videos in plan.txt are done" && exit 1
+      - name: Voice + timeline + audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOICE_ENGINE: gemini
+        run: python long.py prep "content/long/$NAME.json" work
+      - name: Save new voice chunks
+        if: always()
+        run: |
+          cd /tmp && rm -rf vcp && mkdir vcp && cd vcp
+          git init -q -b voice-cache && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for n in 1 2 3 4 5; do
+            if git fetch -q --depth 1 "$R" voice-cache 2>/dev/null; then git reset -q --hard FETCH_HEAD; fi
+            cp -n ~/.cache/stockwalo-voice/* . 2>/dev/null || true
+            git add -A; git diff --cached --quiet && break
+            git commit -qm "voice cache: long $NAME"
+            git push -q "$R" HEAD:voice-cache && break
+            sleep $((n * 7))
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-work
+          path: work/
+          retention-days: 3
+  part:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install numpy imageio-ffmpeg
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-work
+          path: work
+      - run: python long.py part work ${{ matrix.k }} 6 "work/part_${{ matrix.k }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-part-${{ matrix.k }}
+          path: work/part_${{ matrix.k }}.mp4
+          retention-days: 3
+  mux:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$INPUT_NAME"
+          if [ -z "$N" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            have=$(gh release view long-samples -R "${{ github.repository }}" --json assets -q '.assets[].name' 2>/dev/null || true)
+            for x in $(cat content/long/plan.txt); do echo "$have" | grep -qx "$x.mp4" || { N=$x; break; }; done
+            [ -z "$N" ] && N=none
+          fi
+          [ -z "$N" ] && N=$(head -1 content/long/next.txt | tr -d '[:space:]')
+          echo "NAME=$N" >> "$GITHUB_ENV"; echo "video: $N"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install numpy imageio-ffmpeg
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-work
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: long-part-*
+          path: work
+          merge-multiple: true
+      - name: Join + thumbnails
+        run: |
+          mkdir -p final
+          python long.py mux work "final/${NAME}.mp4"
+          cp work/description.txt work/meta.json final/
+          python - <<'PY'
+          import json, os, subprocess
+          ep = json.load(open(f"content/long/{os.environ['NAME']}.json", encoding="utf-8"))
+          for th in ep.get("yt", {}).get("thumbs", []):
+              p = f"/tmp/th{th['variant']}.json"; json.dump(th, open(p, "w"))
+              subprocess.run(["npx", "remotion", "still", "src/index.ts", "Thumb", os.path.abspath(f"final/thumb{th['variant']}.jpg"),
+                              f"--props={p}", "--log=error"], cwd="remotion", check=True)
+          PY
+          ls -la final
+      - name: Publish to the 'long-samples' release (downloadable without login)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view long-samples -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create long-samples -R "${{ github.repository }}" --prerelease --title "Long video samples (not published)" --notes "Review samples only."
+          gh release upload long-samples final/* -R "${{ github.repository }}" --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-final
+          path: final/
+          retention-days: 14

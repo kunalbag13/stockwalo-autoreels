@@ -7,6 +7,7 @@ import {Tips} from './Tips';
 import {Banner} from './Banner';
 import {Logo} from './Logo';
 import {Episode, Timeline} from './Episode';
+import {Long, Thumb} from './Long';
 
 const demo: Timeline = {fps: 30, total: 4, day: 1, of: 30, series: 'Chart Padhna Seekho', topic: 'Candlestick', next: 'Support',
   accent: 'gold', scenes: [{start: 0, dur: 4, shots: [{at: 0, type: 'title', lines: [{t: 'demo', s: 'big'}]}]}], groups: []};
@@ -32,5 +33,16 @@ export const Root: React.FC = () => (
     defaultProps={{tl: demo}}
     calculateMetadata={({props}) => ({durationInFrames: Math.round((props as any).tl.total * 30)})}
   />
+  <Composition
+    id="Long"
+    component={Long as any}
+    width={1920}
+    height={1080}
+    fps={30}
+    durationInFrames={120}
+    defaultProps={{tl: {...demo, chapters: [{t0: 0, t1: 4, n: 1, title: 'Demo'}]}}}
+    calculateMetadata={({props}) => ({durationInFrames: Math.round((props as any).tl.total * 30)})}
+  />
+  <Still id="Thumb" component={Thumb as any} width={1280} height={720} defaultProps={{variant: 1, big: 'Chart|Kaise|Padhe?', small: 'Zero se · 7 concepts · Hindi', tag: 'BEGINNERS'}} />
   </>
 );
