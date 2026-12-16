@@ -1,0 +1,14 @@
+name: Stockwalo insights (read-only)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['insights.py', '.github/workflows/insights.yml']
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python insights.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
