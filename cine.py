@@ -164,14 +164,14 @@ def build(ep, silent=False):
     return tl, buf
 
 
-def cover(ep, out_jpg, rdir, rcmd):
+def cover(ep, out_jpg, rdir, rcmd, story=False):
     """Reel cover (grid thumbnail) in the same style; failures never stop the video."""
     try:
         cv = ep.get("cover") or {}
         ch = cv.get("chart")
         if ch and isinstance(ch.get("data"), str):
             ch = dict(ch, data=ep["data"][ch["data"]])
-        props = {"day": ep["day"], "of": ep.get("of", 30), "topic": cv.get("title") or ep.get("topic", ""), "hook": cv.get("hook"), "chart": ch}
+        props = {"day": ep["day"], "of": ep.get("of", 30), "topic": cv.get("title") or ep.get("topic", ""), "hook": cv.get("hook"), "chart": ch, "story": story}
         p = os.path.join(tempfile.mkdtemp(), "cover.json")
         json.dump(props, open(p, "w", encoding="utf-8"), ensure_ascii=False)
         extra = [a for a in rcmd[5:] if a.startswith("--browser-executable")]
@@ -201,6 +201,7 @@ def render(ep_path, out_path, silent=False, stills=None):
             subprocess.run([_ff(), "-v", "error", "-y", "-ss", s_, "-i", prev, "-frames:v", "1", os.path.join(out_path, f"still_{s_}.jpg")], check=True)
         return {"stills": out_path, "seconds": tl["total"], "preview": prev}
     cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_cover.jpg"), rdir, rcmd)
+    cover(ep, os.path.abspath(os.path.splitext(out_path)[0] + "_story.jpg"), rdir, rcmd, story=True)
     silent_mp4 = os.path.join(tmp, "video.mp4")
     subprocess.run(rcmd[:5] + [silent_mp4] + rcmd[5:], cwd=rdir, check=True)
     wav = os.path.join(tmp, "fx.wav")

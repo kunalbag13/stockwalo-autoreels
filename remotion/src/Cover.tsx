@@ -5,9 +5,9 @@ import {Chart, ChartShot} from './chart';
 import {Background, COL} from './Episode';
 
 // Reel cover (1080x1920). The profile grid shows the middle 3:4 (y 240..1680), so everything important sits inside it.
-export type CoverProps = {day: number; of: number; topic: string; hook?: string; series?: string; chart?: ChartShot & {f?: number}};
+export type CoverProps = {day: number; of: number; topic: string; hook?: string; series?: string; chart?: ChartShot & {f?: number}; story?: boolean};
 
-export const Cover: React.FC<CoverProps> = ({day, of, topic, hook, chart}) => {
+export const Cover: React.FC<CoverProps> = ({day, of, topic, hook, chart, story}) => {
   const big = topic.length > 12 ? 118 : 150;
   return (
     <AbsoluteFill style={{fontFamily: MONT}}>
@@ -37,6 +37,15 @@ export const Cover: React.FC<CoverProps> = ({day, of, topic, hook, chart}) => {
           <span>@STOCKWALO</span><span>{of} DIN · {of} CONCEPTS</span>
         </div>
       </div>
+      {story && <>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center'}}>
+          <span style={{display: 'inline-block', padding: '14px 34px', borderRadius: 40, background: COL.red, color: '#fff', fontWeight: 800,
+            fontSize: 32, letterSpacing: 5, boxShadow: `0 0 40px ${COL.red}88`}}>● NAYA REEL LIVE</span>
+        </div>
+        <div style={{position: 'absolute', left: 60, right: 60, top: 1730, textAlign: 'center', color: COL.txt, fontWeight: 700, fontSize: 36}}>
+          Profile pe jao · <span style={{color: COL.gold}}>Day {String(day).padStart(2, '0')}</span> dekho
+        </div>
+      </>}
     </AbsoluteFill>
   );
 };
