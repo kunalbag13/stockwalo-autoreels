@@ -5,7 +5,8 @@ private reply per comment, within 7 days), matches keywords from content/series3
 and (optionally) a short public reply. Already handled comment ids are kept on the 'dm-state' branch.
 
 DM_MODE: dry  = only print what it would send (default)
-         test = send only to usernames in DM_ALLOW (comma list), e.g. Kunal's personal account
+         test = send only to usernames in DM_ALLOW (comma list); with no DM_ALLOW, only to comments
+                with the test word TESTPDF (so no username has to sit in this public repo)
          live = send to everyone, and only when config/live_on exists
 """
 import json
@@ -30,9 +31,15 @@ ME = os.environ.get("IG_USERNAME", "stockwalo").lower()
 PUBLIC_LINES = ["DM check karo 📩", "Bhej diya, DM dekho ✅", "PDF DM mein hai 📩", "Done! Inbox check karo 🙌"]
 
 
+TEST_WORD = "TESTPDF"
+
+
 def keywords():
     kw = json.load(open(os.path.join(HERE, "content", "series30", "keywords.json"), encoding="utf-8"))
-    return {k.upper(): v for k, v in kw.items() if not k.startswith("_")}
+    kw = {k.upper(): v for k, v in kw.items() if not k.startswith("_")}
+    if MODE == "test":
+        kw[TEST_WORD] = kw["TREND"]
+    return kw
 
 
 def match(text, kw):
@@ -135,7 +142,7 @@ def main():
             if not k or user == ME:
                 continue
             msg = message_for(k, kw[k])
-            if MODE == "test" and user not in ALLOW:
+            if MODE == "test" and (user not in ALLOW if ALLOW else k != TEST_WORD):
                 continue
             if MODE not in ("test", "live"):
                 print(f"[DRY] @{user} '{c.get('text')}' -> {k}")
