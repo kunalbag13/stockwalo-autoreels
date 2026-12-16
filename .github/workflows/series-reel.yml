@@ -1,0 +1,62 @@
+name: Series Reel sample (cinematic, 30 din)
+
+# Renders one episode of "Share Market Zero Se: 30 Din" with voiceover. Sample only: nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode file in content/series30/ (without .json)'
+        required: true
+        default: day01
+  push:
+    branches: ['claude/**']
+    paths: ['cine/**', 'cine.py', 'content/series30/**', '.github/workflows/series-reel.yml']
+
+concurrency:
+  group: stockwalo-series
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Python packages (voice + ffmpeg)
+        run: pip install requests numpy imageio-ffmpeg edge-tts piper-tts
+      - name: Headless Chromium + colour emoji font
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-color-emoji
+      - name: Render episode
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+          VOICE_ORDER: 'eleven,edge,piper'
+          EP: ${{ github.event.inputs.episode || 'day01' }}
+        run: |
+          mkdir -p out
+          python cine.py "content/series30/$EP.json" "out/series_$EP.mp4" 2>&1 | grep -v '^\[cine\] frame'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: series-reel
+          path: out/
+          retention-days: 14
+      - name: Publish to the 'samples' branch (watchable without login)
+        run: |
+          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          git init -q -b samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "series sample $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples
