@@ -28,6 +28,8 @@ def prep(ep_path, work):
     os.makedirs(work, exist_ok=True)
     ep = json.load(open(ep_path, encoding="utf-8"))
     tl, buf = cine.build(ep)
+    if not tl.get("voiced") and not os.environ.get("ALLOW_SILENT"):
+        sys.exit("[LONG] no voice was made (TTS limit?), stopping instead of rendering a silent video")
     total = tl["total"]
     json.dump({"tl": tl}, open(os.path.join(work, "props.json"), "w", encoding="utf-8"), ensure_ascii=False)
     fx = os.path.join(work, "fx.wav")

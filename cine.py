@@ -122,6 +122,7 @@ def build(ep, silent=False):
     tl = {"fps": FPS, "total": total, "seed": ep.get("day", 1) * 7 + 1, "day": ep["day"], "of": ep.get("of", 30),
           "series": ep.get("series", ""), "next": ep.get("next", ""), "topic": ep.get("topic", ""),
           "accent": ep.get("accent", "gold"), "scenes": out, "groups": groups}
+    tl["voiced"] = bool(audio)
     marks = [(sc["start"], sc["chapter"]) for sc in out if sc.get("chapter")]
     if marks:  # long-form: chapter spans for the progress bar and the YouTube description
         tl["chapters"] = [{"t0": a, "t1": (marks[k + 1][0] if k + 1 < len(marks) else total), "n": c["n"], "title": c["title"]}
