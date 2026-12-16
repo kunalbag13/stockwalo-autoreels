@@ -28,7 +28,7 @@ for k in ("follower_demographics",):
             print(b, js)
 rows, after = [], None
 for _ in range(4):
-    p = {"fields": "id,timestamp,media_type,media_product_type,like_count,comments_count,caption", "limit": 50}
+    p = {"fields": "id,timestamp,media_type,media_product_type,like_count,comments_count,caption,permalink", "limit": 50}
     if after:
         p["after"] = after
     ok, js = _call("GET", f"{igid}/media", params=p)
@@ -48,6 +48,8 @@ for r in rows:
         ins = {d["name"]: d["values"][0]["value"] for d in js["data"]}
     t = r.get("media_product_type", "") + "/" + r["media_type"]
     agg[t].append((r.get("like_count", 0), r.get("comments_count", 0), ins.get("reach", 0), ins.get("saved", 0), ins.get("shares", 0)))
+    if r.get("like_count", 0) > 900:
+        print("TOP", r.get("permalink"), t, r.get("like_count"))
     print(r["timestamp"][:16], t, r.get("like_count"), r.get("comments_count"), ins, (r.get("caption") or "")[:60].replace("\n", " "))
 print("\nAVERAGE by type (likes, comments, reach, saves, shares):")
 for t, v in agg.items():
