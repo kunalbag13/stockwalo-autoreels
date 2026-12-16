@@ -31,7 +31,7 @@ const STYLE: Record<string, React.CSSProperties> = {
   huge: {fontWeight: 300, fontSize: 260, letterSpacing: 0, color: COL.txt},
 };
 
-export const Words: React.FC<{text: string; f: number; style?: string; size?: number; delay?: number; color?: string; strike?: number}> = ({text, f, style = 'big', size, delay = 0, color, strike}) => {
+export const Words: React.FC<{text: string; f: number; style?: string; size?: number; delay?: number; color?: string; strike?: number; align?: string}> = ({text, f, style = 'big', size, delay = 0, color, strike, align = 'center'}) => {
   const st = STYLE[style];
   const parts: {w: string; hi: boolean}[] = [];
   let hi = false;
@@ -43,7 +43,7 @@ export const Words: React.FC<{text: string; f: number; style?: string; size?: nu
   const shake = style === 'red' ? Math.sin(f * 2.2) * interpolate(f - delay, [0, 10], [16, 0], clamp) : 0;
   const sk = strike !== undefined ? prog(f, strike, 9) : 0;
   return (
-    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: `0 ${fs * 0.28}px`, transform: `translateX(${shake}px)`,
+    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: align, gap: `0 ${fs * 0.28}px`, transform: `translateX(${shake}px)`,
       position: 'relative', textTransform: style === 'body' ? 'none' : 'uppercase', fontFamily: MONT, lineHeight: 1.08}}>
       {parts.map((p, i) => {
         const k = prog(f, delay + i * 2.5, 11);
@@ -62,18 +62,18 @@ export const Words: React.FC<{text: string; f: number; style?: string; size?: nu
 };
 
 // ------------------------------------------------------------------ background: dark stage, light beams, dust, grain
-export const Background: React.FC<{f: number; accent: string}> = ({f, accent}) => {
-  const beams = [0, 1, 2, 3, 4, 5].map((i) => {
+export const Background: React.FC<{f: number; accent: string; w?: number; h?: number}> = ({f, accent, w: W = 1080, h: H = 1920}) => {
+  const beams = Array.from({length: Math.round(6 * W / 1080)}).map((_, i) => {
     const x = 80 + i * 190 + Math.sin(f / 70 + i * 1.7) * 60;
     const op = 0.05 + 0.05 * (0.5 + 0.5 * Math.sin(f / 45 + i * 2.1));
     const w = 120 + (i % 3) * 70;
-    return <div key={i} style={{position: 'absolute', left: x, top: -200, width: w, height: 1500, opacity: op,
+    return <div key={i} style={{position: 'absolute', left: x, top: -200, width: w, height: H * 0.78, opacity: op,
       background: `linear-gradient(180deg, ${accent}aa 0%, ${accent}22 45%, transparent 85%)`, filter: 'blur(28px)',
       transform: `skewX(${-12 + i * 4}deg)`, transformOrigin: 'top'}} />;
   });
   const dust = Array.from({length: 46}).map((_, i) => {
-    const x = random(`dx${i}`) * 1080, y0 = random(`dy${i}`) * 1920, v = 0.3 + random(`dv${i}`) * 0.9, s = 1.5 + random(`ds${i}`) * 3.5;
-    const y = ((y0 - f * v) % 1920 + 1920) % 1920;
+    const x = random(`dx${i}`) * W, y0 = random(`dy${i}`) * H, v = 0.3 + random(`dv${i}`) * 0.9, s = 1.5 + random(`ds${i}`) * 3.5;
+    const y = ((y0 - f * v) % H + H) % H;
     const a = 0.15 + 0.5 * random(`da${i}`) * (0.6 + 0.4 * Math.sin(f / 20 + i));
     return <div key={i} style={{position: 'absolute', left: x + Math.sin(f / 50 + i) * 12, top: y, width: s, height: s, borderRadius: s,
       background: i % 4 ? '#fff' : accent, opacity: a, filter: s > 3.5 ? 'blur(1.5px)' : undefined}} />;
@@ -85,7 +85,7 @@ export const Background: React.FC<{f: number; accent: string}> = ({f, accent}) =
       {beams}
       {dust}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 70% at 50% 45%, transparent 45%, rgba(0,0,0,.78) 100%)'}} />
-      <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.07, mixBlendMode: 'overlay'}}>
+      <svg width={W} height={H} style={{position: 'absolute', opacity: 0.07, mixBlendMode: 'overlay'}}>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 30} /></filter>
         <rect width="100%" height="100%" filter="url(#grain)" />
       </svg>
@@ -94,7 +94,7 @@ export const Background: React.FC<{f: number; accent: string}> = ({f, accent}) =
 };
 
 // ------------------------------------------------------------------ shots
-const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = ({shot, f, dur, tl}) => {
+export const ShotView: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline}> = ({shot, f, dur, tl}) => {
   const lines = shot.lines || [];
   const heading = shot.heading ? (
     <div style={{position: 'absolute', top: 300, left: 60, right: 60}}>

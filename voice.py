@@ -190,11 +190,107 @@ def _piper(lines, tmp):
     return outs
 
 
+GEMINI_STYLE = ("Read this in Hindi like an energetic, friendly Indian YouTube teacher explaining the stock market to "
+                "beginners. Natural pace, clear words, warm and confident. Pause for about one second between paragraphs.\n\n")
+
+
+def _gemini_call(text, model, vname, key):
+    import base64, time, requests
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = {"contents": [{"parts": [{"text": GEMINI_STYLE + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": vname}}}}}
+    for attempt in range(7):
+        r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=300)
+        if r.status_code == 200:
+            return base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        print(f"[VOICE] gemini HTTP {r.status_code}: {r.text[:160]}")
+        if r.status_code in (429, 500, 503):
+            time.sleep(30 * (attempt + 1))
+            continue
+        break
+    raise RuntimeError("Gemini TTS failed")
+
+
+def _split_pcm(pcm, lines, sr=24000):
+    """One chunk of speech -> one piece per line, cut at the pauses closest to where each line should end."""
+    a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    if len(lines) == 1:
+        return [a]
+    hop = int(sr * 0.02)
+    rms = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, mode="same")[::hop])
+    quiet = rms < max(0.004, 0.06 * np.percentile(rms, 95))
+    gaps, i = [], 0  # (centre seconds, length seconds)
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            if (j - i) * 0.02 >= 0.18 and i > 0 and j < len(quiet):
+                gaps.append(((i + j) / 2 * 0.02, (j - i) * 0.02))
+            i = j
+        else:
+            i += 1
+    total = len(a) / sr
+    w = [len(x) + 8 for x in lines]
+    exp = np.cumsum(w)[:-1] / sum(w) * total
+    cuts, last = [], 0.0
+    for k, e in enumerate(exp):
+        left = len(exp) - k - 1
+        cand = [g for g in gaps if g[0] > last + 0.3]
+        cand = cand[:len(cand) - left] if left else cand
+        if not cand:
+            cuts.append(max(e, last + 0.3)); last = cuts[-1]; continue
+        best = max(cand, key=lambda g: g[1] - 0.25 * abs(g[0] - e))
+        cuts.append(best[0]); last = best[0]
+    edges = [0] + [int(c * sr) for c in cuts] + [len(a)]
+    return [a[edges[k]:edges[k + 1]] for k in range(len(lines))]
+
+
+def _gemini(lines, tmp):
+    """Gemini TTS (free tier): a few lines per call, split back into lines at the pauses. Cached like ElevenLabs."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    import time
+    model = os.environ.get("GEMINI_TTS_MODEL") or "gemini-3.1-flash-tts-preview"
+    vname = os.environ.get("GEMINI_VOICE") or "Puck"
+    clean = [re.sub(r"\[[^\]]+\]\s*", "", t).strip() for t in lines]
+    chunks, cur = [], []
+    for k, t in enumerate(clean):
+        if cur and (len(cur) >= 9 or sum(len(clean[x]) for x in cur) + len(t) > 850):
+            chunks.append(cur); cur = []
+        cur.append(k)
+    if cur:
+        chunks.append(cur)
+    outs = [None] * len(lines)
+    for n, ch in enumerate(chunks):
+        text = "\n\n".join(clean[k] for k in ch)
+        hk = hashlib.sha1(json.dumps(["gemini", model, vname, GEMINI_STYLE, text], ensure_ascii=False).encode()).hexdigest()
+        cp = os.path.join(VOICE_CACHE, "g_" + hk + ".pcm")
+        if os.path.exists(cp):
+            pcm = open(cp, "rb").read()
+            print(f"[VOICE] gemini chunk {n + 1}/{len(chunks)} from cache")
+        else:
+            pcm = _gemini_call(text, model, vname, key)
+            os.makedirs(VOICE_CACHE, exist_ok=True)
+            open(cp, "wb").write(pcm)
+            print(f"[VOICE] gemini chunk {n + 1}/{len(chunks)}: {len(ch)} lines, {len(pcm) / 48000:.1f}s")
+            time.sleep(6)
+        for k, piece in zip(ch, _split_pcm(pcm, [clean[x] for x in ch])):
+            p = os.path.join(tmp, f"g{k}.wav")
+            with wave.open(p, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+                w.writeframes((np.clip(piece, -1, 1) * 32767).astype(np.int16).tobytes())
+            outs[k] = _load(p)
+    return outs
+
+
 def speak(lines):
     want = os.environ.get("VOICE_ENGINE", "").strip().lower()
     if want == "off" or not lines:
         return None, None
-    allx = {"clone": _clone, "eleven": _eleven, "edge": _edge, "piper": _piper}
+    allx = {"clone": _clone, "eleven": _eleven, "gemini": _gemini, "edge": _edge, "piper": _piper}
     order = [x.strip() for x in (os.environ.get("VOICE_ORDER") or "clone,eleven,edge,piper").split(",") if x.strip() in allx]
     if not os.environ.get("VOICE_REF_B64", "").strip():
         order = [x for x in order if x != "clone"]

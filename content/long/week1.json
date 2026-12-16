@@ -1,0 +1,2764 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Chart Kaise Padhe",
+ "next": "Candlestick Patterns",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "data": {
+  "d3R": {
+   "c": [
+    104.83,
+    106.78,
+    108.88,
+    109.7,
+    109.19,
+    107.92,
+    106.74,
+    106.2,
+    106.71,
+    107.98,
+    109.08,
+    109.7,
+    109.28,
+    108.13,
+    107.31,
+    106.8,
+    107.22,
+    108.19,
+    109.21,
+    109.7,
+    109.54,
+    109.27,
+    108.75,
+    108.6,
+    109.24,
+    110.88,
+    112.35,
+    113.0,
+    112.6,
+    111.68,
+    110.61,
+    110.3,
+    110.96,
+    112.58,
+    114.23,
+    114.8
+   ],
+   "o0": 103.6,
+   "hl": {
+    "3": [
+     110.15,
+     108.58
+    ],
+    "11": [
+     110.1,
+     108.78
+    ],
+    "19": [
+     110.12,
+     108.91
+    ],
+    "31": [
+     111.01,
+     109.98
+    ]
+   }
+  },
+  "d4U": {
+   "c": [
+    100.59,
+    102.03,
+    103.47,
+    104.0,
+    103.71,
+    103.07,
+    102.4,
+    102.0,
+    102.66,
+    104.31,
+    105.95,
+    106.5,
+    106.21,
+    105.38,
+    104.78,
+    104.5,
+    105.16,
+    106.86,
+    108.38,
+    109.0,
+    108.71,
+    108.1,
+    107.2,
+    107.0,
+    107.62,
+    109.09,
+    110.52,
+    111.2,
+    110.79,
+    109.81,
+    108.83,
+    108.4,
+    108.66,
+    109.18,
+    109.87,
+    110.2,
+    109.61,
+    108.14,
+    106.89,
+    106.2
+   ],
+   "o0": 99.6
+  },
+  "d4D": {
+   "c": [
+    111.41,
+    109.96,
+    108.5,
+    108.0,
+    108.29,
+    109.04,
+    109.6,
+    110.0,
+    109.34,
+    107.76,
+    106.13,
+    105.5,
+    105.79,
+    106.39,
+    107.21,
+    107.5,
+    106.84,
+    105.13,
+    103.64,
+    103.0,
+    103.29,
+    103.89,
+    104.6,
+    105.0,
+    104.34,
+    102.73,
+    101.24,
+    100.5
+   ],
+   "o0": 112.4
+  },
+  "d5D1": {
+   "c": [
+    100.29,
+    101.02,
+    101.98,
+    102.82,
+    103.0,
+    102.86,
+    102.47,
+    102.02,
+    101.67,
+    101.5,
+    101.83,
+    102.63,
+    103.79,
+    104.7,
+    105.0,
+    104.87,
+    104.59,
+    103.98,
+    103.68,
+    103.6,
+    103.94,
+    104.74,
+    106.03,
+    106.9,
+    107.2,
+    107.09,
+    106.67,
+    106.54,
+    106.23,
+    106.0
+   ],
+   "o0": 99.7
+  },
+  "d5M5": {
+   "c": [
+    107.11,
+    106.87,
+    106.71,
+    106.6,
+    106.64,
+    106.77,
+    106.9,
+    106.9,
+    106.8,
+    106.51,
+    106.27,
+    106.2,
+    106.24,
+    106.31,
+    106.42,
+    106.5,
+    106.4,
+    106.18,
+    105.86,
+    105.8,
+    105.84,
+    105.95,
+    106.02,
+    106.1,
+    106.0,
+    105.73,
+    105.49,
+    105.4
+   ],
+   "o0": 107.3
+  },
+  "d6A": {
+   "c": [
+    100.07,
+    100.26,
+    100.58,
+    100.87,
+    100.88,
+    101.0,
+    100.97,
+    100.97,
+    100.85,
+    100.74,
+    100.53,
+    100.6,
+    100.65,
+    100.68,
+    100.97,
+    101.26,
+    101.28,
+    101.4,
+    101.52,
+    101.85,
+    102.25,
+    102.84,
+    103.19,
+    103.2
+   ],
+   "o0": 99.8,
+   "v": [
+    40,
+    42,
+    38,
+    45,
+    41,
+    39,
+    44,
+    40,
+    37,
+    42,
+    46,
+    43,
+    48,
+    52,
+    50,
+    55,
+    58,
+    62,
+    75,
+    92,
+    110,
+    128,
+    140,
+    150
+   ]
+  },
+  "d6B": {
+   "c": [
+    100.08,
+    100.34,
+    100.67,
+    100.91,
+    101.12,
+    101.2,
+    101.17,
+    101.07,
+    101.12,
+    100.85,
+    100.74,
+    100.8,
+    100.88,
+    101.04,
+    101.34,
+    101.66,
+    101.86,
+    102.0,
+    102.07,
+    102.18,
+    102.51,
+    102.78,
+    103.04,
+    103.1
+   ],
+   "o0": 99.8,
+   "v": [
+    150,
+    140,
+    132,
+    128,
+    120,
+    112,
+    105,
+    100,
+    94,
+    90,
+    86,
+    80,
+    76,
+    70,
+    66,
+    62,
+    58,
+    54,
+    50,
+    46,
+    44,
+    40,
+    38,
+    35
+   ]
+  },
+  "d7F": {
+   "c": [
+    116.53,
+    117.91,
+    119.18,
+    119.6,
+    119.28,
+    118.6,
+    117.62,
+    117.4,
+    117.74,
+    118.57,
+    119.34,
+    119.7,
+    119.89,
+    120.36,
+    120.72,
+    121.0,
+    120.59,
+    119.52,
+    118.6,
+    118.2,
+    117.99,
+    117.43,
+    116.99,
+    116.8
+   ],
+   "o0": 115.6,
+   "v": [
+    50,
+    48,
+    52,
+    47,
+    45,
+    49,
+    46,
+    50,
+    48,
+    46,
+    44,
+    45,
+    52,
+    58,
+    40,
+    38,
+    60,
+    70,
+    66,
+    58,
+    50,
+    46,
+    44,
+    42
+   ],
+   "hl": {
+    "16": [
+     121.6,
+     120.8
+    ]
+   }
+  },
+  "d7B": {
+   "c": [
+    116.53,
+    117.81,
+    119.03,
+    119.6,
+    119.31,
+    118.69,
+    117.84,
+    117.6,
+    117.91,
+    118.65,
+    119.35,
+    119.7,
+    120.07,
+    120.93,
+    121.95,
+    122.2,
+    121.92,
+    121.15,
+    120.56,
+    120.3,
+    120.77,
+    121.83,
+    122.99,
+    123.5,
+    123.75,
+    124.47,
+    124.91,
+    125.2
+   ],
+   "o0": 115.6,
+   "v": [
+    48,
+    46,
+    50,
+    47,
+    45,
+    48,
+    44,
+    46,
+    49,
+    47,
+    52,
+    60,
+    95,
+    140,
+    120,
+    90,
+    70,
+    60,
+    55,
+    50,
+    66,
+    80,
+    88,
+    92,
+    96,
+    100,
+    98,
+    104
+   ],
+   "hl": {
+    "19": [
+     120.7,
+     119.95
+    ]
+   }
+  },
+  "d7Q": {
+   "c": [
+    116.51,
+    117.63,
+    118.89,
+    119.5,
+    119.21,
+    118.47,
+    117.84,
+    117.5,
+    117.81,
+    118.46,
+    119.2,
+    119.6,
+    119.79,
+    120.18,
+    120.77,
+    120.9
+   ],
+   "o0": 115.6,
+   "v": [
+    52,
+    50,
+    48,
+    51,
+    47,
+    46,
+    45,
+    44,
+    43,
+    42,
+    41,
+    40,
+    39,
+    38,
+    37,
+    36
+   ],
+   "hl": {
+    "15": [
+     121.6,
+     119.9
+    ]
+   }
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ye ek share ka chart hai. Zyada tar naye log ise dekh ke bas *andaaza* lagate hain.",
+    "ये एक शेयर का चार्ट है। ज़्यादातर नए लोग इसे देख के बस अंदाज़ा लगाते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "many",
+     "heading": "Ye chart kya *bol* raha hai?"
+    }
+   ],
+   "min": 4.5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   }
+  },
+  {
+   "say": [
+    "Aaj is ek video me, aap chart padhna seekhoge. *Zero* se.",
+    "आज इस एक वीडियो में, आप चार्ट पढ़ना सीखोगे। ज़ीरो से।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chart padhna",
+       "s": "thin"
+      },
+      {
+       "t": "Zero *se*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saat concepts. Candle, support, resistance, trend, timeframe, volume, aur breakout. Har ek, *real* chart ke saath.",
+    "सात कॉन्सेप्ट्स। कैंडल, सपोर्ट, रेज़िस्टेंस, ट्रेंड, टाइमफ़्रेम, वॉल्यूम, और ब्रेकआउट। हर एक, रियल चार्ट के साथ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj ke *7* concepts",
+     "items": [
+      {
+       "w": "01",
+       "t": "Candlestick",
+       "d": "Ek candle, poore din ki kahani"
+      },
+      {
+       "w": "02 · 03",
+       "t": "Support + Resistance",
+       "d": "Floor aur chhat"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Trend + Timeframe",
+       "d": "Direction aur zoom"
+      },
+      {
+       "w": "06 · 07",
+       "t": "Volume + Breakout",
+       "d": "Dum hai ya dhoka?"
+      }
+     ]
+    }
+   ],
+   "min": 8
+  },
+  {
+   "say": [
+    "Aur end me ek chhota sa *quiz* hai. Dekhte hain aap kitna samjhe.",
+    "और एंड में एक छोटा सा क्विज़ है। देखते हैं आप कितना समझे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "End me",
+       "s": "thin"
+      },
+      {
+       "t": "*Quiz*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.",
+    "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chalo",
+       "s": "thin"
+      },
+      {
+       "t": "*Shuru* karte hain",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Market ke poore 375 minute ki ladai… sirf ek *candle* me chhupi hoti hai.",
+    "मार्केट के पूरे तीन सौ पचहत्तर मिनट की लड़ाई… सिर्फ़ एक कैंडल में छुपी होती है।"
+   ],
+   "min": 4.2,
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "line",
+     "labels": false,
+     "heading": "375 minute ki *ladai*"
+    },
+    {
+     "at": 0.55,
+     "type": "chart",
+     "mode": "collapse",
+     "heading": "sirf *1 candle* me?"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Candlestick"
+   }
+  },
+  {
+   "say": [
+    "Ise padhna aa gaya, to chart khud *bolne* lagega.",
+    "इसे पढ़ना आ गया, तो चार्ट ख़ुद बोलने लगेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ise padhna aa gaya",
+       "s": "thin"
+      }
+     ]
+    },
+    {
+     "at": 0.42,
+     "type": "title",
+     "lines": [
+      {
+       "t": "to chart",
+       "s": "big"
+      },
+      {
+       "t": "*bolne lagega.*",
+       "s": "big",
+       "size": 116
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chapter one: *candlestick*.",
+    "चैप्टर वन: कैंडलस्टिक।"
+   ],
+   "min": 3.0,
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Candlestick"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Socho ek share subah *100* rupaye pe khula. Din me *104* tak gaya, *98.5* tak gira, aur shaam ko *103* pe band hua.",
+    "सोचो एक शेयर सुबह सौ रुपये पे खुला। दिन में एक सौ चार तक गया, साढ़े अट्ठानवे तक गिरा, और शाम को एक सौ तीन पे बंद हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "line",
+     "heading": "Ek din ka *price*",
+     "sub": "9:15 se 3:30 tak"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab ye poora din, ek candle ban gaya. *Body* batati hai asli move. Aur *wick* batati hai, price kahan tak gaya, aur wahan se wapas dhakela gaya.",
+    "अब ये पूरा दिन, एक कैंडल बन गया। बॉडी बताती है असली मूव। और विक बताती है, प्राइस कहाँ तक गया, और वहाँ से वापस धकेला गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "collapse",
+     "heading": "Poora din = *1 candle*"
+    },
+    {
+     "at": 0.27,
+     "type": "chart",
+     "mode": "candle",
+     "notes": [
+      "body"
+     ],
+     "focus": "body",
+     "heading": "*Body* = asli move"
+    },
+    {
+     "at": 0.55,
+     "type": "chart",
+     "mode": "candle",
+     "notes": [
+      "wick"
+     ],
+     "focus": "wick",
+     "heading": "*Wick* = rejection"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Close, open se upar? To *green*. Buyers jeete. Close, open se neeche? To *red*. Sellers jeete.",
+    "क्लोज़, ओपन से ऊपर? तो ग्रीन। बायर्स जीते। क्लोज़, ओपन से नीचे? तो रेड। सेलर्स जीते।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "pair",
+     "heading": "Close > Open",
+     "hstyle": "green",
+     "hsize": 90
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "pair",
+     "notes": [
+      "red"
+     ],
+     "heading": "Close < Open",
+     "hstyle": "red",
+     "hsize": 90
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur ye lambi upar wali *wick*? Price upar gaya… par sellers ne *dhakka* de diya. Isse kehte hain *rejection*.",
+    "और ये लंबी ऊपर वाली विक? प्राइस ऊपर गया… पर सेलर्स ने धक्का दे दिया। इसे कहते हैं रिजेक्शन।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "wick",
+     "heading": "Lambi upar wali *wick?*"
+    },
+    {
+     "at": 0.8,
+     "type": "title",
+     "lines": [
+      {
+       "t": "isse kehte hain",
+       "s": "thin"
+      },
+      {
+       "t": "Rejection",
+       "s": "acc",
+       "size": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab sabse badi galti. Lambi green candle dekhi, to kal bhi *upar* jayega?",
+    "अब सबसे बड़ी ग़लती। लंबी ग्रीन कैंडल देखी, तो कल भी ऊपर जाएगा?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Lambi green candle",
+       "s": "big",
+       "size": 96
+      }
+     ]
+    },
+    {
+     "at": 0.42,
+     "type": "chart",
+     "mode": "future",
+     "heading": "= kal bhi *upar?*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "*Nahi.* Candle kal ka future nahi batati. Sirf aaj ki *kahani* batati hai. Bina confirmation ke trade lena, *dangerous* hai.",
+    "नहीं। कैंडल कल का फ़्यूचर नहीं बताती। सिर्फ़ आज की कहानी बताती है। बिना कन्फ़र्मेशन के ट्रेड लेना, डेंजरस है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 230
+      }
+     ]
+    },
+    {
+     "at": 0.16,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Candle *kal* nahi batati",
+       "s": "big",
+       "size": 84
+      },
+      {
+       "t": "sirf aaj ki kahani",
+       "s": "thin",
+       "delay": 14
+      }
+     ]
+    },
+    {
+     "at": 0.6,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bina confirmation trade",
+       "s": "label"
+      },
+      {
+       "t": "Dangerous.",
+       "s": "red",
+       "size": 118
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jab aisi bahut saari candles milti hain, to banta hai *chart*. Poori kahani, ek nazar me.",
+    "और जब ऐसी बहुत सारी कैंडल्स मिलती हैं, तो बनता है चार्ट। पूरी कहानी, एक नज़र में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "many",
+     "heading": "Har candle = *ek din*",
+     "tag": "SHARE · DAILY"
+    },
+    {
+     "at": 0.62,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Chart =",
+       "s": "big"
+      },
+      {
+       "t": "*poori kahani*",
+       "s": "big",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye share teen baar *100* rupaye pe aaya… aur teeno baar wapas *uchhal* gaya. Kyun?",
+    "ये शेयर तीन बार सौ रुपये पे आया… और तीनों बार वापस उछल गया! क्यों?"
+   ],
+   "min": 4.6,
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 0,
+     "to": 21,
+     "notes": [
+      "touches"
+     ],
+     "heading": "*₹100* pe 3 baar *bounce*",
+     "hsize": 70
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Support"
+   }
+  },
+  {
+   "say": [
+    "Ye samajh gaye, to chart pe sabse *important* line dikhne lagegi.",
+    "ये समझ गए, तो चार्ट पे सबसे इम्पॉर्टेंट लाइन दिखने लगेगी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ye samajh gaye",
+       "s": "thin"
+      }
+     ]
+    },
+    {
+     "at": 0.38,
+     "type": "title",
+     "lines": [
+      {
+       "t": "to chart ki",
+       "s": "big"
+      },
+      {
+       "t": "*sabse important line*",
+       "s": "big",
+       "size": 92
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chapter two: *support*.",
+    "चैप्टर टू: सपोर्ट।"
+   ],
+   "min": 3.0,
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Support"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Support ko *floor* samjho. Ball zameen pe girti hai, aur *uchhal* jaati hai. Price bhi ek level pe aake *ruk* jaata hai.",
+    "सपोर्ट को फ़्लोर समझो। बॉल ज़मीन पे गिरती है, और उछल जाती है। प्राइस भी एक लेवल पे आके रुक जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "ball",
+     "tag": "ANALOGY",
+     "heading": "Support = *Floor*",
+     "hsize": 96
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "sr",
+     "from": 4,
+     "to": 13,
+     "notes": [
+      "line"
+     ],
+     "heading": "Price yahan *ruk* jaata hai"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyun? Kyunki *100* pe buyers wait kar rahe hain. Unhe ye price *sasta* lagta hai. Price aate hi wo khareedte hain, aur price ko upar *dhakel* dete hain.",
+    "क्यों? क्योंकि सौ पे बायर्स वेट कर रहे हैं। उन्हें ये प्राइस सस्ता लगता है। प्राइस आते ही वो ख़रीदते हैं, और प्राइस को ऊपर धकेल देते हैं!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 21,
+     "notes": [
+      "line",
+      "buyers"
+     ],
+     "heading": "*Buyers* yahan wait karte hain"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jitni baar price kisi level se *palta*, wo support utna *strong* maana jaata hai.",
+    "जितनी बार प्राइस किसी लेवल से पलटा, वो सपोर्ट उतना स्ट्रॉन्ग माना जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 0,
+     "to": 21,
+     "notes": [
+      "line",
+      "touches"
+     ],
+     "heading": "Zyada touch = *strong*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par dhyan do. Support ek patli *line* nahi hoti. Ye ek *zone* hota hai.",
+    "पर ध्यान दो। सपोर्ट एक पतली लाइन नहीं होती। ये एक ज़ोन होता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Patli line?",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 150,
+       "delay": 12
+      }
+     ]
+    },
+    {
+     "at": 0.45,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 21,
+     "notes": [
+      "zone",
+      "touches"
+     ],
+     "heading": "Support = *zone*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sabse badi galti? Ye sochna ki support *hamesha* bachayega.",
+    "और सबसे बड़ी ग़लती? ये सोचना कि सपोर्ट हमेशा बचाएगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Support *hamesha*",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "bachayega?",
+       "s": "big",
+       "size": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "*Nahi.* Jab bechne wale zyada ho jaate hain, support *toot* jaata hai. Aur price tezi se girta hai.",
+    "नहीं! जब बेचने वाले ज़्यादा हो जाते हैं, सपोर्ट टूट जाता है। और प्राइस तेज़ी से गिरता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 230
+      }
+     ]
+    },
+    {
+     "at": 0.18,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 27,
+     "notes": [
+      "zone",
+      "break"
+     ],
+     "heading": "Support *toota*",
+     "hstyle": "red"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur mazedaar baat. Toota hua support, aksar naya *resistance* ban jaata hai. Price wahan tak wapas aata hai… aur phir se *palat* jaata hai.",
+    "और मज़ेदार बात! टूटा हुआ सपोर्ट, अक्सर नया रेज़िस्टेंस बन जाता है। प्राइस वहाँ तक वापस आता है… और फिर से पलट जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 26,
+     "to": 34,
+     "notes": [
+      "zone",
+      "broken",
+      "flip"
+     ],
+     "heading": "Support → *Resistance*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye share teen baar *110* tak gaya… aur teeno baar wapas *gir* gaya. Kyun?",
+    "ये शेयर तीन बार एक सौ दस तक गया… और तीनों बार वापस गिर गया! क्यों?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 0,
+     "to": 22,
+     "heading": "*₹110* pe 3 baar *reject*",
+     "hsize": 70,
+     "marks": [
+      {
+       "i": 3,
+       "pos": "h",
+       "text": "1"
+      },
+      {
+       "i": 11,
+       "pos": "h",
+       "text": "2"
+      },
+      {
+       "i": 19,
+       "pos": "h",
+       "text": "3"
+      }
+     ]
+    }
+   ],
+   "min": 4.6,
+   "chapter": {
+    "n": 3,
+    "title": "Resistance"
+   }
+  },
+  {
+   "say": [
+    "Abhi humne floor dekha. Ab dekhenge *chhat*.",
+    "अभी हमने फ़्लोर देखा। अब देखेंगे छत।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal: floor",
+       "s": "thin"
+      },
+      {
+       "t": "Aaj: *chhat*",
+       "s": "big",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chapter three: *resistance*.",
+    "चैप्टर थ्री: रेज़िस्टेंस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Resistance"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Resistance wo level hai jahan price upar jaate jaate *ruk* jaata hai. Jaise sir chhat se *takra* jaaye.",
+    "रेज़िस्टेंस वो लेवल है जहाँ प्राइस ऊपर जाते जाते रुक जाता है। जैसे सिर छत से टकरा जाए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 0,
+     "to": 13,
+     "heading": "Resistance = *chhat*",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "label": "RESISTANCE ₹110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyun rukta hai? Kyunki 110 pe *sellers* khade hain. Kuch profit book kar rahe hain, kuch pichhli baar yahan phanse the, aur ab *nikalna* chahte hain.",
+    "क्यों रुकता है? क्योंकि एक सौ दस पे सेलर्स खड़े हैं। कुछ प्रॉफ़िट बुक कर रहे हैं, कुछ पिछली बार यहाँ फँसे थे, और अब निकलना चाहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 22,
+     "to": 22,
+     "heading": "*Sellers* yahan khade hain",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "label": "RESISTANCE ₹110"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 11,
+       "p": 112.6,
+       "text": "SELLERS YAHAN BECHTE HAIN",
+       "col": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur yaad rakho, ye bhi patli line nahi, ek *zone* hai. Har baar exact 110 pe nahi rukega.",
+    "और याद रखो, ये भी पतली लाइन नहीं, एक ज़ोन है। हर बार एग्ज़ैक्ट एक सौ दस पे नहीं रुकेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 22,
+     "to": 22,
+     "heading": "Line nahi, *zone*",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "red",
+       "label": "RESISTANCE ZONE"
+      }
+     ],
+     "marks": [
+      {
+       "i": 3,
+       "pos": "h",
+       "text": "1"
+      },
+      {
+       "i": 11,
+       "pos": "h",
+       "text": "2"
+      },
+      {
+       "i": 19,
+       "pos": "h",
+       "text": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti? Resistance ke theek neeche *kharidna*. Upar jagah hi nahi bachi, aur neeche girne ka khatra poora.",
+    "सबसे बड़ी ग़लती? रेज़िस्टेंस के ठीक नीचे ख़रीदना। ऊपर जगह ही नहीं बची, और नीचे गिरने का ख़तरा पूरा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Chhat ke *neeche*",
+       "s": "big",
+       "size": 104
+      },
+      {
+       "t": "kharidna.",
+       "s": "red",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par jab buyers bahut zyada ho jaate hain, to chhat *toot* jaati hai. Ise kehte hain *breakout*.",
+    "पर जब बायर्स बहुत ज़्यादा हो जाते हैं, तो छत टूट जाती है! इसे कहते हैं ब्रेकआउट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 20,
+     "to": 28,
+     "heading": "Chhat *tooti*",
+     "hstyle": "green",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "red",
+       "label": "RESISTANCE ZONE"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 25,
+       "p": 108.2,
+       "text": "BREAKOUT",
+       "col": "green",
+       "at": 25.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur mazedaar baat: tooti hui chhat, naya *floor* ban jaati hai. Price neeche aata hai, zone ko chhoota hai, aur phir *upar*.",
+    "और मज़ेदार बात: टूटी हुई छत, नया फ़्लोर बन जाती है! प्राइस नीचे आता है, ज़ोन को छूता है, और फिर ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d3R",
+     "from": 25,
+     "to": 36,
+     "heading": "Resistance → *Support*",
+     "zones": [
+      {
+       "lo": 109.6,
+       "hi": 110.4,
+       "col": "green",
+       "label": "AB SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 31,
+       "pos": "l",
+       "text": "RETEST",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye share upar ja raha hai, ya neeche? Zyada tar log yahan *galat* jawab dete hain.",
+    "ये शेयर ऊपर जा रहा है, या नीचे? ज़्यादा तर लोग यहाँ ग़लत जवाब देते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d4U",
+     "from": 0,
+     "to": 28,
+     "heading": "Upar ya *neeche?*"
+    }
+   ],
+   "min": 4.4,
+   "chapter": {
+    "n": 4,
+    "title": "Trend"
+   }
+  },
+  {
+   "say": [
+    "Kyunki wo har candle alag dekhte hain. Asli jawab *highs* aur *lows* me chhupa hai.",
+    "क्योंकि वो हर कैंडल अलग देखते हैं। असली जवाब हाईज़ और लोज़ में छुपा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Jawab chhupa hai",
+       "s": "thin"
+      },
+      {
+       "t": "*Highs* aur *Lows*",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "me",
+       "s": "thin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chapter four: *trend*.",
+    "चैप्टर फ़ोर: ट्रेंड।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Trend"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Uptrend ka simple rule: har naya high pichhle se *upar*, aur har naya low bhi pichhle se *upar*. Higher high, higher low.",
+    "अपट्रेंड का सिंपल रूल: हर नया हाई पिछले से ऊपर, और हर नया लो भी पिछले से ऊपर। हायर हाई, हायर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d4U",
+     "from": 0,
+     "to": 28,
+     "heading": "*HH* + *HL* = Uptrend",
+     "zig": {
+      "pts": [
+       [
+        0,
+        100,
+        ""
+       ],
+       [
+        3,
+        104,
+        "H"
+       ],
+       [
+        7,
+        102,
+        "L"
+       ],
+       [
+        11,
+        106.5,
+        "HH"
+       ],
+       [
+        15,
+        104.5,
+        "HL"
+       ],
+       [
+        19,
+        109,
+        "HH"
+       ],
+       [
+        23,
+        107,
+        "HL"
+       ],
+       [
+        27,
+        111.2,
+        "HH"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jaise seedhi chadhna. Do kadam upar, ek kadam neeche, phir do kadam *upar*.",
+    "जैसे सीढ़ी चढ़ना। दो कदम ऊपर, एक कदम नीचे, फिर दो कदम ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Uptrend =",
+       "s": "thin"
+      },
+      {
+       "t": "*Seedhi*",
+       "s": "acc",
+       "size": 170
+      },
+      {
+       "t": "2 upar · 1 neeche",
+       "s": "label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Downtrend bilkul ulta: lower high, aur lower low. Har bounce pichhli baar se *kamzor*.",
+    "डाउनट्रेंड बिल्कुल उल्टा: लोअर हाई, और लोअर लो। हर बाउंस पिछली बार से कमज़ोर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d4D",
+     "from": 0,
+     "to": 28,
+     "heading": "*LH* + *LL* = Downtrend",
+     "hstyle": "red",
+     "zig": {
+      "pts": [
+       [
+        3,
+        108,
+        "L"
+       ],
+       [
+        7,
+        110,
+        "H"
+       ],
+       [
+        11,
+        105.5,
+        "LL"
+       ],
+       [
+        15,
+        107.5,
+        "LH"
+       ],
+       [
+        19,
+        103,
+        "LL"
+       ],
+       [
+        23,
+        105,
+        "LH"
+       ],
+       [
+        27,
+        100.5,
+        "LL"
+       ]
+      ],
+      "col": "red"
+     }
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek laal candle aayi, to trend khatam? *Nahi.* Jab tak pichhla higher low nahi toota, uptrend *zinda* hai.",
+    "एक लाल कैंडल आई, तो ट्रेंड ख़त्म? नहीं! जब तक पिछला हायर लो नहीं टूटा, अपट्रेंड ज़िंदा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "1 laal candle",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "= trend khatam?",
+       "s": "thin"
+      }
+     ]
+    },
+    {
+     "at": 0.3,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 230
+      }
+     ]
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d4U",
+     "from": 28,
+     "to": 28,
+     "heading": "Last *HL* bacha = trend *zinda*",
+     "hlines": [
+      {
+       "p": 107,
+       "col": "green",
+       "label": "LAST HIGHER LOW"
+      }
+     ],
+     "zig": {
+      "pts": [
+       [
+        0,
+        100,
+        ""
+       ],
+       [
+        3,
+        104,
+        "H"
+       ],
+       [
+        7,
+        102,
+        "L"
+       ],
+       [
+        11,
+        106.5,
+        "HH"
+       ],
+       [
+        15,
+        104.5,
+        "HL"
+       ],
+       [
+        19,
+        109,
+        "HH"
+       ],
+       [
+        23,
+        107,
+        "HL"
+       ],
+       [
+        27,
+        111.2,
+        "HH"
+       ]
+      ]
+     },
+     "hsize": 64
+    }
+   ]
+  },
+  {
+   "say": [
+    "Asli khatra tab hai jab price pichhla higher low *tod* de. Wahi pehla signal hai ki trend *badal* raha hai.",
+    "असली ख़तरा तब है जब प्राइस पिछला हायर लो तोड़ दे। वही पहला सिग्नल है कि ट्रेंड बदल रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d4U",
+     "from": 26,
+     "to": 40,
+     "heading": "HL *toota* = khatra",
+     "hstyle": "red",
+     "hlines": [
+      {
+       "p": 107,
+       "col": "red",
+       "label": "LAST HIGHER LOW"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 38,
+       "p": 105.2,
+       "text": "HL TOOTA",
+       "col": "red",
+       "at": 37.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye golden rule: trend ke *saath* chalo, uske khilaaf nahi.",
+    "इसलिए गोल्डन रूल: ट्रेंड के साथ चलो, उसके ख़िलाफ़ नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Golden rule",
+       "s": "label"
+      },
+      {
+       "t": "Trend ke",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "*saath* chalo",
+       "s": "acc",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab tak: candle, support, resistance, aur trend. Ab chart ko *zoom* karna seekhte hain.",
+    "अब तक: कैंडल, सपोर्ट, रेज़िस्टेंस, और ट्रेंड। अब चार्ट को ज़ूम करना सीखते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ab tak",
+       "s": "thin"
+      },
+      {
+       "t": "Candle · Support",
+       "s": "big"
+      },
+      {
+       "t": "Resistance · *Trend*",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  },
+  {
+   "say": [
+    "Same share. Ek chart bolta hai *upar*. Doosra bolta hai *neeche*. Aur dono *sach* hain.",
+    "सेम शेयर। एक चार्ट बोलता है ऊपर। दूसरा बोलता है नीचे। और दोनों सच हैं!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d5D1",
+     "from": 0,
+     "to": 30,
+     "heading": "Daily: *upar*",
+     "tag": "SHARE · DAILY"
+    },
+    {
+     "at": 0.45,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d5M5",
+     "from": 0,
+     "to": 28,
+     "heading": "5 min: *neeche*",
+     "hstyle": "red",
+     "tag": "SHARE · 5 MIN"
+    }
+   ],
+   "min": 4.8,
+   "chapter": {
+    "n": 5,
+    "title": "Timeframe"
+   }
+  },
+  {
+   "say": [
+    "Fark sirf *timeframe* ka hai.",
+    "फ़र्क़ सिर्फ़ टाइमफ़्रेम का है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Fark sirf",
+       "s": "thin"
+      },
+      {
+       "t": "*Timeframe*",
+       "s": "acc",
+       "size": 150
+      }
+     ]
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "say": [
+    "Chapter five: *timeframe*.",
+    "चैप्टर फ़ाइव: टाइमफ़्रेम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Timeframe"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Timeframe matlab ek candle kitne time ki hai. Five minute chart me har candle paanch minute. Daily chart me har candle *poora din*.",
+    "टाइमफ़्रेम मतलब एक कैंडल कितने टाइम की है। फ़ाइव मिनट चार्ट में हर कैंडल पाँच मिनट। डेली चार्ट में हर कैंडल पूरा दिन।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "1 candle =",
+       "s": "thin"
+      },
+      {
+       "t": "*5 minute*",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "ya",
+       "s": "thin"
+      },
+      {
+       "t": "*poora din*",
+       "s": "big",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Google Maps jaisa socho. Pehle *desh* dekho, phir *shehar*, phir *gali*.",
+    "गूगल मैप्स जैसा सोचो। पहले देश देखो, फिर शहर, फिर गली।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Google Maps *rule*",
+     "items": [
+      {
+       "w": "DAILY",
+       "t": "Desh",
+       "d": "Market ki asli direction"
+      },
+      {
+       "w": "1 HOUR",
+       "t": "Shehar",
+       "d": "Important zones"
+      },
+      {
+       "w": "5 MIN",
+       "t": "Gali",
+       "d": "Entry ka sahi time"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bada timeframe batata hai *direction*. Chhota timeframe batata hai *entry*.",
+    "बड़ा टाइमफ़्रेम बताता है डायरेक्शन। छोटा टाइमफ़्रेम बताता है एंट्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bada = *direction*",
+       "s": "big",
+       "size": 104
+      },
+      {
+       "t": "Chhota = *entry*",
+       "s": "big",
+       "size": 104
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti? Sirf one minute chart dekh ke trade lena. Har chhoti hil-dul *signal* lagti hai, aur aap baar baar *phanste* ho.",
+    "सबसे बड़ी ग़लती? सिर्फ़ वन मिनट चार्ट देख के ट्रेड लेना। हर छोटी हिल-डुल सिग्नल लगती है, और आप बार बार फँसते हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Sirf *1 min*",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "chart dekhna",
+       "s": "red",
+       "size": 110
+      }
+     ]
+    },
+    {
+     "at": 0.55,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d5M5",
+     "from": 0,
+     "to": 28,
+     "heading": "Har hil-dul = *signal?*",
+     "hstyle": "red",
+     "tag": "SHARE · 1 MIN"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule simple hai: pehle daily dekho, phir chhota. Dono ek hi direction me hon, tabhi *socho*.",
+    "रूल सिंपल है: पहले डेली देखो, फिर छोटा। दोनों एक ही डायरेक्शन में हों, तभी सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d5D1",
+     "from": 0,
+     "to": 30,
+     "heading": "Pehle *daily*, phir chhota",
+     "tag": "SHARE · DAILY"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do share. Dono teen percent upar. Par ek me *dum* hai, aur doosre me *dhoka*.",
+    "दो शेयर। दोनों तीन परसेंट ऊपर। पर एक में दम है, और दूसरे में धोखा!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d6A",
+     "from": 0,
+     "to": 24,
+     "heading": "Share A: *+3%*",
+     "tag": "SHARE A · EXAMPLE"
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d6B",
+     "from": 0,
+     "to": 24,
+     "heading": "Share B: *+3%*",
+     "tag": "SHARE B · EXAMPLE"
+    }
+   ],
+   "min": 4.6,
+   "chapter": {
+    "n": 6,
+    "title": "Volume"
+   }
+  },
+  {
+   "say": [
+    "Fark dikhta hai chart ke neeche: *volume*.",
+    "फ़र्क़ दिखता है चार्ट के नीचे: वॉल्यूम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Fark chart ke",
+       "s": "thin"
+      },
+      {
+       "t": "*neeche* hai",
+       "s": "big",
+       "size": 130
+      }
+     ]
+    }
+   ],
+   "min": 2.8
+  },
+  {
+   "say": [
+    "Chapter six: *volume*.",
+    "चैप्टर सिक्स: वॉल्यूम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Volume"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Volume matlab kitne shares khareede aur beche gaye. Jitna zyada volume, utne zyada log *shamil*.",
+    "वॉल्यूम मतलब कितने शेयर्स ख़रीदे और बेचे गए। जितना ज़्यादा वॉल्यूम, उतने ज़्यादा लोग शामिल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d6A",
+     "from": 0,
+     "to": 24,
+     "heading": "Volume = *kitne log*",
+     "vol": true,
+     "tag": "SHARE A · EXAMPLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price upar aur volume bhi upar? Move me *dum* hai. Bade players kharid rahe hain.",
+    "प्राइस ऊपर और वॉल्यूम भी ऊपर? मूव में दम है! बड़े प्लेयर्स ख़रीद रहे हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d6A",
+     "from": 24,
+     "to": 24,
+     "heading": "Price + Volume upar = *dum*",
+     "hsize": 66,
+     "vol": true,
+     "tag": "SHARE A · EXAMPLE",
+     "callouts": [
+      {
+       "i": 19,
+       "p": 100.0,
+       "text": "VOLUME SPIKE",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price upar, par volume *girta* hua? Saavdhaan. Move *thak* raha hai.",
+    "प्राइस ऊपर, पर वॉल्यूम गिरता हुआ? सावधान। मूव थक रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d6B",
+     "from": 0,
+     "to": 24,
+     "heading": "Volume *gir* raha hai",
+     "hstyle": "red",
+     "vol": true,
+     "tag": "SHARE B · EXAMPLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Lambi green candle dekh ke khush mat ho. Bina volume ka breakout, aksar *fake* nikalta hai.",
+    "लंबी ग्रीन कैंडल देख के ख़ुश मत हो। बिना वॉल्यूम का ब्रेकआउट, अक्सर फ़ेक निकलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bina volume",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "breakout =",
+       "s": "thin"
+      },
+      {
+       "t": "aksar *fake*",
+       "s": "red",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho: price batata hai *kya* hua. Volume batata hai *kitne dum* se hua.",
+    "एक लाइन याद रखो: प्राइस बताता है क्या हुआ। वॉल्यूम बताता है कितने दम से हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "label"
+      },
+      {
+       "t": "Price = *kya* hua",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "Volume = *kitne dum* se",
+       "s": "big",
+       "size": 96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price ne resistance toda. Sab ne *kharida*. Aur agle hi din… *dhadaam*.",
+    "प्राइस ने रेज़िस्टेंस तोड़ा। सब ने ख़रीदा। और अगले ही दिन… धड़ाम!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7F",
+     "from": 0,
+     "to": 24,
+     "heading": "Breakout… ya *trap?*",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 16,
+       "p": 122.4,
+       "text": "SAB NE KHARIDA",
+       "col": "green",
+       "at": 16.3
+      },
+      {
+       "i": 21,
+       "p": 115.8,
+       "text": "DHADAAM",
+       "col": "red",
+       "at": 21
+      }
+     ]
+    }
+   ],
+   "min": 4.8,
+   "chapter": {
+    "n": 7,
+    "title": "Breakout ya Fakeout"
+   }
+  },
+  {
+   "say": [
+    "Isse kehte hain *fakeout*. Aaj seekhenge asli aur nakli breakout ka fark.",
+    "इसे कहते हैं फ़ेकआउट। आज सीखेंगे असली और नकली ब्रेकआउट का फ़र्क़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Isse kehte hain",
+       "s": "thin"
+      },
+      {
+       "t": "Fakeout",
+       "s": "red",
+       "size": 160
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chapter seven: *breakout ya fakeout*.",
+    "चैप्टर सेवन: ब्रेकआउट या फ़ेकआउट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 7,
+     "title": "Breakout ya Fakeout"
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "say": [
+    "Asli breakout ki pehli pehchaan: candle zone ke *upar band* ho. Sirf wick ka upar jaana kaafi nahi.",
+    "असली ब्रेकआउट की पहली पहचान: कैंडल ज़ोन के ऊपर बंद हो। सिर्फ़ विक का ऊपर जाना काफ़ी नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7B",
+     "from": 0,
+     "to": 16,
+     "heading": "Pehchaan 1: *close* upar",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red",
+       "label": "RESISTANCE"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 13,
+       "p": 123.2,
+       "text": "CLOSE ZONE KE UPAR",
+       "col": "green",
+       "at": 13.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosri pehchaan: *volume*. Breakout wale din volume normal se kaafi zyada ho.",
+    "दूसरी पहचान: वॉल्यूम। ब्रेकआउट वाले दिन वॉल्यूम नॉर्मल से काफ़ी ज़्यादा हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7B",
+     "from": 0,
+     "to": 16,
+     "heading": "Pehchaan 2: *volume*",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 13,
+       "p": 117.0,
+       "text": "VOLUME SPIKE",
+       "col": "green",
+       "at": 13.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesri: *retest*. Price wapas zone ko chhoota hai, aur upar hi *tikta* hai.",
+    "तीसरी: रीटेस्ट! प्राइस वापस ज़ोन को छूता है, और ऊपर ही टिकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7B",
+     "from": 14,
+     "to": 28,
+     "heading": "Pehchaan 3: *retest*",
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "green",
+       "label": "AB SUPPORT"
+      }
+     ],
+     "marks": [
+      {
+       "i": 19,
+       "pos": "l",
+       "text": "RETEST",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur fakeout me? Kam volume, sirf wick upar, aur price turant zone ke *neeche* wapas. Jo jaldi me ghuse, wo *phans* gaye.",
+    "और फ़ेकआउट में? कम वॉल्यूम, सिर्फ़ विक ऊपर, और प्राइस तुरंत ज़ोन के नीचे वापस। जो जल्दी में घुसे, वो फँस गए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7F",
+     "from": 0,
+     "to": 24,
+     "heading": "Fakeout = *trap*",
+     "hstyle": "red",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "red"
+      }
+     ],
+     "callouts": [
+      {
+       "i": 16,
+       "p": 122.4,
+       "text": "SIRF WICK",
+       "col": "red",
+       "at": 16.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab aapki baari. Is chart me breakout *asli* hai ya *fake*? Socho. Jawab video ke end me.",
+    "अब आपकी बारी। इस चार्ट में ब्रेकआउट असली है या फ़ेक? सोचो। जवाब वीडियो के एंड में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7Q",
+     "from": 0,
+     "to": 16,
+     "heading": "Asli ya *fake?*",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "gold"
+      }
+     ]
+    }
+   ],
+   "min": 5.4
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 8,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 8,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Lambi upar wali *wick* kya batati hai? Buyers jeete, ya rejection?",
+    "पहला सवाल। लंबी ऊपर वाली विक क्या बताती है? बायर्स जीते, या रिजेक्शन?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Lambi upar wali *wick*?",
+     "options": [
+      "A · Buyers jeete",
+      "B · Rejection"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *rejection*. Price upar gaya, par sellers ne neeche dhakel diya.",
+    "जवाब: रिजेक्शन। प्राइस ऊपर गया, पर सेलर्स ने नीचे धकेल दिया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Lambi upar wali *wick*?",
+     "options": [
+      "A · Buyers jeete",
+      "B · Rejection"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra sawaal. Toota hua support, aksar kya ban jaata hai?",
+    "दूसरा सवाल। टूटा हुआ सपोर्ट, अक्सर क्या बन जाता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Toota hua *support*?",
+     "options": [
+      "A · Naya support",
+      "B · Naya resistance"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: naya *resistance*. Floor toota, to wahi chhat ban gaya.",
+    "जवाब: नया रेज़िस्टेंस। फ़्लोर टूटा, तो वही छत बन गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Toota hua *support*?",
+     "options": [
+      "A · Naya support",
+      "B · Naya resistance"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur teesra. Chapter seven wala chart yaad hai? Breakout asli tha ya *fake*?",
+    "और तीसरा। चैप्टर सेवन वाला चार्ट याद है? ब्रेकआउट असली था या फ़ेक?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "d7Q",
+     "from": 0,
+     "to": 16,
+     "heading": "Asli ya *fake?*",
+     "vol": true,
+     "zones": [
+      {
+       "lo": 119.4,
+       "hi": 120.1,
+       "col": "gold"
+      }
+     ]
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *fake*. Volume kam tha, aur price zone ke upar tika hi nahi.",
+    "जवाब: फ़ेक। वॉल्यूम कम था, और प्राइस ज़ोन के ऊपर टिका ही नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Asli ya *fake?*",
+     "options": [
+      "A · Asli",
+      "B · Fake"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Chart future nahi batata. Chart batata hai, abhi *kaun* jeet raha hai.",
+    "एक लाइन याद रखो। चार्ट फ़्यूचर नहीं बताता। चार्ट बताता है, अभी कौन जीत रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Chart future nahi batata",
+       "s": "big"
+      },
+      {
+       "t": "Abhi *kaun jeet* raha hai",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Next video me: candlestick *patterns*. Doji, hammer, engulfing. Subscribe kar lo, miss mat karna.",
+    "नेक्स्ट वीडियो में: कैंडलस्टिक पैटर्न्स। डोजी, हैमर, एंगल्फ़िंग। सब्सक्राइब कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Next video",
+       "s": "thin"
+      },
+      {
+       "t": "Candlestick *patterns*",
+       "s": "big"
+      },
+      {
+       "t": "Doji · Hammer · Engulfing",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Share Market Chart Kaise Padhe? Beginners Complete Guide (Hindi)",
+  "description": "Share market chart kaise padhe, zero se, Hindi mein. Is ek video mein candlestick, support, resistance, trend, timeframe, volume aur breakout ko real chart ke saath samjho. Beginners ke liye stock market chart reading ka complete guide.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDF: Instagram @stockwalo pe Day 1 Candlestick reel pe CANDLE comment karo, DM me aa jayegi.\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#ChartKaisePadhe #StockMarketHindi #TechnicalAnalysis",
+  "tags": [
+   "chart kaise padhe",
+   "share market chart kaise padhe",
+   "candlestick chart hindi",
+   "stock market for beginners hindi",
+   "support and resistance hindi",
+   "trend kaise pehchane",
+   "volume analysis hindi",
+   "breakout trading hindi",
+   "technical analysis hindi",
+   "share market kaise sikhe",
+   "chart reading hindi",
+   "stockwalo"
+  ],
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Chart|Kaise|Padhe?",
+    "small": "Zero se · 7 concepts · Hindi",
+    "tag": "BEGINNERS"
+   },
+   {
+    "variant": 2,
+    "big": "Chart|Padhna|Seekho",
+    "small": "Candle se Breakout tak · 1 video",
+    "tag": "COMPLETE GUIDE"
+   }
+  ]
+ }
+}
