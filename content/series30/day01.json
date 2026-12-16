@@ -42,7 +42,7 @@
            "नहीं। कैंडल कल का फ़्यूचर नहीं बताती। सिर्फ़ आज की कहानी बताती है। बिना कन्फ़र्मेशन के ट्रेड लेना, डेंजरस है।"],
    "shots": [{"at": 0, "type": "title", "lines": [{"t": "Nahi.", "s": "red", "size": 230}]},
              {"at": 0.16, "type": "title", "lines": [{"t": "Candle *kal* nahi batati", "s": "big", "size": 84}, {"t": "sirf aaj ki kahani", "s": "thin", "delay": 14}]},
-             {"at": 0.6, "type": "title", "lines": [{"t": "Bina confirmation trade", "s": "label"}, {"t": "Dangerous.", "s": "red", "size": 150}]}]},
+             {"at": 0.6, "type": "title", "lines": [{"t": "Bina confirmation trade", "s": "label"}, {"t": "Dangerous.", "s": "red", "size": 118}]}]},
   {"say": ["Aur jab aisi bahut saari candles milti hain, to banta hai *chart*. Poori kahani, ek nazar me.",
            "और जब ऐसी बहुत सारी कैंडल्स मिलती हैं, तो बनता है चार्ट। पूरी कहानी, एक नज़र में।"],
    "shots": [{"at": 0, "type": "chart", "mode": "many", "heading": "Har candle = *ek din*", "tag": "SHARE · DAILY"},
