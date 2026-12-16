@@ -16,6 +16,7 @@ import numpy as np
 import cine
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.stdout.reconfigure(line_buffering=True)  # live logs on Actions
 
 
 def fmt(t):
