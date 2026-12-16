@@ -95,7 +95,7 @@ function pathD(pts: number[], upto: number, xs = X0, xe = X1) {
   return {d, hx: lerp(xs, xe, m / n), hy: y(pts[m])};
 }
 
-export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot, f, dur}) => {
+export const Chart: React.FC<{shot: ChartShot; f: number; dur: number; bare?: boolean}> = ({shot, f, dur, bare}) => {
   const enter = prog(f, 0, 14);
   const mode = shot.mode;
   let body: React.ReactNode = null;
@@ -269,7 +269,7 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
   }
   // live price counter for the line chart (big thin numbers, like a ticker)
   let ticker: React.ReactNode = null;
-  if (mode === 'line' || mode === 'sr') {
+  if (!bare && (mode === 'line' || mode === 'sr')) {
     let cur: number, base: number;
     if (mode === 'sr') {
       const k = lin(f, 2, Math.max(24, dur * 0.8)), from = shot.from ?? 0, to = shot.to ?? SR.length;
@@ -293,9 +293,9 @@ export const Chart: React.FC<{shot: ChartShot; f: number; dur: number}> = ({shot
       {ticker}
       <div style={{position: 'absolute', left: 0, top: 560, width: CW * S, height: CH * S, opacity: enter,
         transform: `translateY(${(1 - enter) * 60}px) scale(${0.94 + 0.06 * enter})`, filter: `blur(${(1 - enter) * 10}px)`}}>
-        <div style={{position: 'absolute', left: 64, top: 6, fontFamily: MONT, fontWeight: 600, fontSize: 20, letterSpacing: 6, color: '#8e8a82'}}>
+        {!bare && <div style={{position: 'absolute', left: 64, top: 6, fontFamily: MONT, fontWeight: 600, fontSize: 20, letterSpacing: 6, color: '#8e8a82'}}>
           <span style={{color: C.gold}}>●</span>&nbsp; {shot.tag || 'SHARE · 1D'} · EXAMPLE
-        </div>
+        </div>}
         <svg width={CW * S} height={CH * S} viewBox={`0 0 ${CW} ${CH}`} style={{position: 'absolute', inset: 0}}>
           <defs>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">

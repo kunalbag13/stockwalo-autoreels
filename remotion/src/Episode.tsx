@@ -62,7 +62,7 @@ export const Words: React.FC<{text: string; f: number; style?: string; size?: nu
 };
 
 // ------------------------------------------------------------------ background: dark stage, light beams, dust, grain
-const Background: React.FC<{f: number; accent: string}> = ({f, accent}) => {
+export const Background: React.FC<{f: number; accent: string}> = ({f, accent}) => {
   const beams = [0, 1, 2, 3, 4, 5].map((i) => {
     const x = 80 + i * 190 + Math.sin(f / 70 + i * 1.7) * 60;
     const op = 0.05 + 0.05 * (0.5 + 0.5 * Math.sin(f / 45 + i * 2.1));

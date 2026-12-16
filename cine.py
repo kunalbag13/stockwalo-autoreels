@@ -163,6 +163,21 @@ def build(ep, silent=False):
     return tl, buf
 
 
+def cover(ep, out_jpg, rdir, rcmd):
+    """Reel cover (grid thumbnail) in the same style; failures never stop the video."""
+    try:
+        cv = ep.get("cover") or {}
+        props = {"day": ep["day"], "of": ep.get("of", 30), "topic": ep.get("topic", ""), "hook": cv.get("hook"), "chart": cv.get("chart")}
+        p = os.path.join(tempfile.mkdtemp(), "cover.json")
+        json.dump(props, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        extra = [a for a in rcmd[5:] if a.startswith("--browser-executable")]
+        subprocess.run(["npx", "remotion", "still", "src/index.ts", "Cover", out_jpg, f"--props={p}", "--log=error", "--image-format=jpeg",
+                        "--jpeg-quality=92"] + extra, cwd=rdir, check=True)
+        print("[CINE] cover", out_jpg)
+    except Exception as e:
+        print("[CINE] cover failed:", e)
+
+
 def render(ep_path, out_path, silent=False, stills=None):
     ep = json.load(open(ep_path, encoding="utf-8"))
     tl, buf = build(ep, silent=silent)
@@ -181,6 +196,7 @@ def render(ep_path, out_path, silent=False, stills=None):
         for s_ in stills.split(","):
             subprocess.run([_ff(), "-v", "error", "-y", "-ss", s_, "-i", prev, "-frames:v", "1", os.path.join(out_path, f"still_{s_}.jpg")], check=True)
         return {"stills": out_path, "seconds": tl["total"], "preview": prev}
+    cover(ep, os.path.splitext(out_path)[0] + "_cover.jpg", rdir, rcmd)
     silent_mp4 = os.path.join(tmp, "video.mp4")
     subprocess.run(rcmd[:5] + [silent_mp4] + rcmd[5:], cwd=rdir, check=True)
     wav = os.path.join(tmp, "fx.wav")
