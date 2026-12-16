@@ -84,7 +84,8 @@ def build(ep, silent=False):
                 os.environ[k] = str(v)
         if ep.get("voice_engine") and not os.environ.get("VOICE_ENGINE"):
             os.environ["VOICE_ENGINE"] = ep["voice_engine"]
-        audio, _ = voice.speak(lines)
+        brk = [i for i, s in enumerate(scenes) if s.get("chapter") or s.get("vbreak")] if ep.get("chapter_chunks") else None
+        audio, _ = voice.speak(lines, brk)
     t0, groups, out = 0.0, [], []
     clips = []
     for i, s in enumerate(scenes):

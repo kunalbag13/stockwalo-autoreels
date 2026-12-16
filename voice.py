@@ -301,7 +301,7 @@ def _split_pcm(pcm, lines, sr=24000, ends=None):
     return [a[edges[k]:edges[k + 1]] for k in range(len(lines))]
 
 
-def _gemini(lines, tmp):
+def _gemini(lines, tmp, breaks=None):
     """Gemini TTS (free tier): a few lines per call, split back into lines at the pauses. Cached like ElevenLabs."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
@@ -311,9 +311,12 @@ def _gemini(lines, tmp):
     vname = os.environ.get("GEMINI_VOICE") or "Puck"
     clean = [re.sub(r"\[[^\]]+\]\s*", "", t).strip() for t in lines]
     chunks, cur = [], []
+    brk = set(breaks or [])
+    # several lines per call (free tier allows few TTS calls a day); lines are found again with _align().
+    # With breaks (chapter starts) a chunk never crosses a chapter, so the same chapter in another video is a cache hit.
+    lim_n, lim_c = (14, 1300) if breaks else (int(os.environ.get("GEMINI_LINES_PER_CALL", "9")), 850)
     for k, t in enumerate(clean):
-        # several lines per call (free tier allows few TTS calls a day); lines are found again with _align()
-        if cur and (len(cur) >= int(os.environ.get("GEMINI_LINES_PER_CALL", "9")) or sum(len(clean[x]) for x in cur) + len(t) > 850):
+        if cur and (k in brk or len(cur) >= lim_n or sum(len(clean[x]) for x in cur) + len(t) > lim_c):
             chunks.append(cur); cur = []
         cur.append(k)
     if cur:
@@ -331,7 +334,7 @@ def _gemini(lines, tmp):
             os.makedirs(VOICE_CACHE, exist_ok=True)
             open(cp, "wb").write(pcm)
             print(f"[VOICE] gemini chunk {n + 1}/{len(chunks)}: {len(ch)} lines, {len(pcm) / 48000:.1f}s")
-            time.sleep(float(os.environ.get("GEMINI_GAP", "7")))
+            time.sleep(float(os.environ.get("GEMINI_GAP", "21")))
         ls = [clean[x] for x in ch]
         ends = _align(pcm, ls, key) if len(ls) > 1 else None
         pieces = _split_pcm(pcm, ls, ends=ends)
@@ -348,7 +351,7 @@ def _gemini(lines, tmp):
     return outs
 
 
-def speak(lines):
+def speak(lines, breaks=None):
     want = os.environ.get("VOICE_ENGINE", "").strip().lower()
     if want == "off" or not lines:
         return None, None
@@ -364,7 +367,7 @@ def speak(lines):
     with tempfile.TemporaryDirectory() as tmp:
         for name, fn in engines:
             try:
-                out = fn(lines, tmp)
+                out = fn(lines, tmp, breaks) if name == "gemini" else fn(lines, tmp)
                 if all(len(a) > SR * 0.2 for a in out):
                     print(f"[VOICE] {name}: {len(out)} lines, {sum(len(a) for a in out) / SR:.1f}s")
                     return out, name

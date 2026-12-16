@@ -1,6 +1,6 @@
 name: Long-form YouTube video (16:9 sample)
 
-# Renders content/long/<name>.json in 6 parallel pieces. Voice = Gemini TTS (free), cached on 'voice-cache'.
+# Renders content/long/<name>.json (name = first line of content/long/next.txt, or the dispatch input) in 6 parallel pieces. Voice = Gemini TTS (free), cached on 'voice-cache'.
 # Sample only: nothing is uploaded to YouTube.
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         default: week1
   push:
     branches: ['claude/**']
-    paths: ['content/long/**', 'long.py', 'remotion/src/Long.tsx', '.github/workflows/long-video.yml']
+    paths: ['content/long/next.txt', 'long.py', 'remotion/src/Long.tsx', '.github/workflows/long-video.yml']
 
 concurrency:
   group: stockwalo-long
@@ -21,7 +21,7 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  NAME: ${{ github.event.inputs.name || 'week1' }}
+  INPUT_NAME: ${{ github.event.inputs.name }}
 
 jobs:
   prep:
@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Which video
+        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -76,6 +78,8 @@ jobs:
         k: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
+      - name: Which video
+        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -100,6 +104,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Which video
+        run: echo "NAME=${INPUT_NAME:-$(head -1 content/long/next.txt | tr -d '[:space:]')}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
