@@ -1,45 +1,48 @@
-# Stockwalo auto-Reels – STATUS (read this first in every new chat)
+# Stockwalo auto-posting – STATUS (read this first in every new chat)
 
-Last updated: 8 Dec 2026
+Last updated: 16 Dec 2026 (live from 17 Dec)
 
 ## Rules for working with Kunal
-- Reply in Hinglish (Roman script). Kunal owns Instagram @stockwalo (~52K, Indian stock market / finance).
-- Kunal does NOT want to do setup work: Claude does everything (also through Kunal's Chrome, which is signed in to GitHub and Meta Business Suite). Kunal only types passwords, OTPs, email codes and pastes tokens. Claude never types secrets and never accepts terms/permissions.
-- Show 1 sample before anything goes live. Honest only: no fake numbers. Cheapest option first.
-- MegaNaukri repo (kunalbag13/meganaukri-autopublisher) is READ-ONLY for this project. The engine was copied from it.
+- Reply in Hinglish (Roman script). Kunal owns Instagram @stockwalo (~52K, Indian stock market education).
+- Claude does the setup (also through Kunal's Chrome). Kunal only types passwords, OTPs and pastes tokens. Claude never types secrets and never accepts terms.
+- 1 sample first, live only after Kunal's OK. No fake numbers. Cheapest option first. Education only: no buy/sell tips, targets or guaranteed returns.
+- Carousels: English/Hinglish Roman text only (no Devanagari font). Devanagari only in voice lines.
+- Repo is PUBLIC: never commit recordings or secrets. MegaNaukri repo is READ-ONLY.
 
-## What runs
-| When | What | Code |
+## What is live
+Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 Jan 2027, checklist carousel 17 Jan).
+| IST | What | Where |
 |---|---|---|
-| Daily 14:00 UTC = 7:30 PM IST (GitHub cron, can start 5-30 min late) | Make 1 Reel and post it to Instagram. Posts ONLY if `config/live_on` exists, otherwise it just makes a sample. | `.github/workflows/daily-reel.yml` → `daily.py` |
-| Manual | Actions → "Stockwalo daily Reel" → Run workflow: mode `sample` (video only, copied to the `samples` branch), `test` (uploads to Instagram but does not publish), `post`. Format can be forced. | same |
-| Manual | Token check, no posting | `.github/workflows/token-check.yml` |
+| 10:00 | Cheat-sheet carousel (topic of the previous day's reel) | IG, FB, Telegram, Threads |
+| 12:30 | Gold & silver rate post (IBJA, made live; skipped if data is missing or not sane) | IG, FB, Telegram, Threads |
+| 19:30 | Series reel | IG, FB, Telegram, Threads, YouTube Shorts |
+| 20:00 | Story (reel cover) | IG, FB |
+| every 15 min | Auto-DM: comment keyword → PDF cheat sheet (private reply) | IG |
 
-## Formats (decided 8 Dec: "Top 3 + voiceover")
-Week plan in `content.WEEK`: Mon whatif, Tue quiz, Wed scam, Thu whatif, Fri quiz, Sat scam, Sun quiz.
-- **whatif** (`whatif.py`, `content/whatif.json`): "1990 me ₹10,000 Sensex jitne badhte toh 2025 ke end tak kitne hote?" No Gemini; all numbers computed from sourced index levels. Only 6 combos before repeats: add more verified start points (with source URL) before going live.
-- **quiz** (`content.py` + `reel_engine.quiz`): Gemini writes, a second Gemini call must solve to the same answer.
-- **scam** (`content/facts.json` scam items, NSE/SEBI cautions): Gemini writes the script from a verified fact.
-- explainer / myth / history also exist (not in the week plan).
-- Voiceover `voice.py`: default order (9 Dec) ElevenLabs voice "Aarush" → edge-tts → Piper; clone also available (VOICE_ORDER / workflow input `voice` change it). clone = Chatterbox Multilingual on the free runner CPU with Kunal's own voice from secret VOICE_REF_B64 (never commit the clip, repo is public); ~30-60 s per line, whole job ~7 min. ElevenLabs secrets ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID. Word-by-word captions, music ducked. quiz/scam do not have voice lines yet.
+- Posting: `.github/workflows/schedule.yml` → `publish.py` reads the `queue` branch (`<date>/reel.mp4, cover.jpg, story.jpg, carousel/*.jpg, *_caption*.txt, reel_meta.json`).
+- Live only when `config/live_on` exists AND the run is on `main` (claude/* runs are dry).
+- Auto-DM: `dm_bot.py`, keywords in `content/series30/keywords.json`, PDFs on the public `pdfs` branch (`pdfs-tips.yml`), state on `dm-state`.
 
-## Safety (`safety.py`, runs on every Gemini output)
-Rejects stock/company names, buy/sell/target/stop-loss/tips language, guaranteed-return words, broker/referral names, recent dates (< 30 days, SEBI price-data rule from 1 Jul 2026). Scam format may name the bait ("guaranteed returns"). Explainer/myth/history numbers must come from `content/facts.json`. `python safety.py` runs its self-test.
+## Making content
+- Episodes: `content/series30/dayNN.json`, written by `tools/week2.py`, `week3.py`, `week4.py` with helpers in `tools/sgen.py` (chart data, MA/EMA/RSI/MACD/Bollinger).
+- Render: `series-reel.yml` (dispatch only, from main; checks ElevenLabs credits first) → `cine.py` (ElevenLabs "Aarush", eleven_v4, voice 13) + Remotion (`remotion/`) → additive `samples` branch.
+- Carousels: `content/carousels/<name>.json` (Tips template), day 7-30 written by `tools/carousels2.py`; render with `carousel.py <name> out`.
+- Captions v2: `tools/captions_v2.py` (search keywords up top, easy comment question, max 5 hashtags, Threads short text, YouTube title/tags). `recaption.yml` rewrites queued captions.
+- Queue: add `content/schedule/<name>.json` (date → reel + carousel) and push → `enqueue.yml` (only new/changed schedule files). The reels must be in `samples` at that time.
+- Local preview: `CHROME_PATH=<chromium>` + `npx remotion still`.
 
-## Look
-`reel_engine.py`: 1080x1920, 30 fps, dark navy + gold, faint grid, slow abstract candles, "Sirf education ke liye · Investment advice nahi" on every frame. Music: `assets/music/TEMP_meganaukri_track02.mp3` is TEMPORARY (MegaNaukri's Pixabay track). Replace with 5-6 Stockwalo tracks.
+## Accounts / secrets (all set by Kunal)
+- Meta: portfolio "kunal" 181973955982177, system user Stockwalo Bot, Page 242580462278339, IG 17841465033661320. Secret IG_TOKEN (never expires).
+- Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL.
+- Threads: app "Stockwalo Threads", THREADS_TOKEN (60 days, made ~16 Dec → **refresh before ~14 Feb 2027**).
+- YouTube: channel "Stockwalo" @stockwalo.official (Brand Account under planmyhome.studio), YT_CLIENT_ID/SECRET/REFRESH_TOKEN. **Uploads stay private until the YouTube API audit** (unverified GCP project "stockwalo-uploader").
+- ElevenLabs Starter (ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID); key can't read the credit balance.
+- GEMINI_API_KEY (old formats / review).
 
-## Instagram posting (`ig_post.py`)
-Resumable upload: MP4 bytes go straight from Actions to Meta (`rupload.facebook.com/ig-api-upload`), no website/public URL needed. Fallback by public URL only if PAGES_BASE is set (not set up). Max 5 hashtags (`cap_tags`). IG account id found from the token (`me/accounts`) or secret IG_USER_ID.
-
-## Accounts / secrets
-- Meta business portfolio "kunal" (id 181973955982177). App "MegaNaukri Publisher". System user **Stockwalo Bot** (id 61597360830156) created 8 Dec, app assigned (Develop app).
-- GitHub secrets in this repo: GEMINI_API_KEY (NOT yet, 8 Dec), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID + VOICE_REF_B64 (added 8 Dec), IG_TOKEN (NOT yet).
-- Claude GitHub App has access to this repo (added 8 Dec).
-
-## NEXT (in order)
-1. Kunal: Meta Business Suite → kunal → Instagram profiles → Add → log in to @stockwalo. Then Claude assigns @stockwalo (Content) to Stockwalo Bot, opens "Generate token" (app MegaNaukri Publisher, Never, instagram_basic + instagram_content_publish + pages_show_list + business_management) for Kunal to click, and Kunal pastes it as secret IG_TOKEN.
-2. Kunal pastes GEMINI_API_KEY (quiz/scam need it). Run `test` mode (uploads but does not publish) to prove token + resumable upload.
-3. Kunal OKs a sample of each of the 3 formats → create `config/live_on` → daily posting starts.
-4. Voice lines for quiz + scam; trim whatif to 30-40 s; more whatif start points; Stockwalo music tracks.
-5. After 2 weeks: check Insights, consider a 2nd daily Reel (12:30 PM) and Trial Reels.
+## NEXT
+1. 17 Dec: check the first live runs (carousel 10:00, gold 12:30, reel 19:30, story 20:00) and the DM bot.
+2. Before ~14 Feb 2027: new Threads token (Kunal logs in, Claude sets it up).
+3. YouTube API audit form, so Shorts can be public.
+4. Next series after 17 Jan: more story/analogy reels (they far outperform plain concept reels on 121pips). Plan + content for Kunal's review in the first week of Jan.
+5. Long YouTube videos (weekly compilation, 16:9) with Kunal's own cloned voice (Chatterbox, free): remind Kunal and ask for a 30-60 s recording then.
+6. Kunal: accept the YouTube Manager invite in his Gmail.
