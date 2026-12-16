@@ -3,7 +3,7 @@
 An episode is a JSON file in content/series30/ with a list of scenes (types drawn by cine/engine.js).
 Each scene has say = [roman Hinglish caption with *keywords*, Devanagari line for the voice].
 Steps: voice every line -> scene lengths follow the voice -> word-by-word captions -> frames drawn in headless
-Chromium (cine/render.cjs) -> ffmpeg adds voice, whooshes and soft music.
+Remotion (remotion/, React + headless Chrome) -> ffmpeg adds voice, whooshes and soft music.
 
 python cine.py content/series30/day01.json out/day01.mp4 [--silent] [--stills 1,5,9]
 """
@@ -92,7 +92,7 @@ def build(ep, silent=False):
             ln = len(a) / SR
         else:  # no voice: reading speed of a fast Hinglish narrator
             a, ln = None, max(1.2, len(ws) / 2.9)
-        dur = max(MIN_DUR.get(s.get("viz") or s.get("type", ""), 2.6), VOFF + ln + 0.45)
+        dur = max(s.get("min", MIN_DUR.get(s.get("viz") or s.get("type", ""), 2.4)), VOFF + ln + 0.4)
         sc = {k: v for k, v in s.items() if k != "say"}
         sc.update(start=round(t0, 3), dur=round(dur, 3))
         out.append(sc)
@@ -119,6 +119,21 @@ def build(ep, silent=False):
           "series": ep.get("series", ""), "next": ep.get("next", ""), "topic": ep.get("topic", ""),
           "accent": ep.get("accent", "gold"), "scenes": out, "groups": groups}
     whoosh, boom, pop = _sfx()
+    pack = {}
+    if not silent:
+        try:
+            import sfx
+            import voice as _v
+            pack = sfx.get()
+            if "whoosh" in pack:
+                whoosh = _v._load(pack["whoosh"]) * 0.45
+            if "impact" in pack:
+                boom = _v._load(pack["impact"]) * 0.75
+            if "click" in pack:
+                pop = _v._load(pack["click"]) * 0.6
+        except Exception as e:
+            print(f"[SFX] pack failed, using synthesised sounds: {e}")
+    tl["music"] = pack.get("music")
     buf = np.zeros(int((total + 1) * SR), np.float32)
 
     def add(at, clip, gain=1.0):
@@ -126,15 +141,21 @@ def build(ep, silent=False):
         j = min(len(buf), i + len(clip))
         buf[i:j] += clip[:j - i] * gain
 
-    for sc in out[1:]:
-        add(max(0, sc["start"] - 0.3), whoosh)
     for sc in out:
-        if sc.get("viz") == "pdf":
-            add(sc["start"] + 2.5, pop)
-        if sc.get("viz") == "daydone":
-            add(sc["start"] + 0.45, pop)
-        if sc.get("viz") == "hookline" or (sc.get("text") and any(x.get("s") == "red" for x in sc["text"])):
-            add(sc["start"] + 0.05, boom, 0.7)
+        for sh in sc.get("shots", []):
+            at = sc["start"] + sh["at"] * sc["dur"]
+            if at > 0.1:
+                add(max(0, at - 0.28), whoosh, 0.8)
+    for sc in out:
+        for sh in sc.get("shots", []):
+            at = sc["start"] + sh["at"] * sc["dur"]
+            typ = sh.get("type")
+            if typ == "pdf":
+                add(at + 52 / FPS, pop)
+            if typ == "done":
+                add(at + 10 / FPS, pop)
+            if any(x.get("s") == "red" for x in sh.get("lines", [])) or sh.get("hstyle") == "red" or at < 0.05:
+                add(at + 0.02, boom, 0.7)
     for at, a in clips:
         add(at, a, 1.0)
     return tl, buf
@@ -144,13 +165,22 @@ def render(ep_path, out_path, silent=False, stills=None):
     ep = json.load(open(ep_path, encoding="utf-8"))
     tl, buf = build(ep, silent=silent)
     tmp = tempfile.mkdtemp()
-    tlp = os.path.join(tmp, "timeline.json")
-    json.dump(tl, open(tlp, "w", encoding="utf-8"), ensure_ascii=False)
-    node = ["node", os.path.join(HERE, "cine", "render.cjs"), tlp]
+    props = os.path.join(tmp, "props.json")
+    json.dump({"tl": tl}, open(props, "w", encoding="utf-8"), ensure_ascii=False)
+    rdir = os.path.join(HERE, "remotion")
+    rcmd = ["npx", "remotion", "render", "src/index.ts", "Episode", f"--props={props}", "--log=error",
+            f"--concurrency={os.environ.get('REMOTION_CONCURRENCY', '2')}"]
+    if os.environ.get("CHROME_PATH"):
+        rcmd.append(f"--browser-executable={os.environ['CHROME_PATH']}")
     if stills:
         os.makedirs(out_path, exist_ok=True)
-        subprocess.run(node + ["--stills", stills, out_path], check=True)
-        return {"stills": out_path, "seconds": tl["total"]}
+        prev = os.path.join(out_path, "preview.mp4")
+        subprocess.run(rcmd[:5] + [prev] + rcmd[5:] + ["--scale=0.5"], cwd=rdir, check=True)
+        for s_ in stills.split(","):
+            subprocess.run([_ff(), "-v", "error", "-y", "-ss", s_, "-i", prev, "-frames:v", "1", os.path.join(out_path, f"still_{s_}.jpg")], check=True)
+        return {"stills": out_path, "seconds": tl["total"], "preview": prev}
+    silent_mp4 = os.path.join(tmp, "video.mp4")
+    subprocess.run(rcmd[:5] + [silent_mp4] + rcmd[5:], cwd=rdir, check=True)
     wav = os.path.join(tmp, "fx.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1)
@@ -158,29 +188,21 @@ def render(ep_path, out_path, silent=False, stills=None):
         w.setframerate(SR)
         w.writeframes((np.clip(buf, -1, 1) * 32000).astype(np.int16).tobytes())
     import reel_engine
-    track = reel_engine.pick_track(ep.get("day", 1))
+    track = tl.get("music") or reel_engine.pick_track(ep.get("day", 1))
+    music_vol = 0.16 if tl.get("music") else 0.10
     total = tl["total"]
     fade = f"afade=t=in:d=0.1,afade=t=out:st={total - 1.0:.2f}:d=1.0"
-    cmd = [_ff(), "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-           "-i", wav]
+    cmd = [_ff(), "-y", "-v", "error", "-i", silent_mp4, "-i", wav]
     if track:
-        start, _ = reel_engine.analyse(track)
-        cmd += ["-ss", f"{start:.2f}", "-i", track, "-filter_complex",
-                f"[2:a]atrim=0:{total:.2f},volume=0.10[m];[1:a]aresample=48000[v];"
+        start = 0.0 if tl.get("music") else reel_engine.analyse(track)[0]
+        cmd += ["-ss", f"{start:.2f}", "-stream_loop", "-1", "-i", track, "-filter_complex",
+                f"[2:a]atrim=0:{total:.2f},volume={music_vol}[m];[1:a]aresample=48000[v];"
                 f"[m][v]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},{fade}[a]",
                 "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a", "-af", f"atrim=0:{total:.2f},{fade}"]
-    cmd += ["-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-            "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", str(FPS), "-t", f"{total:.2f}",
-            "-movflags", "+faststart", out_path]
-    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    nd = subprocess.Popen(node, stdout=ff.stdin)
-    nd.wait()
-    ff.stdin.close()
-    ff.wait()
-    if nd.returncode or ff.returncode:
-        raise RuntimeError(f"render failed (node {nd.returncode}, ffmpeg {ff.returncode})")
+    cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-c:v", "copy", "-t", f"{total:.2f}", "-movflags", "+faststart", out_path]
+    subprocess.run(cmd, check=True)
     cap = ep.get("caption", "")
     if cap:
         open(re.sub(r"\.mp4$", "_caption.txt", out_path), "w", encoding="utf-8").write(cap)

@@ -10,7 +10,7 @@ on:
         default: day01
   push:
     branches: ['claude/**']
-    paths: ['cine/**', 'cine.py', 'content/series30/**', '.github/workflows/series-reel.yml']
+    paths: ['remotion/src/**', 'cine.py', 'sfx.py', 'content/series30/**', '.github/workflows/series-reel.yml']
 
 concurrency:
   group: stockwalo-series
@@ -33,21 +33,24 @@ jobs:
           node-version: '20'
       - name: Python packages (voice + ffmpeg)
         run: pip install requests numpy Pillow imageio-ffmpeg edge-tts piper-tts
-      - name: Headless Chromium + colour emoji font
-        run: |
-          npm i --no-save --no-package-lock playwright@1.49.1
-          npx playwright install --with-deps chromium
-          sudo apt-get install -y -q fonts-noto-color-emoji
+      - name: Remotion (video engine)
+        run: cd remotion && npm ci --no-audit --no-fund
+      - name: Cache sound pack (made once with ElevenLabs)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/stockwalo-sfx
+          key: stockwalo-sfx-v1
       - name: Render episode
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
           VOICE_ORDER: 'eleven,edge,piper'
+          REMOTION_CONCURRENCY: '4'
           EP: ${{ github.event.inputs.episode || 'day01' }}
         run: |
           mkdir -p out
-          python cine.py "content/series30/$EP.json" "out/series_$EP.mp4" 2>&1 | grep -v '^\[cine\] frame'
+          python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
