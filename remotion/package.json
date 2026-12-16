@@ -1,0 +1,21 @@
+{
+  "name": "stockwalo-remotion",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts Episode"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/motion-blur": "4.0.550",
+    "@remotion/noise": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "_note": "Comment keyword -> DM. 'pdf' = file name on the public 'pdfs' branch. Match is the whole word, any case.",
+ "READY": {
+  "text": "Welcome! 🙌 Kal se roz 7:30 PM ek naya chart concept. Day 1 se shuru karo, aur notification on rakho taaki koi din miss na ho."
+ },
+ "CANDLE": {
+  "day": 1,
+  "pdf": "candle5.pdf"
+ },
+ "SUPPORT": {
+  "day": 2,
+  "pdf": "sr5.pdf"
+ },
+ "RESIST": {
+  "day": 3,
+  "pdf": "sr5.pdf"
+ },
+ "TREND": {
+  "day": 4,
+  "pdf": "trend4.pdf"
+ },
+ "VOLUME": {
+  "day": 6,
+  "pdf": "volume4.pdf"
+ }
+}

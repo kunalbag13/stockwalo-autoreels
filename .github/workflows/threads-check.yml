@@ -1,0 +1,14 @@
+name: Threads token check (read-only, posts nothing)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['threads_post.py', '.github/workflows/threads-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python threads_post.py
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}

@@ -1,0 +1,131 @@
+"""Daily publisher. Takes today's approved item from the 'queue' branch and posts it everywhere.
+
+    python publish.py carousel|reel|story|rates [YYYY-MM-DD]
+
+Queue layout (branch 'queue', filled by enqueue.py after Kunal's OK):
+    <date>/reel.mp4  reel_caption.txt  cover.jpg  story.jpg
+    <date>/carousel/slide01.jpg ...    carousel_caption.txt
+The gold/silver post is not queued: it is rendered live from IBJA rates (rates.py).
+
+Real posting happens ONLY when config/live_on exists; otherwise every platform call is a dry run.
+Platforms without secrets (Threads, YouTube) are skipped. A failure on one platform never stops the others.
+"""
+import glob
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IST = timezone(timedelta(hours=5, minutes=30))
+REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
+
+
+def today():
+    return datetime.now(IST).strftime("%Y-%m-%d")
+
+
+def fetch_queue(date):
+    """Files of one day from the 'queue' branch -> local dir (None if nothing queued)."""
+    d = tempfile.mkdtemp()
+    if subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "queue"], cwd=HERE, capture_output=True).returncode:
+        return None
+    ls = subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD", date + "/"], cwd=HERE, capture_output=True, text=True).stdout.split()
+    for f in ls:
+        out = os.path.join(d, os.path.relpath(f, date))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "wb") as fh:
+            fh.write(subprocess.run(["git", "show", f"FETCH_HEAD:{f}"], cwd=HERE, capture_output=True).stdout)
+    return d if ls else None
+
+
+def read(p, default=""):
+    return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else default
+
+
+def run_all(steps):
+    """steps: list of (name, fn). Returns {name: (ok, info)}."""
+    res = {}
+    for name, fn in steps:
+        try:
+            res[name] = fn()
+        except Exception as e:
+            res[name] = (False, str(e))
+        ok, info = res[name] if isinstance(res[name], tuple) else (True, res[name])
+        print(f"{'OK  ' if ok else 'FAIL'} {name}: {info}")
+    return res
+
+
+def main(kind, date):
+    # Live only on main (where the cron runs); runs from claude/* branches stay dry even with live_on present.
+    live = os.path.exists(os.path.join(HERE, "config", "live_on")) and os.environ.get("GITHUB_REF_NAME", "main") == "main"
+    if not live:
+        os.environ["DRY_RUN"] = "1"  # read by every poster module at import, so set it before importing them
+    import meta_post, telegram_post, threads_post, yt_post
+    dry = not live
+    print(f"[PUBLISH] {kind} for {date} ({'LIVE' if live else 'dry run: config/live_on missing'})")
+    tg = (lambda f: (True, "[DRY] telegram")) if dry or not telegram_post.TOKEN else (lambda f: (True, f()))
+    has_threads, has_yt = bool(threads_post.TOKEN), bool(os.environ.get("YT_REFRESH_TOKEN"))
+
+    if kind == "rates":
+        out = os.path.join(tempfile.mkdtemp(), f"rates_{date}.jpg")
+        if subprocess.run([sys.executable, os.path.join(HERE, "rates.py"), out]).returncode:
+            print("[PUBLISH] rates missing or not sane today: skipping the gold post")
+            return 0
+        cap = read(out[:-4] + "_caption.txt")
+        steps = [("Instagram", lambda: meta_post.ig_image(out, cap)),
+                 ("Facebook", lambda: meta_post.fb_photo(out, cap)),
+                 ("Telegram", lambda: tg(lambda: telegram_post.send("photo", out, cap)))]
+        if has_threads:
+            steps.append(("Threads", lambda: threads_post.post(cap, image_url=None if dry else (meta_post.host([out]) or {}).get(out))))
+        res = run_all(steps)
+        return 0 if all(r[0] for r in res.values()) else 1
+
+    d = fetch_queue(date)
+    if not d:
+        print(f"[PUBLISH] nothing queued for {date}: skipping")
+        return 0
+    if kind == "carousel":
+        slides = sorted(glob.glob(os.path.join(d, "carousel", "*.jpg")))
+        cap = read(os.path.join(d, "carousel_caption.txt"))
+        if len(slides) < 2:
+            print("[PUBLISH] no carousel today")
+            return 0
+        steps = [("Instagram", lambda: meta_post.ig_carousel(slides, cap)),
+                 ("Facebook", lambda: meta_post.fb_multi(slides, cap)),
+                 ("Telegram", lambda: tg(lambda: telegram_post.album(slides, cap)))]
+        if has_threads:
+            steps.append(("Threads", lambda: threads_post.carousel(cap, [] if dry else list((meta_post.host(slides) or {}).values()))))
+    elif kind == "reel":
+        reel, cover = os.path.join(d, "reel.mp4"), os.path.join(d, "cover.jpg")
+        cap = read(os.path.join(d, "reel_caption.txt"))
+        if not os.path.exists(reel):
+            print("[PUBLISH] no reel today")
+            return 0
+        url = None if dry else (meta_post.host([reel]) or {}).get(reel)
+        steps = [("Instagram", lambda: meta_post.ig_reel(reel, cap, url=url)),
+                 ("Facebook", lambda: meta_post.fb_reel(reel, cap)),
+                 ("Telegram", lambda: tg(lambda: telegram_post.send("video", reel, cap, cover if os.path.exists(cover) else None)))]
+        if has_yt:
+            meta = json.loads(read(os.path.join(d, "reel_meta.json"), "{}") or "{}")
+            steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], cap, meta.get("tags"))))
+        if has_threads:
+            steps.append(("Threads", lambda: threads_post.post(cap, video_url=url)))
+    elif kind == "story":
+        st = os.path.join(d, "story.jpg")
+        if not os.path.exists(st):
+            print("[PUBLISH] no story today")
+            return 0
+        steps = [("Instagram story", lambda: meta_post.ig_story(st)),
+                 ("Facebook story", lambda: meta_post.fb_story(st))]
+    else:
+        sys.exit(f"unknown kind {kind}")
+    res = run_all(steps)
+    return 0 if all(r[0] for r in res.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else today()))

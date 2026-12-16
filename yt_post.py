@@ -1,0 +1,67 @@
+"""YouTube Shorts upload (YouTube Data API v3, OAuth refresh token of the Stockwalo channel).
+Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Upload costs 1600 of the 10,000 daily quota units.
+Note: until the Google Cloud project passes YouTube's API audit, uploads from it are forced to private.
+Every function returns (ok, info) and never raises.
+"""
+import json
+import os
+import sys
+
+import requests
+
+DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+
+
+def access_token():
+    try:
+        r = requests.post("https://oauth2.googleapis.com/token", data={
+            "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+            "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=60)
+        js = r.json()
+        return js.get("access_token"), js
+    except Exception as e:
+        return None, str(e)
+
+
+def upload(path, title, description, tags=None, privacy="public", publish=True):
+    """publish=False uploads as private (a safe test; delete it from YouTube Studio afterwards)."""
+    if DRY:
+        return True, f"[DRY] YouTube {title}"
+    tok, info = access_token()
+    if not tok:
+        return False, f"YouTube token: {info}"
+    title = title[:95] + ("" if "#shorts" in title.lower() else " #Shorts")
+    meta = {"snippet": {"title": title[:100], "description": description[:4900], "tags": tags or [], "categoryId": "27",
+                        "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": privacy if publish else "private", "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True}}
+    try:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(path))},
+                          data=json.dumps(meta), timeout=60)
+        if r.status_code != 200:
+            return False, f"YouTube start {r.status_code}: {r.text[:300]}"
+        with open(path, "rb") as f:
+            u = requests.put(r.headers["Location"], headers={"Content-Type": "video/mp4"}, data=f, timeout=600)
+        js = u.json()
+    except Exception as e:
+        return False, f"YouTube upload: {e}"
+    if u.status_code not in (200, 201):
+        return False, f"YouTube upload {u.status_code}: {str(js)[:300]}"
+    st = js.get("status", {}).get("privacyStatus")
+    return True, f"https://youtube.com/shorts/{js['id']} ({st})"
+
+
+def check():
+    tok, info = access_token()
+    if not tok:
+        return f"YouTube token: {info}"
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    items = r.json().get("items", [])
+    return f"YouTube channel: {[i['snippet']['title'] for i in items]}"
+
+
+if __name__ == "__main__":
+    print(check())

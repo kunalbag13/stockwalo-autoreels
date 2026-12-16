@@ -1,0 +1,119 @@
+{
+ "episode": "day04",
+ "keyword": "TREND",
+ "caption": "Trend pehchaanna = chart padhne ka pehla kadam 📈\n\nSave karo, chart kholne se pehle ek baar dekh lena.\nFree PDF chahiye? Comment karo TREND.\n\nSirf education ke liye. Koi buy/sell advice nahi.\n\n#stockmarket #chartpatterns #technicalanalysis #stockwalo #trading",
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Trend",
+   "hook": "Upar, neeche ya side?",
+   "chart": "@cover"
+  },
+  {
+   "kind": "point",
+   "title": "Uptrend",
+   "points": [
+    "Har high pichhle high se *upar* (HH)",
+    "Har low bhi pichhle low se *upar* (HL)",
+    "Buyers control mein hain"
+   ],
+   "chart": {
+    "mode": "custom",
+    "data": "U",
+    "to": 28,
+    "zig": {
+     "pts": [
+      [
+       0,
+       100,
+       ""
+      ],
+      [
+       3,
+       104,
+       "H"
+      ],
+      [
+       7,
+       102,
+       "L"
+      ],
+      [
+       11,
+       106.5,
+       "HH"
+      ],
+      [
+       15,
+       104.5,
+       "HL"
+      ],
+      [
+       19,
+       109,
+       "HH"
+      ],
+      [
+       23,
+       107,
+       "HL"
+      ],
+      [
+       27,
+       111.2,
+       "HH"
+      ]
+     ]
+    },
+    "f": 400
+   }
+  },
+  {
+   "kind": "point",
+   "title": "Downtrend",
+   "points": [
+    "Har high pichhle high se *neeche* (LH)",
+    "Har low bhi *neeche* (LL)",
+    "Sellers control mein hain"
+   ],
+   "chart": {
+    "mode": "custom",
+    "data": "D",
+    "f": 400
+   }
+  },
+  {
+   "kind": "point",
+   "title": "Sideways",
+   "points": [
+    "Price ek *range* mein ghoom raha",
+    "Na naya high, na naya low",
+    "Breakout ka wait karo, guess mat karo"
+   ],
+   "remember": "Range mein patience. Breakout pe dhyan."
+  },
+  {
+   "kind": "point",
+   "title": "Trend kab toota?",
+   "points": [
+    "Uptrend mein pehla *Lower Low* bana",
+    "= warning, trend kamzor ho raha",
+    "Ek candle se nahi, *structure* se decide karo"
+   ],
+   "remember": "Structure toota = trend kamzor."
+  },
+  {
+   "kind": "danger",
+   "title": "Sabse badi galti",
+   "points": [
+    "Downtrend mein \"sasta mil raha\" soch ke *bottom pakadna*",
+    "Trend ke against chalna = paisa jaldi jaata hai",
+    "Pehle trend, phir baaki sab"
+   ],
+   "remember": "Trend se mat lado."
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

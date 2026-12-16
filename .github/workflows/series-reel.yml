@@ -1,0 +1,99 @@
+name: Series Reel sample (cinematic, 30 din)
+
+# Renders one episode of "Share Market Zero Se: 30 Din" with voiceover. Sample only: nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode files in content/series30/ (without .json), comma separated'
+        required: true
+        default: day00,day01,day02,day03,day04,day05,day06,day07
+      music:
+        description: 'Music bed: corporate_power, toxic_scydust, exit_simulation'
+        required: false
+        default: corporate_power
+  push:
+    branches: ['claude/**']
+    paths: ['remotion/src/**', 'cine.py', 'sfx.py', 'review.py', 'content/series30/**', '.github/workflows/series-reel.yml',
+           '!content/series30/carousel/**', '!content/series30/keywords.json', '!remotion/src/Slide.tsx', '!remotion/src/Rates.tsx']
+
+concurrency:
+  group: stockwalo-series
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.e.outputs.eps }}
+    steps:
+      - id: e
+        run: |
+          L="${{ github.event.inputs.episode || 'day00,day01,day02,day03,day04,day05,day06,day07' }}"
+          echo "eps=$(echo "$L" | python3 -c 'import sys,json;print(json.dumps([x.strip() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ep: ${{ fromJson(needs.plan.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Python packages (voice + ffmpeg)
+        run: pip install requests numpy Pillow imageio-ffmpeg edge-tts piper-tts google-genai
+      - name: Remotion (video engine)
+        run: cd remotion && npm ci --no-audit --no-fund
+      - name: Cache sound pack (made once with ElevenLabs)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/stockwalo-sfx
+          key: stockwalo-sfx-v2
+          restore-keys: stockwalo-sfx-
+      - name: Render episode
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MUSIC: ${{ github.event.inputs.music || 'corporate_power' }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+          VOICE_ORDER: 'eleven'
+          REMOTION_CONCURRENCY: '4'
+          EP: ${{ matrix.ep }}
+        run: |
+          mkdir -p out
+          python cine.py "content/series30/$EP.json" "out/series_$EP.mp4"
+          python review.py "out/series_$EP.mp4" "content/series30/$EP.json" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: series-${{ matrix.ep }}
+          path: out/
+          retention-days: 14
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/a
+          pattern: series-*
+          merge-multiple: true
+      - name: Publish to the 'samples' branch (watchable without login)
+        run: |
+          mkdir -p /tmp/s && cp /tmp/a/* /tmp/s/ && cd /tmp/s
+          git init -q -b samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "series samples $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples

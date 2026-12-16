@@ -1,8 +1,7 @@
 name: Stockwalo daily Reel
 
 on:
-  schedule:
-    - cron: '0 14 * * *'   # 14:00 UTC = 7:30 PM IST (GitHub can start it 5-30 min late)
+  # Daily cron removed 16 Dec 2026: old formats are paused during the 30-day series (schedule.yml posts the series).
   workflow_dispatch:
     inputs:
       mode:

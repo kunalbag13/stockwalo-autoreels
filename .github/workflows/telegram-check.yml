@@ -1,0 +1,16 @@
+name: Telegram check (posts nothing)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['telegram_post.py', '.github/workflows/telegram-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python telegram_post.py check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}

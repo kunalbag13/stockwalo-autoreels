@@ -1,0 +1,64 @@
+name: Daily posting (carousel, gold, reel, story)
+
+# Times in IST: carousel 10:00, gold/silver 12:30, reel 19:30, story 20:00 (GitHub cron is UTC and can run a few minutes late).
+# Nothing is really posted until config/live_on exists: until then every run is a dry run.
+# Scheduled runs only work once this file is on the default branch (main).
+on:
+  schedule:
+    - cron: '30 4 * * *'    # 10:00 IST carousel
+    - cron: '0 7 * * *'     # 12:30 IST gold & silver
+    - cron: '0 14 * * *'    # 19:30 IST reel
+    - cron: '30 14 * * *'   # 20:00 IST story
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'carousel / rates / reel / story'
+        required: true
+        default: 'carousel'
+      date:
+        description: 'YYYY-MM-DD (empty = today IST)'
+        required: false
+        default: ''
+  push:
+    branches: ['claude/**']
+    paths: ['publish.py', '.github/workflows/schedule.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-${{ github.event.inputs.kind || github.event.schedule || 'push' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests
+      - name: Which post
+        run: |
+          case "${{ github.event.schedule }}" in
+            '30 4 * * *') k=carousel;; '0 7 * * *') k=rates;; '0 14 * * *') k=reel;; '30 14 * * *') k=story;;
+            *) k="${{ github.event.inputs.kind || 'carousel' }}";;
+          esac
+          echo "KIND=$k" >> $GITHUB_ENV
+      - if: env.KIND == 'rates'
+        run: cd remotion && npm ci --no-audit --no-fund
+      - run: python publish.py "$KIND" ${{ github.event.inputs.date }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

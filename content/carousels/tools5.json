@@ -1,0 +1,70 @@
+{
+ "template": "Tips",
+ "caption": "Chart padhna seekh rahe ho? Ye 5 FREE tools save kar lo 📌\n\nKaunsa tool aap already use karte ho? Comment mein batao.\nUs dost ko bhejo jo sirf tips pe trade karta hai.\n\nSirf education ke liye. Kisi tool ya stock ki sifarish nahi, koi paid partnership nahi.\n\n#stockmarket #trading #technicalanalysis #stockwalo #sharemarket",
+ "slides": [
+  {
+   "kind": "cover",
+   "sub": "100% FREE",
+   "title": "*5 FREE Tools* jo har Trader ke paas hone chahiye",
+   "hl": "Save kar lo, roz kaam aayenge",
+   "note": "Swipe karo →",
+   "count": 5
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "TradingView",
+    "tag": "FREE PLAN",
+    "what": "Free mein chart, drawing tools aur indicators",
+    "use": "Support / Resistance lines kheencho, trend dekho",
+    "mock": "chart"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "NSE India",
+    "tag": "OFFICIAL",
+    "what": "Exchange ki apni website: live price, option chain, company announcements",
+    "use": "Data seedha source se, kisi group se nahi",
+    "mock": "quote"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Screener.in",
+    "tag": "FREE",
+    "what": "Kisi bhi company ke 10 saal ke numbers ek page par",
+    "use": "Chart ke saath business bhi samjho",
+    "mock": "bars"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Chartink",
+    "tag": "FREE SCANNER",
+    "what": "Apni condition daalo, matching stocks ki list milegi",
+    "use": "Jaise: aaj jinka volume 2 guna hua",
+    "mock": "scan"
+   }
+  },
+  {
+   "kind": "item",
+   "item": {
+    "name": "Economic Calendar",
+    "tag": "Investing.com",
+    "what": "Kab kaunsa bada event aane wala hai: RBI policy, US data, GDP",
+    "use": "Bade event wale din extra saavdhan raho",
+    "mock": "calendar"
+   }
+  },
+  {
+   "kind": "cta",
+   "question": "Aap inmein se *kaunsa* tool use karte ho?",
+   "share": "Us dost ko bhejo jo sirf tips pe trade karta hai",
+   "note": "Sirf education ke liye · Kisi tool/stock ki sifarish nahi · @stockwalo"
+  }
+ ]
+}

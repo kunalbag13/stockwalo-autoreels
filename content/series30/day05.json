@@ -1,0 +1,338 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 5,
+ "of": 30,
+ "topic": "Timeframe",
+ "next": "Volume",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "D1": {
+   "c": [
+    100.29,
+    101.02,
+    101.98,
+    102.82,
+    103.0,
+    102.86,
+    102.47,
+    102.02,
+    101.67,
+    101.5,
+    101.83,
+    102.63,
+    103.79,
+    104.7,
+    105.0,
+    104.87,
+    104.59,
+    103.98,
+    103.68,
+    103.6,
+    103.94,
+    104.74,
+    106.03,
+    106.9,
+    107.2,
+    107.09,
+    106.67,
+    106.54,
+    106.23,
+    106.0
+   ],
+   "o0": 99.7
+  },
+  "M5": {
+   "c": [
+    107.11,
+    106.87,
+    106.71,
+    106.6,
+    106.64,
+    106.77,
+    106.9,
+    106.9,
+    106.8,
+    106.51,
+    106.27,
+    106.2,
+    106.24,
+    106.31,
+    106.42,
+    106.5,
+    106.4,
+    106.18,
+    105.86,
+    105.8,
+    105.84,
+    105.95,
+    106.02,
+    106.1,
+    106.0,
+    105.73,
+    105.49,
+    105.4
+   ],
+   "o0": 107.3
+  }
+ },
+ "cover": {
+  "hook": "Same share… upar bhi, neeche bhi?",
+  "chart": {
+   "mode": "custom",
+   "data": "D1",
+   "tag": "SHARE · DAILY",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Same share. Ek chart bolta hai *upar*. Doosra bolta hai *neeche*. Aur dono *sach* hain.",
+    "[surprised] सेम शेयर। एक चार्ट बोलता है ऊपर। दूसरा बोलता है नीचे। और दोनों सच हैं!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "D1",
+     "from": 0,
+     "to": 30,
+     "heading": "Daily: *upar*",
+     "tag": "SHARE · DAILY"
+    },
+    {
+     "at": 0.45,
+     "type": "chart",
+     "mode": "custom",
+     "data": "M5",
+     "from": 0,
+     "to": 28,
+     "heading": "5 min: *neeche*",
+     "hstyle": "red",
+     "tag": "SHARE · 5 MIN"
+    }
+   ],
+   "min": 4.8
+  },
+  {
+   "say": [
+    "Fark sirf *timeframe* ka hai.",
+    "[confident] फ़र्क़ सिर्फ़ टाइमफ़्रेम का है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Fark sirf",
+       "s": "thin"
+      },
+      {
+       "t": "*Timeframe*",
+       "s": "acc",
+       "size": 150
+      }
+     ]
+    }
+   ],
+   "min": 2.6
+  },
+  {
+   "say": [
+    "Day five. Aaj ka concept: *timeframe*.",
+    "[excited] डे फ़ाइव। आज का कॉन्सेप्ट: टाइमफ़्रेम!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "day"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Timeframe matlab ek candle kitne time ki hai. Five minute chart me har candle paanch minute. Daily chart me har candle *poora din*.",
+    "[warmly] टाइमफ़्रेम मतलब एक कैंडल कितने टाइम की है। फ़ाइव मिनट चार्ट में हर कैंडल पाँच मिनट। डेली चार्ट में हर कैंडल पूरा दिन।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "1 candle =",
+       "s": "thin"
+      },
+      {
+       "t": "*5 minute*",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "ya",
+       "s": "thin"
+      },
+      {
+       "t": "*poora din*",
+       "s": "big",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Google Maps jaisa socho. Pehle *desh* dekho, phir *shehar*, phir *gali*.",
+    "[excited] गूगल मैप्स जैसा सोचो। पहले देश देखो, फिर शहर, फिर गली।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Google Maps *rule*",
+     "items": [
+      {
+       "w": "DAILY",
+       "t": "Desh",
+       "d": "Market ki asli direction"
+      },
+      {
+       "w": "1 HOUR",
+       "t": "Shehar",
+       "d": "Important zones"
+      },
+      {
+       "w": "5 MIN",
+       "t": "Gali",
+       "d": "Entry ka sahi time"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bada timeframe batata hai *direction*. Chhota timeframe batata hai *entry*.",
+    "[confident] बड़ा टाइमफ़्रेम बताता है डायरेक्शन। छोटा टाइमफ़्रेम बताता है एंट्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bada = *direction*",
+       "s": "big",
+       "size": 104
+      },
+      {
+       "t": "Chhota = *entry*",
+       "s": "big",
+       "size": 104
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse badi galti? Sirf one minute chart dekh ke trade lena. Har chhoti hil-dul *signal* lagti hai, aur aap baar baar *phanste* ho.",
+    "[serious] सबसे बड़ी ग़लती? सिर्फ़ वन मिनट चार्ट देख के ट्रेड लेना। हर छोटी हिल-डुल सिग्नल लगती है, और आप बार बार फँसते हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Sirf *1 min*",
+       "s": "big",
+       "size": 120
+      },
+      {
+       "t": "chart dekhna",
+       "s": "red",
+       "size": 110
+      }
+     ]
+    },
+    {
+     "at": 0.55,
+     "type": "chart",
+     "mode": "custom",
+     "data": "M5",
+     "from": 0,
+     "to": 28,
+     "heading": "Har hil-dul = *signal?*",
+     "hstyle": "red",
+     "tag": "SHARE · 1 MIN"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule simple hai: pehle daily dekho, phir chhota. Dono ek hi direction me hon, tabhi *socho*.",
+    "[confident] रूल सिंपल है: पहले डेली देखो, फिर छोटा। दोनों एक ही डायरेक्शन में हों, तभी सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "D1",
+     "from": 0,
+     "to": 30,
+     "heading": "Pehle *daily*, phir chhota",
+     "tag": "SHARE · DAILY"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab batao, tum kaunsa timeframe dekhte ho? Comment karo: *five minute*, *one hour*, ya *daily*.",
+    "[friendly] अब बताओ, तुम कौनसा टाइमफ़्रेम देखते हो? कमेंट करो: फ़ाइव मिनट, वन आवर, या डेली।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "keyword": "DAILY",
+     "question": "Tum kaunsa dekhte ho?",
+     "options": [
+      "DAILY",
+      "1 HOUR",
+      "5 MIN"
+     ]
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Day five complete. Kal Day six: *Volume*. Move ke peeche kitna dum hai? Follow kar lo.",
+    "[excited] डे फ़ाइव कम्प्लीट! कल डे सिक्स: वॉल्यूम। मूव के पीछे कितना दम है? फ़ॉलो कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Same share. Ek chart bolta upar, doosra neeche. Dono sach? 🤯\n\nDAY 05/30: TIMEFRAME\n\n🕯️ Timeframe = 1 candle kitne time ki hai\n🗺️ Google Maps rule: Daily = desh, 1H = shehar, 5 min = gali\n🧭 Bada timeframe = direction, chhota = entry\n⚠️ Galti: sirf 1 min chart dekh ke trade lena\n\n💬 Tum kaunsa timeframe dekhte ho? Comment karo: 5 MIN | 1 HOUR | DAILY 👇\n🔖 Save karo\n📤 Us dost ko bhejo jo sirf 1 min chart pe trade karta hai\n➡️ Follow karo, kal Day 06: Volume\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#Timeframe #PriceAction #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

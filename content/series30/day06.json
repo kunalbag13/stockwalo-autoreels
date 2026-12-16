@@ -1,0 +1,354 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 6,
+ "of": 30,
+ "topic": "Volume",
+ "next": "Breakout vs Fakeout",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "data": {
+  "A": {
+   "c": [
+    100.07,
+    100.26,
+    100.58,
+    100.87,
+    100.88,
+    101.0,
+    100.97,
+    100.97,
+    100.85,
+    100.74,
+    100.53,
+    100.6,
+    100.65,
+    100.68,
+    100.97,
+    101.26,
+    101.28,
+    101.4,
+    101.52,
+    101.85,
+    102.25,
+    102.84,
+    103.19,
+    103.2
+   ],
+   "o0": 99.8,
+   "v": [
+    40,
+    42,
+    38,
+    45,
+    41,
+    39,
+    44,
+    40,
+    37,
+    42,
+    46,
+    43,
+    48,
+    52,
+    50,
+    55,
+    58,
+    62,
+    75,
+    92,
+    110,
+    128,
+    140,
+    150
+   ]
+  },
+  "B": {
+   "c": [
+    100.08,
+    100.34,
+    100.67,
+    100.91,
+    101.12,
+    101.2,
+    101.17,
+    101.07,
+    101.12,
+    100.85,
+    100.74,
+    100.8,
+    100.88,
+    101.04,
+    101.34,
+    101.66,
+    101.86,
+    102.0,
+    102.07,
+    102.18,
+    102.51,
+    102.78,
+    103.04,
+    103.1
+   ],
+   "o0": 99.8,
+   "v": [
+    150,
+    140,
+    132,
+    128,
+    120,
+    112,
+    105,
+    100,
+    94,
+    90,
+    86,
+    80,
+    76,
+    70,
+    66,
+    62,
+    58,
+    54,
+    50,
+    46,
+    44,
+    40,
+    38,
+    35
+   ]
+  }
+ },
+ "cover": {
+  "hook": "Dono +3%… ek me dum, ek me dhoka",
+  "chart": {
+   "mode": "custom",
+   "data": "A",
+   "vol": true,
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Do share. Dono teen percent upar. Par ek me *dum* hai, aur doosre me *dhoka*.",
+    "[excited] दो शेयर। दोनों तीन परसेंट ऊपर। पर एक में दम है, और दूसरे में धोखा!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "A",
+     "from": 0,
+     "to": 24,
+     "heading": "Share A: *+3%*",
+     "tag": "SHARE A · EXAMPLE"
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "from": 0,
+     "to": 24,
+     "heading": "Share B: *+3%*",
+     "tag": "SHARE B · EXAMPLE"
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Fark dikhta hai chart ke neeche: *volume*.",
+    "[confident] फ़र्क़ दिखता है चार्ट के नीचे: वॉल्यूम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Fark chart ke",
+       "s": "thin"
+      },
+      {
+       "t": "*neeche* hai",
+       "s": "big",
+       "size": 130
+      }
+     ]
+    }
+   ],
+   "min": 2.8
+  },
+  {
+   "say": [
+    "Day six. Aaj ka concept: *volume*.",
+    "[excited] डे सिक्स। आज का कॉन्सेप्ट: वॉल्यूम!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "day"
+    }
+   ],
+   "min": 3.0
+  },
+  {
+   "say": [
+    "Volume matlab kitne shares khareede aur beche gaye. Jitna zyada volume, utne zyada log *shamil*.",
+    "[warmly] वॉल्यूम मतलब कितने शेयर्स ख़रीदे और बेचे गए। जितना ज़्यादा वॉल्यूम, उतने ज़्यादा लोग शामिल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "A",
+     "from": 0,
+     "to": 24,
+     "heading": "Volume = *kitne log*",
+     "vol": true,
+     "tag": "SHARE A · EXAMPLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price upar aur volume bhi upar? Move me *dum* hai. Bade players kharid rahe hain.",
+    "[excited] प्राइस ऊपर और वॉल्यूम भी ऊपर? मूव में दम है! बड़े प्लेयर्स ख़रीद रहे हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "A",
+     "from": 24,
+     "to": 24,
+     "heading": "Price + Volume upar = *dum*",
+     "hsize": 66,
+     "vol": true,
+     "tag": "SHARE A · EXAMPLE",
+     "callouts": [
+      {
+       "i": 19,
+       "p": 100.0,
+       "text": "VOLUME SPIKE",
+       "col": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price upar, par volume *girta* hua? Saavdhaan. Move *thak* raha hai.",
+    "[serious] प्राइस ऊपर, पर वॉल्यूम गिरता हुआ? सावधान। मूव थक रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "B",
+     "from": 0,
+     "to": 24,
+     "heading": "Volume *gir* raha hai",
+     "hstyle": "red",
+     "vol": true,
+     "tag": "SHARE B · EXAMPLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Lambi green candle dekh ke khush mat ho. Bina volume ka breakout, aksar *fake* nikalta hai.",
+    "[firmly] लंबी ग्रीन कैंडल देख के ख़ुश मत हो। बिना वॉल्यूम का ब्रेकआउट, अक्सर फ़ेक निकलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Bina volume",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "breakout =",
+       "s": "thin"
+      },
+      {
+       "t": "aksar *fake*",
+       "s": "red",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho: price batata hai *kya* hua. Volume batata hai *kitne dum* se hua.",
+    "[confident] एक लाइन याद रखो: प्राइस बताता है क्या हुआ। वॉल्यूम बताता है कितने दम से हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "label"
+      },
+      {
+       "t": "Price = *kya* hua",
+       "s": "big",
+       "size": 96
+      },
+      {
+       "t": "Volume = *kitne dum* se",
+       "s": "big",
+       "size": 96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Volume padhne ki cheat sheet chahiye? Comment karo *VOLUME*. Aur us dost ko bhejo jo sirf candle dekhta hai.",
+    "[friendly] वॉल्यूम पढ़ने की चीट शीट चाहिए? कमेंट करो वॉल्यूम! और उस दोस्त को भेजो जो सिर्फ़ कैंडल देखता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "keyword": "VOLUME",
+     "title": "Volume Cheat Sheet"
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Day six complete. Kal Day seven: *Breakout ya Fakeout*. Asli aur nakli breakout ka fark. Follow kar lo.",
+    "[excited] डे सिक्स कम्प्लीट! कल डे सेवन: ब्रेकआउट या फ़ेकआउट। असली और नकली ब्रेकआउट का फ़र्क़। फ़ॉलो कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Dono share +3%. Ek me dum, ek me dhoka 👀\n\nDAY 06/30: VOLUME\n\n📊 Volume = kitne shares khareede-beche gaye\n🟩 Price upar + Volume upar = move me dum\n🟥 Price upar + Volume neeche = move thak raha hai\n⚠️ Bina volume ka breakout aksar fake\n🧠 Price batata hai kya hua, volume batata hai kitne dum se\n\n📄 Volume cheat sheet chahiye? Comment karo \"VOLUME\" 👇\n🔖 Save karo\n📤 Us dost ko bhejo jo sirf candle dekhta hai\n➡️ Follow karo, kal Day 07: Breakout ya Fakeout\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#VolumeTrading #PriceAction #StockMarketIndia #ChartPadhnaSeekho #Stockwalo"
+}

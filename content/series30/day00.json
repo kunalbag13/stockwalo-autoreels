@@ -1,0 +1,271 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 0,
+ "of": 30,
+ "topic": "Shuruaat",
+ "next": "Candlestick",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "cover": {
+  "title": "30 Din Challenge",
+  "hook": "Chart padhna seekho, roz 1 concept",
+  "chart": {
+   "mode": "many",
+   "f": 400
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Chart dekh ke kuch samajh aata hai? Ya sirf upar neeche ki *lines* dikhti hain?",
+    "[curious] चार्ट देख के कुछ समझ आता है? या सिर्फ़ ऊपर नीचे की लाइनें दिखती हैं?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "line",
+     "labels": false,
+     "heading": "Kuch *samajh* aata hai?"
+    }
+   ],
+   "min": 4.4
+  },
+  {
+   "say": [
+    "Zyada tar log tips pe trade karte hain. Kisi ne bola *kharido*, to kharid liya. Aur phir paisa *doob* gaya.",
+    "[serious] ज़्यादा तर लोग टिप्स पे ट्रेड करते हैं। किसी ने बोला ख़रीदो, तो ख़रीद लिया। और फिर पैसा डूब गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kisi ne bola",
+       "s": "thin"
+      },
+      {
+       "t": "*kharido*",
+       "s": "big",
+       "size": 140
+      }
+     ]
+    },
+    {
+     "at": 0.62,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Paisa",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "doob gaya.",
+       "s": "red",
+       "size": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye aaj se shuru ho raha hai: *Chart Padhna Seekho*. Tees din. Tees concepts.",
+    "[excited] इसलिए आज से शुरू हो रहा है: चार्ट पढ़ना सीखो! तीस दिन। तीस कॉन्सेप्ट्स।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Aaj se shuru",
+       "s": "label"
+      },
+      {
+       "t": "Chart Padhna",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "*Seekho*",
+       "s": "acc",
+       "size": 150
+      },
+      {
+       "t": "30 din · 30 concepts",
+       "s": "thin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Roz shaam saade saat baje, ek naya concept. Ek minute me. Bilkul *simple* Hinglish me.",
+    "[warmly] रोज़ शाम साढ़े सात बजे, एक नया कॉन्सेप्ट। एक मिनट में। बिल्कुल सिंपल हिंग्लिश में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Roz shaam",
+       "s": "thin"
+      },
+      {
+       "t": "*7:30 PM*",
+       "s": "acc",
+       "size": 170
+      },
+      {
+       "t": "1 concept · 1 minute",
+       "s": "label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehla hafta, *basics*: candle, support, trend. Doosra, *patterns*. Teesra, *indicators*. Aur chautha, sabse zaroori: *risk* aur psychology.",
+    "[confident] पहला हफ़्ता, बेसिक्स: कैंडल, सपोर्ट, ट्रेंड। दूसरा, पैटर्न्स। तीसरा, इंडिकेटर्स। और चौथा, सबसे ज़रूरी: रिस्क और साइकोलॉजी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "30 din ka *raasta*",
+     "items": [
+      {
+       "w": "WEEK 1",
+       "t": "Basics",
+       "d": "Candle · Support · Trend · Volume"
+      },
+      {
+       "w": "WEEK 2",
+       "t": "Patterns",
+       "d": "Doji · Hammer · Double Top · Flag"
+      },
+      {
+       "w": "WEEK 3",
+       "t": "Indicators",
+       "d": "Moving Average · RSI · MACD · VWAP"
+      },
+      {
+       "w": "WEEK 4",
+       "t": "Risk + Psychology",
+       "d": "Stop Loss · 1% Rule · FOMO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur Day thirty pe milegi poori trading *checklist*. Har trade se pehle ka ek page.",
+    "[excited] और डे थर्टी पे मिलेगी पूरी ट्रेडिंग चेकलिस्ट! हर ट्रेड से पहले का एक पेज।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Day 30",
+       "s": "label"
+      },
+      {
+       "t": "Poori trading",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "*checklist*",
+       "s": "acc",
+       "size": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Koi tip nahi. Koi target nahi. Sirf chart padhna seekhna hai, taaki aage se *khud* faisla le sako.",
+    "[firmly] कोई टिप नहीं। कोई टारगेट नहीं। सिर्फ़ चार्ट पढ़ना सीखना है, ताकि आगे से ख़ुद फ़ैसला ले सको।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Koi tip nahi.",
+       "s": "red",
+       "size": 96
+      },
+      {
+       "t": "Koi target nahi.",
+       "s": "red",
+       "size": 96
+      }
+     ]
+    },
+    {
+     "at": 0.5,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf",
+       "s": "thin"
+      },
+      {
+       "t": "*khud* padhna",
+       "s": "big",
+       "size": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saath me seekhna hai? Comment karo *READY*. Aur us dost ko bhejo, jo hamesha tips ke peeche bhaagta hai.",
+    "[friendly] साथ में सीखना है? कमेंट करो रेडी! और उस दोस्त को भेजो, जो हमेशा टिप्स के पीछे भागता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "keyword": "READY",
+     "question": "Saath seekhoge?",
+     "options": [
+      "READY"
+     ]
+    }
+   ],
+   "min": 4.6
+  },
+  {
+   "say": [
+    "Kal se Day one: *Candlestick*. Follow kar lo, ek bhi din miss mat karna.",
+    "[excited] कल से डे वन: कैंडलस्टिक! फ़ॉलो कर लो, एक भी दिन मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ],
+   "min": 5.0
+  }
+ ],
+ "caption": "Chart dekh ke kuch samajh aata hai? Ya sirf lines? 📉📈\n\nDAY 00/30: SHURUAAT\nAaj se \"Chart Padhna Seekho\": 30 din, 30 concepts, roz 7:30 PM.\n\n🗺️ Week 1: Basics (candle, support, trend, volume)\n🧩 Week 2: Patterns\n📊 Week 3: Indicators\n🛡️ Week 4: Risk + Psychology\n✅ Day 30: poori trading checklist\n\nKoi tip nahi, koi target nahi. Sirf khud chart padhna.\n\n💬 Saath seekhna hai? Comment karo \"READY\" 👇\n📤 Us dost ko bhejo jo hamesha tips ke peeche bhaagta hai\n➡️ Follow karo, kal se Day 01: Candlestick\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#StockMarketIndia #ChartPadhnaSeekho #TradingForBeginners #30DayChallenge #Stockwalo"
+}

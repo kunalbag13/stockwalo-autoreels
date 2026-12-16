@@ -1,0 +1,309 @@
+{
+ "series": "Chart Padhna Seekho · 30 Din",
+ "day": 2,
+ "of": 30,
+ "topic": "Support",
+ "next": "Resistance",
+ "accent": "gold",
+ "voice_env": {
+  "ELEVENLABS_MODEL": "eleven_v4",
+  "ELEVENLABS_STABILITY": "0.0",
+  "ELEVENLABS_SIMILARITY": "0.85"
+ },
+ "scenes": [
+  {
+   "say": [
+    "Ye share teen baar *100* rupaye pe aaya… aur teeno baar wapas *uchhal* gaya. Kyun?",
+    "[excited] ये शेयर तीन बार सौ रुपये पे आया… और तीनों बार वापस उछल गया! [curious] क्यों?"
+   ],
+   "min": 4.6,
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 0,
+     "to": 21,
+     "notes": [
+      "touches"
+     ],
+     "heading": "*₹100* pe 3 baar *bounce*",
+     "hsize": 70
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye samajh gaye, to chart pe sabse *important* line dikhne lagegi.",
+    "[confident] ये समझ गए, तो चार्ट पे सबसे इम्पॉर्टेंट लाइन दिखने लगेगी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ye samajh gaye",
+       "s": "thin"
+      }
+     ]
+    },
+    {
+     "at": 0.38,
+     "type": "title",
+     "lines": [
+      {
+       "t": "to chart ki",
+       "s": "big"
+      },
+      {
+       "t": "*sabse important line*",
+       "s": "big",
+       "size": 92
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day two. Aaj ka concept: *support*.",
+    "[excited] डे टू। आज का कॉन्सेप्ट: सपोर्ट!"
+   ],
+   "min": 3.0,
+   "shots": [
+    {
+     "at": 0,
+     "type": "day"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Support ko *floor* samjho. Ball zameen pe girti hai, aur *uchhal* jaati hai. Price bhi ek level pe aake *ruk* jaata hai.",
+    "[warmly] सपोर्ट को फ़्लोर समझो। बॉल ज़मीन पे गिरती है, और उछल जाती है। प्राइस भी एक लेवल पे आके रुक जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "ball",
+     "tag": "ANALOGY",
+     "heading": "Support = *Floor*",
+     "hsize": 96
+    },
+    {
+     "at": 0.5,
+     "type": "chart",
+     "mode": "sr",
+     "from": 4,
+     "to": 13,
+     "notes": [
+      "line"
+     ],
+     "heading": "Price yahan *ruk* jaata hai"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyun? Kyunki *100* pe buyers wait kar rahe hain. Unhe ye price *sasta* lagta hai. Price aate hi wo khareedte hain, aur price ko upar *dhakel* dete hain.",
+    "[intrigued] क्यों? क्योंकि सौ पे बायर्स वेट कर रहे हैं। उन्हें ये प्राइस सस्ता लगता है। प्राइस आते ही वो ख़रीदते हैं, और प्राइस को ऊपर धकेल देते हैं!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 21,
+     "notes": [
+      "line",
+      "buyers"
+     ],
+     "heading": "*Buyers* yahan wait karte hain"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jitni baar price kisi level se *palta*, wo support utna *strong* maana jaata hai.",
+    "[confident] जितनी बार प्राइस किसी लेवल से पलटा, वो सपोर्ट उतना स्ट्रॉन्ग माना जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 0,
+     "to": 21,
+     "notes": [
+      "line",
+      "touches"
+     ],
+     "heading": "Zyada touch = *strong*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par dhyan do. Support ek patli *line* nahi hoti. Ye ek *zone* hota hai.",
+    "[seriously] पर ध्यान दो। सपोर्ट एक पतली लाइन नहीं होती। ये एक ज़ोन होता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Patli line?",
+       "s": "big",
+       "size": 110
+      },
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 150,
+       "delay": 12
+      }
+     ]
+    },
+    {
+     "at": 0.45,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 21,
+     "notes": [
+      "zone",
+      "touches"
+     ],
+     "heading": "Support = *zone*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sabse badi galti? Ye sochna ki support *hamesha* bachayega.",
+    "[serious] और सबसे बड़ी ग़लती? ये सोचना कि सपोर्ट हमेशा बचाएगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sabse badi galti",
+       "s": "label"
+      },
+      {
+       "t": "Support *hamesha*",
+       "s": "big",
+       "size": 100
+      },
+      {
+       "t": "bachayega?",
+       "s": "big",
+       "size": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "*Nahi.* Jab bechne wale zyada ho jaate hain, support *toot* jaata hai. Aur price tezi se girta hai.",
+    "[firmly] नहीं! [tense] जब बेचने वाले ज़्यादा हो जाते हैं, सपोर्ट टूट जाता है। और प्राइस तेज़ी से गिरता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Nahi.",
+       "s": "red",
+       "size": 230
+      }
+     ]
+    },
+    {
+     "at": 0.18,
+     "type": "chart",
+     "mode": "sr",
+     "from": 21,
+     "to": 27,
+     "notes": [
+      "zone",
+      "break"
+     ],
+     "heading": "Support *toota*",
+     "hstyle": "red"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur mazedaar baat. Toota hua support, aksar naya *resistance* ban jaata hai. Price wahan tak wapas aata hai… aur phir se *palat* jaata hai.",
+    "[excited] और मज़ेदार बात! टूटा हुआ सपोर्ट, अक्सर नया रेज़िस्टेंस बन जाता है। प्राइस वहाँ तक वापस आता है… और फिर से पलट जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "sr",
+     "from": 26,
+     "to": 34,
+     "notes": [
+      "zone",
+      "broken",
+      "flip"
+     ],
+     "heading": "Support → *Resistance*"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chart pe support kaise *draw* karte hain, step by step guide chahiye? Comment karo *SUPPORT*, PDF bhej denge.",
+    "[friendly] चार्ट पे सपोर्ट कैसे ड्रॉ करते हैं, स्टेप बाय स्टेप गाइड चाहिए? कमेंट करो सपोर्ट, पी डी एफ़ भेज देंगे।"
+   ],
+   "min": 4.2,
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "keyword": "SUPPORT",
+     "title": "Support Drawing Guide"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Day two complete. Kal, Day three: *Resistance*. Price upar jaate jaate kahan *ruk* jaata hai? Follow kar lo, miss mat karna.",
+    "[excited] डे टू कम्प्लीट! कल, डे थ्री: रेज़िस्टेंस। प्राइस ऊपर जाते जाते कहाँ रुक जाता है? फ़ॉलो कर लो, मिस मत करना।"
+   ],
+   "min": 5.0,
+   "shots": [
+    {
+     "at": 0,
+     "type": "done"
+    }
+   ]
+  }
+ ],
+ "caption": "3 baar ₹100 pe aaya… 3 baar bounce. Kyun? 📉📈\n\nDAY 02/30: SUPPORT\nChart padhna seekho, 30 din, 30 concepts.\n\n🧱 Support = floor. Price yahan ruk jaata hai, kyunki buyers yahan khareedte hain\n🔁 Jitne zyada touch, utna strong support\n📏 Support line nahi, ZONE hota hai\n⚠️ Support hamesha nahi bachata. Toot bhi sakta hai\n🔄 Toota support aksar naya resistance ban jaata hai\n\n📄 Support drawing guide PDF chahiye? Comment karo \"SUPPORT\" 👇\n🔖 Save karo, chart dekhte waqt kaam aayega.\n\nKal Day 03: Resistance.\n\nSirf education ke liye. Investment advice nahi. Example prices hain.\n\n#SupportAndResistance #PriceAction #StockMarketIndia #TradingForBeginners #ChartPadhnaSeekho #Stockwalo",
+ "cover": {
+  "hook": "3 baar ₹100… 3 baar bounce",
+  "chart": {
+   "mode": "sr",
+   "from": 0,
+   "to": 21,
+   "notes": [
+    "zone",
+    "touches"
+   ],
+   "f": 300
+  }
+ }
+}
