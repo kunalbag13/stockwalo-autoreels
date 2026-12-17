@@ -148,6 +148,7 @@ export const Long: React.FC<{tl: LongTimeline}> = ({tl}) => {
 // Thumbnail 1280x720: 2-4 big words, one chart, logo.
 export const Thumb: React.FC<{variant: number; big: string; small: string; tag: string}> = ({variant, big, small, tag}) => {
   const words = big.split('|');
+  if (variant === 3) return <Thumb3 words={words} small={small} tag={tag} />;
   return (
     <AbsoluteFill style={{fontFamily: MONT, background: COL.bg, overflow: 'hidden'}}>
       <Background f={60} accent={variant === 2 ? COL.green : COL.gold} w={1280} h={720} />
@@ -173,3 +174,29 @@ export const Thumb: React.FC<{variant: number; big: string; small: string; tag: 
     </AbsoluteFill>
   );
 };
+
+// Variant 3 (for YouTube Test & Compare): mirrored, red mood, chart on the left, words right-aligned.
+const Thumb3: React.FC<{words: string[]; small: string; tag: string}> = ({words, small, tag}) => (
+  <AbsoluteFill style={{fontFamily: MONT, background: COL.bg, overflow: 'hidden'}}>
+    <Background f={90} accent={COL.red} w={1280} h={720} />
+    <div style={{position: 'absolute', left: -40, top: 60, width: 1080, height: 1920, transform: 'scale(0.62)', transformOrigin: 'top left'}}>
+      <div style={{position: 'absolute', inset: 0, transform: 'translateY(-420px)'}}>
+        <ShotView shot={{at: 0, type: 'chart', mode: 'many'} as any} f={400} dur={240}
+          tl={{fps: 30, total: 10, day: 1, of: 30, series: '', topic: '', next: '', accent: 'red', scenes: [], groups: []}} />
+      </div>
+    </div>
+    <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: 780, background: 'linear-gradient(270deg, rgba(5,7,10,.97) 62%, transparent)'}} />
+    <div style={{position: 'absolute', right: 60, top: 70, width: 720, textAlign: 'right'}}>
+      <div style={{display: 'inline-block', background: COL.gold, color: '#111', fontWeight: 800, fontSize: 30, padding: '8px 20px', borderRadius: 10,
+        letterSpacing: 3}}>{tag}</div>
+      {words.map((w, i) => (
+        <div key={i} style={{fontWeight: 900, fontSize: i === words.length - 1 ? 128 : 104, lineHeight: 1.0, marginTop: i ? 4 : 26,
+          color: i === words.length - 1 ? COL.red : COL.txt, textTransform: 'uppercase',
+          textShadow: i === words.length - 1 ? `0 0 40px ${COL.red}88` : '0 6px 30px rgba(0,0,0,.8)'}}>{w}</div>
+      ))}
+      <div style={{color: COL.txt, fontWeight: 700, fontSize: 36, marginTop: 26, opacity: 0.85}}>{small}</div>
+    </div>
+    <Img src={staticFile('logo.jpg')} style={{position: 'absolute', left: 40, bottom: 36, width: 96, height: 96, borderRadius: 48,
+      border: `4px solid ${COL.red}`}} />
+  </AbsoluteFill>
+);

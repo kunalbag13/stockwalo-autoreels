@@ -141,7 +141,8 @@ def week2():
                    "chart pattern in hindi", "doji candle", "hammer candlestick", "engulfing pattern", "head and shoulders pattern",
                    "double top double bottom", "flag pattern", "technical analysis hindi", "stockwalo"],
           "thumbs": [{"variant": 1, "big": "7 Patterns|Jo Har|Trader Dekhe", "small": "Doji se Flag tak · Hindi", "tag": "CANDLESTICK"},
-                     {"variant": 2, "big": "Chart|Patterns|Hindi", "small": "Candle + Chart patterns · 1 video", "tag": "COMPLETE GUIDE"}]}
+                     {"variant": 2, "big": "Chart|Patterns|Hindi", "small": "Candle + Chart patterns · 1 video", "tag": "COMPLETE GUIDE"},
+                     {"variant": 3, "big": "Ye Candle|Dikhi?|Ruko!", "small": "Pattern samjho, phir trade", "tag": "BEGINNERS"}]}
     return data, sc, yt, "Candlestick + Chart Patterns", "Indicators"
 
 
@@ -188,7 +189,8 @@ def week3():
                    "golden cross death cross", "vwap indicator hindi", "bollinger bands hindi", "gap up gap down", "technical indicators hindi",
                    "technical analysis for beginners", "stockwalo"],
           "thumbs": [{"variant": 1, "big": "RSI 70 =|Girega?|Galat!", "small": "RSI · MACD · MA · VWAP · Hindi", "tag": "INDICATORS"},
-                     {"variant": 2, "big": "Indicators|Sahi Se|Padho", "small": "7 indicators · 1 video", "tag": "COMPLETE GUIDE"}]}
+                     {"variant": 2, "big": "Indicators|Sahi Se|Padho", "small": "7 indicators · 1 video", "tag": "COMPLETE GUIDE"},
+                     {"variant": 3, "big": "Indicator|Ka Sach|Jaano", "small": "Kab kaam karta, kab nahi", "tag": "BEGINNERS"}]}
     return data, sc, yt, "Indicators", "Risk + Psychology"
 
 
@@ -236,7 +238,8 @@ def week4():
                    "risk reward ratio hindi", "position sizing hindi", "overtrading", "fomo trading", "revenge trading",
                    "trading journal hindi", "share market scam", "stockwalo"],
           "thumbs": [{"variant": 1, "big": "Paisa|Bachana|Seekho", "small": "Stop loss · Risk · Psychology", "tag": "RISK MANAGEMENT"},
-                     {"variant": 2, "big": "90% Log|Yahan|Haarte", "small": "SEBI study · Hindi", "tag": "MUST WATCH"}]}
+                     {"variant": 2, "big": "90% Log|Yahan|Haarte", "small": "SEBI study · Hindi", "tag": "MUST WATCH"},
+                     {"variant": 3, "big": "Stop Loss|Kahan|Lagaye?", "small": "Risk ka simple formula", "tag": "BEGINNERS"}]}
     return data, sc, yt, "Risk + Psychology", "Full Course"
 
 

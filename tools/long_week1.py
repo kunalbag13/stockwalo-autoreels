@@ -34,7 +34,8 @@ YT = {
              "support and resistance hindi", "trend kaise pehchane", "volume analysis hindi", "breakout trading hindi",
              "technical analysis hindi", "share market kaise sikhe", "chart reading hindi", "stockwalo"],
     "thumbs": [{"variant": 1, "big": "Chart|Kaise|Padhe?", "small": "Zero se · 7 concepts · Hindi", "tag": "BEGINNERS"},
-               {"variant": 2, "big": "Chart|Padhna|Seekho", "small": "Candle se Breakout tak · 1 video", "tag": "COMPLETE GUIDE"}],
+               {"variant": 2, "big": "Chart|Padhna|Seekho", "small": "Candle se Breakout tak · 1 video", "tag": "COMPLETE GUIDE"},
+               {"variant": 3, "big": "Chart Me|Kya|Dekhe?", "small": "Beginners ke 7 steps", "tag": "BEGINNERS"}],
 }
 
 
