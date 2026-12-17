@@ -1,5 +1,7 @@
 name: Auto-DM for comment keywords
 
+# GitHub runs this cron only every few hours in practice, so a scheduled run keeps polling every 4 min for ~5.5 h
+# (public repo: Actions minutes are free); the next cron run queues behind it, so coverage is continuous.
 # Every 15 min. Scheduled runs use live mode, which sends nothing until config/live_on exists.
 # Push to a claude/ branch: dry run, or test run (only comments saying TESTPDF) while config/dm_test exists. Manual run: mode dry (just list matches) or test (DM only the usernames in 'allow').
 on:
@@ -29,12 +31,20 @@ concurrency:
 jobs:
   dm:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests
-      - run: python dm_bot.py
+      - name: Answer keyword comments (scheduled runs loop for ~5.5 h)
+        run: |
+          end=$(( $(date +%s) + ${LOOP_SECONDS:-0} ))
+          while :; do
+            python dm_bot.py || echo "dm_bot failed this round"
+            [ "$(date +%s)" -lt "$end" ] || break
+            sleep 240
+          done
         env:
+          LOOP_SECONDS: ${{ github.event_name == 'schedule' && '19800' || '0' }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           DM_MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'live' || (hashFiles('config/dm_test') != '' && 'test' || 'dry')) }}
