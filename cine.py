@@ -105,16 +105,24 @@ def build(ep, silent=False):
             clips.append((t0 + VOFF, a))
         # words spread over the line by length; groups of up to 3, broken at punctuation
         tot = sum(len(w) + 2 for w, _ in ws)
-        tt, cur = t0 + VOFF, []
+        tt, cur, sw = t0 + VOFF, [], []
         for w, hi in ws:
             dw = ln * (len(w) + 2) / tot
             cur.append({"w": w.upper(), "hi": hi, "t0": round(tt, 3)})
+            sw.append((re.sub(r"[^a-z0-9]", "", w.lower()), tt))
             tt += dw
             if len(cur) == 3 or w[-1] in ".,?!…:":
                 groups.append({"t0": cur[0]["t0"], "t1": round(tt + 0.05, 3), "words": cur})
                 cur = []
         if cur:
             groups.append({"t0": cur[0]["t0"], "t1": round(tt + 0.05, 3), "words": cur})
+        # long-form "pops" (icons/chips that appear on a spoken word): pop.on = the word, matched in order
+        last = t0
+        for pp in sc.get("pops", []):
+            key = re.sub(r"[^a-z0-9]", "", str(pp.get("on", "")).lower())
+            hit = next((x for w, x in sw if key and w.startswith(key) and x >= last - 1e-6), None)
+            pp["t"] = round(hit if hit is not None else last + 0.3, 3)
+            last = pp["t"]
         t0 += dur
     for a, b in zip(groups, groups[1:]):  # no gaps between groups inside a line
         if b["t0"] - a["t1"] < 0.35:
@@ -168,6 +176,9 @@ def build(ep, silent=False):
                 add(at + 10 / FPS, pop)
             if any(x.get("s") == "red" for x in sh.get("lines", [])) or sh.get("hstyle") == "red" or at < 0.05:
                 add(at + 0.02, boom, 0.7)
+    for sc in out:
+        for pp in sc.get("pops", []):
+            add(pp["t"], pop, 0.45)
     for at, a in clips:
         add(at, a, 1.0)
     return tl, buf
