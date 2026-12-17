@@ -26,7 +26,8 @@ def _call(method, path, **params):
             continue
         if r.status_code == 200 and "error" not in js:
             return True, js
-        last = f"{r.status_code} {js.get('error', {}).get('message', r.text[:200])}"
+        err = js.get("error", {}) if isinstance(js, dict) else {}
+        last = f"{r.status_code} {err.get('message', r.text[:200])} {err.get('error_user_msg', '')}".strip()
         if r.status_code >= 500:
             time.sleep(8)
             continue
@@ -83,6 +84,10 @@ def carousel(text, image_urls, publish=True):
         if not ok:
             return False, f"Threads item: {js}"
         kids.append(js["id"])
+    for k in kids:  # the carousel container is refused ("Invalid parameter") while items are still processing
+        ok, why = _wait(k)
+        if not ok:
+            return False, f"Threads item processing: {why}"
     ok, js = _call("POST", "me/threads", media_type="CAROUSEL", children=",".join(kids), text=text[:500])
     return _publish(js["id"], publish) if ok else (False, f"Threads carousel: {js}")
 
