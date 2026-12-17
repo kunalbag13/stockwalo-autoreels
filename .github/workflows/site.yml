@@ -1,0 +1,28 @@
+name: Lesson website (GitHub Pages, posts nothing)
+
+# Rebuilds the free lesson site every evening after the reel, with only the days already posted, onto the 'gh-pages' branch.
+on:
+  schedule:
+    - cron: '45 15 * * *'   # 21:15 IST
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/site.py', '.github/workflows/site.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/site.py /tmp/site
+      - name: Push to gh-pages
+        run: |
+          cd /tmp/site
+          git init -q -b gh-pages
+          git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "lesson site"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
