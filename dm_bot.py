@@ -28,6 +28,14 @@ ALLOW = {u.strip().lstrip("@").lower() for u in os.environ.get("DM_ALLOW", "").s
 REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
 PUBLIC_REPLY = os.environ.get("PUBLIC_REPLY", "1") == "1"
 ME = os.environ.get("IG_USERNAME", "stockwalo").lower()
+# Instagram restricted DMs on @stockwalo until 15 Jan 2027: while config/no_dm exists, keywords get a PUBLIC comment
+# reply that points to the free PDF on the lesson website (bio link) and Telegram. No DMs at all.
+NO_DM = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "no_dm"))
+LINK_LINES = [
+    "@{u} {what} free hai 📄 Bio ke link (website) me milegi. Telegram pe bhi: t.me/stockwalo",
+    "@{u} ye lo 🙌 {what}: bio ka link kholo, wahan free download. Updates Telegram t.me/stockwalo pe",
+    "@{u} {what} ready hai ✅ Profile ke bio link me dekho. Doubt ho to Telegram t.me/stockwalo pe pucho",
+]
 PUBLIC_LINES = ["DM check karo 📩", "Bhej diya, DM dekho ✅", "PDF DM mein hai 📩", "Done! Inbox check karo 🙌"]
 
 
@@ -151,6 +159,22 @@ def main():
                 continue
             if MODE not in ("test", "live"):
                 print(f"[DRY] @{user} '{c.get('text')}' -> {k}")
+                continue
+            if NO_DM:
+                v = kw[k]
+                what = f"Day {v['day']:02d} cheat sheet" if v.get("day") else ("30 din ka poora course PDF" if v.get("ebook") else "")
+                if not what:
+                    done.add(c["id"]); st["done"].append(c["id"])
+                    continue
+                ok, info = _call("POST", f"{c['id']}/replies",
+                                 data={"message": random.choice(LINK_LINES).format(u=user, what=what)})
+                print(f"[DM] public link reply @{user} {k}: {'ok' if ok else 'FAILED ' + str(info)}")
+                if ok:
+                    sent += 1
+                    done.add(c["id"]); st["done"].append(c["id"])
+                else:
+                    fail += 1
+                time.sleep(8)
                 continue
             ok, info = private_reply(c["id"], msg)
             print(f"[DM] @{user} {k}: {'sent' if ok else 'FAILED ' + str(info)}")
