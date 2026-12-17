@@ -9,6 +9,12 @@ on:
     - cron: '0 7 * * *'     # 12:30 IST gold & silver
     - cron: '0 14 * * *'    # 19:30 IST reel
     - cron: '30 14 * * *'   # 20:00 IST story
+    # Backups: GitHub cron can be late or skipped. publish.py keeps a log on the 'posted' branch,
+    # so a backup run only posts what the main run has not posted yet.
+    - cron: '15 5 * * *'    # 10:45 IST carousel backup
+    - cron: '0 8 * * *'     # 13:30 IST gold backup
+    - cron: '0 15 * * *'    # 20:30 IST reel backup
+    - cron: '30 15 * * *'   # 21:00 IST story backup
   workflow_dispatch:
     inputs:
       kind:
@@ -27,7 +33,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish-${{ github.event.inputs.kind || github.event.schedule || 'push' }}
+  group: publish   # one at a time, so the posted-log is always read after the previous run wrote it
   cancel-in-progress: false
 
 jobs:
@@ -46,7 +52,8 @@ jobs:
       - name: Which post
         run: |
           case "${{ github.event.schedule }}" in
-            '30 4 * * *') k=carousel;; '0 7 * * *') k=rates;; '0 14 * * *') k=reel;; '30 14 * * *') k=story;;
+            '30 4 * * *'|'15 5 * * *') k=carousel;; '0 7 * * *'|'0 8 * * *') k=rates;;
+            '0 14 * * *'|'0 15 * * *') k=reel;; '30 14 * * *'|'30 15 * * *') k=story;;
             *) k="${{ github.event.inputs.kind || 'carousel' }}";;
           esac
           echo "KIND=$k" >> $GITHUB_ENV
