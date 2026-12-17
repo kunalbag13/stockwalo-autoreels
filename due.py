@@ -59,6 +59,16 @@ def main():
                           json={"ref": "main", "inputs": {"kind": kind, "date": day}}, timeout=30)
         print(f"[DUE] {key} not posted yet: dispatch -> HTTP {r.status_code}")
         st[key] = time.time()
+    # lesson site: rebuild once a day after 00:30 IST (site.yml's own cron is unreliable), so today's lesson + PDF is up before the reel
+    last = subprocess.run(["git", "log", "-1", "--format=%cI", "FETCH_HEAD"], cwd=HERE, capture_output=True, text=True) \
+        if subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "gh-pages"], cwd=HERE, capture_output=True).returncode == 0 else None
+    built = datetime.fromisoformat(last.stdout.strip()).astimezone(IST).strftime("%Y-%m-%d") if last and last.stdout.strip() else ""
+    if built != day and now.hour * 60 + now.minute >= 30 and time.time() - st.get("site/" + day, 0) > GAP:
+        r = requests.post(f"https://api.github.com/repos/{REPO}/actions/workflows/site.yml/dispatches",
+                          headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"},
+                          json={"ref": "main"}, timeout=30)
+        print(f"[DUE] lesson site last built {built or '?'}: dispatch -> HTTP {r.status_code}")
+        st["site/" + day] = time.time()
     json.dump(st, open(STATE, "w"))
 
 

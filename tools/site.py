@@ -58,7 +58,7 @@ def main(out, today):
     kw = json.load(open(os.path.join(HERE, "content", "series30", "keywords.json"), encoding="utf-8"))
     pdf_by_day = {v["day"]: (k, v["pdf"]) for k, v in kw.items() if isinstance(v, dict) and v.get("pdf") and v.get("day")}
     when = dates()
-    cards = []
+    cards, pdfs = [], []
     for n in range(0, 31):
         name = f"day{n:02d}"
         p = os.path.join(HERE, "content", "series30", name + ".json")
@@ -78,6 +78,8 @@ def main(out, today):
         body += "<h2>Poora lesson</h2>" + "".join(f"<p>{html.escape(l)}</p>" for l in lines)
         if n in pdf_by_day:
             k, pdf = pdf_by_day[n]
+            pdfs.append(f'<a class="card" href="{RAW}/pdfs/{pdf}"><span class="day">Day {n:02d}</span>{html.escape(ep["topic"])} cheat sheet '
+                        f'<span class="muted">({k})</span> ⬇</a>')
             body += f'<h2>Cheat sheet</h2><p><a href="{RAW}/pdfs/{pdf}">Free PDF download</a> · ya Instagram reel pe <b>{k}</b> comment karo.</p>'
         if ep.get("next"):
             body += f'<p class="muted">Kal (Day {n + 1:02d}): {html.escape(ep["next"])}</p>'
@@ -85,10 +87,11 @@ def main(out, today):
         cards.append(f'<a class="card" href="{name}.html"><span class="day">Day {n:02d}</span>{html.escape(ep["topic"])}</a>')
     intro = ('<h1>Chart Padhna Seekho · 30 Din</h1><p>Share market chart padhna zero se, simple Hinglish me. Roz ek concept: '
              'candlestick, support, resistance, trend, volume, patterns, indicators aur risk management.</p>'
-             f'<p><a href="{RAW}/pdfs/course30.pdf">Poore 30 din ka free PDF course</a></p><h2>Lessons</h2>')
+             '<h2>Free PDFs</h2><p class="muted">Reel pe jo word comment karne ko bola tha, uski PDF yahan hai. Seedha download karo.</p>'
+             f'<a class="card" href="{RAW}/pdfs/course30.pdf"><span class="day">📘 COURSE</span>Poore 30 din ka course (ek PDF) ⬇</a>')
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Chart Padhna Seekho: Share Market Chart Hindi Me | Stockwalo", "Share market chart kaise padhe, Hindi/Hinglish me free 30 din ka course.",
-             intro + "".join(cards)))
+             intro + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"[SITE] {len(cards)} lessons -> {out}")
 
