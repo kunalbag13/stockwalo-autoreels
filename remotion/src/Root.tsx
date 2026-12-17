@@ -8,6 +8,7 @@ import {Banner} from './Banner';
 import {Logo} from './Logo';
 import {Episode, Timeline} from './Episode';
 import {Long, Thumb} from './Long';
+import {StyleDemo, DEMO_FRAMES} from './StyleDemo';
 
 const demo: Timeline = {fps: 30, total: 4, day: 1, of: 30, series: 'Chart Padhna Seekho', topic: 'Candlestick', next: 'Support',
   accent: 'gold', scenes: [{start: 0, dur: 4, shots: [{at: 0, type: 'title', lines: [{t: 'demo', s: 'big'}]}]}], groups: []};
@@ -23,6 +24,7 @@ export const Root: React.FC = () => (
   <Still id="Tips" component={Tips} width={1080} height={1350} defaultProps={{kind: 'cover', idx: 0, of: 7, title: 'demo'}} />
   <Still id="Banner" component={Banner} width={2560} height={1440} />
   <Still id="Logo" component={Logo} width={1080} height={1080} defaultProps={{variant: 1}} />
+  <Composition id="StyleDemo" component={StyleDemo} width={1080} height={1920} fps={30} durationInFrames={DEMO_FRAMES} />
   <Composition
     id="Episode"
     component={Episode}
