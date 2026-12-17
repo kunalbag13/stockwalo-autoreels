@@ -31,6 +31,9 @@ def upload(path, title, description, tags=None, privacy="public", publish=True):
     if not tok:
         return False, f"YouTube token: {info}"
     title = title[:95] + ("" if "#shorts" in title.lower() else " #Shorts")
+    # YouTube rejects titles/descriptions containing < or > (invalidDescription, e.g. "Close > Open")
+    fix = lambda s: s.replace("<", "‹").replace(">", "›")
+    title, description = fix(title), fix(description)
     meta = {"snippet": {"title": title[:100], "description": description[:4900], "tags": tags or [], "categoryId": "27",
                         "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": privacy if publish else "private", "selfDeclaredMadeForKids": False,
