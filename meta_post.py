@@ -115,7 +115,7 @@ def ig_carousel(paths, caption, publish=True):
         return False, "hosting failed"
     kids = []
     for p in paths:
-        item = ({"media_type": "VIDEO", "video_url": urls[p]} if p.lower().endswith(".mp4") else {"image_url": urls[p]})
+        item = ({"media_type": "VIDEO", "video_url": urls[p]} if p.lower().endswith(".mp4") else {"media_type": "IMAGE", "image_url": urls[p]})
         ok, js = _call("POST", f"{igid}/media", data={**item, "is_carousel_item": "true"})
         if not ok:
             return False, f"IG carousel item {os.path.basename(p)}: {js}"

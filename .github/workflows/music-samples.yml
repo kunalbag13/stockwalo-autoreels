@@ -46,6 +46,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python -c "import meta_post; print(meta_post.ig_carousel(['out/2_gold_slide1_video.mp4', 'in/rates.jpg'], 'test', publish=False))"
+          python -c "import meta_post; print(meta_post.ig_carousel(['out/1_carousel_slide1_video.mp4', 'in/slide02.jpg', 'in/slide03.jpg'], 'test', publish=False))"
       - name: Publish to the 'music-samples' branch
         run: |
           mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
