@@ -1,0 +1,16 @@
+name: YouTube set long-video thumbnails
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/yt-thumb.yml']
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python tools/yt_thumb.py bqnS5rEyjdc=content/long/thumbs/week1.jpg f8E16RGRRJg=content/long/thumbs/week2.jpg
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
