@@ -163,11 +163,14 @@ def main():
             if NO_DM:
                 v = kw[k]
                 what = f"Day {v['day']:02d} cheat sheet" if v.get("day") else ("30 din ka poora course PDF" if v.get("ebook") else "")
-                if not what:
+                if what:
+                    reply = random.choice(LINK_LINES).format(u=user, what=what)
+                elif v.get("text"):  # READY / DONE: the message itself, as a public reply (no "DM karo" while DMs are blocked)
+                    reply = f"@{user} " + v["text"].replace("Koi doubt ho to yahin DM karo.", "Doubt ho to Telegram t.me/stockwalo pe pucho.")
+                else:
                     done.add(c["id"]); st["done"].append(c["id"])
                     continue
-                ok, info = _call("POST", f"{c['id']}/replies",
-                                 data={"message": random.choice(LINK_LINES).format(u=user, what=what)})
+                ok, info = _call("POST", f"{c['id']}/replies", data={"message": reply})
                 print(f"[DM] public link reply @{user} {k}: {'ok' if ok else 'FAILED ' + str(info)}")
                 if ok:
                     sent += 1

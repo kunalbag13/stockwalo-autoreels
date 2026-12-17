@@ -1,9 +1,9 @@
 name: Lesson website (GitHub Pages, posts nothing)
 
-# Rebuilds the free lesson site every evening after the reel, with only the days already posted, onto the 'gh-pages' branch.
+# Rebuilds the free lesson site once a day (days up to today), onto the 'gh-pages' branch.
 on:
   schedule:
-    - cron: '45 15 * * *'   # 21:15 IST
+    - cron: '5 19 * * *'    # 00:35 IST: the day's lesson + PDF is online before its reel (due.py re-dispatches if this is late)
   workflow_dispatch:
   push:
     branches: ['claude/**']
