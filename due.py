@@ -69,6 +69,22 @@ def main():
                           json={"ref": "main"}, timeout=30)
         print(f"[DUE] lesson site last built {built or '?'}: dispatch -> HTTP {r.status_code}")
         st["site/" + day] = time.time()
+    # long YouTube video: one per day after the Gemini TTS quota reset (08:00 UTC); long-video.yml's cron is unreliable
+    utc = datetime.now(timezone.utc)
+    if utc.hour * 60 + utc.minute >= 8 * 60 + 25 and time.time() - st.get("long/" + utc.strftime("%F"), 0) > 6 * 3600:
+        h = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+        api = f"https://api.github.com/repos/{REPO}"
+        runs = requests.get(f"{api}/actions/workflows/long-video.yml/runs?per_page=10", headers=h, timeout=30).json().get("workflow_runs", [])
+        if not any(r["created_at"][:10] == utc.strftime("%F") and r["event"] in ("schedule", "workflow_dispatch") for r in runs):
+            rel = requests.get(f"{api}/releases/tags/long-samples", headers=h, timeout=30).json()
+            have = {a["name"] for a in rel.get("assets", [])}
+            plan = (git_show("main", "content/long/plan.txt") or "").split()
+            nxt = next((n for n in plan if f"{n}.mp4" not in have), None)
+            if nxt:
+                r = requests.post(f"{api}/actions/workflows/long-video.yml/dispatches", headers=h,
+                                  json={"ref": "main", "inputs": {"name": nxt}}, timeout=30)
+                print(f"[DUE] long video {nxt}: dispatch -> HTTP {r.status_code}")
+        st["long/" + utc.strftime("%F")] = time.time()
     json.dump(st, open(STATE, "w"))
 
 
