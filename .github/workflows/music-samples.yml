@@ -1,6 +1,7 @@
 name: Music post samples (posts nothing)
 
-# Samples of carousel / gold posts with royalty-free music -> 'music-samples' branch.
+# Track preview + sample video slides for carousel / gold -> 'music-samples' branch,
+# and an Instagram carousel container with a video slide that is checked but NOT published.
 on:
   workflow_dispatch:
   push:
@@ -13,33 +14,38 @@ permissions:
 jobs:
   music:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
-      MUSIC_URL: https://cdn.pixabay.com/audio/2026/10/22/audio_947593963a.mp3   # Pixabay "Phonk Hard" (Sub_Clair)
       DAY: '2026-12-18'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: pip install requests && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: cd remotion && npm ci --no-audit --no-fund
-      - name: Inputs (music, tomorrow's carousel, today's gold image)
+      - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
+      - name: Inputs (tomorrow's carousel, 16 Dec gold image)
         run: |
           mkdir -p in out
-          curl -sfL -A "Mozilla/5.0" "$MUSIC_URL" -o in/music.mp3 && ls -la in/music.mp3
           git fetch -q --depth=1 origin queue
           for f in $(git ls-tree -r --name-only FETCH_HEAD "$DAY/carousel/"); do git show "FETCH_HEAD:$f" > "in/$(basename $f)"; done
-          python rates.py in/rates.jpg || { echo "no rates today: using the 16 Dec sample"; git fetch -q --depth=1 origin rates-samples; git show FETCH_HEAD:rates_2026-12-16.jpg > in/rates.jpg; }
-      - name: Render samples
+          git fetch -q --depth=1 origin rates-samples && git show FETCH_HEAD:rates_2026-12-16.jpg > in/rates.jpg
+      - name: Render
         run: |
-          python musicpost.py cover in/slide01.jpg in/music.mp3 out/1_carousel_first_slide_video.mp4
-          python musicpost.py slides in/music.mp3 out/2_carousel_as_reel.mp4 $(ls in/slide*.jpg)
-          [ -f in/rates.jpg ] && python musicpost.py single in/rates.jpg in/music.mp3 out/3_gold_reel.mp4 9 || true
+          python musicpost.py preview out/0_saare_6_music_preview.mp3
+          python - <<'PY'
+          import musicpost as m
+          c = m.track_for("2026-12-18"); g = m.track_for("2026-12-18", 3)
+          m.cover("in/slide01.jpg", m.get_track(c), "out/1_carousel_slide1_video.mp4", dur=7)
+          m.cover("in/rates.jpg", m.get_track(g), "out/2_gold_slide1_video.mp4", dur=8)
+          print("carousel:", m.TRACKS[c][0], "| gold:", m.TRACKS[g][0])
+          PY
           ls -la out
+      - name: Instagram check (carousel with a video slide, NOT published)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -c "import meta_post; print(meta_post.ig_carousel(['out/2_gold_slide1_video.mp4', 'in/rates.jpg'], 'test', publish=False))"
       - name: Publish to the 'music-samples' branch
         run: |
           mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
