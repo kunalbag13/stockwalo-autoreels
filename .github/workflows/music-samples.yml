@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      MUSIC_URL: https://cdn.pixabay.com/audio/2026/10/09/audio_7bcb446346.mp3   # Pixabay "Upbeat Corporate" (AtlasAudio)
+      MUSIC_URL: https://cdn.pixabay.com/audio/2026/10/22/audio_947593963a.mp3   # Pixabay "Phonk Hard" (Sub_Clair)
       DAY: '2026-12-18'
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
           curl -sfL -A "Mozilla/5.0" "$MUSIC_URL" -o in/music.mp3 && ls -la in/music.mp3
           git fetch -q --depth=1 origin queue
           for f in $(git ls-tree -r --name-only FETCH_HEAD "$DAY/carousel/"); do git show "FETCH_HEAD:$f" > "in/$(basename $f)"; done
-          python rates.py in/rates.jpg || echo "no rates today"
+          python rates.py in/rates.jpg || { echo "no rates today: using the 16 Dec sample"; git fetch -q --depth=1 origin rates-samples; git show FETCH_HEAD:rates_2026-12-16.jpg > in/rates.jpg; }
       - name: Render samples
         run: |
           python musicpost.py cover in/slide01.jpg in/music.mp3 out/1_carousel_first_slide_video.mp4
