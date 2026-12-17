@@ -4,7 +4,7 @@ name: Cheat-sheet PDFs for auto-DM (posts nothing)
 on:
   push:
     branches: ['claude/**']
-    paths: ['pdfs.py', 'content/series30/keywords.json', 'content/carousels/**', '.github/workflows/pdfs-tips.yml']
+    paths: ['pdfs.py', 'tools/ebook.py', 'content/series30/keywords.json', 'content/carousels/**', '.github/workflows/pdfs-tips.yml']
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: pip install requests pillow
+      - run: pip install requests pillow pymupdf
       - run: cd remotion && npm ci --no-audit --no-fund
       - name: Render carousels + PDFs
         run: |
@@ -29,6 +29,8 @@ jobs:
             python carousel.py "$n" out
             python pdfs.py tips out "$n" "out/$n.pdf"
           done
+      - name: Build the free 30-day course ebook from all cheat sheets
+        run: python tools/ebook.py out out/course30.pdf
       - name: Add PDFs to the 'pdfs' branch (keeps older PDFs)
         run: |
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

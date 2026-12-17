@@ -56,6 +56,11 @@ def message_for(k, v):
         return (f"Ye lo aapki Day {v['day']:02d} cheat sheet 📄\n{url}\n\n"
                 "Save kar lo, chart dekhte waqt kaam aayegi. Roz 7:30 PM naya concept aata hai, follow karke rakho 🙌\n"
                 "(Sirf education ke liye, koi buy/sell advice nahi.)")
+    if v.get("ebook"):
+        url = f"https://raw.githubusercontent.com/{REPO}/pdfs/{v['ebook']}"
+        return (f"{v.get('text', 'Ye lo aapka free course PDF 📘')}\n{url}\n\n"
+                "Save kar lo aur roz thoda practice karo. Naye concepts ke liye follow karke rakho 🙌\n"
+                "(Sirf education ke liye, koi buy/sell advice nahi.)")
     return v.get("text")
 
 

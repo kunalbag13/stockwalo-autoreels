@@ -46,6 +46,38 @@ def read(p, default=""):
     return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else default
 
 
+# ---------- what was already posted (branch 'posted', log.json) so a late or backup run never posts twice ----------
+def load_log():
+    if subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "posted"], cwd=HERE, capture_output=True).returncode:
+        return {}
+    out = subprocess.run(["git", "show", "FETCH_HEAD:log.json"], cwd=HERE, capture_output=True, text=True)
+    return json.loads(out.stdout) if out.returncode == 0 and out.stdout.strip() else {}
+
+
+def save_log(key, done):
+    """Merge {platform: True} for key into log.json on the 'posted' branch (retries if another run pushed first)."""
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        print("[PUBLISH] no GITHUB_TOKEN: posted-log not saved")
+        return
+    url = f"https://x-access-token:{tok}@github.com/{REPO}"
+    for _ in range(4):
+        d = tempfile.mkdtemp()
+        if subprocess.run(["git", "clone", "-q", "--depth=1", "-b", "posted", url, d], capture_output=True).returncode:
+            subprocess.run(["git", "init", "-q", "-b", "posted", d])
+        p = os.path.join(d, "log.json")
+        log = json.load(open(p)) if os.path.exists(p) else {}
+        log.setdefault(key, {}).update(done)
+        json.dump(dict(sorted(log.items())[-400:]), open(p, "w"), indent=1)
+        g = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True)
+        g("config", "user.name", "stockwalo-bot"); g("config", "user.email", "actions@users.noreply.github.com")
+        g("add", "-A"); g("commit", "-qm", f"posted {key}")
+        if g("push", "-q", url, "posted").returncode == 0:
+            return
+        time.sleep(5)
+    print("[PUBLISH] could not save posted-log")
+
+
 def run_all(steps):
     """steps: list of (name, fn). Returns {name: (ok, info)}."""
     res = {}
@@ -81,7 +113,15 @@ def main(kind, date):
                  ("Telegram", lambda: tg(lambda: telegram_post.send("photo", out, cap)))]
         if has_threads:
             steps.append(("Threads", lambda: threads_post.post(cap, image_url=None if dry else (meta_post.host([out]) or {}).get(out))))
+        key = f"{date}/rates"
+        done = {} if dry else load_log().get(key, {})
+        steps = [(n, f) for n, f in steps if not done.get(n)]
+        if not steps:
+            print("[PUBLISH] gold post already out today")
+            return 0
         res = run_all(steps)
+        if not dry:
+            save_log(key, {n: True for n, r in res.items() if r[0]})
         return 0 if all(r[0] for r in res.values()) else 1
 
     d = fetch_queue(date)
@@ -125,7 +165,23 @@ def main(kind, date):
                  ("Facebook story", lambda: meta_post.fb_story(st))]
     else:
         sys.exit(f"unknown kind {kind}")
+    key = f"{date}/{kind}"
+    done = {} if dry else load_log().get(key, {})
+    if done:
+        print(f"[PUBLISH] already posted earlier today on: {', '.join(done)}")
+    steps = [(n, f) for n, f in steps if not done.get(n)]
+    if not steps:
+        print("[PUBLISH] everything already posted: nothing to do")
+        return 0
     res = run_all(steps)
+    if not dry:
+        save_log(key, {n: True for n, r in res.items() if r[0]})
+    if kind == "reel" and res.get("Instagram", (False,))[0]:
+        try:  # engagement extras never fail the run
+            import engage
+            run_all(engage.steps(cap, dry))
+        except Exception as e:
+            print(f"FAIL engage: {e}")
     return 0 if all(r[0] for r in res.values()) else 1
 
 
