@@ -15,7 +15,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: |
           pip install -q git+https://github.com/huggingface/parler-tts.git soundfile
-          pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers) "
       - run: python tools/parler_test.py Rohit Divya
       - name: Push samples to branch tts-samples
