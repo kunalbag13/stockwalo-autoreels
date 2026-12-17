@@ -78,6 +78,24 @@ def save_log(key, done):
     print("[PUBLISH] could not save posted-log")
 
 
+def with_music(kind, date, img, make):
+    """Instagram gets a video slide with a royalty-free track (IG API can't add library music to photos).
+    Returns the mp4 path, or None (then the plain image is used)."""
+    try:
+        import musicpost
+        name = musicpost.track_for(date, 0 if kind == "carousel" else 3)
+        mp3 = musicpost.get_track(name)
+        if not mp3:
+            return None
+        out = os.path.join(tempfile.mkdtemp(), f"{kind}_music.mp4")
+        make(musicpost, img, mp3, out)
+        print(f"[PUBLISH] music: {musicpost.TRACKS[name][0]}")
+        return out if os.path.exists(out) else None
+    except Exception as e:
+        print(f"[PUBLISH] music skipped: {e}")
+        return None
+
+
 def run_all(steps):
     """steps: list of (name, fn). Returns {name: (ok, info)}."""
     res = {}
@@ -108,7 +126,8 @@ def main(kind, date):
             print("[PUBLISH] rates missing or not sane today: skipping the gold post")
             return 0
         cap = read(out[:-4] + "_caption.txt")
-        steps = [("Instagram", lambda: meta_post.ig_image(out, cap)),
+        mv = with_music("rates", date, out, lambda m, i, a, o: m.cover(i, a, o, dur=8))
+        steps = [("Instagram", lambda: meta_post.ig_carousel([mv, out], cap) if mv else meta_post.ig_image(out, cap)),
                  ("Facebook", lambda: meta_post.fb_photo(out, cap)),
                  ("Telegram", lambda: tg(lambda: telegram_post.send("photo", out, cap)))]
         if has_threads:
@@ -134,7 +153,9 @@ def main(kind, date):
         if len(slides) < 2:
             print("[PUBLISH] no carousel today")
             return 0
-        steps = [("Instagram", lambda: meta_post.ig_carousel(slides, cap)),
+        mv = with_music("carousel", date, slides[0], lambda m, i, a, o: m.cover(i, a, o, dur=7))
+        ig_items = ([mv] + slides[1:]) if mv else slides
+        steps = [("Instagram", lambda: meta_post.ig_carousel(ig_items, cap)),
                  ("Facebook", lambda: meta_post.fb_multi(slides, cap)),
                  ("Telegram", lambda: tg(lambda: telegram_post.album(slides, cap)))]
         if has_threads:

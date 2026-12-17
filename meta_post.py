@@ -101,6 +101,7 @@ def ig_image(path, caption, publish=True, url=None):
 
 
 def ig_carousel(paths, caption, publish=True):
+    """2-10 items; .jpg = image, .mp4 = video slide (its music plays on that slide)."""
     caption = cap_tags(caption)
     if not 2 <= len(paths) <= 10:
         return False, f"carousel needs 2-10 images, got {len(paths)}"
@@ -114,7 +115,8 @@ def ig_carousel(paths, caption, publish=True):
         return False, "hosting failed"
     kids = []
     for p in paths:
-        ok, js = _call("POST", f"{igid}/media", data={"image_url": urls[p], "is_carousel_item": "true"})
+        item = ({"media_type": "VIDEO", "video_url": urls[p]} if p.lower().endswith(".mp4") else {"media_type": "IMAGE", "image_url": urls[p]})
+        ok, js = _call("POST", f"{igid}/media", data={**item, "is_carousel_item": "true"})
         if not ok:
             return False, f"IG carousel item {os.path.basename(p)}: {js}"
         ok, why = _wait(js["id"])

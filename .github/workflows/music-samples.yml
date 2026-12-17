@@ -1,0 +1,54 @@
+name: Music post samples (posts nothing)
+
+# Track preview + sample video slides for carousel / gold -> 'music-samples' branch,
+# and an Instagram carousel container with a video slide that is checked but NOT published.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['musicpost.py', '.github/workflows/music-samples.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DAY: '2026-12-18'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
+      - name: Inputs (tomorrow's carousel, 16 Dec gold image)
+        run: |
+          mkdir -p in out
+          git fetch -q --depth=1 origin queue
+          for f in $(git ls-tree -r --name-only FETCH_HEAD "$DAY/carousel/"); do git show "FETCH_HEAD:$f" > "in/$(basename $f)"; done
+          git fetch -q --depth=1 origin rates-samples && git show FETCH_HEAD:rates_2026-12-16.jpg > in/rates.jpg
+      - name: Render
+        run: |
+          python musicpost.py preview out/0_saare_6_music_preview.mp3
+          python - <<'PY'
+          import musicpost as m
+          c = m.track_for("2026-12-18"); g = m.track_for("2026-12-18", 3)
+          m.cover("in/slide01.jpg", m.get_track(c), "out/1_carousel_slide1_video.mp4", dur=7)
+          m.cover("in/rates.jpg", m.get_track(g), "out/2_gold_slide1_video.mp4", dur=8)
+          print("carousel:", m.TRACKS[c][0], "| gold:", m.TRACKS[g][0])
+          PY
+          ls -la out
+      - name: Instagram check (carousel with a video slide, NOT published)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -c "import meta_post; print(meta_post.ig_carousel(['out/2_gold_slide1_video.mp4', 'in/rates.jpg'], 'test', publish=False))"
+          python -c "import meta_post; print(meta_post.ig_carousel(['out/1_carousel_slide1_video.mp4', 'in/slide02.jpg', 'in/slide03.jpg'], 'test', publish=False))"
+      - name: Publish to the 'music-samples' branch
+        run: |
+          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          git init -q -b music-samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "music samples" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" music-samples
