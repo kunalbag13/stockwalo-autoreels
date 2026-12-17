@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile} from 'remotion';
 import {MONT} from './fonts';
 import {Background, COL, ShotView, Words, Timeline, Shot, prog, clamp} from './Episode';
+import {Explain, SidePops, Pop} from './Pop';
 
 // Long-form YouTube lesson, 1920x1080. Reuses the reel shots: charts are cut out of the 1080x1920 reel stage
 // through a "window" on the right, text moves to a left panel, title shots fill the frame.
@@ -24,8 +25,8 @@ const Window: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline; kind: 
   );
 };
 
-const LeftPanel: React.FC<{f: number; label?: string; heading?: string; sub?: string; hstyle?: string}> = ({f, label, heading, sub, hstyle}) => (
-  <div style={{position: 'absolute', left: 90, width: 700, top: 0, bottom: 150, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+const LeftPanel: React.FC<{f: number; label?: string; heading?: string; sub?: string; hstyle?: string; high?: boolean}> = ({f, label, heading, sub, hstyle, high}) => (
+  <div style={{position: 'absolute', left: 90, width: 700, top: high ? 230 : 0, bottom: high ? undefined : 150, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
     {label && <div style={{color: COL.gold, fontWeight: 700, fontSize: 24, letterSpacing: 8, marginBottom: 22, opacity: prog(f, 0, 10), textTransform: 'uppercase'}}>{label}</div>}
     {heading && <Words text={heading} f={f} style={hstyle || 'big'} size={hstyle === 'red' ? 96 : 72} align="flex-start" />}
     {sub && <div style={{marginTop: 22}}><Words text={sub} f={f} style="thin" size={34} delay={6} align="flex-start" /></div>}
@@ -45,12 +46,15 @@ const ChapterCard: React.FC<{f: number; n: number; title: string}> = ({f, n, tit
   );
 };
 
-const LongShot: React.FC<{shot: Shot; f: number; dur: number; tl: LongTimeline; chap?: Chapter}> = ({shot, f, dur, tl, chap}) => {
+const LongShot: React.FC<{shot: Shot; f: number; dur: number; tl: LongTimeline; chap?: Chapter; pops?: Pop[]; t: number}> = ({shot, f, dur, tl, chap, pops, t}) => {
   const label = chap ? `Chapter ${String(chap.n).padStart(2, '0')} · ${chap.title}` : undefined;
+  const hasPops = !!(pops && pops.length);
+  if (shot.type === 'explain') return <Explain f={f} label={label} heading={shot.heading || ''} hstyle={shot.hstyle} pops={pops || []} now={t} fps={tl.fps} />;
   if (shot.type === 'chapter' || shot.type === 'day') return <ChapterCard f={f} n={shot.n ?? chap?.n ?? 1} title={shot.title || chap?.title || tl.topic} />;
   if (shot.type === 'chart') return (<>
-    <LeftPanel f={f} label={label} heading={shot.heading} sub={shot.sub} hstyle={shot.hstyle} />
+    <LeftPanel f={f} label={label} heading={shot.heading} sub={hasPops ? undefined : shot.sub} hstyle={shot.hstyle} high={hasPops} />
     <Window shot={shot} f={f} dur={dur} tl={tl} kind="chart" />
+    {hasPops && <SidePops pops={pops!.filter((p) => p.t >= t - f / tl.fps - 0.05)} now={t} fps={tl.fps} />}
   </>);
   if (shot.type === 'roadmap') return (<>
     <LeftPanel f={f} label={label} heading={shot.heading} sub={shot.sub} />
@@ -98,8 +102,8 @@ export const Long: React.FC<{tl: LongTimeline}> = ({tl}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const shots: {s: Shot; start: number; end: number}[] = [];
-  tl.scenes.forEach((sc) => sc.shots.forEach((s) => shots.push({s, start: sc.start + s.at * sc.dur, end: 0})));
+  const shots: {s: Shot; start: number; end: number; pops?: Pop[]}[] = [];
+  tl.scenes.forEach((sc: any) => sc.shots.forEach((s: Shot) => shots.push({s, start: sc.start + s.at * sc.dur, end: 0, pops: sc.pops})));
   shots.forEach((x, i) => (x.end = i < shots.length - 1 ? shots[i + 1].start : tl.total));
   let i = shots.findIndex((x) => t >= x.start && t < x.end);
   if (i < 0) i = shots.length - 1;
@@ -114,7 +118,7 @@ export const Long: React.FC<{tl: LongTimeline}> = ({tl}) => {
     if (mode === 'out') { const k = prog(frame - Math.round(x.end * fps), 0, TR); op = 1 - k; sc *= 1 + 0.05 * k; bl = k * 14; }
     return (
       <AbsoluteFill key={`${idx}${mode}`} style={{opacity: op, transform: `scale(${sc})`, filter: bl > 0.2 ? `blur(${bl}px)` : undefined}}>
-        <LongShot shot={x.s} f={f} dur={dur} tl={tl} chap={chapAt(x.start + 0.01)} />
+        <LongShot shot={x.s} f={f} dur={dur} tl={tl} chap={chapAt(x.start + 0.01)} pops={x.pops} t={t} />
       </AbsoluteFill>
     );
   };

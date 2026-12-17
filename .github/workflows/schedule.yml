@@ -57,9 +57,28 @@ jobs:
             *) k="${{ github.event.inputs.kind || 'carousel' }}";;
           esac
           echo "KIND=$k" >> $GITHUB_ENV
+          # GitHub sometimes fires a cron hours late. Post for the IST date of the SLOT, not of "now",
+          # and skip a slot that is more than 4 h late (a 20:30 IST backup that fires after midnight
+          # posted the next day's reel 19 h early on 18 Dec).
+          if [ -n "${{ github.event.schedule }}" ]; then
+            python3 - "${{ github.event.schedule }}" >> $GITHUB_ENV <<'PY'
+          import sys, datetime as dt
+          mm, hh = map(int, sys.argv[1].split()[:2])
+          now = dt.datetime.now(dt.timezone.utc)
+          slot = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+          if slot > now:
+              slot -= dt.timedelta(days=1)
+          late = (now - slot).total_seconds() / 3600
+          print(f"SLOT_DATE={(slot + dt.timedelta(hours=5, minutes=30)).date()}")
+          print(f"SLOT_LATE={'yes' if late > 4 else 'no'}")
+          PY
+          fi
       - if: env.KIND == 'rates'
         run: cd remotion && npm ci --no-audit --no-fund
-      - run: python publish.py "$KIND" ${{ github.event.inputs.date }}
+      - if: env.SLOT_LATE == 'yes'
+        run: echo "Cron fired more than 4 h after its slot ($SLOT_DATE), skipping. due.py re-dispatches missed slots within 4 h."
+      - if: env.SLOT_LATE != 'yes'
+        run: python publish.py "$KIND" ${{ github.event.inputs.date || env.SLOT_DATE }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
