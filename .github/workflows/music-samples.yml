@@ -1,0 +1,47 @@
+name: Music post samples (posts nothing)
+
+# Samples of carousel / gold posts with royalty-free music -> 'music-samples' branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['musicpost.py', '.github/workflows/music-samples.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MUSIC_URL: https://cdn.pixabay.com/audio/2026/10/09/audio_7bcb446346.mp3   # Pixabay "Upbeat Corporate" (AtlasAudio)
+      DAY: '2026-12-18'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: cd remotion && npm ci --no-audit --no-fund
+      - name: Inputs (music, tomorrow's carousel, today's gold image)
+        run: |
+          mkdir -p in out
+          curl -sfL -A "Mozilla/5.0" "$MUSIC_URL" -o in/music.mp3 && ls -la in/music.mp3
+          git fetch -q --depth=1 origin queue
+          for f in $(git ls-tree -r --name-only FETCH_HEAD "$DAY/carousel/"); do git show "FETCH_HEAD:$f" > "in/$(basename $f)"; done
+          python rates.py in/rates.jpg || echo "no rates today"
+      - name: Render samples
+        run: |
+          python musicpost.py cover in/slide01.jpg in/music.mp3 out/1_carousel_first_slide_video.mp4
+          python musicpost.py slides in/music.mp3 out/2_carousel_as_reel.mp4 $(ls in/slide*.jpg)
+          [ -f in/rates.jpg ] && python musicpost.py single in/rates.jpg in/music.mp3 out/3_gold_reel.mp4 9 || true
+          ls -la out
+      - name: Publish to the 'music-samples' branch
+        run: |
+          mkdir -p /tmp/s && cp out/* /tmp/s/ && cd /tmp/s
+          git init -q -b music-samples && git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "music samples" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" music-samples
