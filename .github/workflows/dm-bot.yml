@@ -13,6 +13,10 @@ on:
         description: 'dry / test'
         required: true
         default: 'dry'
+      loop:
+        description: 'yes = live mode, keep polling ~5.5 h and run the backup scheduler (same as a scheduled run)'
+        required: false
+        default: 'no'
       allow:
         description: 'test mode: Instagram usernames that may get a DM (comma separated)'
         required: false
@@ -41,13 +45,14 @@ jobs:
           end=$(( $(date +%s) + ${LOOP_SECONDS:-0} ))
           while :; do
             python dm_bot.py || echo "dm_bot failed this round"
-            [ "$GITHUB_REF_NAME" = main ] && [ "$GITHUB_EVENT_NAME" = schedule ] && python due.py || true
+            [ "$GITHUB_REF_NAME" = main ] && [ "$LONG_RUN" = yes ] && python due.py || true
             [ "$(date +%s)" -lt "$end" ] || break
             sleep 240
           done
         env:
-          LOOP_SECONDS: ${{ github.event_name == 'schedule' && '19800' || '0' }}
+          LOOP_SECONDS: ${{ (github.event_name == 'schedule' || github.event.inputs.loop == 'yes') && '19800' || '0' }}
+          LONG_RUN: ${{ (github.event_name == 'schedule' || github.event.inputs.loop == 'yes') && 'yes' || 'no' }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-          DM_MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'live' || (hashFiles('config/dm_test') != '' && 'test' || 'dry')) }}
+          DM_MODE: ${{ github.event.inputs.loop == 'yes' && 'live' || github.event.inputs.mode || (github.event_name == 'schedule' && 'live' || (hashFiles('config/dm_test') != '' && 'test' || 'dry')) }}
           DM_ALLOW: ${{ github.event.inputs.allow }}
