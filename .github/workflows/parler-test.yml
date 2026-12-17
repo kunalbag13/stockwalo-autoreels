@@ -1,0 +1,22 @@
+name: Free Hindi TTS test (Indic Parler-TTS)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/parler_test.py', '.github/workflows/parler-test.yml']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q git+https://github.com/huggingface/parler-tts.git soundfile
+      - run: python tools/parler_test.py Rohit Divya
+      - name: Push samples to branch tts-samples
+        run: |
+          mkdir /tmp/s && cp out/*.wav /tmp/s/
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git checkout --orphan tts-samples && git rm -rfq . && cp /tmp/s/*.wav . && git add *.wav && git commit -qm "parler samples" && git push -f origin tts-samples
