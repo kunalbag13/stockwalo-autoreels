@@ -92,7 +92,7 @@ DISCLAIMER = ("Disclaimer: Ye video sirf education ke liye hai. Hum SEBI registe
 
 def desc(summary, pdf_kw, tags_line):
     return (summary + "\n\nChapters:\n{CHAPTERS}\n\n"
-            f"Free cheat sheet PDF: Instagram @stockwalo pe kisi bhi reel pe {pdf_kw} comment karo, DM me aa jayegi.\n"
+            "Free cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\n"
             "Roz ek naya concept, 30 din: Instagram @stockwalo\n\n" + DISCLAIMER + "\n\n" + tags_line)
 
 
