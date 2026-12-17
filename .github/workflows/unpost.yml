@@ -1,0 +1,20 @@
+name: One-off unpost (Day 01 posted early by late cron)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/unpost.yml']
+permissions:
+  contents: write
+jobs:
+  unpost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests numpy
+      - run: python tools/unpost.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
