@@ -25,7 +25,7 @@ YT = {
         "Share market chart kaise padhe, zero se, Hindi mein. Is ek video mein candlestick, support, resistance, trend, "
         "timeframe, volume aur breakout ko real chart ke saath samjho. Beginners ke liye stock market chart reading ka complete guide.\n\n"
         "Chapters:\n{CHAPTERS}\n\n"
-        "Free cheat sheet PDF: Instagram @stockwalo pe Day 1 Candlestick reel pe CANDLE comment karo, DM me aa jayegi.\n"
+        "Free cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\n"
         "Roz ek naya concept, 30 din: Instagram @stockwalo\n\n"
         "Disclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya "
         "recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n"
