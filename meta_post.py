@@ -147,11 +147,12 @@ def ig_story(path, publish=True, url=None):
     return _ig_publish(igid, js["id"], publish, "story")
 
 
-def ig_reel(path, caption, publish=True, url=None):
+def ig_reel(path, caption, publish=True, url=None, cover_url=None):
+    """cover_url = public URL of a 9:16 JPG used as the reel cover (grid thumbnail)."""
     if DRY:
-        return True, f"[DRY] IG reel {path}"
+        return True, f"[DRY] IG reel {path} cover={cover_url}"
     url = url or (host([path]) or {}).get(path)
-    return ig_post.post_reel(path, caption, public_url=url, publish=publish)
+    return ig_post.post_reel(path, caption, public_url=url, publish=publish, cover_url=cover_url)
 
 
 # ---------- Facebook Page ----------
@@ -250,7 +251,19 @@ def fb_story(path, publish=True):
     return (True, f"FB story {st.get('post_id', st)}") if ok else (False, f"FB story: {st}")
 
 
-def fb_reel(path, caption, publish=True):
+def fb_thumb(vid, cover):
+    """Custom thumbnail for a Page video/reel. Best effort: a failure never stops the post."""
+    try:
+        with open(cover, "rb") as f:
+            img = f.read()  # bytes, so _fb's retries resend the whole file
+        ok, js = _fb("POST", f"{vid}/thumbnails", data={"is_preferred": "true"},
+                     files={"source": (os.path.basename(cover), img, "image/jpeg")})
+        print(f"[FB] thumbnail {'set' if ok else 'failed'}: {js}")
+    except Exception as e:
+        print(f"[FB] thumbnail failed: {e}")
+
+
+def fb_reel(path, caption, publish=True, cover=None):
     """Page reel: start -> upload bytes -> (wait) -> finish. Test mode stops before finish."""
     if DRY:
         return True, f"[DRY] FB reel {path}"
@@ -269,6 +282,8 @@ def fb_reel(path, caption, publish=True):
         return False, f"FB reel upload: {e}"
     if r.status_code != 200:
         return False, f"FB reel upload {r.status_code}: {r.text[:200]}"
+    if cover and os.path.exists(cover) and publish:
+        fb_thumb(vid, cover)
     if not publish:
         ok, st = _fb("GET", vid, params={"fields": "status"})
         _fb("DELETE", vid)

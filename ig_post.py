@@ -84,9 +84,13 @@ def _wait(cid, tries=45):
     return False, "timeout"
 
 
-def _container_resumable(igid, path, caption):
-    ok, js = _call("POST", f"{igid}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                                   "share_to_feed": "true", "thumb_offset": "1200"})
+def _container_resumable(igid, path, caption, cover_url=None):
+    data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
+    if cover_url:
+        data["cover_url"] = cover_url
+    else:
+        data["thumb_offset"] = "1200"
+    ok, js = _call("POST", f"{igid}/media", data=data)
     if not ok:
         return False, f"resumable container: {js}"
     cid = js["id"]
@@ -132,13 +136,17 @@ def public_url_for(path):
     return f"https://raw.githubusercontent.com/{repo}/media/{name}"
 
 
-def _container_url(igid, url, caption):
-    ok, js = _call("POST", f"{igid}/media", data={"media_type": "REELS", "video_url": url, "caption": caption,
-                                                   "share_to_feed": "true", "thumb_offset": "1200"})
+def _container_url(igid, url, caption, cover_url=None):
+    data = {"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "true"}
+    if cover_url:  # custom cover image (grid + reels tab); without it IG takes the frame at thumb_offset
+        data["cover_url"] = cover_url
+    else:
+        data["thumb_offset"] = "1200"
+    ok, js = _call("POST", f"{igid}/media", data=data)
     return (True, js["id"]) if ok else (False, f"url container: {js}")
 
 
-def post_reel(path, caption, public_url=None, publish=True):
+def post_reel(path, caption, public_url=None, publish=True, cover_url=None):
     """publish=False = safe test: upload + processing check, nothing appears on the page."""
     caption = cap_tags(caption)
     if DRY:
@@ -152,19 +160,25 @@ def post_reel(path, caption, public_url=None, publish=True):
     if public_url:  # resumable upload keeps failing with ProcessingFailedError (Dec 2026), so a URL goes first
         ok, cid, how = False, "skipped", "resumable"
     else:
-        ok, cid = _container_resumable(igid, path, caption)
+        ok, cid = _container_resumable(igid, path, caption, cover_url)
         how = "resumable"
     if not ok and not public_url:
         print(f"[IG] resumable failed ({cid}), hosting the MP4 on the public 'media' branch")
         public_url = public_url_for(path)
     if not ok and public_url:
         print(f"[IG] using public URL ({cid})")
-        ok, cid = _container_url(igid, public_url, caption)
+        ok, cid = _container_url(igid, public_url, caption, cover_url)
         how = "url"
     if not ok:
+        if cover_url:  # never lose a post because of the cover: retry once with the default frame
+            print(f"[IG] container with cover failed ({cid}), retrying without cover")
+            return post_reel(path, caption, public_url=public_url, publish=publish)
         return False, cid
     ok, why = _wait(cid)
     if not ok:
+        if cover_url:
+            print(f"[IG] processing with cover failed ({why}), retrying without cover")
+            return post_reel(path, caption, public_url=public_url, publish=publish)
         return False, f"processing ({how}): {why}"
     if not publish:
         return True, f"test OK via {how}: container {cid} FINISHED (not published)"
