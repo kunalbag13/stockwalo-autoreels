@@ -24,9 +24,26 @@ def fmt(t):
     return f"{t // 3600}:{t // 60 % 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
+def overlay(ep, ep_path):
+    """3D pops layer kept beside the script: content/long/pops/<name>.json maps scene index ->
+    {pops: [...], explain: heading, hstyle}. 'explain' swaps a plain title shot for the pops layout."""
+    path = os.path.join(os.path.dirname(ep_path), "pops", os.path.basename(ep_path))
+    if not os.path.exists(path):
+        return
+    for k, v in json.load(open(path, encoding="utf-8")).items():
+        if k.startswith("_"):
+            continue
+        sc = ep["scenes"][int(k)]
+        sc["pops"] = v.get("pops", [])
+        if v.get("explain") and [x.get("type") for x in sc.get("shots", [])] == ["title"]:
+            sc["shots"] = [{"at": 0, "type": "explain", "heading": v["explain"], **({"hstyle": v["hstyle"]} if v.get("hstyle") else {})}]
+    print(f"[LONG] pops overlay: {path}")
+
+
 def prep(ep_path, work):
     os.makedirs(work, exist_ok=True)
     ep = json.load(open(ep_path, encoding="utf-8"))
+    overlay(ep, ep_path)
     tl, buf = cine.build(ep)
     if not tl.get("voiced") and not os.environ.get("ALLOW_SILENT"):
         sys.exit("[LONG] no voice was made (TTS limit?), stopping instead of rendering a silent video")

@@ -13,7 +13,7 @@ on:
         default: week1
   push:
     branches: ['claude/**']
-    paths: ['content/long/next.txt', 'long.py', 'remotion/src/Long.tsx', '.github/workflows/long-video.yml']
+    paths: ['content/long/next.txt', 'content/long/pops/**', 'long.py', 'remotion/src/Long.tsx', '.github/workflows/long-video.yml']
 
 concurrency:
   group: stockwalo-long
