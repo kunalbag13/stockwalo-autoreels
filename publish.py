@@ -167,9 +167,11 @@ def main(kind, date):
         if not os.path.exists(reel):
             print("[PUBLISH] no reel today")
             return 0
-        url = None if dry else (meta_post.host([reel]) or {}).get(reel)
-        steps = [("Instagram", lambda: meta_post.ig_reel(reel, cap, url=url)),
-                 ("Facebook", lambda: meta_post.fb_reel(reel, cap)),
+        has_cover = os.path.exists(cover)
+        urls = {} if dry else (meta_post.host([reel, cover] if has_cover else [reel]) or {})
+        url, cover_url = urls.get(reel), urls.get(cover)
+        steps = [("Instagram", lambda: meta_post.ig_reel(reel, cap, url=url, cover_url=cover_url)),
+                 ("Facebook", lambda: meta_post.fb_reel(reel, cap, cover=cover if has_cover else None)),
                  ("Telegram", lambda: tg(lambda: telegram_post.send("video", reel, cap, cover if os.path.exists(cover) else None)))]
         if has_yt:
             meta = json.loads(read(os.path.join(d, "reel_meta.json"), "{}") or "{}")
