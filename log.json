@@ -57,5 +57,9 @@
   "Instagram": true,
   "Facebook": true,
   "Telegram": true
+ },
+ "2026-12-19/story": {
+  "Instagram story": true,
+  "Facebook story": true
  }
 }
