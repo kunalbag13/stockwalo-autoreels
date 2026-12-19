@@ -1,0 +1,19 @@
+name: YouTube Shorts covers as thumbnails (backfill)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/yt_shorts_thumbs.py', '.github/workflows/yt-shorts-thumbs.yml']
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: queue, path: q}
+      - run: pip install requests
+      - run: python tools/yt_shorts_thumbs.py q
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

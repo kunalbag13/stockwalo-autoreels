@@ -175,7 +175,8 @@ def main(kind, date):
                  ("Telegram", lambda: tg(lambda: telegram_post.send("video", reel, cap, cover if os.path.exists(cover) else None)))]
         if has_yt:
             meta = json.loads(read(os.path.join(d, "reel_meta.json"), "{}") or "{}")
-            steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], cap, meta.get("tags"))))
+            steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], cap, meta.get("tags"),
+                                                         thumb=cover if has_cover else None)))
         if has_threads:
             tcap = read(os.path.join(d, "reel_caption_threads.txt")) or cap
             steps.append(("Threads", lambda: threads_post.post(tcap, video_url=url)))
