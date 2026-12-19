@@ -26,9 +26,9 @@ const Window: React.FC<{shot: Shot; f: number; dur: number; tl: Timeline; kind: 
 };
 
 const LeftPanel: React.FC<{f: number; label?: string; heading?: string; sub?: string; hstyle?: string; high?: boolean}> = ({f, label, heading, sub, hstyle, high}) => (
-  <div style={{position: 'absolute', left: 90, width: 700, top: high ? 230 : 0, bottom: high ? undefined : 150, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+  <div style={{position: 'absolute', left: 90, width: 700, top: high ? 200 : 0, bottom: high ? undefined : 150, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
     {label && <div style={{color: COL.gold, fontWeight: 700, fontSize: 24, letterSpacing: 8, marginBottom: 22, opacity: prog(f, 0, 10), textTransform: 'uppercase'}}>{label}</div>}
-    {heading && <Words text={heading} f={f} style={hstyle || 'big'} size={hstyle === 'red' ? 96 : 72} align="flex-start" />}
+    {heading && <Words text={heading} f={f} style={hstyle || 'big'} size={hstyle === 'red' && !high ? 96 : 72} align="flex-start" />}
     {sub && <div style={{marginTop: 22}}><Words text={sub} f={f} style="thin" size={34} delay={6} align="flex-start" /></div>}
   </div>
 );

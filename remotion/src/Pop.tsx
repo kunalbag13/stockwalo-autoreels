@@ -77,7 +77,8 @@ export const Explain: React.FC<{f: number; label?: string; heading: string; hsty
 
 // over a chart: pops stack in the left panel under the heading
 export const SidePops: React.FC<{pops: Pop[]; now: number; fps: number}> = ({pops, now, fps}) => (
-  <div style={{position: 'absolute', left: 90, width: 720, top: 560, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 26}}>
-    {pops.map((p, i) => <PopItem key={i} p={{...p, big: false}} now={now} fps={fps} iconSize={120} chipSize={30} />)}
+  <div style={{position: 'absolute', left: 90, width: 760, top: 610, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 20}}>
+    {/* side panel keeps one row: the two latest pops; an older one makes room for the next */}
+    {pops.filter((p) => !p.arrow && p.t <= now + 0.01).slice(-2).map((p) => <PopItem key={`${p.t}-${p.chip}`} p={{...p, big: false}} now={now} fps={fps} iconSize={120} chipSize={30} />)}
   </div>
 );
