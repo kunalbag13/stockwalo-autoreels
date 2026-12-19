@@ -1,0 +1,15 @@
+name: Reach audit (read-only, posts nothing)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/reach_audit.py', '.github/workflows/reach-audit.yml']
+  workflow_dispatch:
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python tools/reach_audit.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
