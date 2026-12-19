@@ -45,6 +45,12 @@
   "Instagram story": true,
   "Facebook story": true
  },
+ "2026-12-19/carousel": {
+  "Instagram": true,
+  "Facebook": true,
+  "Telegram": true,
+  "Threads": true
+ },
  "2026-12-19/reel": {
   "Instagram": true,
   "Facebook": true,
