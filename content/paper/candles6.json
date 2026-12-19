@@ -1,0 +1,322 @@
+{
+ "hook": {
+  "title": [
+   "6 CANDLE",
+   "PATTERNS"
+  ],
+  "sub": "jo har chart pe dikhenge",
+  "dur": 3.2,
+  "candles": [
+   [
+    100,
+    101,
+    99,
+    100.5,
+    "ctx"
+   ],
+   [
+    100.5,
+    101,
+    97,
+    97.5,
+    "ctx"
+   ],
+   [
+    97.5,
+    98,
+    94.5,
+    95,
+    "ctx"
+   ],
+   [
+    95,
+    96.6,
+    90,
+    96.2,
+    "pat"
+   ]
+  ]
+ },
+ "patterns": [
+  {
+   "name": "HAMMER",
+   "where": "girte trend ke baad",
+   "next": "up",
+   "dur": 6.4,
+   "meaning": [
+    "Neeche lambi wick:",
+    "sellers ne giraya,",
+    "buyers ne wapas kheencha"
+   ],
+   "candles": [
+    [
+     110,
+     111,
+     107,
+     107.5
+    ],
+    [
+     107.5,
+     108,
+     104,
+     104.5
+    ],
+    [
+     104.5,
+     105.5,
+     102,
+     102.5
+    ],
+    [
+     102.5,
+     103,
+     99,
+     99.5
+    ],
+    [
+     99.5,
+     100.6,
+     94,
+     100.2,
+     "pat"
+    ]
+   ]
+  },
+  {
+   "name": "SHOOTING STAR",
+   "where": "chadhte trend ke baad",
+   "next": "down",
+   "dur": 6.4,
+   "meaning": [
+    "Upar lambi wick:",
+    "buyers upar le gaye,",
+    "sellers ne wapas giraya"
+   ],
+   "candles": [
+    [
+     90,
+     93,
+     89.5,
+     92.5
+    ],
+    [
+     92.5,
+     96,
+     92,
+     95.5
+    ],
+    [
+     95.5,
+     98.5,
+     95,
+     98
+    ],
+    [
+     98,
+     101,
+     97.5,
+     100.5
+    ],
+    [
+     100.5,
+     106.5,
+     100,
+     100.1,
+     "pat"
+    ]
+   ]
+  },
+  {
+   "name": "BULLISH ENGULFING",
+   "where": "girte trend ke baad",
+   "next": "up",
+   "dur": 6.6,
+   "meaning": [
+    "Badi green ne chhoti red",
+    "ko poora nigal liya:",
+    "buyers ka control"
+   ],
+   "candles": [
+    [
+     110,
+     110.5,
+     106.5,
+     107
+    ],
+    [
+     107,
+     107.5,
+     104,
+     104.5
+    ],
+    [
+     104.5,
+     105,
+     101.5,
+     102
+    ],
+    [
+     102,
+     102.4,
+     100,
+     100.6,
+     "pat"
+    ],
+    [
+     100.2,
+     104.6,
+     99.8,
+     104.2,
+     "pat"
+    ]
+   ]
+  },
+  {
+   "name": "BEARISH ENGULFING",
+   "where": "chadhte trend ke baad",
+   "next": "down",
+   "dur": 6.6,
+   "meaning": [
+    "Badi red ne chhoti green",
+    "ko poora nigal liya:",
+    "sellers ka control"
+   ],
+   "candles": [
+    [
+     90,
+     93.5,
+     89.5,
+     93
+    ],
+    [
+     93,
+     96.5,
+     92.5,
+     96
+    ],
+    [
+     96,
+     99,
+     95.5,
+     98.5
+    ],
+    [
+     98.5,
+     100.5,
+     98,
+     100,
+     "pat"
+    ],
+    [
+     100.4,
+     100.8,
+     96,
+     96.4,
+     "pat"
+    ]
+   ]
+  },
+  {
+   "name": "DOJI",
+   "where": "trend ke beech ya top/bottom pe",
+   "next": "both",
+   "dur": 6.4,
+   "meaning": [
+    "Open = Close:",
+    "buyers-sellers barabar,",
+    "market confuse hai"
+   ],
+   "candles": [
+    [
+     100,
+     103,
+     99.5,
+     102.5
+    ],
+    [
+     102.5,
+     105.5,
+     102,
+     105
+    ],
+    [
+     105,
+     107.5,
+     104.5,
+     107
+    ],
+    [
+     107,
+     110,
+     104,
+     107.1,
+     "pat"
+    ]
+   ]
+  },
+  {
+   "name": "MORNING STAR",
+   "where": "girte trend ke baad",
+   "next": "up",
+   "dur": 6.8,
+   "meaning": [
+    "3 candle ka palat:",
+    "giravat, phir rukna,",
+    "phir buyers ki entry"
+   ],
+   "candles": [
+    [
+     112,
+     112.5,
+     109,
+     109.5
+    ],
+    [
+     109.5,
+     110,
+     106.5,
+     107
+    ],
+    [
+     107,
+     107.5,
+     101,
+     101.5,
+     "pat"
+    ],
+    [
+     101,
+     101.8,
+     99.6,
+     100.6,
+     "pat"
+    ],
+    [
+     101,
+     106.5,
+     100.6,
+     106,
+     "pat"
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "title": [
+   "YAAD",
+   "RAKHO"
+  ],
+  "dur": 5.0,
+  "lines": [
+   "Pattern = signal,",
+   "guarantee nahi.",
+   "Confirmation + stop loss",
+   "zaroori."
+  ],
+  "cta": [
+   "Save karo, kaam aayega",
+   "Kaunsa pehle se pata tha?",
+   "Comment karo 1-6"
+  ]
+ }
+}
