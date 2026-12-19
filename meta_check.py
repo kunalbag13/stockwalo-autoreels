@@ -30,7 +30,9 @@ for pg in (acc or {}).get("data", []):
     ig = pg.get("instagram_business_account") or {}
     print(f"[META] page: {pg['name']} ({pg['id']}), page token: {'yes' if pg.get('access_token') else 'no'}, IG: @{ig.get('username')} {ig.get('followers_count')} followers")
     if ig.get("id"):
-        m, e = get(f"{ig['id']}/media", fields="id,caption,comments_count,timestamp", limit=1)
+        m, e = get(f"{ig['id']}/media", fields="id,caption,comments_count,timestamp,media_product_type,permalink", limit=8)
+        for x in (m or {}).get("data", []):
+            print("[META] IG media:", x.get("timestamp"), x.get("media_product_type"), x.get("permalink"), (x.get("caption") or "")[:70].replace("\n", " "))
         print("[META] IG latest media:", (m or {}).get("data", [{}])[0].get("timestamp") if m else e)
         if m and m.get("data"):
             c, e = get(f"{m['data'][0]['id']}/comments", fields="id,text,username", limit=2)
@@ -39,7 +41,9 @@ for pg in (acc or {}).get("data", []):
         print("[META] IG DMs (conversations, page token):", "ok" if "data" in r else r.get("error", {}).get("message", "")[:200])
     ptok = pg.get("access_token")
     if ptok:
-        r = requests.get(f"{G}/{pg['id']}/published_posts", params={"access_token": ptok, "limit": 1}, timeout=40).json()
+        r = requests.get(f"{G}/{pg['id']}/published_posts", params={"access_token": ptok, "limit": 6, "fields": "created_time,message"}, timeout=40).json()
+        for x in r.get("data", []):
+            print("[META] FB post:", x.get("created_time"), (x.get("message") or "")[:70].replace("\n", " "))
         print("[META] FB page posts read:", "ok" if "data" in r else r.get("error", {}).get("message", "")[:160])
         r = requests.get(f"{G}/{pg['id']}", params={"access_token": ptok, "fields": "name,tasks"}, timeout=40).json()
         print("[META] FB page tasks:", r.get("tasks") or r.get("error", {}).get("message", "")[:160])
