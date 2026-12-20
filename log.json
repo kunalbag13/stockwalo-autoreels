@@ -74,5 +74,9 @@
   "Telegram": true,
   "YouTube": true,
   "Threads": true
+ },
+ "2026-12-20/story": {
+  "Instagram story": true,
+  "Facebook story": true
  }
 }
