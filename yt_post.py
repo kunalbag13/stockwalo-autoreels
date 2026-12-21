@@ -6,6 +6,7 @@ Every function returns (ok, info) and never raises.
 import json
 import os
 import sys
+import time
 
 import requests
 
@@ -41,6 +42,23 @@ def set_thumb(vid, img, tok=None):
         return False, f"thumbnail: {e}"
 
 
+def wait_processed(vid, tok, max_s=360):
+    """Poll until YouTube has finished processing the upload (max ~6 min; schedule.yml job limit is 30 min). Returns a short status text."""
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            it = requests.get("https://www.googleapis.com/youtube/v3/videos", timeout=60,
+                              headers={"Authorization": f"Bearer {tok}"},
+                              params={"part": "status,processingDetails", "id": vid}).json().get("items", [])
+            st = it[0]["status"].get("uploadStatus") if it else None
+            if st in ("processed", "failed", "rejected"):
+                return f"[{st} after {int(time.time() - t0)}s]"
+        except Exception:
+            pass
+        time.sleep(20)
+    return "[still processing]"
+
+
 def upload(path, title, description, tags=None, privacy="public", publish=True, thumb=None):
     """publish=False uploads as private (a safe test; delete it from YouTube Studio afterwards).
     thumb = cover JPG set as the custom thumbnail after upload (best effort: a failure never fails the upload)."""
@@ -74,7 +92,9 @@ def upload(path, title, description, tags=None, privacy="public", publish=True, 
     st = js.get("status", {}).get("privacyStatus")
     extra = ""
     if thumb and os.path.exists(thumb):
-        extra = " " + set_thumb(js["id"], thumb, tok)[1]
+        # A thumbnail set while YouTube is still processing the upload gets replaced by the auto frame
+        # (Day 03/04 on 20-21 Dec), so wait until processing is done, then set it.
+        extra = " " + wait_processed(js["id"], tok) + " " + set_thumb(js["id"], thumb, tok)[1]
     return True, f"https://youtube.com/shorts/{js['id']} ({st}){extra}"
 
 
