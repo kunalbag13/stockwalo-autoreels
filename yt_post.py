@@ -42,8 +42,8 @@ def set_thumb(vid, img, tok=None):
         return False, f"thumbnail: {e}"
 
 
-def wait_processed(vid, tok, max_s=600):
-    """Poll until YouTube has finished processing the upload (max ~10 min). Returns a short status text."""
+def wait_processed(vid, tok, max_s=360):
+    """Poll until YouTube has finished processing the upload (max ~6 min; schedule.yml job limit is 30 min). Returns a short status text."""
     t0 = time.time()
     while time.time() - t0 < max_s:
         try:
