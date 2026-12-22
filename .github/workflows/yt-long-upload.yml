@@ -1,0 +1,23 @@
+# One-shot: upload long video 5 (roadmap5), scheduled public 22 Dec 7 PM IST. Remove after use.
+name: yt-long-upload
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/yt-long-upload.yml']
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download long-samples -R "${{ github.repository }}" -p roadmap5.mp4 -D /tmp
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PYTHONUNBUFFERED: '1'
+        run: python tools/yt_long_upload.py /tmp/roadmap5.mp4 content/long/thumbs/roadmap5.txt content/long/thumbs/roadmap5.jpg 2026-12-22T13:30:00Z
