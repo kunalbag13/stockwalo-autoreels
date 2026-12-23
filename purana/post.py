@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,10 +55,16 @@ def connect():
                 ig_post.IG_ID, meta_post.PAGE_ID = iba["id"], pg["id"]
                 on["Instagram"] = on["Facebook"] = True
     if telegram_post.TOKEN:
-        try:
-            on["Telegram"] = telegram_post.check()
-        except Exception as e:
-            print(f"[TG] {e}")
+        for _ in range(4):  # the connection is sometimes reset
+            try:
+                on["Telegram"] = telegram_post.check()
+                break
+            except RuntimeError as e:  # a real answer from Telegram, e.g. the bot is not in the channel
+                print(f"[TG] {e}")
+                break
+            except Exception as e:
+                print(f"[TG] {type(e).__name__}, retrying")
+                time.sleep(5)
     if os.environ["YT_REFRESH_TOKEN"]:
         on["YouTube"] = bool(yt_post.access_token()[0])
     return on
