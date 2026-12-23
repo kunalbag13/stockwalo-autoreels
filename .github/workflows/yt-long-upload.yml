@@ -1,4 +1,4 @@
-# One-shot: set thumbnail on long video 5 (first try got 429). Remove after use.
+# One-shot: set thumbnail on long video 5 (retry 23 Dec). Remove after use.
 name: yt-long-upload
 on:
   push:
@@ -20,9 +20,9 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: |
           # YouTube said "too many thumbnails recently": retry every 30 min, up to ~5.5 h (video goes public 13:30 UTC)
-          for i in $(seq 1 11); do
+          for i in $(seq 1 3); do
             python tools/yt_thumb.py 1Ybhqu36gi4=content/long/thumbs/roadmap5.jpg | tee out.txt
             grep -q '^1Ybhqu36gi4 200' out.txt && exit 0
-            sleep 1800
+            sleep 600
           done
           exit 1
