@@ -27,10 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: pip install requests
+      - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
       - run: cd remotion && npm ci --no-audit --no-fund
       - name: Render today's post
-        run: python rates.py out/rates_$(TZ=Asia/Kolkata date +%F).jpg
+        run: python rates.py out/rates_$(TZ=Asia/Kolkata date +%F).jpg --reel
       - name: Post to Telegram (only when asked)
         if: github.event.inputs.telegram == 'yes'
         env:

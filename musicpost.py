@@ -109,6 +109,11 @@ def cover(slide, music, out, dur=7):
     mux(f"{t}/v.mp4", music, dur, out)
 
 
+def score(video, music, out, dur=8):
+    """Adds a track to a finished silent video (the gold reel)."""
+    mux(video, music, dur, out)
+
+
 def single(img, music, out, dur=9):
     t = tempfile.mkdtemp()
     zoom(img, 1080, 1920, dur, f"{t}/v.mp4", 1.0, 1.05, box=(1080, 1350))

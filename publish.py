@@ -122,12 +122,20 @@ def main(kind, date):
 
     if kind == "rates":
         out = os.path.join(tempfile.mkdtemp(), f"rates_{date}.jpg")
-        if subprocess.run([sys.executable, os.path.join(HERE, "rates.py"), out]).returncode:
+        if subprocess.run([sys.executable, os.path.join(HERE, "rates.py"), out, "--reel"]).returncode:
             print("[PUBLISH] rates missing or not sane today: skipping the gold post")
             return 0
         cap = read(out[:-4] + "_caption.txt")
-        mv = with_music("rates", date, out, lambda m, i, a, o: m.cover(i, a, o, dur=8))
-        steps = [("Instagram", lambda: meta_post.ig_carousel([mv, out], cap) if mv else meta_post.ig_image(out, cap)),
+        # Instagram gets a reel (rate posters only travel as reels there); the others get the 4:5 image.
+        silent, cover = out[:-4] + "_reel.mp4", out[:-4] + "_reel_cover.jpg"
+        reel = with_music("rates", date, silent, lambda m, i, a, o: m.score(i, a, o)) if os.path.exists(silent) else None
+
+        def ig_rates():
+            if not reel:
+                return meta_post.ig_image(out, cap)
+            urls = {} if dry else (meta_post.host([reel, cover]) or {})
+            return meta_post.ig_reel(reel, cap, url=urls.get(reel), cover_url=urls.get(cover))
+        steps = [("Instagram", ig_rates),
                  ("Facebook", lambda: meta_post.fb_photo(out, cap)),
                  ("Telegram", lambda: tg(lambda: telegram_post.send("photo", out, cap)))]
         if has_threads:
