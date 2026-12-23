@@ -1,0 +1,46 @@
+name: Salon sample voice (side branch only)
+
+# Speaks content/salon/voice_lines.json with the series voice and saves the mp3s on this branch. Posts nothing.
+on:
+  push:
+    branches: ['claude/salon-voice']
+    paths: ['content/salon/voice_lines.json']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests numpy imageio-ffmpeg
+      - name: Speak the lines
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: eleven_v4
+          ELEVENLABS_STABILITY: '0.0'
+          ELEVENLABS_SIMILARITY: '0.85'
+          VOICE_ENGINE: eleven
+        run: |
+          python - <<'PY'
+          import json, os, sys, wave
+          import numpy as np
+          import voice
+          lines = json.load(open("content/salon/voice_lines.json", encoding="utf-8"))
+          out, name = voice.speak(lines)
+          if not out:
+              sys.exit("voice failed")
+          os.makedirs("content/salon/voice", exist_ok=True)
+          for i, a in enumerate(out):
+              with wave.open(f"content/salon/voice/{i}.wav", "wb") as w:
+                  w.setnchannels(1); w.setsampwidth(2); w.setframerate(voice.SR)
+                  w.writeframes((np.clip(a, -1, 1) * 32000).astype(np.int16).tobytes())
+          PY
+      - name: Save on this branch
+        run: |
+          git config user.name "stockwalo-bot" && git config user.email "actions@users.noreply.github.com"
+          git add content/salon/voice && git commit -qm "salon sample: voice lines" && git push -q
