@@ -26,6 +26,8 @@ for k in ("follower_demographics",):
             print(b, [(r["dimension_values"][0], r["value"]) for r in res])
         else:
             print(b, js)
+ok, js = _call("GET", igid, params={"fields": "followers_count,media_count"})
+print("account:", js)
 rows, after = [], None
 for _ in range(4):
     p = {"fields": "id,timestamp,media_type,media_product_type,like_count,comments_count,caption,permalink", "limit": 50}
@@ -39,6 +41,8 @@ for _ in range(4):
     if not js.get("paging", {}).get("next"):
         break
 print("posts:", len(rows))
+if rows:  # one probe, so the log says why reach/saves are missing
+    print("insights probe:", _call("GET", f"{rows[0]['id']}/insights", params={"metric": "reach,saved,shares,total_interactions"}))
 agg = collections.defaultdict(list)
 for r in rows:
     ins = {}
