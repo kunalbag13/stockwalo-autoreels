@@ -3,13 +3,18 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['meta_check.py', '.github/workflows/meta-check.yml']
+    paths: ['.github/workflows/meta-check.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install requests
-      - run: python meta_check.py
+      - run: |
+          pip -q install requests
+          python - <<'P'
+          import os, requests
+          r = requests.get("https://graph.facebook.com/v21.0/me/accounts", params={"access_token": os.environ["IG_TOKEN"].strip(), "fields": "name,instagram_business_account{username}"}, timeout=40).json()
+          names = [(p.get("instagram_business_account") or {}).get("username") for p in r.get("data", [])]
+          print("REACH", names, "ERR", (r.get("error") or {}).get("code"))
+          P
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
