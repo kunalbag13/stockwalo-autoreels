@@ -9,6 +9,13 @@ on:
     - cron: '21,51 15 * * *'     # 20:51, 21:21 IST
     - cron: '31 16 * * *'        # 22:01 IST
   workflow_dispatch:
+    inputs:  # not used: the cron-job.org jobs are clones of the Stockwalo jobs and send these
+      kind:
+        required: false
+        default: ''
+      date:
+        required: false
+        default: ''
   push:
     branches: ['claude/**']
     paths: ['purana/post.py', '.github/workflows/purana-post.yml']
