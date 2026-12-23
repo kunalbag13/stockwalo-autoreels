@@ -1,0 +1,23 @@
+{"title":"Fake breakout - Mummy ka cooker","model":"eleven_v4","stability":0.0,"similarity":0.85,
+"lines":[
+ ["hook","[excited] फ़ेक ब्रेकआउट मुझे मम्मी के कुकर ने समझाया!"],
+ ["loop","[mischievously] और मेरी आख़िरी गलती ने... पूरा किचन हिला दिया।"],
+ ["phuss","[curious] ज़ोर की भूख लगी थी। तभी कुकर से आवाज़ आई... फुस्स्स!"],
+ ["run","[laughing] मैं प्लेट लेकर भागा! मम्मी बोलीं: बैठ जा! ये सीटी नहीं, सिर्फ़ भाप है।"],
+ ["real","[excited] फिर आँच तेज़ हुई, प्रेशर बना... और तब बजी, असली सीटी!"],
+ ["boom","[dramatic] मैंने सीटी बजते ही ढक्कन खोल दिया... और धड़ाम! खिचड़ी सीधी छत पर!"],
+ ["mummy","[warmly] मम्मी बोलीं: बेटा, सीटी के बाद भी... थोड़ा रुकते हैं।"],
+ ["match","[curious] अब यही कुकर, चार्ट पर देखो।"],
+ ["range","प्राइस एक रेंज में बंद है। मतलब ढक्कन बंद, और अंदर प्रेशर बन रहा है।"],
+ ["fake","[serious] प्राइस ने ऊपर झाँका, पर कैंडल वापस रेंज के अंदर बंद हुई। ये है फुस्स! यानी, फ़ेक ब्रेकआउट।"],
+ ["volume","वॉल्यूम है गैस की आँच। आँच धीमी, तो ब्रेकआउट भी कमज़ोर।"],
+ ["whistle","[excited] असली सीटी तब, जब कैंडल रेंज के बाहर बंद हो, और वॉल्यूम भी तेज़ हो!"],
+ ["retest","[serious] और वो आख़िरी गलती? सीटी सुनते ही कूद जाना। कई बार प्राइस वापस लेवल छूने आता है। इसे कहते हैं, रीटेस्ट।"],
+ ["recap","[confident] तो याद रखो: फुस्स पर भागो मत, सीटी पर कूदो मत।"],
+ ["send","[mischievously] और ये रील उस दोस्त को भेजो, जो हर फुस्स पर प्लेट लेकर भागता है!"]
+],
+"sfx":[
+ ["whistle","indian pressure cooker whistle blowing loud steam release, kitchen, realistic",2.5],
+ ["hiss","short weak steam hiss from pressure cooker valve, psssh, fizzles out",1.2],
+ ["boom","comedic cartoon explosion with metal pot lid clang and food splatter",2.2]
+]}
