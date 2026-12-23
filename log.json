@@ -124,5 +124,11 @@
  "2026-12-22/story": {
   "Instagram story": true,
   "Facebook story": true
+ },
+ "2026-12-23/carousel": {
+  "Instagram": true,
+  "Facebook": true,
+  "Telegram": true,
+  "Threads": true
  }
 }
