@@ -29,3 +29,6 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.CLIENTS_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.CLIENTS_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.PURANA_YT_REFRESH_TOKEN }}

@@ -21,4 +21,8 @@ assert part({key(1): {"Telegram": late.isoformat()}}, late + m) is None         
 assert part({key(1): {"Telegram": late.isoformat()}}, late + post.MIN_GAP) == 2
 assert part({key(n): {"Telegram": at(n).isoformat()} for n in range(1, 9)}, at(8) + timedelta(days=9)) is None
 assert not post.LIVE and post.meta_post.PAGE_ID == "none" and post.ig_post.IG_ID == ""  # never Stockwalo
+up = {"items": [{"snippet": {"title": items[0]["yt_title"] + " #Shorts"}}]}
+assert post.yt_has(items[0]["yt_title"], up) and not post.yt_has(items[1]["yt_title"], up)  # no double post on YouTube
+assert post.yt_channel({}) is None                                                      # no token, no channel
+assert len({i["yt_title"].split(" #")[0] for i in items}) == 8
 print("ok")

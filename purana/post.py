@@ -6,8 +6,9 @@
 Schedule and texts: purana/schedule.json. Videos: branch 'purana-queue' (partN/reel.mp4, cover.jpg, thumb.jpg).
 Every platform gets the parts in order, one per run, at least MIN_GAP hours apart, so a late run never
 skips a part or drops several at once. A platform that is not connected is left alone and can join later.
-YouTube is not posted from here: the uploader in yt_post.py was declared to Google as Stockwalo only (PRIVACY.md),
-so Purana Trader Shorts are scheduled in YouTube Studio with the yt_* texts from schedule.json.
+YouTube uses its own Google project (secrets CLIENTS_YT_CLIENT_ID / _SECRET) and one refresh token per channel
+(PURANA_YT_REFRESH_TOKEN). Never the Stockwalo uploader, which was declared to Google as Stockwalo only (PRIVACY.md).
+It uploads only to YT_CHANNEL and skips a part whose title is already on the channel (e.g. uploaded by hand).
 The Stockwalo account can never be hit: accounts are looked up by the username puranatrader only.
 """
 import json
@@ -25,6 +26,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
 RAW = f"https://raw.githubusercontent.com/{REPO}/purana-queue"
 USER = "puranatrader"
+YT_CHANNEL = "UCM1qBzrG8jlvIaz_qk5EEpw"  # @PuranaTrader
 MIN_GAP = timedelta(hours=5)
 CHECK = "check" in sys.argv[1:]
 LIVE = (not CHECK and os.path.exists(os.path.join(ROOT, "config", "purana_live_on"))
@@ -42,11 +44,12 @@ import ig_post          # noqa: E402
 import meta_post        # noqa: E402
 import publish          # noqa: E402
 import telegram_post    # noqa: E402
+import yt_post          # noqa: E402
 
 
 def connect():
     """{platform: True/False}; fills in the Instagram id and Page id of puranatrader."""
-    on = {"Instagram": False, "Facebook": False, "Telegram": False}
+    on = {"Instagram": False, "Facebook": False, "Telegram": False, "YouTube": False}
     if ig_post.TOKEN:
         ok, js = ig_post._call("GET", "me/accounts", params={"fields": "id,name,instagram_business_account{id,username}"})
         for pg in (js.get("data", []) if ok else []):
@@ -65,7 +68,45 @@ def connect():
             except Exception as e:
                 print(f"[TG] {type(e).__name__}, retrying")
                 time.sleep(5)
+    if all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        ch = yt_channel(yt_get("channels", part="id", mine="true"))
+        on["YouTube"] = ch == YT_CHANNEL
+        if not on["YouTube"]:
+            print(f"[YT] token is not for @{USER} (channel {ch}), YouTube stays off")
     return on
+
+
+def yt_get(what, **params):
+    """GET from the YouTube Data API; {} on any problem."""
+    tok, info = yt_post.access_token()
+    if not tok:
+        print("[YT] no access token:", (info or {}).get("error") if isinstance(info, dict) else info)
+        return {}
+    try:
+        return yt_post.requests.get(f"https://www.googleapis.com/youtube/v3/{what}", params=params, timeout=60,
+                                    headers={"Authorization": f"Bearer {tok}"}).json()
+    except Exception as e:
+        print(f"[YT] {type(e).__name__}")
+        return {}
+
+
+def yt_channel(js):
+    return (js.get("items") or [{}])[0].get("id")
+
+
+def yt_has(title, js):
+    """True if the title is already among the channel's uploads (scheduled and private ones included)."""
+    norm = lambda t: t.split(" #")[0].strip().lower()
+    return norm(title) in {norm(i["snippet"]["title"]) for i in js["items"]}
+
+
+def youtube(it, d):
+    js = yt_get("playlistItems", part="snippet", maxResults=50, playlistId="UU" + YT_CHANNEL[2:])
+    if "items" not in js and (js.get("error") or {}).get("code") != 404:  # 404 = no upload yet
+        return False, "could not read the channel's uploads, not risking a double post"
+    if "items" in js and yt_has(it["yt_title"], js):
+        return True, "already on the channel, skipped"
+    return yt_post.upload(f"{d}/reel.mp4", it["yt_title"], it["yt_description"], it["yt_tags"], thumb=f"{d}/thumb.jpg")
 
 
 def fetch(part):
@@ -117,6 +158,7 @@ POST = {
     "Instagram": instagram,
     "Facebook": lambda it, d: meta_post.fb_reel(f"{d}/reel.mp4", it["caption"], cover=f"{d}/cover.jpg"),
     "Telegram": telegram,
+    "YouTube": youtube,
 }
 
 
