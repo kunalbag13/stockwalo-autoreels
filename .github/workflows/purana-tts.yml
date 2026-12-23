@@ -2,7 +2,7 @@ name: Purana Trader voice (sample only, posts nothing)
 on:
   push:
     branches: ['claude/**']
-    paths: ['purana/915_p*_genz.json']
+    paths: ['purana/long1_*.json']
 permissions:
   contents: read
   actions: read
@@ -17,12 +17,12 @@ jobs:
           path: ~/.cache/stockwalo-sfx
           key: stockwalo-sfx-v2
           restore-keys: stockwalo-sfx-
-      - run: pip install requests && mkdir -p all && for n in 3 4 5 6 7 8; do python purana/tts.py purana/915_p${n}_genz.json && mv out all/p$n || exit 1; done
+      - run: pip install requests && python purana/tts.py purana/long1_hook.json && mv out all
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
       - uses: actions/upload-artifact@v4
         with:
-          name: purana-voice-915-p3-p8
+          name: purana-voice-long1
           path: all/
           retention-days: 14
