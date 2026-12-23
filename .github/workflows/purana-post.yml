@@ -1,0 +1,34 @@
+name: Purana Trader posting
+# Posts purana/schedule.json. Several runs per slot because GitHub cron can be late or skipped;
+# post.py keeps a log, so a part is never posted twice. Dry run until config/purana_live_on exists on main.
+on:
+  schedule:
+    - cron: '31,46 7 * * *'      # 13:01, 13:16 IST
+    - cron: '11 8 * * *'         # 13:41 IST
+    - cron: '31,41,56 14 * * *'  # 20:01, 20:11, 20:26 IST
+    - cron: '21,51 15 * * *'     # 20:51, 21:21 IST
+    - cron: '31 16 * * *'        # 22:01 IST
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['purana/post.py', '.github/workflows/purana-post.yml']
+permissions:
+  contents: write
+concurrency:
+  group: purana-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install requests && python purana/test_post.py
+      - run: python purana/post.py ${{ github.event_name == 'push' && 'check' || '' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.CLIENTS_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.CLIENTS_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.PURANA_YT_REFRESH_TOKEN }}
