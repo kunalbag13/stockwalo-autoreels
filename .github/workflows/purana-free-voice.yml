@@ -1,0 +1,26 @@
+name: Purana Trader free voice (sample only, posts nothing)
+on:
+  push:
+    branches: ['claude/purana-trader-sample']
+    paths: ['purana/long*_lines.txt', 'purana/free_voice.py', '.github/workflows/purana-free-voice.yml']
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests numpy && pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python purana/free_voice.py purana/long1_lines.txt out
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: purana-free-voice
+          path: out/
+          retention-days: 30

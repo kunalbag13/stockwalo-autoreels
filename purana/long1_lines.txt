@@ -1,0 +1,85 @@
+# chapter|id|roman caption (* = highlight)|voice line
+0|h1|Socho tumne ek cheez bech di. Paisa pakka, deal pakki. Bas... ek chhoti si problem hai.|सोचो, तुमने एक चीज़ बेच दी। पैसा पक्का, डील पक्की। बस... एक छोटी सी प्रॉब्लम है।
+0|h2|Wo cheez tumhare paas thi hi nahi.|वो चीज़ तुम्हारे पास थी ही नहीं।
+0|h3|Ab saamne wala khada hai. Aur bol raha hai... *LAAO. *ABHI.|अब सामने वाला खड़ा है। और बोल रहा है... लाओ। अभी।
+0|h4|1982 mein, Calcutta ke kuch bade traders ke saath bilkul yahi hua.|उन्नीस सौ बयासी में, कलकत्ता के कुछ बड़े ट्रेडर्स के साथ बिल्कुल यही हुआ।
+0|h5|Unhone ek company ke kareeb *11 *lakh *share bech diye, jo unke paas the hi nahi.|उन्होंने एक कंपनी के करीब ग्यारह लाख शेयर बेच दिए, जो उनके पास थे ही नहीं।
+0|h6|Unhe laga, saamne ek chhota sa kapde wala businessman hai. Dar jaayega.|उन्हें लगा, सामने एक छोटा सा कपड़े वाला बिज़नेसमैन है। डर जाएगा।
+0|h7|Us kapde wale ka naam tha... *DHIRUBHAI *AMBANI.|उस कपड़े वाले का नाम था... धीरूभाई अंबानी।
+0|h8|Aur jo uske baad hua, usmein Bombay ka poora share bazaar *BAND karna pada.|और जो उसके बाद हुआ, उसमें बॉम्बे का पूरा शेयर बाज़ार बंद करना पड़ा।
+0|h9|Aaj ki kahani mein hero kaun, villain kaun, ye end mein tum decide karna. Kyunki sach... utna seedha nahi hai.|आज की कहानी में हीरो कौन, विलन कौन, ये एंड में तुम डिसाइड करना। क्योंकि सच... उतना सीधा नहीं है।
+1|a1|Pehle us zamane ko samjho. Na app, na screen, na chart.|पहले उस ज़माने को समझो। ना ऐप, ना स्क्रीन, ना चार्ट।
+1|a2|Trading ka matlab tha, ek bheed bhara hall aur chillate hue broker.|ट्रेडिंग का मतलब था, एक भीड़ भरा हॉल, और चिल्लाते हुए ब्रोकर।
+1|a3|Tumhare share kaagaz pe hote the. Asli kaagaz.|तुम्हारे शेयर काग़ज़ पे होते थे। असली काग़ज़।
+1|a4|Aur sabse badi baat, *SEBI tab tha hi nahi. Rokne wala koi khaas nahi tha.|और सबसे बड़ी बात, सेबी तब था ही नहीं। रोकने वाला कोई ख़ास नहीं था।
+1|a5|Aise bazaar mein ek khel sabse khatarnak tha. *Short *selling.|ऐसे बाज़ार में एक खेल सबसे ख़तरनाक था। शॉर्ट सेलिंग।
+1|a6|Normal aadmi pehle kharidta hai, phir bechta hai. Short seller *ulta karta hai. Pehle bechta hai, baad mein kharidta hai.|नॉर्मल आदमी पहले ख़रीदता है, फिर बेचता है। शॉर्ट सेलर उल्टा करता है। पहले बेचता है, बाद में ख़रीदता है।
+1|a7|Usko chahiye ki bhav *gire. 121 pe becha, 100 pe wapas kharida, *21 *rupaye jeb mein.|उसको चाहिए कि भाव गिरे। एक सौ इक्कीस पे बेचा, सौ पे वापस ख़रीदा, इक्कीस रुपये जेब में।
+1|a8|Tum pucchoge, jo share paas nahi hai, wo becha kaise? Yahi to us system ka khel tha.|तुम पूछोगे, जो शेयर पास नहीं है, वो बेचा कैसे? यही तो उस सिस्टम का खेल था।
+1|a9|Becho aaj, share dena settlement ke din. Beech mein kai din mil jaate the.|बेचो आज, शेयर देना सेटलमेंट के दिन। बीच में कई दिन मिल जाते थे।
+1|a10|Aur agar us din bhi share na ho? To ek jugaad tha. *Badla.|और अगर उस दिन भी शेयर ना हो? तो एक जुगाड़ था। बदला।
+1|a11|Yaani thodi fees do, aur hisaab agli settlement pe daal do. Udhaar ka bhi udhaar.|यानी थोड़ी फ़ीस दो, और हिसाब अगली सेटलमेंट पे डाल दो। उधार का भी उधार।
+1|a12|Jab tak saamne wala maan raha hai, tab tak sab theek.|जब तक सामने वाला मान रहा है, तब तक सब ठीक।
+1|a13|Ye line yaad rakhna. *Jab *tak *saamne *wala *maan *raha *hai. Poori kahani isi pe palatne wali hai.|ये लाइन याद रखना। जब तक सामने वाला मान रहा है। पूरी कहानी इसी पे पलटने वाली है।
+2|b1|Ab us aadmi se milo. Aden mein naukri ki, 1958 mein wapas aaya.|अब उस आदमी से मिलो। अदन में नौकरी की, उन्नीस सौ अट्ठावन में वापस आया।
+2|b2|Pehla office, *350 *square *feet. Ek table, teen kursi, ek phone.|पहला ऑफ़िस, साढ़े तीन सौ स्क्वायर फ़ीट। एक टेबल, तीन कुर्सी, एक फ़ोन।
+2|b3|1977 mein wo apni company *Reliance ko share bazaar mein laya.|उन्नीस सौ सतत्तर में वो अपनी कंपनी रिलायंस को शेयर बाज़ार में लाया।
+2|b4|Paanch saal mein wo naam ban chuka tha. Par Calcutta ke bade traders ko usmein kuch aur dikha. Ek *mauka.|पाँच साल में वो नाम बन चुका था। पर कलकत्ता के बड़े ट्रेडर्स को उसमें कुछ और दिखा। एक मौका।
+2|b5|Reliance ne market se debenture ke zariye paisa uthaya tha. Seedhi bhasha mein, company ko udhaar do, aur baad mein us udhaar ke badle share lo.|रिलायंस ने मार्केट से डिबेंचर के ज़रिए पैसा उठाया था। सीधी भाषा में, कंपनी को उधार दो, और बाद में उस उधार के बदले शेयर लो।
+2|b6|Bhav jitna kam, share utne *zyada. To cartel ko do fayde the.|भाव जितना कम, शेयर उतने ज़्यादा। तो कार्टेल को दो फ़ायदे थे।
+2|b7|Bhav gira, to short selling mein bhi kamai, aur share bhi zyada.|भाव गिरा, तो शॉर्ट सेलिंग में भी कमाई, और शेयर भी ज़्यादा।
+2|b8|Plan simple tha. Itna becho, itna becho, ki sab *dar *jaayein.|प्लान सिंपल था। इतना बेचो, इतना बेचो, कि सब डर जाएँ।
+2|b9|*18 *March *1982. Bazaar band hone mein bas aadha ghanta bacha hai.|अठारह मार्च उन्नीस सौ बयासी। बाज़ार बंद होने में बस आधा घंटा बचा है।
+2|b10|Achanak bechne wale aa gaye. Ek nahi, dher saare. Us aadhe ghante mein, kareeb *saadhe *teen *lakh Reliance share bech diye gaye.|अचानक बेचने वाले आ गए। एक नहीं, ढेर सारे। उस आधे घंटे में, करीब साढ़े तीन लाख रिलायंस शेयर बेच दिए गए।
+2|b11|Bhav, 131 se gir ke *121.|भाव, एक सौ इकत्तीस से गिर के एक सौ इक्कीस।
+2|b12|Ab ek second ruko, aur khud ko cartel mein rakho. Maan lo tumne bhi 121 pe 1,000 share bech diye.|अब एक सेकंड रुको, और ख़ुद को कार्टेल में रखो। मान लो तुमने भी एक सौ इक्कीस पे एक हज़ार शेयर बेच दिए।
+2|b13|Share tumhare paas hai nahi. Par tension kaisi? Bhav to gir hi raha hai. Kal 100 hoga, parso 90. Tum party ka plan bana rahe ho.|शेयर तुम्हारे पास है नहीं। पर टेंशन कैसी? भाव तो गिर ही रहा है। कल सौ होगा, परसों नब्बे। तुम पार्टी का प्लान बना रहे हो।
+2|b14|Bas ek chhoti si ajeeb baat hai. Itne share bech rahe ho, theek. Par... *kharid *kaun *raha *hai?|बस एक छोटी सी अजीब बात है। इतने शेयर बेच रहे हो, ठीक। पर... ख़रीद कौन रहा है?
+3|c1|Jab sab dar ke bhaagte hain, tab kharidaar gayab ho jaata hai. Yahi panic ka rule hai.|जब सब डर के भागते हैं, तब ख़रीदार ग़ायब हो जाता है। यही पैनिक का रूल है।
+3|c2|Par yahan, har bechi hui parchi koi *utha raha tha. Tum becho, wo le le. Aur becho, wo bhi le le.|पर यहाँ, हर बेची हुई पर्ची कोई उठा रहा था। तुम बेचो, वो ले ले। और बेचो, वो भी ले ले।
+3|c3|Cartel ne aur becha. Total pahunch gaya, kareeb *11 *lakh *share. Us waqt ka *16 *crore rupaya.|कार्टेल ने और बेचा। टोटल पहुँच गया, करीब ग्यारह लाख शेयर। उस वक़्त का सोलह करोड़ रुपया।
+3|c4|Aur saamne wale broker? Unhone usmein se *8 *lakh se zyada khud utha liye.|और सामने वाले ब्रोकर? उन्होंने उसमें से आठ लाख से ज़्यादा ख़ुद उठा लिए।
+3|c5|Bazaar mein inka naam pada, *Friends *of *Reliance. Bataya gaya ki ye videsh mein baithe Indians ke liye khareed rahe hain.|बाज़ार में इनका नाम पड़ा, फ़्रेंड्स ऑफ़ रिलायंस। बताया गया कि ये विदेश में बैठे इंडियंस के लिए ख़रीद रहे हैं।
+3|c6|Company khud apne share khareed nahi sakti thi, kanoon mana karta tha.|कंपनी ख़ुद अपने शेयर ख़रीद नहीं सकती थी, क़ानून मना करता था।
+3|c7|To sawaal uthna hi tha. Ye dost hain kaun? Aur inke peeche *paisa *kiska hai?|तो सवाल उठना ही था। ये दोस्त हैं कौन? और इनके पीछे पैसा किसका है?
+3|c8|Is sawaal pe main wapas aaunga. Abhi tum apni position dekho.|इस सवाल पे मैं वापस आऊँगा। अभी तुम अपनी पोज़िशन देखो।
+3|c9|Tumne 121 pe becha tha. Bhav gira nahi. Ulta *chadhne laga.|तुमने एक सौ इक्कीस पे बेचा था। भाव गिरा नहीं। उल्टा चढ़ने लगा।
+3|c10|Ab tumhare paas do raaste hain. Pehla, chhota loss lo, share khareed ke wapas do, ghar jao. Doosra, thoda aur ruko, gir jaayega.|अब तुम्हारे पास दो रास्ते हैं। पहला, छोटा लॉस लो, शेयर ख़रीद के वापस दो, घर जाओ। दूसरा, थोड़ा और रुको, गिर जाएगा।
+3|c11|Imaandaari se batao, tum kya karte?|ईमानदारी से बताओ, तुम क्या करते?
+3|c12|Cartel *ruka. Kyunki unhe pata tha, badla hai na. Settlement pe thodi fees denge, date aage badh jaayegi. Hamesha badhti aayi thi.|कार्टेल रुका। क्योंकि उन्हें पता था, बदला है ना। सेटलमेंट पे थोड़ी फ़ीस देंगे, डेट आगे बढ़ जाएगी। हमेशा बढ़ती आई थी।
+4|d1|Friday, *30 *April *1982. Settlement ka din.|फ़्राइडे, तीस अप्रैल उन्नीस सौ बयासी। सेटलमेंट का दिन।
+4|d2|Cartel ke log aaram se aaye. Rozana ka kaam tha. Fees do, date badhao, chai piyo, ghar jao.|कार्टेल के लोग आराम से आए। रोज़ाना का काम था। फ़ीस दो, डेट बढ़ाओ, चाय पियो, घर जाओ।
+4|d3|Unhone bola, badla laga do, agli baar dekhte hain.|उन्होंने बोला, बदला लगा दो, अगली बार देखते हैं।
+4|d4|Aur saamne se jawab aaya... *Nahi. *Share *chahiye. *Aaj.|और सामने से जवाब आया... नहीं। शेयर चाहिए। आज।
+4|d5|Hall mein sannata. Kyunki sabko pata tha, ki 11 lakh share cartel ke paas *hain *hi *nahi.|हॉल में सन्नाटा। क्योंकि सबको पता था, कि ग्यारह लाख शेयर कार्टेल के पास हैं ही नहीं।
+4|d6|Yaad hai wo line? Jab tak saamne wala maan raha hai. Aaj saamne wala *nahi maan raha tha.|याद है वो लाइन? जब तक सामने वाला मान रहा है। आज सामने वाला नहीं मान रहा था।
+4|d7|Haan, ek raasta diya gaya. Date badhani hai, to har share pe bhaari *penalty do.|हाँ, एक रास्ता दिया गया। डेट बढ़ानी है, तो हर शेयर पे भारी पेनल्टी दो।
+4|d8|Kuch reports ke hisaab se 25 rupaye, us waqt ke India Today ke hisaab se *50 *rupaye tak. Har ek share pe.|कुछ रिपोर्ट्स के हिसाब से पच्चीस रुपये, उस वक़्त के इंडिया टुडे के हिसाब से पचास रुपये तक। हर एक शेयर पे।
+4|d9|50 ka hisaab lagao, to *saadhe *paanch *crore. Sirf date aage badhane ka. 1982 mein.|पचास का हिसाब लगाओ, तो साढ़े पाँच करोड़। सिर्फ़ डेट आगे बढ़ाने का। उन्नीस सौ बयासी में।
+4|d10|Cartel ne mana kar diya. Aur wo ek cheez try ki, jo har phasa hua trader karta hai. Bheed mein ghus ke, wahi share *khareedna shuru.|कार्टेल ने मना कर दिया। और वो एक चीज़ ट्राई की, जो हर फँसा हुआ ट्रेडर करता है। भीड़ में घुस के, वही शेयर ख़रीदना शुरू।
+4|d11|Par yahan... asli *jaal tha.|पर यहाँ... असली जाल था।
+5|e1|Share tha hi nahi market mein. Jo bikne aaya tha, wo Friends of Reliance pehle hi utha chuke the.|शेयर था ही नहीं मार्केट में। जो बिकने आया था, वो फ़्रेंड्स ऑफ़ रिलायंस पहले ही उठा चुके थे।
+5|e2|Matlab, cartel ko share wapas karne the... *unhi *logon ko, jinke paas saare share the.|मतलब, कार्टेल को शेयर वापस करने थे... उन्हीं लोगों को, जिनके पास सारे शेयर थे।
+5|e3|Tumhe apni position yaad hai? 1,000 share, 121 pe beche the. Ab tumhe kharidna hi padega, chahe bhav kuch bhi ho.|तुम्हें अपनी पोज़िशन याद है? एक हज़ार शेयर, एक सौ इक्कीस पे बेचे थे। अब तुम्हें ख़रीदना ही पड़ेगा, चाहे भाव कुछ भी हो।
+5|e4|Aur tumhare jaise sab, ek saath kharidne bhaag rahe hain.|और तुम्हारे जैसे सब, एक साथ ख़रीदने भाग रहे हैं।
+5|e5|Isko kehte hain, *short *squeeze. Jaise theatre mein aag lage, aur bahar jaane ka darwaza ek hi ho.|इसको कहते हैं, शॉर्ट स्क्वीज़। जैसे थिएटर में आग लगे, और बाहर जाने का दरवाज़ा एक ही हो।
+5|e6|Haalat itni bigdi, ki Bombay Stock Exchange ko *band karna pada.|हालत इतनी बिगड़ी, कि बॉम्बे स्टॉक एक्सचेंज को बंद करना पड़ा।
+5|e7|Kuch jagah teen din likha hai, ek kitaab mein do din. Par ek company ke share ke jhagde mein poora bazaar ruk gaya, is pe sab ek hain.|कुछ जगह तीन दिन लिखा है, एक किताब में दो दिन। पर एक कंपनी के शेयर के झगड़े में पूरा बाज़ार रुक गया, इस पे सब एक हैं।
+5|e8|Bazaar khula. Aur cartel har keemat pe kharidne laga.|बाज़ार खुला। और कार्टेल हर क़ीमत पे ख़रीदने लगा।
+5|e9|Jo share unhone 121 pe giraya tha, wo pahuncha kareeb... *201 *rupaye.|जो शेयर उन्होंने एक सौ इक्कीस पे गिराया था, वो पहुँचा करीब... दो सौ एक रुपये।
+5|e10|Tumhara hisaab. 121 pe becha, 201 pe kharida. Har share pe *80 *rupaye ka loss. 1,000 share pe, *80,000 *rupaye. 1982 ke 80,000.|तुम्हारा हिसाब। एक सौ इक्कीस पे बेचा, दो सौ एक पे ख़रीदा। हर शेयर पे अस्सी रुपये का लॉस। एक हज़ार शेयर पे, अस्सी हज़ार रुपये। उन्नीस सौ बयासी के अस्सी हज़ार।
+6|f1|Ab wo sawaal, jo maine chhoda tha. Wo dost kaun the? Paisa kiska tha?|अब वो सवाल, जो मैंने छोड़ा था। वो दोस्त कौन थे? पैसा किसका था?
+6|f2|Log maante hain ki peeche khud *Dhirubhai the. Baad mein sarkar ne jaanch ki.|लोग मानते हैं कि पीछे ख़ुद धीरूभाई थे। बाद में सरकार ने जाँच की।
+6|f3|Pata chala ki 1982 ke aas paas, videsh ki kuch companies se kareeb *22 *crore rupaye Reliance mein aaye the.|पता चला कि उन्नीस सौ बयासी के आस पास, विदेश की कुछ कंपनीज़ से करीब बाईस करोड़ रुपये रिलायंस में आए थे।
+6|f4|Par jaanch mein, koi bada niyam tootna *saabit *nahi hua.|पर जाँच में, कोई बड़ा नियम टूटना साबित नहीं हुआ।
+6|f5|To socho. Ek side ne wo maal becha jo tha hi nahi, aur bhav giraya.|तो सोचो। एक साइड ने वो माल बेचा जो था ही नहीं, और भाव गिराया।
+6|f6|Doosri side ne mil ke saara maal daba liya, aur bhav chadha diya.|दूसरी साइड ने मिल के सारा माल दबा लिया, और भाव चढ़ा दिया।
+6|f7|Dono apna apna khel khel rahe the. Farq bas itna tha, ki ek ne *nikalne *ka *raasta pehle socha tha. Doosre ne nahi.|दोनों अपना अपना खेल खेल रहे थे। फ़र्क़ बस इतना था, कि एक ने निकलने का रास्ता पहले सोचा था। दूसरे ने नहीं।
+7|g1|Tum shayad kabhi 11 lakh share short nahi karoge. Par ye teen galtiyan, tum roz dekhte ho.|तुम शायद कभी ग्यारह लाख शेयर शॉर्ट नहीं करोगे। पर ये तीन ग़लतियाँ, तुम रोज़ देखते हो।
+7|g2|*Ek. Share kharido, to loss ki limit hai, zero tak. Bina bachav ke short karo, to *limit *nahi *hai. Kyunki bhav kitna bhi upar ja sakta hai.|एक। शेयर ख़रीदो, तो लॉस की लिमिट है, ज़ीरो तक। बिना बचाव के शॉर्ट करो, तो लिमिट नहीं है। क्योंकि भाव कितना भी ऊपर जा सकता है।
+7|g3|*Do. Hamesha aise hi hota aaya hai, ye *plan *nahi *hai. Badla hamesha milta tha. Jis din nahi mila, khel khatam.|दो। हमेशा ऐसे ही होता आया है, ये प्लान नहीं है। बदला हमेशा मिलता था। जिस दिन नहीं मिला, खेल ख़त्म।
+7|g4|*Teen. Entry se pehle poocho, agar main galat hua, to *bahar *kaise *niklunga? Jawab nahi hai, to trade nahi hai.|तीन। एंट्री से पहले पूछो, अगर मैं ग़लत हुआ, तो बाहर कैसे निकलूँगा? जवाब नहीं है, तो ट्रेड नहीं है।
+7|g5|Aaj India mein, bina share ke aisi short selling karna mana hai. Niyam badal gaye. Par insaan? Insaan *wahi hai.|आज इंडिया में, बिना शेयर के ऐसी शॉर्ट सेलिंग करना मना है। नियम बदल गए। पर इंसान? इंसान वही है।
+7|g6|Ab comment mein batao, is kahani mein tumhare hisaab se sahi kaun tha? *Dhirubhai, *ya *koi *nahi?|अब कमेंट में बताओ, इस कहानी में तुम्हारे हिसाब से सही कौन था? धीरूभाई, या कोई नहीं?
+7|g7|Aur ye video us dost ko bhejo, jo bolta hai, bhai, ye to *pakka *girega.|और ये वीडियो उस दोस्त को भेजो, जो बोलता है, भाई, ये तो पक्का गिरेगा।
+7|g8|Agli kahani ek aur aadmi ki hai. Jo itna chup tha, ki bazaar ko pata hi nahi chala, wo jeet chuka hai. Milte hain.|अगली कहानी एक और आदमी की है। जो इतना चुप था, कि बाज़ार को पता ही नहीं चला, वो जीत चुका है। मिलते हैं।
