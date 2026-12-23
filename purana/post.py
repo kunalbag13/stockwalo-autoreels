@@ -6,6 +6,8 @@
 Schedule and texts: purana/schedule.json. Videos: branch 'purana-queue' (partN/reel.mp4, cover.jpg, thumb.jpg).
 Every platform gets the parts in order, one per run, at least MIN_GAP hours apart, so a late run never
 skips a part or drops several at once. A platform that is not connected is left alone and can join later.
+YouTube is not posted from here: the uploader in yt_post.py was declared to Google as Stockwalo only (PRIVACY.md),
+so Purana Trader Shorts are scheduled in YouTube Studio with the yt_* texts from schedule.json.
 The Stockwalo account can never be hit: accounts are looked up by the username puranatrader only.
 """
 import json
@@ -35,18 +37,16 @@ os.environ["IG_USERNAME"] = USER
 os.environ["IG_USER_ID"] = ""
 os.environ["FB_PAGE_ID"] = "none"
 os.environ["TELEGRAM_CHANNEL"] = "@" + USER
-os.environ["YT_REFRESH_TOKEN"] = os.environ.get("PURANA_YT_REFRESH_TOKEN", "")
 
 import ig_post          # noqa: E402
 import meta_post        # noqa: E402
 import publish          # noqa: E402
 import telegram_post    # noqa: E402
-import yt_post          # noqa: E402
 
 
 def connect():
     """{platform: True/False}; fills in the Instagram id and Page id of puranatrader."""
-    on = {"Instagram": False, "Facebook": False, "Telegram": False, "YouTube": False}
+    on = {"Instagram": False, "Facebook": False, "Telegram": False}
     if ig_post.TOKEN:
         ok, js = ig_post._call("GET", "me/accounts", params={"fields": "id,name,instagram_business_account{id,username}"})
         for pg in (js.get("data", []) if ok else []):
@@ -65,8 +65,6 @@ def connect():
             except Exception as e:
                 print(f"[TG] {type(e).__name__}, retrying")
                 time.sleep(5)
-    if os.environ["YT_REFRESH_TOKEN"]:
-        on["YouTube"] = bool(yt_post.access_token()[0])
     return on
 
 
@@ -119,7 +117,6 @@ POST = {
     "Instagram": instagram,
     "Facebook": lambda it, d: meta_post.fb_reel(f"{d}/reel.mp4", it["caption"], cover=f"{d}/cover.jpg"),
     "Telegram": telegram,
-    "YouTube": lambda it, d: yt_post.upload(f"{d}/reel.mp4", it["yt_title"], it["yt_description"], it["yt_tags"], thumb=f"{d}/cover.jpg"),
 }
 
 
