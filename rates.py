@@ -41,6 +41,7 @@ def fetch():
     t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
     t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"\s+", " ", t)
+    print("[RATES] debug", re.findall(r".{60}\d{2}[/-](?:\d{2}|[A-Za-z]{3})[/-]\d{4}.{60}", t)[:6], [(k, v) for k, v in lab.items() if re.search("date|time|day", k, re.I)], re.findall(r"id=\"([^\"]*[Dd]ate[^\"]*)\"[^>]*>([^<]*)", h)[:10])
     today = {}
     for sess in ("AM", "PM"):
         g750 = _num(lab.get(f"lblGold750_{sess}"))
