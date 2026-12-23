@@ -1,0 +1,28 @@
+{
+ "date": "23 Dec 2026",
+ "weekday": "Wednesday",
+ "session": "PM",
+ "cur": {
+  "g24": 124076,
+  "g22": 113654,
+  "g18": 93057,
+  "silver": 144900
+ },
+ "last": {
+  "g24": 123641,
+  "g22": 113255,
+  "g18": 92731,
+  "silver": 143680
+ },
+ "lastDate": "22/12/2026",
+ "since": "kal se",
+ "hook": {
+  "top": "10 gram pe seedha",
+  "big": "₹435 MEHENGA hua!",
+  "dir": 1
+ },
+ "ask": {
+  "top": "Aapke sheher me aaj kya rate hai?",
+  "big": "Sheher + rate comment karo"
+ }
+}
