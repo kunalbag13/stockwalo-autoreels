@@ -2,7 +2,7 @@ name: Purana Trader voice (sample only, posts nothing)
 on:
   push:
     branches: ['claude/**']
-    paths: ['purana/chor_cta.json']
+    paths: ['purana/915_ep1.json']
 permissions:
   contents: read
   actions: read
@@ -17,20 +17,13 @@ jobs:
           path: ~/.cache/stockwalo-sfx
           key: stockwalo-sfx-v2
           restore-keys: stockwalo-sfx-
-      # reuse the lines already voiced, so only the new ending costs credits
-      - uses: actions/download-artifact@v4
-        with:
-          name: purana-voice-chor
-          path: out
-          run-id: 51340828966
-          github-token: ${{ github.token }}
-      - run: pip install requests && python purana/tts.py purana/chor_cta.json
+      - run: pip install requests && python purana/tts.py purana/915_ep1.json
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
       - run: cp ~/.cache/stockwalo-sfx/*.mp3 out/ 2>/dev/null || true; ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: purana-voice-chor-full
+          name: purana-voice-915-ep1
           path: out/
           retention-days: 14
