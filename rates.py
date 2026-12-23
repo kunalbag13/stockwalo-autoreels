@@ -41,7 +41,6 @@ def fetch():
     t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
     t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"\s+", " ", t)
-    print("[RATES] debug", re.findall(r".{60}\d{2}[/-](?:\d{2}|[A-Za-z]{3})[/-]\d{4}.{60}", t)[:6], [(k, v) for k, v in lab.items() if re.search("date|time|day", k, re.I)], re.findall(r"id=\"([^\"]*[Dd]ate[^\"]*)\"[^>]*>([^<]*)", h)[:10])
     today = {}
     for sess in ("AM", "PM"):
         g750 = _num(lab.get(f"lblGold750_{sess}"))
@@ -62,12 +61,22 @@ def fetch():
     return {"today": today, "prev": prev, "labels": {k: v for k, v in lab.items() if "Gold" in k or "Silver" in k}, "date_text": date.group(1) if date else None}
 
 
-def pick(d):
+def rate_day(d, now):
+    """The IBJA business day the page's "today" box belongs to, or None if it is not today's.
+    The box has no date and keeps the previous day's numbers until the new opening rate (~12 PM IST). The closing
+    (PM) rate comes out around 5 PM, so a PM value before 4 PM can only be from the previous business day."""
+    if not d["today"]:
+        return None
+    if "PM" in d["today"] and now.hour < 16:
+        return None
+    return now.date()
+
+
+def pick(d, today):
     sess = "PM" if "PM" in d["today"] else "AM"
     cur = d["today"].get(sess)
     if not cur:
         return None
-    today = dt.datetime.now(IST).date()
     days = sorted((x for x in d["prev"] if _day(x) < today), key=_day, reverse=True)
     last = (d["prev"][days[0]].get(sess) or d["prev"][days[0]].get("AM")) if days else None
     return {"session": sess, "cur": cur, "last": last, "last_date": days[0] if days else None}
@@ -145,11 +154,16 @@ def remotion(kind, comp, out, pj, *extra):
 def main(out_jpg, reel=False):
     d = fetch()
     print("[RATES] labels", d["labels"])
-    p = pick(d)
+    now = dt.datetime.now(IST)
+    if not rate_day(d, now):
+        if os.environ.get("RATES_SAMPLE") != "1" or not d["today"]:
+            print("[RATES] IBJA has not published today's rate yet, skipping (never post yesterday's as today's)")
+            sys.exit(2)
+        now = now.replace(hour=18) - dt.timedelta(days={0: 3, 6: 2}.get(now.weekday(), 1))  # sample: label it with its own day
+    p = pick(d, now.date())
     if not p or not sane(p):
         print("[RATES] no trustworthy rate today, skipping:", p)
         sys.exit(2)
-    now = dt.datetime.now(IST)
     props = {"date": now.strftime("%d %b %Y"), "weekday": now.strftime("%A"), "session": p["session"], "cur": p["cur"], "last": p["last"],
              "lastDate": p["last_date"], "since": since(p["last_date"], now.date()) or "pichhle rate se",
              "hook": hook(p, d["prev"], now.date()), "ask": dict(zip(("top", "big"), ASKS[now.weekday()]))}

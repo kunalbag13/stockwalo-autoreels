@@ -30,6 +30,8 @@ jobs:
       - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
       - run: cd remotion && npm ci --no-audit --no-fund
       - name: Render today's post
+        env:
+          RATES_SAMPLE: '1'   # before noon IST this shows the last published day, labelled with that day
         run: python rates.py out/rates_$(TZ=Asia/Kolkata date +%F).jpg --reel
       - name: Post to Telegram (only when asked)
         if: github.event.inputs.telegram == 'yes'
