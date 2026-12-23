@@ -71,7 +71,10 @@ def connect():
     if all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         ch = yt_channel(yt_get("channels", part="id", mine="true"))
         on["YouTube"] = ch == YT_CHANNEL
-        if not on["YouTube"]:
+        if on["YouTube"] and "youtube.upload" not in str((yt_post.access_token()[1] or {}).get("scope")):
+            on["YouTube"] = False
+            print("[YT] the token may not upload: give access again with both YouTube permissions ticked")
+        elif not on["YouTube"]:
             print(f"[YT] token is not for @{USER} (channel {ch}), YouTube stays off")
     return on
 
