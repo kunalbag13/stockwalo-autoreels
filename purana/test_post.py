@@ -3,6 +3,7 @@ import json
 import os
 from datetime import datetime, timedelta
 
+os.environ["GITHUB_REF_NAME"] = "test"  # never live here, also when this runs on main
 import post
 
 items = json.load(open(os.path.join(post.HERE, "schedule.json"), encoding="utf-8"))
