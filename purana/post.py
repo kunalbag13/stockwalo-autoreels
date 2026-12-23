@@ -28,6 +28,7 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/purana-queue"
 USER = "puranatrader"
 YT_CHANNEL = "UCM1qBzrG8jlvIaz_qk5EEpw"  # @PuranaTrader
 MIN_GAP = timedelta(hours=5)
+HOURS = (9, 23)  # IST; GitHub's own cron can fire 4-6 h late, so nothing is posted at night
 CHECK = "check" in sys.argv[1:]
 LIVE = (not CHECK and os.path.exists(os.path.join(ROOT, "config", "purana_live_on"))
         and os.environ.get("GITHUB_REF_NAME") == "main")
@@ -165,6 +166,10 @@ POST = {
 }
 
 
+def awake(now):
+    return HOURS[0] <= now.hour < HOURS[1]
+
+
 def main():
     on = connect()
     print("[PURANA] connected:", ", ".join(f"{k} {'YES' if v else 'no'}" for k, v in on.items()))
@@ -173,6 +178,9 @@ def main():
     items = json.load(open(os.path.join(HERE, "schedule.json"), encoding="utf-8"))
     log, now, bad, dirs = publish.load_log(), datetime.now(IST), 0, {}
     print(f"[PURANA] {'LIVE' if LIVE else 'dry run'} at {now:%d %b %H:%M} IST")
+    if not awake(now):
+        print("[PURANA] outside posting hours, waiting for the next run")
+        return 0
     for name, fn in POST.items():
         it = due(items, log, name, now) if on[name] else None
         if not it:

@@ -25,4 +25,5 @@ up = {"items": [{"snippet": {"title": items[0]["yt_title"] + " #Shorts"}}]}
 assert post.yt_has(items[0]["yt_title"], up) and not post.yt_has(items[1]["yt_title"], up)  # no double post on YouTube
 assert post.yt_channel({}) is None                                                      # no token, no channel
 assert len({i["yt_title"].split(" #")[0] for i in items}) == 8
+assert post.awake(at(1)) and post.awake(at(2)) and not post.awake(at(2) + timedelta(hours=5))  # late cron at 1 am
 print("ok")
