@@ -2,7 +2,7 @@ name: YouTube keyword research (read-only)
 on:
   push:
     branches: ['claude/**']
-    paths: ['tools/yt_keywords.py', '.github/workflows/yt-keywords.yml']
+    paths: ['tools/yt_keywords.py', 'tools/yt_phrases.txt', '.github/workflows/yt-keywords.yml']
 jobs:
   kw:
     runs-on: ubuntu-latest
@@ -15,4 +15,4 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           PYTHONUNBUFFERED: '1'
-        run: python tools/yt_keywords.py 32
+        run: python tools/yt_keywords.py 60 tools/yt_phrases.txt
