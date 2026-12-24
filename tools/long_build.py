@@ -687,6 +687,171 @@ def fib6():
     return data, sc, yt, "Fibonacci + Chart Patterns", "Next"
 
 
+# ------------------------------------------------------------------ Video 7: market kyu gir raha hai (2026 story)
+# Facts (checked 24 Dec 2026): marketcalls.in 2026 year in review (data to 22 Dec): Nifty 2025 close 26,129.60, only record close
+# 2 Jan 2026, low 22,231.80 on 8 Oct (-15.56% from peak), 25,465.20 on 22 Dec (-2.54% YTD); FII net -Rs 3,15,168.8 cr (sold on 152 of
+# 241 sessions), DII +Rs 6,79,787.2 cr (bought on 147 of those 152 days), November FII +Rs 1.36 lakh cr.
+# kalingatv.com 22 Dec 2026: US 10-year yield back above 5%, Brent $85-90, West Asia / Hormuz tension, year-end selling, new listings.
+# newkerala.com 12 Dec 2026 (AMFI): November SIP inflow Rs 31,965 crore.
+def crash7():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("2 January 2026. Nifty record pe tha. Aur 8 October tak wahi Nifty *pandrah percent* se zyada gir chuka tha.",
+          "दो जनवरी दो हज़ार छब्बीस। निफ़्टी रिकॉर्ड पे था। और आठ अक्टूबर तक वही निफ़्टी पंद्रह परसेंट से ज़्यादा गिर चुका था।",
+          [E("2026: Nifty *-15%*", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("january", "trophy", "2 JAN: RECORD", "green"), P("october", "calendar", "8 OCT", "blue"), P("pandrah", "chart_down", "-15.6%", "red", big=True)]),
+        S("Phir November me thoda sambhla, aur December me phir girne laga. Sab pooch rahe hain: *market kyu gir raha hai?*",
+          "फिर नवंबर में थोड़ा संभला, और दिसंबर में फिर गिरने लगा। सब पूछ रहे हैं: मार्केट क्यों गिर रहा है?",
+          [E("Market *kyu gir raha hai?*")], pops=[P("november", "chart_up", "NOV: SAMBHLA", "green"), P("december", "chart_down", "DEC: PHIR GIRA", "red"), P("kyu", "question", "KYU?", "gold")]),
+        S("Aaj poori kahani, *asli numbers* ke saath. Kaun bech raha hai, kyu bech raha hai, aur market ko kisne sambhala.",
+          "आज पूरी कहानी, असली नंबर्स के साथ। कौन बेच रहा है, क्यों बेच रहा है, और मार्केट को किसने संभाला।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj ki *kahani*", "items": [
+              {"w": "01", "t": "2026 ki timeline", "d": "Record se -15% tak"}, {"w": "02 · 03", "t": "FII + US bond yield", "d": "Paisa bahar kyu gaya"},
+              {"w": "04", "t": "Crude oil + tension", "d": "Tel ka bill"}, {"w": "05 · 06", "t": "SIP ne sambhala", "d": "Aur aapke liye matlab"}]}], min=7),
+        S("Koi tip nahi, koi prediction nahi. Sirf samajh. Video kaam ki lage, to *subscribe* kar lo.",
+          "कोई टिप नहीं, कोई प्रेडिक्शन नहीं। सिर्फ़ समझ। वीडियो काम की लगे, तो सब्सक्राइब कर लो।",
+          [E("Sirf *samajh*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("prediction", "crystal", "NO PREDICTION", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 timeline
+        S("Pehle timeline. 2025 ke end me Nifty lagbhag *26,130* pe band hua tha.",
+          "पहले टाइमलाइन। दो हज़ार पच्चीस के एंड में निफ़्टी लगभग छब्बीस हज़ार एक सौ तीस पे बंद हुआ था।",
+          [C(1, "2026 Ki Timeline"), E("Start: *26,130*", at=0.3)], chapter=ch(1, "2026 Ki Timeline"),
+          pops=[P("2025", "calendar", "31 DEC 2025", "blue"), P("26", "bar_chart", "NIFTY 26,130", "gold", big=True)]),
+        S("2 January ko record close aaya. Aur dhyan do, poore saal me ye *ek hi* record close tha.",
+          "दो जनवरी को रिकॉर्ड क्लोज़ आया। और ध्यान दो, पूरे साल में ये एक ही रिकॉर्ड क्लोज़ था।",
+          [E("Saal ka *ek hi* record")], pops=[P("record", "trophy", "2 JAN RECORD", "green"), P("ek", "warning", "SIRF 1 BAAR", "gold")]),
+        S("Phir girawat shuru. 8 October ko Nifty *22,232* tak aa gaya. Peak se lagbhag saadhe pandrah percent neeche.",
+          "फिर गिरावट शुरू। आठ अक्टूबर को निफ़्टी बाईस हज़ार दो सौ बत्तीस तक आ गया। पीक से लगभग साढ़े पंद्रह परसेंट नीचे।",
+          [E("8 Oct: *22,232*", "red")], pops=[P("girawat", "chart_down", "GIRAWAT", "red"), P("22", "bar_chart", "22,232", "red", big=True), P("peak", "chart_down", "PEAK SE -15.6%", "red")]),
+        S("November me foreign investors ne achhi kharidaari ki, aur market *sambhla*.",
+          "नवंबर में फ़ॉरेन इन्वेस्टर्स ने अच्छी ख़रीदारी की, और मार्केट संभला।",
+          [E("November: *sambhla*")], pops=[P("november", "calendar", "NOVEMBER", "blue"), P("kharidaari", "money_bag", "FII BUY ₹1.36 LAKH CR", "green"), P("sambhla", "chart_up", "RECOVERY", "green")]),
+        S("Aur 22 December ko Nifty *25,465* pe tha. Yani saal shuru hone se abhi bhi lagbhag dhai percent neeche.",
+          "और बाईस दिसंबर को निफ़्टी पच्चीस हज़ार चार सौ पैंसठ पे था। यानी साल शुरू होने से अभी भी लगभग ढाई परसेंट नीचे।",
+          [E("22 Dec: *25,465*")], pops=[P("22", "calendar", "22 DEC", "blue"), P("25", "bar_chart", "25,465", "gold", big=True), P("dhai", "chart_down", "YTD -2.5%", "red")]),
+        S("Matlab saal bhar ka hisaab: pehle bada *gadda*, phir aadha bhara, aur abhi phir hil raha hai.",
+          "मतलब साल भर का हिसाब: पहले बड़ा गड्ढा, फिर आधा भरा, और अभी फिर हिल रहा है।",
+          [E("Gadda, *recovery*, phir hilna")], pops=[P("gadda", "collision", "BADA GADDA", "red"), P("bhara", "chart_up", "AADHA BHARA", "green"), P("hil", "spiral", "PHIR HIL RAHA", "gold")]),
+        # 2 FII
+        S("Ab sabse bada reason: *FII*. Matlab foreign institutional investors, videsh ke bade funds.",
+          "अब सबसे बड़ा रीज़न: एफ़ आई आई। मतलब फ़ॉरेन इंस्टिट्यूशनल इन्वेस्टर्स, विदेश के बड़े फ़ंड्स।",
+          [C(2, "Reason 1: FII Selling"), E("*FII* = videsh ke funds", at=0.3)], chapter=ch(2, "Reason 1: FII Selling"),
+          pops=[P("fii", "world_map", "FII", "blue", big=True), P("videsh", "bank", "VIDESH KE FUNDS", "gold")]),
+        S("2026 me 22 December tak FII ne cash market me lagbhag *3.15 lakh crore* rupaye ke shares net beche.",
+          "दो हज़ार छब्बीस में बाईस दिसंबर तक एफ़ आई आई ने कैश मार्केट में लगभग तीन पॉइंट एक पाँच लाख करोड़ रुपये के शेयर्स नेट बेचे।",
+          [E("FII: *-₹3.15 lakh cr*", "red")], pops=[P("2026", "calendar", "1 JAN – 22 DEC", "blue"), P("3", "money_with_wings", "-₹3.15 LAKH CR", "red", big=True)]),
+        S("241 trading dino me se *152 din* wo bechne wale side pe the.",
+          "दो सौ इकतालीस ट्रेडिंग दिनों में से एक सौ बावन दिन वो बेचने वाले साइड पे थे।",
+          [E("*152 / 241* din bechna")], pops=[P("241", "calendar", "241 DIN", "blue"), P("152", "chart_down", "152 DIN SELL", "red", big=True)]),
+        S("Jab itna bada khiladi baar baar bechta hai, to price pe *dabaav* aata hi hai. Bechne wale zyada, price neeche.",
+          "जब इतना बड़ा खिलाड़ी बार बार बेचता है, तो प्राइस पे दबाव आता ही है। बेचने वाले ज़्यादा, प्राइस नीचे।",
+          [E("Bechne wale zyada = *dabaav*")], pops=[P("khiladi", "person", "BADA KHILADI", "blue"), P("dabaav", "chart_down", "DABAAV", "red"), P("price", "chart_down", "PRICE ↓", "red")]),
+        # 3 US yields
+        S("Par FII bech kyu rahe hain? Ek bada kaaran: America me *bond yield*.",
+          "पर एफ़ आई आई बेच क्यों रहे हैं? एक बड़ा कारण: अमेरिका में बॉन्ड यील्ड।",
+          [C(3, "Reason 2: US Bond Yield"), E("Kaaran: *US bond yield*", at=0.3)], chapter=ch(3, "Reason 2: US Bond Yield"),
+          pops=[P("kyu", "question", "KYU BECH RAHE?", "gold"), P("bond", "bank", "US BOND YIELD", "blue", big=True)]),
+        S("Bond yield matlab sarkar ko udhaar dene pe milne wala byaaj. December me America ka 10 saal ka yield phir *5 percent* ke upar gaya.",
+          "बॉन्ड यील्ड मतलब सरकार को उधार देने पे मिलने वाला ब्याज। दिसंबर में अमेरिका का दस साल का यील्ड फिर पाँच परसेंट के ऊपर गया।",
+          [E("US 10Y yield *> 5%*")], pops=[P("byaaj", "money_bag", "BYAAJ", "gold"), P("10", "calendar", "10 SAAL", "blue"), P("5", "chart_up", "> 5%", "red", big=True)]),
+        S("Socho, ghar ke paas bank *safe* 5 percent de raha hai. To door ke risky bazaar me paisa kyu rakhoge?",
+          "सोचो, घर के पास बैंक सेफ़ पाँच परसेंट दे रहा है। तो दूर के रिस्की बाज़ार में पैसा क्यों रखोगे?",
+          [E("Ghar pe *safe* 5%")], pops=[P("bank", "bank", "GHAR PE SAFE 5%", "green", big=True), P("risky", "warning", "DOOR KA RISKY BAZAAR", "red")]),
+        S("Bade funds bhi yahi sochte hain. Isliye US yield badhta hai, to paisa emerging markets se *wapas* America jaata hai.",
+          "बड़े फ़ंड्स भी यही सोचते हैं। इसलिए यू एस यील्ड बढ़ता है, तो पैसा इमर्जिंग मार्केट्स से वापस अमेरिका जाता है।",
+          [E("Paisa *wapas* America")], pops=[P("yield", "chart_up", "YIELD ↑", "red"), P("wapas", "arrow_right", "PAISA WAPAS US", "blue"), P("america", "world_map", "AMERICA", "gold")]),
+        S("Aur jab dollar mazboot hota hai, to videshi investor ke liye rupee me kamaai *kam* dikhti hai. Ek aur wajah bechne ki.",
+          "और जब डॉलर मज़बूत होता है, तो विदेशी इन्वेस्टर के लिए रुपये में कमाई कम दिखती है। एक और वजह बेचने की।",
+          [E("Dollar *mazboot*")], pops=[P("dollar", "money_bag", "DOLLAR MAZBOOT", "green"), P("kam", "chart_down", "RUPEE KAMAAI KAM", "red")]),
+        # 4 oil
+        S("Teesra reason: *crude oil*. India apna zyada tar tel bahar se khareedta hai.",
+          "तीसरा रीज़न: क्रूड ऑयल। इंडिया अपना ज़्यादा तर तेल बाहर से ख़रीदता है।",
+          [C(4, "Reason 3: Crude Oil"), E("Reason 3: *crude oil*", at=0.3)], chapter=ch(4, "Reason 3: Crude Oil"),
+          pops=[P("crude", "droplet", "CRUDE OIL", "gold", big=True), P("bahar", "world_map", "ZYADA TAR IMPORT", "blue")]),
+        S("2026 me West Asia me tension rahi. Tel ke raaste pe khatre ki khabron se crude kai baar *100 dollar* ke paar gaya.",
+          "दो हज़ार छब्बीस में वेस्ट एशिया में टेंशन रही। तेल के रास्ते पे ख़तरे की ख़बरों से क्रूड कई बार सौ डॉलर के पार गया।",
+          [E("Crude *$100+*", "red")], pops=[P("tension", "warning", "WEST ASIA TENSION", "red"), P("raaste", "newspaper", "TEL KA RAASTA", "gold"), P("100", "chart_up", "$100+", "red", big=True)]),
+        S("Tel mehnga matlab petrol, transport, sab mehnga. Companies ka kharcha badhta hai, aur *mehngai* ka darr bhi.",
+          "तेल महँगा मतलब पेट्रोल, ट्रांसपोर्ट, सब महँगा। कंपनीज़ का ख़र्चा बढ़ता है, और महँगाई का डर भी।",
+          [E("Tel mehnga = *sab mehnga*")], pops=[P("petrol", "racing_car", "PETROL", "red"), P("companies", "classical_building", "KHARCHA ↑", "red"), P("mehngai", "fire", "MEHNGAI KA DARR", "red")]),
+        S("Ghar ka budget jaisa socho: gas cylinder mehnga hua, to baaki kharche *kaatne* padte hain. Company ke saath bhi yahi.",
+          "घर का बजट जैसा सोचो: गैस सिलेंडर महँगा हुआ, तो बाक़ी ख़र्चे काटने पड़ते हैं। कंपनी के साथ भी यही।",
+          [E("Ghar ka *budget*")], pops=[P("budget", "receipt", "GHAR KA BUDGET", "gold", big=True), P("kaatne", "cross", "BAAKI KHARCHE KAATO", "red")]),
+        # 5 other
+        S("Aur kuch chhote kaaran bhi. Saal ke end me videshi funds *chhuttiyon* se pehle position kam karte hain.",
+          "और कुछ छोटे कारण भी। साल के एंड में विदेशी फ़ंड्स छुट्टियों से पहले पोज़िशन कम करते हैं।",
+          [C(5, "Aur Kaaran"), E("Year-end *selling*", at=0.3)], chapter=ch(5, "Aur Kaaran"),
+          pops=[P("chhuttiyon", "calendar", "CHHUTTIYAN", "blue"), P("position", "chart_down", "POSITION KAM", "red")]),
+        S("November ki tezi ke baad *profit booking* bhi hui. Jo chadha, usme se log munafa nikaalte hain.",
+          "नवंबर की तेज़ी के बाद प्रॉफ़िट बुकिंग भी हुई। जो चढ़ा, उसमें से लोग मुनाफ़ा निकालते हैं।",
+          [E("*Profit booking*")], pops=[P("tezi", "chart_up", "NOV TEZI", "green"), P("profit", "money_bag", "PROFIT BOOKING", "gold")]),
+        S("Aur bahut saare naye *IPO* aaye. Naye shares me paisa lagta hai, to purane shares se kuch paisa nikalta hai.",
+          "और बहुत सारे नए आई पी ओ आए। नए शेयर्स में पैसा लगता है, तो पुराने शेयर्स से कुछ पैसा निकलता है।",
+          [E("Naye *IPO* = paisa bata")], pops=[P("ipo", "rocket", "NAYE IPO", "blue"), P("purane", "arrow_right", "PAISA BATA", "gold")]),
+        # 6 who held
+        S("Ab kahani ka doosra hissa. Itni bikwaali ke baad bhi market *toota* kyu nahi?",
+          "अब कहानी का दूसरा हिस्सा। इतनी बिकवाली के बाद भी मार्केट टूटा क्यों नहीं?",
+          [C(6, "Market Ko Kisne Sambhala"), E("Market *toota* kyu nahi?", at=0.3)], chapter=ch(6, "Market Ko Kisne Sambhala"),
+          pops=[P("bikwaali", "chart_down", "ITNI BIKWAALI", "red"), P("toota", "shield", "PHIR BHI TIKA", "green")]),
+        S("Jawab: *DII*. Matlab Indian institutions, jaise mutual funds aur insurance companies.",
+          "जवाब: डी आई आई। मतलब इंडियन इंस्टिट्यूशन्स, जैसे म्यूचुअल फ़ंड्स और इंश्योरेंस कंपनीज़।",
+          [E("*DII* = desi funds")], pops=[P("dii", "shield", "DII", "green", big=True), P("mutual", "bank", "MUTUAL FUNDS", "blue"), P("insurance", "shield", "INSURANCE", "gold")]),
+        S("2026 me DII ne lagbhag *6.8 lakh crore* rupaye ke shares net kharide. FII ki bikwaali se double se bhi zyada.",
+          "दो हज़ार छब्बीस में डी आई आई ने लगभग छह पॉइंट आठ लाख करोड़ रुपये के शेयर्स नेट ख़रीदे। एफ़ आई आई की बिकवाली से डबल से भी ज़्यादा।",
+          [E("DII: *+₹6.8 lakh cr*")], pops=[P("dii", "money_bag", "+₹6.8 LAKH CR", "green", big=True), P("double", "balance_scale", "FII SELL KA 2x+", "gold")]),
+        S("Aur jin 152 dino me FII beche, unme se *147 din* DII khareed rahe the.",
+          "और जिन एक सौ बावन दिनों में एफ़ आई आई बेचे, उनमें से एक सौ सैंतालीस दिन डी आई आई ख़रीद रहे थे।",
+          [E("*147 / 152* din DII ne khareeda")], pops=[P("152", "chart_down", "152 DIN FII SELL", "red"), P("147", "shield", "147 DIN DII BUY", "green", big=True)]),
+        S("Ye paisa aaya kahan se? Aap jaise logon ki *SIP* se. November me hi SIP se lagbhag 31,965 crore rupaye aaye.",
+          "ये पैसा आया कहाँ से? आप जैसे लोगों की एस आई पी से। नवंबर में ही एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ रुपये आए।",
+          [E("Har mahine *SIP*")], pops=[P("sip", "seedling", "AAPKI SIP", "green", big=True), P("november", "calendar", "NOV SIP ₹31,965 CR", "gold")]),
+        S("Deewar jaisa socho: bahar se paani ka dhakka aaya, aur har mahine ki SIP ki *eenton* ne deewar khadi rakhi.",
+          "दीवार जैसा सोचो: बाहर से पानी का धक्का आया, और हर महीने की एस आई पी की ईंटों ने दीवार खड़ी रखी।",
+          [E("SIP ki *deewar*")], pops=[P("paani", "droplet", "FII KA DHAKKA", "red"), P("eenton", "brick", "SIP KI EENTEIN", "green", big=True)]),
+        # 7 what it means
+        S("To aapke liye iska matlab kya? Pehli baat: *girawat* market ka normal hissa hai.",
+          "तो आपके लिए इसका मतलब क्या? पहली बात: गिरावट मार्केट का नॉर्मल हिस्सा है।",
+          [C(7, "Aapke Liye Matlab"), E("Girawat = *normal*", at=0.3)], chapter=ch(7, "Aapke Liye Matlab"),
+          pops=[P("matlab", "question", "AAPKE LIYE?", "gold"), P("girawat", "chart_down", "GIRAWAT NORMAL", "blue")]),
+        S("Doosri: koi nahi jaanta kal kya hoga. Jo pakka bole \"ab upar\" ya \"ab neeche\", uski baat pe *sawaal* uthao.",
+          "दूसरी: कोई नहीं जानता कल क्या होगा। जो पक्का बोले \"अब ऊपर\" या \"अब नीचे\", उसकी बात पे सवाल उठाओ।",
+          [E("Pakka koi *nahi jaanta*")], pops=[P("kal", "crystal", "KAL? PATA NAHI", "gold"), P("pakka", "police_car_light", "PAKKA BOLE = RED FLAG", "red")]),
+        S("Teesri: darr me liya faisla aksar *galat* hota hai. Plan pehle banao, girawat me nahi.",
+          "तीसरी: डर में लिया फ़ैसला अक्सर ग़लत होता है। प्लान पहले बनाओ, गिरावट में नहीं।",
+          [E("Darr me *faisla* nahi")], pops=[P("darr", "face_screaming_in_fear", "DARR", "red"), P("plan", "clipboard", "PLAN PEHLE", "green")]),
+        S("Aur trading karte ho, to *stop loss* aur position size, ye girawat me hi kaam aate hain. Poori baat video four me.",
+          "और ट्रेडिंग करते हो, तो स्टॉप लॉस और पोज़िशन साइज़, ये गिरावट में ही काम आते हैं। पूरी बात वीडियो फ़ोर में।",
+          [E("Risk rules = *shield*")], pops=[P("stop", "stop_sign", "STOP LOSS", "red"), P("position", "shield", "POSITION SIZE", "green"), P("video", "video_camera", "VIDEO 4", "blue")]),
+    ]
+    sc += quiz(8, [
+        ("Pehla sawaal. 2026 me sabse zyada bechne wala kaun tha? FII ya DII?", "पहला सवाल। दो हज़ार छब्बीस में सबसे ज़्यादा बेचने वाला कौन था? एफ़ आई आई या डी आई आई?",
+         "Jawab: *FII*. Lagbhag 3.15 lakh crore ki net bikwaali.", "जवाब: एफ़ आई आई। लगभग तीन पॉइंट एक पाँच लाख करोड़ की नेट बिकवाली।",
+         "2026 ka *seller*?", ["A · FII", "B · DII"], 0),
+        ("Doosra. US bond yield badhe, to videshi paisa aksar kidhar jaata hai?", "दूसरा। यू एस बॉन्ड यील्ड बढ़े, तो विदेशी पैसा अक्सर किधर जाता है?",
+         "Jawab: wapas *America*. Ghar pe safe byaaj mil raha ho, to risk kam lete hain.", "जवाब: वापस अमेरिका। घर पे सेफ़ ब्याज मिल रहा हो, तो रिस्क कम लेते हैं।",
+         "Yield ↑, paisa *kidhar*?", ["A · India me aur", "B · Wapas America"], 1),
+        ("Teesra. Market ko girne se kisne sambhala?", "तीसरा। मार्केट को गिरने से किसने संभाला?",
+         "Jawab: *DII*, aur unke peeche aap jaise logon ki SIP.", "जवाब: डी आई आई, और उनके पीछे आप जैसे लोगों की एस आई पी।",
+         "Market ko *kisne* sambhala?", ["A · DII + SIP", "B · FII"], 0)])
+    sc += outro("Ek line yaad rakho. Market ki khabar samjho, par faisla *darr* me nahi, plan se.",
+                "एक लाइन याद रखो। मार्केट की ख़बर समझो, पर फ़ैसला डर में नहीं, प्लान से।",
+                T(("Ek line yaad rakho", "thin"), ("Khabar samjho,", "big"), ("Faisla *plan* se", "big")),
+                "Kal ki video: SIP loss me hai, band karein ya chalu rakhein? Subscribe kar lo, miss mat karna.",
+                "कल की वीडियो: एस आई पी लॉस में है, बंद करें या चालू रखें? सब्सक्राइब कर लो, मिस मत करना।",
+                T(("Kal ki video", "thin"), ("*SIP loss* me?", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Share Market Kyu Gir Raha Hai? 2026 Ki Poori Kahani (FII, US Yield, Crude, SIP)",
+          "description": desc("Share market 2026 me kyu gira: Nifty 2 January ke record se 8 October tak 15% se zyada neeche, FII ki 3.15 lakh crore "
+                              "ki bikwaali, US bond yield 5% ke upar, crude oil aur West Asia tension. Aur market ko DII aur SIP ne kaise sambhala. "
+                              "Sirf samajh, koi tip ya prediction nahi.\n\nSources: marketcalls.in 2026 year in review (data 22 Dec 2026), AMFI November 2026 SIP data.",
+                              "CRASH", "#StockMarketCrash #NiftyFall #ShareMarketHindi"),
+          "tags": ["share market kyu gir raha hai", "why stock market is falling", "nifty fall 2026", "stock market crash 2026", "fii selling",
+                   "us bond yield", "crude oil impact market", "sip inflow", "dii buying", "share market news hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Market|Kyu Gir|Raha Hai?", "small": "2026 ki poori kahani · Hindi", "tag": "NIFTY -15%"},
+                     {"variant": 2, "big": "₹3.15 Lakh Cr|Kisne|Beche?", "small": "FII vs SIP · 2026", "tag": "FII SELLING"},
+                     {"variant": 3, "big": "2026|Crash Ki|Kahani", "small": "US yield · crude · FII", "tag": "MARKET NEWS"}]}
+    return {}, sc, yt, "Market Kyu Gir Raha Hai", "SIP Loss"
+
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -702,7 +867,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
