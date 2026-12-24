@@ -1,0 +1,2399 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Fibonacci + Chart Patterns",
+ "next": "Next",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": true,
+ "data": {
+  "fib": {
+   "c": [
+    100.0,
+    101.48,
+    103.14,
+    104.12,
+    105.55,
+    107.32,
+    108.56,
+    109.87,
+    111.34,
+    112.7,
+    113.99,
+    115.83,
+    117.5,
+    118.74,
+    120.12,
+    118.33,
+    116.89,
+    115.1,
+    114.11,
+    112.19,
+    110.66,
+    109.76,
+    107.66,
+    110.16,
+    111.77,
+    113.84,
+    115.65,
+    117.18,
+    119.59,
+    121.12,
+    123.18,
+    124.87,
+    126.74,
+    128.95,
+    131
+   ],
+   "o0": 99.6
+  },
+  "cup": {
+   "c": [
+    120.34,
+    118.57,
+    118.04,
+    116.29,
+    115.31,
+    114.48,
+    112.88,
+    112.17,
+    111.06,
+    110.87,
+    110.05,
+    108.57,
+    107.7,
+    108.14,
+    108.35,
+    108.72,
+    108.54,
+    108.91,
+    108.73,
+    109.6,
+    110.33,
+    111.54,
+    112.38,
+    113.26,
+    114.35,
+    114.76,
+    115.71,
+    116.72,
+    118.02,
+    118.43,
+    119.33,
+    118.77,
+    118.32,
+    117.32,
+    117.74,
+    118.69,
+    119.06,
+    120.31,
+    121.11,
+    122.55,
+    124
+   ],
+   "o0": 119.6
+  },
+  "rw": {
+   "c": [
+    99.97,
+    100.9,
+    102.2,
+    102.99,
+    103.79,
+    105.12,
+    103.95,
+    103.18,
+    102.29,
+    103.46,
+    104.47,
+    105.26,
+    105.96,
+    107.17,
+    106.69,
+    105.91,
+    105.39,
+    106.26,
+    107.09,
+    107.73,
+    108.39,
+    107.86,
+    107.16,
+    108.01,
+    108.56,
+    107.4,
+    106.06,
+    104.65,
+    103.73,
+    102.03,
+    101
+   ],
+   "o0": 99.6
+  },
+  "rect": {
+   "c": [
+    99.98,
+    102.59,
+    104.93,
+    107.79,
+    109.66,
+    107.99,
+    105.44,
+    103.16,
+    100.81,
+    102.64,
+    105.32,
+    107.46,
+    109.35,
+    107.65,
+    105.16,
+    103.15,
+    100.51,
+    103.18,
+    104.95,
+    107.24,
+    109.52,
+    107.28,
+    105.46,
+    103.0,
+    100.79,
+    103.35,
+    105.44,
+    107.3,
+    109.3,
+    111.29,
+    112.78,
+    114.28,
+    116
+   ],
+   "o0": 99.6
+  },
+  "pen": {
+   "c": [
+    99.96,
+    101.77,
+    103.92,
+    105.6,
+    107.51,
+    109.4,
+    111.17,
+    113.19,
+    115.2,
+    113.95,
+    113.36,
+    112.38,
+    113.43,
+    114.26,
+    113.37,
+    112.81,
+    113.41,
+    113.98,
+    115.39,
+    116.84,
+    117.94,
+    119.49,
+    121
+   ],
+   "o0": 99.6
+  }
+ },
+ "scenes": [
+  {
+   "say": [
+    "Price upar gaya, phir thoda gira, aur ek line pe aake *ruk* gaya. Log kehte hain, ye 61.8 percent wali line hai. Ye kya hai?",
+    "प्राइस ऊपर गया, फिर थोड़ा गिरा, और एक लाइन पे आके रुक गया। लोग कहते हैं, ये इकसठ पॉइंट आठ परसेंट वाली लाइन है। ये क्या है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 22,
+     "heading": "Ye line *kya hai?*",
+     "hlines": [
+      {
+       "p": 107.64,
+       "col": "gold",
+       "label": "61.8%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "UPAR"
+    },
+    {
+     "on": "ruk",
+     "col": "gold",
+     "icon": "stop_sign",
+     "chip": "YAHAN RUKA"
+    },
+    {
+     "on": "61",
+     "col": "gold",
+     "icon": "question",
+     "chip": "61.8%?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj do cheezein. Pehle *Fibonacci*, phir chaar naye chart patterns.",
+    "आज दो चीज़ें। पहले फ़िबोनाची, फिर चार नए चार्ट पैटर्न्स।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj *Fibonacci* + 4 patterns",
+     "items": [
+      {
+       "w": "01 · 02",
+       "t": "Fibonacci levels",
+       "d": "Retracement, kaise lagaye"
+      },
+      {
+       "w": "03",
+       "t": "Extension + galtiyan",
+       "d": "Kahan tak, kya nahi"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Cup and Handle + Wedge",
+       "d": "Naye patterns"
+      },
+      {
+       "w": "06 · 07",
+       "t": "Rectangle + Pennant",
+       "d": "Range aur jhanda"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Har cheez seedhi bhasha me, *chart* ke saath. Aur end me ek chhota sa quiz.",
+    "हर चीज़ सीधी भाषा में, चार्ट के साथ। और एंड में एक छोटा सा क्विज़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Seedhi bhasha, *real chart*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "seedhi",
+     "col": "green",
+     "icon": "light_bulb",
+     "chip": "SEEDHI BHASHA"
+    },
+    {
+     "on": "chart",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "CHART KE SAATH"
+    },
+    {
+     "on": "quiz",
+     "col": "gold",
+     "icon": "question",
+     "chip": "END ME QUIZ"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.",
+    "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Chalo *shuru*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "subscribe",
+     "col": "red",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    },
+    {
+     "on": "shuru",
+     "col": "gold",
+     "icon": "rocket",
+     "chip": "SHURU"
+    }
+   ]
+  },
+  {
+   "say": [
+    "*Fibonacci* ek number series hai. Zero, ek, ek, do, teen, paanch, aath, terah. Har number pichhle do numbers ka jod hai.",
+    "फ़िबोनाची एक नंबर सीरीज़ है। ज़ीरो, एक, एक, दो, तीन, पाँच, आठ, तेरह। हर नंबर पिछले दो नंबर्स का जोड़ है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Fibonacci Kya Hai"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "0, 1, 1, 2, 3, *5, 8, 13*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Fibonacci Kya Hai"
+   },
+   "pops": [
+    {
+     "on": "series",
+     "col": "blue",
+     "icon": "abacus",
+     "chip": "NUMBER SERIES"
+    },
+    {
+     "on": "paanch",
+     "col": "gold",
+     "icon": "plus",
+     "chip": "2 + 3 = 5"
+    },
+    {
+     "on": "jod",
+     "col": "green",
+     "icon": "plus",
+     "chip": "PICHHLE 2 KA JOD"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Is series me ek number ko agle number se bhaag do, to lagbhag 0.618 aata hai. Isse *golden ratio* kehte hain.",
+    "इस सीरीज़ में एक नंबर को अगले नंबर से भाग दो, तो लगभग ज़ीरो पॉइंट छह एक आठ आता है। इसे गोल्डन रेशियो कहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*0.618* = golden ratio"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bhaag",
+     "col": "blue",
+     "icon": "divide",
+     "chip": "55 ÷ 89"
+    },
+    {
+     "on": "0",
+     "col": "gold",
+     "icon": "abacus",
+     "chip": "≈ 0.618",
+     "big": true
+    },
+    {
+     "on": "golden",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "GOLDEN RATIO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye ratio phoolon, shankh aur buildings ke design me bhi dikhta hai. Isliye log ise *market* pe bhi lagate hain.",
+    "ये रेशियो फूलों, शंख और बिल्डिंग्स के डिज़ाइन में भी दिखता है। इसलिए लोग इसे मार्केट पे भी लगाते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Nature se *market* tak"
+    }
+   ],
+   "pops": [
+    {
+     "on": "phoolon",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "PHOOL"
+    },
+    {
+     "on": "shankh",
+     "col": "blue",
+     "icon": "spiral",
+     "chip": "SHANKH"
+    },
+    {
+     "on": "buildings",
+     "col": "gold",
+     "icon": "classical_building",
+     "chip": "BUILDINGS"
+    },
+    {
+     "on": "market",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "MARKET"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par yaad rakho, market koi phool nahi. Fibonacci sirf levels dikhata hai, *guarantee* nahi deta.",
+    "पर याद रखो, मार्केट कोई फूल नहीं। फ़िबोनाची सिर्फ़ लेवल्स दिखाता है, गारंटी नहीं देता।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Levels haan, *guarantee* nahi",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "levels",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "SIRF LEVELS"
+    },
+    {
+     "on": "guarantee",
+     "col": "red",
+     "icon": "cross",
+     "chip": "GUARANTEE",
+     "strike": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Market seedha nahi chalta. Upar jaata hai, phir thoda wapas aata hai. Is wapas aane ko *retracement* kehte hain.",
+    "मार्केट सीधा नहीं चलता। ऊपर जाता है, फिर थोड़ा वापस आता है। इस वापस आने को रिट्रेसमेंट कहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Retracement Levels"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 22,
+     "heading": "Wapas aana = *retracement*",
+     "hlines": []
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Retracement Levels"
+   },
+   "pops": [
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "UPAR"
+    },
+    {
+     "on": "wapas",
+     "col": "red",
+     "icon": "rewind",
+     "chip": "THODA WAPAS"
+    },
+    {
+     "on": "retracement",
+     "col": "gold",
+     "icon": "magnifier",
+     "chip": "RETRACEMENT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sawaal ye hai: wapas *kitna* aayega? Fibonacci kuch levels deta hai jahan log dhyan dete hain.",
+    "सवाल ये है: वापस कितना आएगा? फ़िबोनाची कुछ लेवल्स देता है जहाँ लोग ध्यान देते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 16,
+     "heading": "Wapas *kitna?*",
+     "hlines": [
+      {
+       "p": 115.28,
+       "col": "blue",
+       "label": "23.6%",
+       "dash": true
+      },
+      {
+       "p": 112.36,
+       "col": "green",
+       "label": "38.2%",
+       "dash": true
+      },
+      {
+       "p": 110.0,
+       "col": "gold",
+       "label": "50%",
+       "dash": true
+      },
+      {
+       "p": 107.64,
+       "col": "gold",
+       "label": "61.8%",
+       "dash": true
+      },
+      {
+       "p": 104.28,
+       "col": "red",
+       "label": "78.6%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "kitna",
+     "col": "gold",
+     "icon": "question",
+     "chip": "KITNA WAPAS?"
+    },
+    {
+     "on": "levels",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "FIB LEVELS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Main levels hain: 23.6, 38.2, 50, 61.8 aur 78.6 *percent*.",
+    "मेन लेवल्स हैं: तेईस पॉइंट छह, अड़तीस पॉइंट दो, पचास, इकसठ पॉइंट आठ और अठहत्तर पॉइंट छह परसेंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 16,
+     "heading": "5 main *levels*",
+     "hlines": [
+      {
+       "p": 115.28,
+       "col": "blue",
+       "label": "23.6%",
+       "dash": true
+      },
+      {
+       "p": 112.36,
+       "col": "green",
+       "label": "38.2%",
+       "dash": true
+      },
+      {
+       "p": 110.0,
+       "col": "gold",
+       "label": "50%",
+       "dash": true
+      },
+      {
+       "p": 107.64,
+       "col": "gold",
+       "label": "61.8%",
+       "dash": true
+      },
+      {
+       "p": 104.28,
+       "col": "red",
+       "label": "78.6%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "min": 6,
+   "pops": [
+    {
+     "on": "main",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "23.6 · 38.2 · 50"
+    },
+    {
+     "on": "aur",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "61.8 · 78.6"
+    }
+   ]
+  },
+  {
+   "say": [
+    "38.2 matlab move ka thoda sa hissa wapas. Strong trend me aksar itna hi *pullback* hota hai.",
+    "अड़तीस पॉइंट दो मतलब मूव का थोड़ा सा हिस्सा वापस। स्ट्रॉन्ग ट्रेंड में अक्सर इतना ही पुलबैक होता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 17,
+     "heading": "38.2% = *halka* pullback",
+     "hlines": [
+      {
+       "p": 112.36,
+       "col": "green",
+       "label": "38.2%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "thoda",
+     "col": "green",
+     "icon": "check",
+     "chip": "THODA WAPAS"
+    },
+    {
+     "on": "strong",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "STRONG TREND"
+    }
+   ]
+  },
+  {
+   "say": [
+    "50 percent asal me Fibonacci number *nahi* hai. Par traders ise itna dekhte hain ki ye bhi list me aa gaya.",
+    "पचास परसेंट असल में फ़िबोनाची नंबर नहीं है। पर ट्रेडर्स इसे इतना देखते हैं कि ये भी लिस्ट में आ गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 20,
+     "heading": "50% = *Fibonacci nahi*",
+     "hlines": [
+      {
+       "p": 110.0,
+       "col": "gold",
+       "label": "50%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "50",
+     "col": "red",
+     "icon": "cross",
+     "chip": "50% FIB NAHI"
+    },
+    {
+     "on": "traders",
+     "col": "gold",
+     "icon": "eyes",
+     "chip": "PAR SAB DEKHTE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "61.8 ko *golden level* kehte hain. Bahut se traders yahan buyers ka wait karte hain.",
+    "इकसठ पॉइंट आठ को गोल्डन लेवल कहते हैं। बहुत से ट्रेडर्स यहाँ बायर्स का वेट करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 24,
+     "heading": "61.8% = *golden level*",
+     "hlines": [
+      {
+       "p": 107.64,
+       "col": "gold",
+       "label": "61.8%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "golden",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "GOLDEN LEVEL",
+     "big": true
+    },
+    {
+     "on": "buyers",
+     "col": "green",
+     "icon": "eyes",
+     "chip": "BUYERS KA WAIT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Seedhi chadhai socho: beech ki seedhi pe ruk ke saans lena normal hai. Neeche tak gir jaana, wo *khatra* hai.",
+    "सीढ़ी चढ़ाई सोचो: बीच की सीढ़ी पे रुक के साँस लेना नॉर्मल है। नीचे तक गिर जाना, वो ख़तरा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Seedhi pe *saans* lo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "seedhi",
+     "col": "gold",
+     "icon": "classical_building",
+     "chip": "SEEDHI",
+     "big": true
+    },
+    {
+     "on": "saans",
+     "col": "green",
+     "icon": "check",
+     "chip": "RUKNA = NORMAL"
+    },
+    {
+     "on": "khatra",
+     "col": "red",
+     "icon": "warning",
+     "chip": "NEECHE GIRNA = KHATRA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fibonacci lagane ke liye do points chahiye: ek *swing low*, ek swing high.",
+    "फ़िबोनाची लगाने के लिए दो पॉइंट्स चाहिए: एक स्विंग लो, एक स्विंग हाई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Chart Pe Kaise Lagaye"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 14,
+     "heading": "*Swing low* → swing high",
+     "marks": [
+      {
+       "i": 0,
+       "pos": "below",
+       "text": "SWING LOW"
+      },
+      {
+       "i": 14,
+       "pos": "above",
+       "text": "SWING HIGH"
+      }
+     ]
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Chart Pe Kaise Lagaye"
+   },
+   "pops": [
+    {
+     "on": "low",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "SWING LOW"
+    },
+    {
+     "on": "high",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "SWING HIGH"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Uptrend me swing low se swing high tak tool *kheencho*. Levels apne aap ban jaate hain.",
+    "अपट्रेंड में स्विंग लो से स्विंग हाई तक टूल खींचो। लेवल्स अपने आप बन जाते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 14,
+     "heading": "Low → high *kheencho*",
+     "hlines": [
+      {
+       "p": 115.28,
+       "col": "blue",
+       "label": "23.6%",
+       "dash": true
+      },
+      {
+       "p": 112.36,
+       "col": "green",
+       "label": "38.2%",
+       "dash": true
+      },
+      {
+       "p": 110.0,
+       "col": "gold",
+       "label": "50%",
+       "dash": true
+      },
+      {
+       "p": 107.64,
+       "col": "gold",
+       "label": "61.8%",
+       "dash": true
+      },
+      {
+       "p": 104.28,
+       "col": "red",
+       "label": "78.6%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "uptrend",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "UPTREND"
+    },
+    {
+     "on": "kheencho",
+     "col": "gold",
+     "icon": "writing_hand",
+     "chip": "TOOL KHEENCHO"
+    },
+    {
+     "on": "levels",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "LEVELS READY"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Downtrend me *ulta*: swing high se swing low tak.",
+    "डाउनट्रेंड में उल्टा: स्विंग हाई से स्विंग लो तक।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Downtrend: *high → low*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "downtrend",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DOWNTREND"
+    },
+    {
+     "on": "ulta",
+     "col": "gold",
+     "icon": "rewind",
+     "chip": "HIGH → LOW"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse zaroori: swing *saaf* hona chahiye. Chhote chhote hil dul pe Fibonacci lagaoge, to har jagah line hi line hogi.",
+    "सबसे ज़रूरी: स्विंग साफ़ होना चाहिए। छोटे छोटे हिल डुल पे फ़िबोनाची लगाओगे, तो हर जगह लाइन ही लाइन होगी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Swing *saaf* chahiye"
+    }
+   ],
+   "pops": [
+    {
+     "on": "saaf",
+     "col": "green",
+     "icon": "sparkles",
+     "chip": "SAAF SWING"
+    },
+    {
+     "on": "hil",
+     "col": "red",
+     "icon": "spiral",
+     "chip": "HIL-DUL",
+     "strike": true
+    },
+    {
+     "on": "har",
+     "col": "red",
+     "icon": "warning",
+     "chip": "LINE HI LINE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bade timeframe pe lagao, jaise *daily*. Wahan levels zyada log dekhte hain.",
+    "बड़े टाइमफ़्रेम पे लगाओ, जैसे डेली। वहाँ लेवल्स ज़्यादा लोग देखते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Pehle *daily* chart"
+    }
+   ],
+   "pops": [
+    {
+     "on": "daily",
+     "col": "gold",
+     "icon": "calendar",
+     "chip": "DAILY CHART"
+    },
+    {
+     "on": "zyada",
+     "col": "blue",
+     "icon": "eyes",
+     "chip": "ZYADA LOG DEKHTE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Retracement batata hai price kitna wapas aaya. *Extension* batata hai pichhla high todne ke baad move kahan tak gaya.",
+    "रिट्रेसमेंट बताता है प्राइस कितना वापस आया। एक्सटेंशन बताता है पिछला हाई तोड़ने के बाद मूव कहाँ तक गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Extension"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 34,
+     "heading": "High ke paar = *extension*",
+     "hlines": [
+      {
+       "p": 120,
+       "col": "blue",
+       "label": "PICHHLA HIGH",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Extension"
+   },
+   "pops": [
+    {
+     "on": "retracement",
+     "col": "blue",
+     "icon": "rewind",
+     "chip": "RETRACEMENT = WAPAS"
+    },
+    {
+     "on": "extension",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "EXTENSION = AAGE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Common extension levels hain 127.2 aur *161.8* percent.",
+    "कॉमन एक्सटेंशन लेवल्स हैं एक सौ सत्ताईस पॉइंट दो और एक सौ इकसठ पॉइंट आठ परसेंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "fib",
+     "from": 0,
+     "to": 34,
+     "heading": "*127.2%* · *161.8%*",
+     "lo": 98,
+     "hi": 134,
+     "hlines": [
+      {
+       "p": 125.44,
+       "col": "blue",
+       "label": "127.2%",
+       "dash": true
+      },
+      {
+       "p": 132.36,
+       "col": "gold",
+       "label": "161.8%",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "min": 5,
+   "pops": [
+    {
+     "on": "127",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "127.2%"
+    },
+    {
+     "on": "161",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "161.8%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bahut se traders in levels pe dekhte hain ki move *thak* raha hai ya nahi.",
+    "बहुत से ट्रेडर्स इन लेवल्स पे देखते हैं कि मूव थक रहा है या नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Move *thak* raha?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "traders",
+     "col": "blue",
+     "icon": "eyes",
+     "chip": "TRADERS DEKHTE"
+    },
+    {
+     "on": "thak",
+     "col": "gold",
+     "icon": "zzz",
+     "chip": "MOVE THAKA?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par ye *bhavishyavani* nahi hai. Price 161.8 ke paar bhi ja sakta hai, aur pehle bhi ruk sakta hai.",
+    "पर ये भविष्यवाणी नहीं है। प्राइस एक सौ इकसठ पॉइंट आठ के पार भी जा सकता है, और पहले भी रुक सकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Bhavishyavani* nahi",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bhavishyavani",
+     "col": "red",
+     "icon": "crystal",
+     "chip": "BHAVISHYAVANI",
+     "strike": true
+    },
+    {
+     "on": "paar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "PAAR BHI JA SAKTA"
+    },
+    {
+     "on": "pehle",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "PEHLE BHI RUK SAKTA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehli galti: har level pe *trade* lena. Paanch levels hain, to koi na koi to chhoo hi jayega.",
+    "पहली ग़लती: हर लेवल पे ट्रेड लेना। पाँच लेवल्स हैं, तो कोई न कोई तो छू ही जाएगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Fibonacci Galtiyan"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "1. Har level pe *trade*",
+     "hstyle": "red"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Fibonacci Galtiyan"
+   },
+   "pops": [
+    {
+     "on": "har",
+     "col": "red",
+     "icon": "cross",
+     "chip": "HAR LEVEL PE TRADE",
+     "strike": true
+    },
+    {
+     "on": "paanch",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "5 LEVELS"
+    },
+    {
+     "on": "chhoo",
+     "col": "red",
+     "icon": "warning",
+     "chip": "KOI NA KOI CHHOOYEGA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosri galti: galat swing chun-na, phir levels ko sahi saabit karne ke liye baar baar line *hilana*.",
+    "दूसरी ग़लती: ग़लत स्विंग चुनना, फिर लेवल्स को सही साबित करने के लिए बार बार लाइन हिलाना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. Line *hilana*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "galat",
+     "col": "red",
+     "icon": "cross",
+     "chip": "GALAT SWING"
+    },
+    {
+     "on": "hilana",
+     "col": "red",
+     "icon": "spiral",
+     "chip": "LINE HILANA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesri galti: *sirf* Fibonacci dekhna. Level tab kaam ka hai jab wahan support, candle ya volume bhi saath ho.",
+    "तीसरी ग़लती: सिर्फ़ फ़िबोनाची देखना। लेवल तब काम का है जब वहाँ सपोर्ट, कैंडल या वॉल्यूम भी साथ हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "3. *Sirf* Fibonacci",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sirf",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SIRF FIB",
+     "strike": true
+    },
+    {
+     "on": "support",
+     "col": "green",
+     "icon": "brick",
+     "chip": "SUPPORT"
+    },
+    {
+     "on": "candle",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "CANDLE"
+    },
+    {
+     "on": "volume",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "VOLUME"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isse *confluence* kehte hain. Ek jagah do teen reason, tabhi level strong.",
+    "इसे कॉन्फ़्लुएंस कहते हैं। एक जगह दो तीन रीज़न, तभी लेवल स्ट्रॉन्ग।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Confluence* = strong"
+    }
+   ],
+   "pops": [
+    {
+     "on": "confluence",
+     "col": "gold",
+     "icon": "bullseye",
+     "chip": "CONFLUENCE",
+     "big": true
+    },
+    {
+     "on": "teen",
+     "col": "green",
+     "icon": "check",
+     "chip": "2-3 REASON"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab chart patterns. Pehla: *cup and handle*.",
+    "अब चार्ट पैटर्न्स। पहला: कप एंड हैंडल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Cup and Handle"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "cup",
+     "from": 0,
+     "to": 30,
+     "heading": "*Cup and Handle*"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Cup and Handle"
+   },
+   "min": 4,
+   "pops": [
+    {
+     "on": "cup",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "CUP AND HANDLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Price dheere dheere gira, *gol* bottom banaya, aur wapas upar aaya. Ye bana cup.",
+    "प्राइस धीरे धीरे गिरा, गोल बॉटम बनाया, और वापस ऊपर आया। ये बना कप।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "cup",
+     "from": 0,
+     "to": 30,
+     "heading": "Gol bottom = *cup*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "gira",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DHEERE GIRA"
+    },
+    {
+     "on": "gol",
+     "col": "gold",
+     "icon": "spiral",
+     "chip": "GOL BOTTOM"
+    },
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "WAPAS UPAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir upar pahunch ke thoda sa neeche aaya, chhota sa. Ye bana *handle*.",
+    "फिर ऊपर पहुँच के थोड़ा सा नीचे आया, छोटा सा। ये बना हैंडल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "cup",
+     "from": 0,
+     "to": 36,
+     "heading": "Chhota dip = *handle*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "neeche",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "CHHOTA DIP"
+    },
+    {
+     "on": "handle",
+     "col": "gold",
+     "icon": "check",
+     "chip": "HANDLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chai ke cup jaisa: gol *katori*, aur side me chhota handle.",
+    "चाय के कप जैसा: गोल कटोरी, और साइड में छोटा हैंडल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Chai ka *cup*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "chai",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "CHAI KA CUP",
+     "big": true
+    },
+    {
+     "on": "katori",
+     "col": "blue",
+     "icon": "spiral",
+     "chip": "GOL KATORI"
+    },
+    {
+     "on": "handle",
+     "col": "green",
+     "icon": "check",
+     "chip": "CHHOTA HANDLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pattern tab poora hota hai jab price cup ke upar wale *kinare* ko todta hai. Usse pehle bas shape hai.",
+    "पैटर्न तब पूरा होता है जब प्राइस कप के ऊपर वाले किनारे को तोड़ता है। उससे पहले बस शेप है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "cup",
+     "from": 0,
+     "to": 40,
+     "heading": "Kinara toota = *poora*",
+     "hlines": [
+      {
+       "p": 120,
+       "col": "gold",
+       "label": "KINARA",
+       "dash": true
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "kinare",
+     "col": "green",
+     "icon": "collision",
+     "chip": "KINARA TOOTA"
+    },
+    {
+     "on": "shape",
+     "col": "gold",
+     "icon": "question",
+     "chip": "PEHLE = BAS SHAPE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra pattern: *wedge*. Do lines, jo dheere dheere paas aati hain, aur dono ek hi taraf jhuki hoti hain.",
+    "दूसरा पैटर्न: वेज। दो लाइन्स, जो धीरे धीरे पास आती हैं, और दोनों एक ही तरफ़ झुकी होती हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 7,
+     "title": "Wedge"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rw",
+     "from": 0,
+     "to": 24,
+     "heading": "*Wedge* = do jhuki lines"
+    }
+   ],
+   "chapter": {
+    "n": 7,
+    "title": "Wedge"
+   },
+   "pops": [
+    {
+     "on": "wedge",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "WEDGE"
+    },
+    {
+     "on": "paas",
+     "col": "blue",
+     "icon": "arrow_right",
+     "chip": "LINES PAAS"
+    },
+    {
+     "on": "jhuki",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "EK HI TARAF JHUKI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rising wedge: dono lines upar jaa rahi, par upar wali dheemi. Price chadh raha hai, par *taqat* kam ho rahi hai.",
+    "राइज़िंग वेज: दोनों लाइन्स ऊपर जा रहीं, पर ऊपर वाली धीमी। प्राइस चढ़ रहा है, पर ताक़त कम हो रही है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rw",
+     "from": 0,
+     "to": 24,
+     "heading": "Rising wedge: *taqat kam*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "rising",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "RISING WEDGE"
+    },
+    {
+     "on": "dheemi",
+     "col": "blue",
+     "icon": "turtle",
+     "chip": "UPAR WALI DHEEMI"
+    },
+    {
+     "on": "taqat",
+     "col": "red",
+     "icon": "hourglass_not_done",
+     "chip": "TAQAT KAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rising wedge aksar *neeche* toot-ta hai. Aksar, hamesha nahi.",
+    "राइज़िंग वेज अक्सर नीचे टूटता है। अक्सर, हमेशा नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rw",
+     "from": 0,
+     "to": 30,
+     "heading": "Aksar *neeche* toota",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "neeche",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "AKSAR NEECHE"
+    },
+    {
+     "on": "hamesha",
+     "col": "gold",
+     "icon": "cross",
+     "chip": "HAMESHA NAHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Falling wedge iska *ulta*. Dono lines neeche, aur aksar upar ki taraf toot-ta hai.",
+    "फ़ॉलिंग वेज इसका उल्टा। दोनों लाइन्स नीचे, और अक्सर ऊपर की तरफ़ टूटता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Falling wedge = *ulta*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "falling",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "FALLING WEDGE"
+    },
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "AKSAR UPAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Galti: wedge ke andar hi andaza laga ke kood jaana. *Breakout* ka wait karo.",
+    "ग़लती: वेज के अंदर ही अंदाज़ा लगा के कूद जाना। ब्रेकआउट का वेट करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Pehle *breakout*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "andaza",
+     "col": "red",
+     "icon": "thinking_face",
+     "chip": "ANDAZA",
+     "strike": true
+    },
+    {
+     "on": "breakout",
+     "col": "green",
+     "icon": "collision",
+     "chip": "BREAKOUT KA WAIT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra pattern: *rectangle*. Price ek seedhe upar aur seedhe neeche level ke beech ghoomta rehta hai.",
+    "तीसरा पैटर्न: रेक्टेंगल। प्राइस एक सीधे ऊपर और सीधे नीचे लेवल के बीच घूमता रहता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 8,
+     "title": "Rectangle"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rect",
+     "from": 0,
+     "to": 28,
+     "heading": "*Rectangle* = range",
+     "zones": [
+      {
+       "lo": 100.3,
+       "hi": 110.1,
+       "col": "blue"
+      }
+     ]
+    }
+   ],
+   "chapter": {
+    "n": 8,
+    "title": "Rectangle"
+   },
+   "pops": [
+    {
+     "on": "rectangle",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "RECTANGLE"
+    },
+    {
+     "on": "ghoomta",
+     "col": "blue",
+     "icon": "spiral",
+     "chip": "RANGE ME GHOOMTA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Upar resistance, neeche support. Beech me buyers aur sellers ki *rassa kashi*.",
+    "ऊपर रेज़िस्टेंस, नीचे सपोर्ट। बीच में बायर्स और सेलर्स की रस्सा कशी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rect",
+     "from": 0,
+     "to": 28,
+     "heading": "Buyers vs sellers *rassa kashi*",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "red",
+       "label": "RESISTANCE"
+      },
+      {
+       "p": 100.4,
+       "col": "green",
+       "label": "SUPPORT"
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "resistance",
+     "col": "red",
+     "icon": "brick",
+     "chip": "RESISTANCE"
+    },
+    {
+     "on": "support",
+     "col": "green",
+     "icon": "brick",
+     "chip": "SUPPORT"
+    },
+    {
+     "on": "rassa",
+     "col": "gold",
+     "icon": "balance_scale",
+     "chip": "RASSA KASHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jab price kisi ek side ko *volume* ke saath todta hai, tab rectangle ka faisla hota hai.",
+    "जब प्राइस किसी एक साइड को वॉल्यूम के साथ तोड़ता है, तब रेक्टेंगल का फ़ैसला होता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "rect",
+     "from": 0,
+     "to": 32,
+     "heading": "Volume + toota = *faisla*",
+     "hlines": [
+      {
+       "p": 110,
+       "col": "gold",
+       "label": "RESISTANCE"
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "on": "volume",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "VOLUME SAATH"
+    },
+    {
+     "on": "faisla",
+     "col": "green",
+     "icon": "collision",
+     "chip": "FAISLA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Beech me hi trade lena sabse *risky* hai. Wahan direction pata hi nahi.",
+    "बीच में ही ट्रेड लेना सबसे रिस्की है। वहाँ डायरेक्शन पता ही नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Beech me = *risky*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "beech",
+     "col": "red",
+     "icon": "warning",
+     "chip": "BEECH ME TRADE"
+    },
+    {
+     "on": "direction",
+     "col": "gold",
+     "icon": "question",
+     "chip": "DIRECTION?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chautha pattern: *pennant*. Pehle ek tez move, jaise ek lamba danda.",
+    "चौथा पैटर्न: पेनेंट। पहले एक तेज़ मूव, जैसे एक लंबा डंडा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 9,
+     "title": "Pennant"
+    },
+    {
+     "at": 0.3,
+     "type": "chart",
+     "mode": "custom",
+     "data": "pen",
+     "from": 0,
+     "to": 8,
+     "heading": "Pehle *danda*"
+    }
+   ],
+   "chapter": {
+    "n": 9,
+    "title": "Pennant"
+   },
+   "pops": [
+    {
+     "on": "pennant",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "PENNANT"
+    },
+    {
+     "on": "tez",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "TEZ MOVE"
+    },
+    {
+     "on": "danda",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "DANDA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir chhota sa triangle, jahan price thoda *aaram* karta hai. Ye hai jhanda.",
+    "फिर छोटा सा ट्रायंगल, जहाँ प्राइस थोड़ा आराम करता है। ये है झंडा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "pen",
+     "from": 0,
+     "to": 17,
+     "heading": "Phir chhota *jhanda*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "triangle",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "CHHOTA TRIANGLE"
+    },
+    {
+     "on": "aaram",
+     "col": "gold",
+     "icon": "zzz",
+     "chip": "AARAM"
+    },
+    {
+     "on": "jhanda",
+     "col": "green",
+     "icon": "check",
+     "chip": "JHANDA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Flag me lines parallel hoti hain. Pennant me lines *paas* aati hain. Bas itna fark.",
+    "फ़्लैग में लाइन्स पैरेलल होती हैं। पेनेंट में लाइन्स पास आती हैं। बस इतना फ़र्क।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Flag vs *Pennant*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "flag",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "FLAG = PARALLEL"
+    },
+    {
+     "on": "paas",
+     "col": "gold",
+     "icon": "arrow_right",
+     "chip": "PENNANT = PAAS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pennant chhota hota hai, kuch hi candles ka. Bahut *lamba* chale, to wo pennant nahi raha.",
+    "पेनेंट छोटा होता है, कुछ ही कैंडल्स का। बहुत लंबा चले, तो वो पेनेंट नहीं रहा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chart",
+     "mode": "custom",
+     "data": "pen",
+     "from": 0,
+     "to": 22,
+     "heading": "Chhota = *pennant*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "chhota",
+     "col": "green",
+     "icon": "check",
+     "chip": "KUCH CANDLES"
+    },
+    {
+     "on": "lamba",
+     "col": "red",
+     "icon": "cross",
+     "chip": "LAMBA = PENNANT NAHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab dono ko saath *jodo*. Pattern shape dikhata hai, Fibonacci level dikhata hai.",
+    "अब दोनों को साथ जोड़ो। पैटर्न शेप दिखाता है, फ़िबोनाची लेवल दिखाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 10,
+     "title": "Pattern + Fibonacci"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Pattern + *Fibonacci*"
+    }
+   ],
+   "chapter": {
+    "n": 10,
+    "title": "Pattern + Fibonacci"
+   },
+   "pops": [
+    {
+     "on": "pattern",
+     "col": "blue",
+     "icon": "puzzle_piece",
+     "chip": "PATTERN = SHAPE"
+    },
+    {
+     "on": "fibonacci",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "FIB = LEVEL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jaise handle ka neeche wala point 38.2 ya 50 ke paas ho, to wo level aur bhi *dhyan* dene layak.",
+    "जैसे हैंडल का नीचे वाला पॉइंट अड़तीस पॉइंट दो या पचास के पास हो, तो वो लेवल और भी ध्यान देने लायक।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Handle + Fib = *dhyan do*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "handle",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "HANDLE"
+    },
+    {
+     "on": "38",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "38.2 / 50"
+    },
+    {
+     "on": "dhyan",
+     "col": "green",
+     "icon": "eyes",
+     "chip": "DHYAN DO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Checklist: trend kya hai? Pattern poora hua? Level pe confluence hai? *Volume* saath hai?",
+    "चेकलिस्ट: ट्रेंड क्या है? पैटर्न पूरा हुआ? लेवल पे कॉन्फ़्लुएंस है? वॉल्यूम साथ है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Checklist*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "trend",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "1. TREND"
+    },
+    {
+     "on": "pattern",
+     "col": "gold",
+     "icon": "check",
+     "chip": "2. PATTERN POORA"
+    },
+    {
+     "on": "confluence",
+     "col": "blue",
+     "icon": "bullseye",
+     "chip": "3. CONFLUENCE"
+    },
+    {
+     "on": "volume",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "4. VOLUME"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sabse pehle: *stop loss* kahan, aur risk kitna. Ye video four me detail me hai.",
+    "और सबसे पहले: स्टॉप लॉस कहाँ, और रिस्क कितना। ये वीडियो फ़ोर में डिटेल में है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Pehle *stop loss*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "stop",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "STOP LOSS"
+    },
+    {
+     "on": "risk",
+     "col": "gold",
+     "icon": "shield",
+     "chip": "RISK KITNA"
+    },
+    {
+     "on": "video",
+     "col": "blue",
+     "icon": "video_camera",
+     "chip": "VIDEO 4"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 11,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 11,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Golden ratio kaunsa level hai? 50, ya 61.8?",
+    "पहला सवाल। गोल्डन रेशियो कौनसा लेवल है? पचास, या इकसठ पॉइंट आठ?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "*Golden* level?",
+     "options": [
+      "A · 50%",
+      "B · 61.8%"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *61.8*. 50 asal me Fibonacci number hi nahi hai.",
+    "जवाब: इकसठ पॉइंट आठ। पचास असल में फ़िबोनाची नंबर ही नहीं है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "*Golden* level?",
+     "options": [
+      "A · 50%",
+      "B · 61.8%"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Rising wedge aksar kis taraf toot-ta hai?",
+    "दूसरा। राइज़िंग वेज अक्सर किस तरफ़ टूटता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "*Rising wedge* kidhar?",
+     "options": [
+      "A · Upar",
+      "B · Neeche"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *neeche*. Par aksar, hamesha nahi. Breakout ka wait karo.",
+    "जवाब: नीचे। पर अक्सर, हमेशा नहीं। ब्रेकआउट का वेट करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "*Rising wedge* kidhar?",
+     "options": [
+      "A · Upar",
+      "B · Neeche"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Cup and handle poora kab hota hai? Handle bante hi, ya kinara tootne pe?",
+    "तीसरा। कप एंड हैंडल पूरा कब होता है? हैंडल बनते ही, या किनारा टूटने पे?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Cup and handle *poora* kab?",
+     "options": [
+      "A · Handle bante hi",
+      "B · Kinara tootne pe"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *kinara* tootne pe. Usse pehle bas shape hai.",
+    "जवाब: किनारा टूटने पे। उससे पहले बस शेप है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Cup and handle *poora* kab?",
+     "options": [
+      "A · Handle bante hi",
+      "B · Kinara tootne pe"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Fibonacci ya pattern *akele* kuch nahi. Level, pattern aur risk, teeno saath.",
+    "एक लाइन याद रखो। फ़िबोनाची या पैटर्न अकेले कुछ नहीं। लेवल, पैटर्न और रिस्क, तीनों साथ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Level + Pattern",
+       "s": "big"
+      },
+      {
+       "t": "+ *Risk*",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehli paanch videos description me hain. Subscribe kar lo, agli video miss mat karna.",
+    "पहली पाँच वीडियोज़ डिस्क्रिप्शन में हैं। सब्सक्राइब कर लो, अगली वीडियो मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Pehli 5 videos",
+       "s": "thin"
+      },
+      {
+       "t": "*Description* me",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Fibonacci Retracement Hindi Mein + 4 Chart Patterns (Cup and Handle, Wedge, Rectangle, Pennant)",
+  "description": "Fibonacci retracement Hindi mein: golden ratio 61.8, levels kaise lagaye, extension 161.8, aur common galtiyan. Saath me 4 chart patterns: cup and handle, rising aur falling wedge, rectangle aur pennant. Beginners ke liye, real chart ke saath.\n\nStep by step videos:\n1. Chart Kaise Padhe: https://youtu.be/bqnS5rEyjdc\n2. Candlestick + Chart Patterns: https://youtu.be/f8E16RGRRJg\n3. Indicators (RSI, MACD, MA): https://youtu.be/AFbdEFmfaGg\n4. Stop Loss + Risk Management: https://youtu.be/CE47VUrtB8o\n5. Share Market Kaise Sikhe (Roadmap): https://youtu.be/1Ybhqu36gi4\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#Fibonacci #ChartPatterns #TechnicalAnalysisHindi",
+  "tags": [
+   "fibonacci retracement in hindi",
+   "fibonacci kaise lagaye",
+   "golden ratio trading",
+   "fibonacci extension",
+   "cup and handle pattern",
+   "rising wedge falling wedge",
+   "rectangle pattern",
+   "pennant pattern",
+   "chart patterns hindi",
+   "technical analysis hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "61.8% Ka|Raaz|Fibonacci",
+    "small": "Fibonacci + 4 patterns · Hindi",
+    "tag": "GOLDEN RATIO"
+   },
+   {
+    "variant": 2,
+    "big": "Fibonacci|Hindi|Mein",
+    "small": "Cup · Wedge · Rectangle · Pennant",
+    "tag": "4 PATTERNS"
+   },
+   {
+    "variant": 3,
+    "big": "Ye Line|Dekhi?|61.8%",
+    "small": "Retracement simple bhasha me",
+    "tag": "BEGINNERS"
+   }
+  ]
+ }
+}

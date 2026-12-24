@@ -468,6 +468,225 @@ def roadmap5():
     return data, sc, yt, "Share Market Kaise Sikhe", "Next"
 
 
+# ------------------------------------------------------------------ Video 6: Fibonacci + 4 new chart patterns (new script, Kunal OK 24 Dec)
+def _path(anchors, seed, noise=0.35):
+    """Example closes through (index, price) anchors with small deterministic wiggles (charts say EXAMPLE)."""
+    import random
+    rnd, out = random.Random(seed), []
+    for (i0, p0), (i1, p1) in zip(anchors, anchors[1:]):
+        for i in range(i0, i1):
+            out.append(round(p0 + (p1 - p0) * (i - i0) / (i1 - i0) + rnd.uniform(-noise, noise), 2))
+    out.append(anchors[-1][1])
+    return {"c": out, "o0": round(anchors[0][1] - 0.4, 2)}
+
+
+def fib6():
+    data = {
+        "fib": _path([(0, 100), (14, 120), (22, 107.8), (34, 131)], 61, 0.45),
+        "cup": _path([(0, 120), (6, 113), (12, 108), (18, 109), (24, 114), (30, 119.5), (33, 117.5), (36, 119), (40, 124)], 62, 0.4),
+        "rw": _path([(0, 100), (5, 105), (8, 102.5), (13, 107), (16, 105.5), (20, 108.2), (22, 107.3), (24, 108.6), (30, 101)], 63, 0.25),
+        "rect": _path([(0, 100), (4, 110), (8, 100.6), (12, 109.6), (16, 100.8), (20, 109.8), (24, 101), (28, 109.5), (32, 116)], 64, 0.35),
+        "pen": _path([(0, 100), (8, 115), (11, 112.5), (13, 114.2), (15, 113), (17, 113.8), (22, 121)], 65, 0.25),
+    }
+    lo, hi = 100, 120
+    lv = lambda r: round(hi - (hi - lo) * r, 2)
+    fibl = [{"p": lv(r), "col": c, "label": f"{r * 100:.1f}%".replace(".0%", "%"), "dash": True}
+            for r, c in [(0.236, "blue"), (0.382, "green"), (0.5, "gold"), (0.618, "gold"), (0.786, "red")]]
+    FIB = lambda heading, frm=0, to=22, at=0, **kw: dict({"at": at, "type": "chart", "mode": "custom", "data": "fib", "from": frm, "to": to,
+                                                       "heading": heading, "hlines": fibl}, **kw)
+    CH = lambda d, heading, frm=0, to=None, at=0, **kw: dict({"at": at, "type": "chart", "mode": "custom", "data": d, "from": frm,
+                                                            "to": len(data[d]["c"]) - 1 if to is None else to, "heading": heading}, **kw)
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Price upar gaya, phir thoda gira, aur ek line pe aake *ruk* gaya. Log kehte hain, ye 61.8 percent wali line hai. Ye kya hai?",
+          "प्राइस ऊपर गया, फिर थोड़ा गिरा, और एक लाइन पे आके रुक गया। लोग कहते हैं, ये इकसठ पॉइंट आठ परसेंट वाली लाइन है। ये क्या है?",
+          [FIB("Ye line *kya hai?*", 0, 22, hlines=[fibl[3]])], min=5, chapter=ch(0, "Intro"),
+          pops=[P("upar", "chart_up", "UPAR", "green"), P("ruk", "stop_sign", "YAHAN RUKA", "gold"), P("61", "question", "61.8%?", "gold")]),
+        S("Aaj do cheezein. Pehle *Fibonacci*, phir chaar naye chart patterns.", "आज दो चीज़ें। पहले फ़िबोनाची, फिर चार नए चार्ट पैटर्न्स।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj *Fibonacci* + 4 patterns", "items": [
+              {"w": "01 · 02", "t": "Fibonacci levels", "d": "Retracement, kaise lagaye"}, {"w": "03", "t": "Extension + galtiyan", "d": "Kahan tak, kya nahi"},
+              {"w": "04 · 05", "t": "Cup and Handle + Wedge", "d": "Naye patterns"}, {"w": "06 · 07", "t": "Rectangle + Pennant", "d": "Range aur jhanda"}]}], min=7),
+        S("Har cheez seedhi bhasha me, *chart* ke saath. Aur end me ek chhota sa quiz.", "हर चीज़ सीधी भाषा में, चार्ट के साथ। और एंड में एक छोटा सा क्विज़।",
+          [E("Seedhi bhasha, *real chart*")], pops=[P("seedhi", "light_bulb", "SEEDHI BHASHA", "green"), P("chart", "bar_chart", "CHART KE SAATH", "blue"), P("quiz", "question", "END ME QUIZ", "gold")]),
+        S("Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.", "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।",
+          [E("Chalo *shuru*")], pops=[P("subscribe", "bell", "SUBSCRIBE", "red"), P("shuru", "rocket", "SHURU", "gold")]),
+        # 1 what is fib
+        S("*Fibonacci* ek number series hai. Zero, ek, ek, do, teen, paanch, aath, terah. Har number pichhle do numbers ka jod hai.",
+          "फ़िबोनाची एक नंबर सीरीज़ है। ज़ीरो, एक, एक, दो, तीन, पाँच, आठ, तेरह। हर नंबर पिछले दो नंबर्स का जोड़ है।",
+          [C(1, "Fibonacci Kya Hai"), E("0, 1, 1, 2, 3, *5, 8, 13*", at=0.3)], chapter=ch(1, "Fibonacci Kya Hai"),
+          pops=[P("series", "abacus", "NUMBER SERIES", "blue"), P("paanch", "plus", "2 + 3 = 5", "gold"), P("jod", "plus", "PICHHLE 2 KA JOD", "green")]),
+        S("Is series me ek number ko agle number se bhaag do, to lagbhag 0.618 aata hai. Isse *golden ratio* kehte hain.",
+          "इस सीरीज़ में एक नंबर को अगले नंबर से भाग दो, तो लगभग ज़ीरो पॉइंट छह एक आठ आता है। इसे गोल्डन रेशियो कहते हैं।",
+          [E("*0.618* = golden ratio")], pops=[P("bhaag", "divide", "55 ÷ 89", "blue"), P("0", "abacus", "≈ 0.618", "gold", big=True), P("golden", "sparkles", "GOLDEN RATIO", "gold")]),
+        S("Ye ratio phoolon, shankh aur buildings ke design me bhi dikhta hai. Isliye log ise *market* pe bhi lagate hain.",
+          "ये रेशियो फूलों, शंख और बिल्डिंग्स के डिज़ाइन में भी दिखता है। इसलिए लोग इसे मार्केट पे भी लगाते हैं।",
+          [E("Nature se *market* tak")], pops=[P("phoolon", "seedling", "PHOOL", "green"), P("shankh", "spiral", "SHANKH", "blue"), P("buildings", "classical_building", "BUILDINGS", "gold"), P("market", "chart_up", "MARKET", "green")]),
+        S("Par yaad rakho, market koi phool nahi. Fibonacci sirf levels dikhata hai, *guarantee* nahi deta.",
+          "पर याद रखो, मार्केट कोई फूल नहीं। फ़िबोनाची सिर्फ़ लेवल्स दिखाता है, गारंटी नहीं देता।",
+          [E("Levels haan, *guarantee* nahi", "red")], pops=[P("levels", "straight_ruler", "SIRF LEVELS", "blue"), P("guarantee", "cross", "GUARANTEE", "red", strike=True)]),
+        # 2 retracement
+        S("Market seedha nahi chalta. Upar jaata hai, phir thoda wapas aata hai. Is wapas aane ko *retracement* kehte hain.",
+          "मार्केट सीधा नहीं चलता। ऊपर जाता है, फिर थोड़ा वापस आता है। इस वापस आने को रिट्रेसमेंट कहते हैं।",
+          [C(2, "Retracement Levels"), CH("fib", "Wapas aana = *retracement*", 0, 22, at=0.3, hlines=[])], chapter=ch(2, "Retracement Levels"),
+          pops=[P("upar", "chart_up", "UPAR", "green"), P("wapas", "rewind", "THODA WAPAS", "red"), P("retracement", "magnifier", "RETRACEMENT", "gold")]),
+        S("Sawaal ye hai: wapas *kitna* aayega? Fibonacci kuch levels deta hai jahan log dhyan dete hain.",
+          "सवाल ये है: वापस कितना आएगा? फ़िबोनाची कुछ लेवल्स देता है जहाँ लोग ध्यान देते हैं।",
+          [FIB("Wapas *kitna?*", 0, 16)], pops=[P("kitna", "question", "KITNA WAPAS?", "gold"), P("levels", "straight_ruler", "FIB LEVELS", "blue")]),
+        S("Main levels hain: 23.6, 38.2, 50, 61.8 aur 78.6 *percent*.", "मेन लेवल्स हैं: तेईस पॉइंट छह, अड़तीस पॉइंट दो, पचास, इकसठ पॉइंट आठ और अठहत्तर पॉइंट छह परसेंट।",
+          [FIB("5 main *levels*", 0, 16)], min=6, pops=[P("main", "straight_ruler", "23.6 · 38.2 · 50", "blue"), P("aur", "straight_ruler", "61.8 · 78.6", "gold")]),
+        S("38.2 matlab move ka thoda sa hissa wapas. Strong trend me aksar itna hi *pullback* hota hai.",
+          "अड़तीस पॉइंट दो मतलब मूव का थोड़ा सा हिस्सा वापस। स्ट्रॉन्ग ट्रेंड में अक्सर इतना ही पुलबैक होता है।",
+          [FIB("38.2% = *halka* pullback", 0, 17, hlines=[fibl[1]])], pops=[P("thoda", "check", "THODA WAPAS", "green"), P("strong", "rocket", "STRONG TREND", "green")]),
+        S("50 percent asal me Fibonacci number *nahi* hai. Par traders ise itna dekhte hain ki ye bhi list me aa gaya.",
+          "पचास परसेंट असल में फ़िबोनाची नंबर नहीं है। पर ट्रेडर्स इसे इतना देखते हैं कि ये भी लिस्ट में आ गया।",
+          [FIB("50% = *Fibonacci nahi*", 0, 20, hlines=[fibl[2]])], pops=[P("50", "cross", "50% FIB NAHI", "red"), P("traders", "eyes", "PAR SAB DEKHTE", "gold")]),
+        S("61.8 ko *golden level* kehte hain. Bahut se traders yahan buyers ka wait karte hain.",
+          "इकसठ पॉइंट आठ को गोल्डन लेवल कहते हैं। बहुत से ट्रेडर्स यहाँ बायर्स का वेट करते हैं।",
+          [FIB("61.8% = *golden level*", 0, 24, hlines=[fibl[3]])], pops=[P("golden", "sparkles", "GOLDEN LEVEL", "gold", big=True), P("buyers", "eyes", "BUYERS KA WAIT", "green")]),
+        S("Seedhi chadhai socho: beech ki seedhi pe ruk ke saans lena normal hai. Neeche tak gir jaana, wo *khatra* hai.",
+          "सीढ़ी चढ़ाई सोचो: बीच की सीढ़ी पे रुक के साँस लेना नॉर्मल है। नीचे तक गिर जाना, वो ख़तरा है।",
+          [E("Seedhi pe *saans* lo")], pops=[P("seedhi", "classical_building", "SEEDHI", "gold", big=True), P("saans", "check", "RUKNA = NORMAL", "green"), P("khatra", "warning", "NEECHE GIRNA = KHATRA", "red")]),
+        # 3 how to draw
+        S("Fibonacci lagane ke liye do points chahiye: ek *swing low*, ek swing high.",
+          "फ़िबोनाची लगाने के लिए दो पॉइंट्स चाहिए: एक स्विंग लो, एक स्विंग हाई।",
+          [C(3, "Chart Pe Kaise Lagaye"), CH("fib", "*Swing low* → swing high", 0, 14, at=0.3, marks=[{"i": 0, "pos": "below", "text": "SWING LOW"}, {"i": 14, "pos": "above", "text": "SWING HIGH"}])],
+          chapter=ch(3, "Chart Pe Kaise Lagaye"), pops=[P("low", "chart_down", "SWING LOW", "red"), P("high", "chart_up", "SWING HIGH", "green")]),
+        S("Uptrend me swing low se swing high tak tool *kheencho*. Levels apne aap ban jaate hain.",
+          "अपट्रेंड में स्विंग लो से स्विंग हाई तक टूल खींचो। लेवल्स अपने आप बन जाते हैं।",
+          [FIB("Low → high *kheencho*", 0, 14)], pops=[P("uptrend", "chart_up", "UPTREND", "green"), P("kheencho", "writing_hand", "TOOL KHEENCHO", "gold"), P("levels", "straight_ruler", "LEVELS READY", "blue")]),
+        S("Downtrend me *ulta*: swing high se swing low tak.", "डाउनट्रेंड में उल्टा: स्विंग हाई से स्विंग लो तक।",
+          [E("Downtrend: *high → low*")], pops=[P("downtrend", "chart_down", "DOWNTREND", "red"), P("ulta", "rewind", "HIGH → LOW", "gold")]),
+        S("Sabse zaroori: swing *saaf* hona chahiye. Chhote chhote hil dul pe Fibonacci lagaoge, to har jagah line hi line hogi.",
+          "सबसे ज़रूरी: स्विंग साफ़ होना चाहिए। छोटे छोटे हिल डुल पे फ़िबोनाची लगाओगे, तो हर जगह लाइन ही लाइन होगी।",
+          [E("Swing *saaf* chahiye")], pops=[P("saaf", "sparkles", "SAAF SWING", "green"), P("hil", "spiral", "HIL-DUL", "red", strike=True), P("har", "warning", "LINE HI LINE", "red")]),
+        S("Bade timeframe pe lagao, jaise *daily*. Wahan levels zyada log dekhte hain.", "बड़े टाइमफ़्रेम पे लगाओ, जैसे डेली। वहाँ लेवल्स ज़्यादा लोग देखते हैं।",
+          [E("Pehle *daily* chart")], pops=[P("daily", "calendar", "DAILY CHART", "gold"), P("zyada", "eyes", "ZYADA LOG DEKHTE", "blue")]),
+        # 4 extension
+        S("Retracement batata hai price kitna wapas aaya. *Extension* batata hai pichhla high todne ke baad move kahan tak gaya.",
+          "रिट्रेसमेंट बताता है प्राइस कितना वापस आया। एक्सटेंशन बताता है पिछला हाई तोड़ने के बाद मूव कहाँ तक गया।",
+          [C(4, "Extension"), CH("fib", "High ke paar = *extension*", 0, 34, at=0.3,
+                                  hlines=[{"p": 120, "col": "blue", "label": "PICHHLA HIGH", "dash": True}])], chapter=ch(4, "Extension"),
+          pops=[P("retracement", "rewind", "RETRACEMENT = WAPAS", "blue"), P("extension", "rocket", "EXTENSION = AAGE", "green")]),
+        S("Common extension levels hain 127.2 aur *161.8* percent.", "कॉमन एक्सटेंशन लेवल्स हैं एक सौ सत्ताईस पॉइंट दो और एक सौ इकसठ पॉइंट आठ परसेंट।",
+          [CH("fib", "*127.2%* · *161.8%*", 0, 34, lo=98, hi=134, hlines=[{"p": round(lo + (hi - lo) * 1.272, 2), "col": "blue", "label": "127.2%", "dash": True},
+                                                        {"p": round(lo + (hi - lo) * 1.618, 2), "col": "gold", "label": "161.8%", "dash": True}])],
+          min=5, pops=[P("127", "straight_ruler", "127.2%", "blue"), P("161", "straight_ruler", "161.8%", "gold")]),
+        S("Bahut se traders in levels pe dekhte hain ki move *thak* raha hai ya nahi.", "बहुत से ट्रेडर्स इन लेवल्स पे देखते हैं कि मूव थक रहा है या नहीं।",
+          [E("Move *thak* raha?")], pops=[P("traders", "eyes", "TRADERS DEKHTE", "blue"), P("thak", "zzz", "MOVE THAKA?", "gold")]),
+        S("Par ye *bhavishyavani* nahi hai. Price 161.8 ke paar bhi ja sakta hai, aur pehle bhi ruk sakta hai.",
+          "पर ये भविष्यवाणी नहीं है। प्राइस एक सौ इकसठ पॉइंट आठ के पार भी जा सकता है, और पहले भी रुक सकता है।",
+          [E("*Bhavishyavani* nahi", "red")], pops=[P("bhavishyavani", "crystal", "BHAVISHYAVANI", "red", strike=True), P("paar", "chart_up", "PAAR BHI JA SAKTA", "green"), P("pehle", "stop_sign", "PEHLE BHI RUK SAKTA", "red")]),
+        # 5 mistakes
+        S("Pehli galti: har level pe *trade* lena. Paanch levels hain, to koi na koi to chhoo hi jayega.",
+          "पहली ग़लती: हर लेवल पे ट्रेड लेना। पाँच लेवल्स हैं, तो कोई न कोई तो छू ही जाएगा।",
+          [C(5, "Fibonacci Galtiyan"), E("1. Har level pe *trade*", "red", at=0.3)], chapter=ch(5, "Fibonacci Galtiyan"),
+          pops=[P("har", "cross", "HAR LEVEL PE TRADE", "red", strike=True), P("paanch", "straight_ruler", "5 LEVELS", "gold"), P("chhoo", "warning", "KOI NA KOI CHHOOYEGA", "red")]),
+        S("Doosri galti: galat swing chun-na, phir levels ko sahi saabit karne ke liye baar baar line *hilana*.",
+          "दूसरी ग़लती: ग़लत स्विंग चुनना, फिर लेवल्स को सही साबित करने के लिए बार बार लाइन हिलाना।",
+          [E("2. Line *hilana*", "red")], pops=[P("galat", "cross", "GALAT SWING", "red"), P("hilana", "spiral", "LINE HILANA", "red")]),
+        S("Teesri galti: *sirf* Fibonacci dekhna. Level tab kaam ka hai jab wahan support, candle ya volume bhi saath ho.",
+          "तीसरी ग़लती: सिर्फ़ फ़िबोनाची देखना। लेवल तब काम का है जब वहाँ सपोर्ट, कैंडल या वॉल्यूम भी साथ हो।",
+          [E("3. *Sirf* Fibonacci", "red")], pops=[P("sirf", "cross", "SIRF FIB", "red", strike=True), P("support", "brick", "SUPPORT", "green"), P("candle", "bar_chart", "CANDLE", "gold"), P("volume", "bar_chart", "VOLUME", "blue")]),
+        S("Isse *confluence* kehte hain. Ek jagah do teen reason, tabhi level strong.", "इसे कॉन्फ़्लुएंस कहते हैं। एक जगह दो तीन रीज़न, तभी लेवल स्ट्रॉन्ग।",
+          [E("*Confluence* = strong")], pops=[P("confluence", "bullseye", "CONFLUENCE", "gold", big=True), P("teen", "check", "2-3 REASON", "green")]),
+        # 6 cup and handle
+        S("Ab chart patterns. Pehla: *cup and handle*.", "अब चार्ट पैटर्न्स। पहला: कप एंड हैंडल।",
+          [C(6, "Cup and Handle"), CH("cup", "*Cup and Handle*", 0, 30, at=0.3)], chapter=ch(6, "Cup and Handle"), min=4,
+          pops=[P("cup", "trophy", "CUP AND HANDLE", "gold")]),
+        S("Price dheere dheere gira, *gol* bottom banaya, aur wapas upar aaya. Ye bana cup.",
+          "प्राइस धीरे धीरे गिरा, गोल बॉटम बनाया, और वापस ऊपर आया। ये बना कप।",
+          [CH("cup", "Gol bottom = *cup*", 0, 30)], pops=[P("gira", "chart_down", "DHEERE GIRA", "red"), P("gol", "spiral", "GOL BOTTOM", "gold"), P("upar", "chart_up", "WAPAS UPAR", "green")]),
+        S("Phir upar pahunch ke thoda sa neeche aaya, chhota sa. Ye bana *handle*.", "फिर ऊपर पहुँच के थोड़ा सा नीचे आया, छोटा सा। ये बना हैंडल।",
+          [CH("cup", "Chhota dip = *handle*", 0, 36)], pops=[P("neeche", "chart_down", "CHHOTA DIP", "red"), P("handle", "check", "HANDLE", "gold")]),
+        S("Chai ke cup jaisa: gol *katori*, aur side me chhota handle.", "चाय के कप जैसा: गोल कटोरी, और साइड में छोटा हैंडल।",
+          [E("Chai ka *cup*")], pops=[P("chai", "trophy", "CHAI KA CUP", "gold", big=True), P("katori", "spiral", "GOL KATORI", "blue"), P("handle", "check", "CHHOTA HANDLE", "green")]),
+        S("Pattern tab poora hota hai jab price cup ke upar wale *kinare* ko todta hai. Usse pehle bas shape hai.",
+          "पैटर्न तब पूरा होता है जब प्राइस कप के ऊपर वाले किनारे को तोड़ता है। उससे पहले बस शेप है।",
+          [CH("cup", "Kinara toota = *poora*", 0, 40, hlines=[{"p": 120, "col": "gold", "label": "KINARA", "dash": True}])],
+          pops=[P("kinare", "collision", "KINARA TOOTA", "green"), P("shape", "question", "PEHLE = BAS SHAPE", "gold")]),
+        # 7 wedge
+        S("Doosra pattern: *wedge*. Do lines, jo dheere dheere paas aati hain, aur dono ek hi taraf jhuki hoti hain.",
+          "दूसरा पैटर्न: वेज। दो लाइन्स, जो धीरे धीरे पास आती हैं, और दोनों एक ही तरफ़ झुकी होती हैं।",
+          [C(7, "Wedge"), CH("rw", "*Wedge* = do jhuki lines", 0, 24, at=0.3)], chapter=ch(7, "Wedge"),
+          pops=[P("wedge", "straight_ruler", "WEDGE", "gold"), P("paas", "arrow_right", "LINES PAAS", "blue"), P("jhuki", "chart_up", "EK HI TARAF JHUKI", "green")]),
+        S("Rising wedge: dono lines upar jaa rahi, par upar wali dheemi. Price chadh raha hai, par *taqat* kam ho rahi hai.",
+          "राइज़िंग वेज: दोनों लाइन्स ऊपर जा रहीं, पर ऊपर वाली धीमी। प्राइस चढ़ रहा है, पर ताक़त कम हो रही है।",
+          [CH("rw", "Rising wedge: *taqat kam*", 0, 24)], pops=[P("rising", "chart_up", "RISING WEDGE", "green"), P("dheemi", "turtle", "UPAR WALI DHEEMI", "blue"), P("taqat", "hourglass_not_done", "TAQAT KAM", "red")]),
+        S("Rising wedge aksar *neeche* toot-ta hai. Aksar, hamesha nahi.", "राइज़िंग वेज अक्सर नीचे टूटता है। अक्सर, हमेशा नहीं।",
+          [CH("rw", "Aksar *neeche* toota", 0, 30, hstyle="red")], pops=[P("neeche", "chart_down", "AKSAR NEECHE", "red"), P("hamesha", "cross", "HAMESHA NAHI", "gold")]),
+        S("Falling wedge iska *ulta*. Dono lines neeche, aur aksar upar ki taraf toot-ta hai.", "फ़ॉलिंग वेज इसका उल्टा। दोनों लाइन्स नीचे, और अक्सर ऊपर की तरफ़ टूटता है।",
+          [E("Falling wedge = *ulta*")], pops=[P("falling", "chart_down", "FALLING WEDGE", "red"), P("upar", "chart_up", "AKSAR UPAR", "green")]),
+        S("Galti: wedge ke andar hi andaza laga ke kood jaana. *Breakout* ka wait karo.", "ग़लती: वेज के अंदर ही अंदाज़ा लगा के कूद जाना। ब्रेकआउट का वेट करो।",
+          [E("Pehle *breakout*", "red")], pops=[P("andaza", "thinking_face", "ANDAZA", "red", strike=True), P("breakout", "collision", "BREAKOUT KA WAIT", "green")]),
+        # 8 rectangle
+        S("Teesra pattern: *rectangle*. Price ek seedhe upar aur seedhe neeche level ke beech ghoomta rehta hai.",
+          "तीसरा पैटर्न: रेक्टेंगल। प्राइस एक सीधे ऊपर और सीधे नीचे लेवल के बीच घूमता रहता है।",
+          [C(8, "Rectangle"), CH("rect", "*Rectangle* = range", 0, 28, at=0.3, zones=[{"lo": 100.3, "hi": 110.1, "col": "blue"}])], chapter=ch(8, "Rectangle"),
+          pops=[P("rectangle", "straight_ruler", "RECTANGLE", "gold"), P("ghoomta", "spiral", "RANGE ME GHOOMTA", "blue")]),
+        S("Upar resistance, neeche support. Beech me buyers aur sellers ki *rassa kashi*.", "ऊपर रेज़िस्टेंस, नीचे सपोर्ट। बीच में बायर्स और सेलर्स की रस्सा कशी।",
+          [CH("rect", "Buyers vs sellers *rassa kashi*", 0, 28, hlines=[{"p": 110, "col": "red", "label": "RESISTANCE"}, {"p": 100.4, "col": "green", "label": "SUPPORT"}])],
+          pops=[P("resistance", "brick", "RESISTANCE", "red"), P("support", "brick", "SUPPORT", "green"), P("rassa", "balance_scale", "RASSA KASHI", "gold")]),
+        S("Jab price kisi ek side ko *volume* ke saath todta hai, tab rectangle ka faisla hota hai.", "जब प्राइस किसी एक साइड को वॉल्यूम के साथ तोड़ता है, तब रेक्टेंगल का फ़ैसला होता है।",
+          [CH("rect", "Volume + toota = *faisla*", 0, 32, hlines=[{"p": 110, "col": "gold", "label": "RESISTANCE"}])],
+          pops=[P("volume", "bar_chart", "VOLUME SAATH", "blue"), P("faisla", "collision", "FAISLA", "green")]),
+        S("Beech me hi trade lena sabse *risky* hai. Wahan direction pata hi nahi.", "बीच में ही ट्रेड लेना सबसे रिस्की है। वहाँ डायरेक्शन पता ही नहीं।",
+          [E("Beech me = *risky*", "red")], pops=[P("beech", "warning", "BEECH ME TRADE", "red"), P("direction", "question", "DIRECTION?", "gold")]),
+        # 9 pennant
+        S("Chautha pattern: *pennant*. Pehle ek tez move, jaise ek lamba danda.", "चौथा पैटर्न: पेनेंट। पहले एक तेज़ मूव, जैसे एक लंबा डंडा।",
+          [C(9, "Pennant"), CH("pen", "Pehle *danda*", 0, 8, at=0.3)], chapter=ch(9, "Pennant"),
+          pops=[P("pennant", "straight_ruler", "PENNANT", "gold"), P("tez", "rocket", "TEZ MOVE", "green"), P("danda", "straight_ruler", "DANDA", "blue")]),
+        S("Phir chhota sa triangle, jahan price thoda *aaram* karta hai. Ye hai jhanda.", "फिर छोटा सा ट्रायंगल, जहाँ प्राइस थोड़ा आराम करता है। ये है झंडा।",
+          [CH("pen", "Phir chhota *jhanda*", 0, 17)], pops=[P("triangle", "straight_ruler", "CHHOTA TRIANGLE", "blue"), P("aaram", "zzz", "AARAM", "gold"), P("jhanda", "check", "JHANDA", "green")]),
+        S("Flag me lines parallel hoti hain. Pennant me lines *paas* aati hain. Bas itna fark.", "फ़्लैग में लाइन्स पैरेलल होती हैं। पेनेंट में लाइन्स पास आती हैं। बस इतना फ़र्क।",
+          [E("Flag vs *Pennant*")], pops=[P("flag", "straight_ruler", "FLAG = PARALLEL", "blue"), P("paas", "arrow_right", "PENNANT = PAAS", "gold")]),
+        S("Pennant chhota hota hai, kuch hi candles ka. Bahut *lamba* chale, to wo pennant nahi raha.", "पेनेंट छोटा होता है, कुछ ही कैंडल्स का। बहुत लंबा चले, तो वो पेनेंट नहीं रहा।",
+          [CH("pen", "Chhota = *pennant*", 0, 22)], pops=[P("chhota", "check", "KUCH CANDLES", "green"), P("lamba", "cross", "LAMBA = PENNANT NAHI", "red")]),
+        # 10 combine
+        S("Ab dono ko saath *jodo*. Pattern shape dikhata hai, Fibonacci level dikhata hai.", "अब दोनों को साथ जोड़ो। पैटर्न शेप दिखाता है, फ़िबोनाची लेवल दिखाता है।",
+          [C(10, "Pattern + Fibonacci"), E("Pattern + *Fibonacci*", at=0.3)], chapter=ch(10, "Pattern + Fibonacci"),
+          pops=[P("pattern", "puzzle_piece", "PATTERN = SHAPE", "blue"), P("fibonacci", "straight_ruler", "FIB = LEVEL", "gold")]),
+        S("Jaise handle ka neeche wala point 38.2 ya 50 ke paas ho, to wo level aur bhi *dhyan* dene layak.",
+          "जैसे हैंडल का नीचे वाला पॉइंट अड़तीस पॉइंट दो या पचास के पास हो, तो वो लेवल और भी ध्यान देने लायक।",
+          [E("Handle + Fib = *dhyan do*")], pops=[P("handle", "trophy", "HANDLE", "gold"), P("38", "straight_ruler", "38.2 / 50", "blue"), P("dhyan", "eyes", "DHYAN DO", "green")]),
+        S("Checklist: trend kya hai? Pattern poora hua? Level pe confluence hai? *Volume* saath hai?",
+          "चेकलिस्ट: ट्रेंड क्या है? पैटर्न पूरा हुआ? लेवल पे कॉन्फ़्लुएंस है? वॉल्यूम साथ है?",
+          [E("*Checklist*")], pops=[P("trend", "chart_up", "1. TREND", "green"), P("pattern", "check", "2. PATTERN POORA", "gold"), P("confluence", "bullseye", "3. CONFLUENCE", "blue"), P("volume", "bar_chart", "4. VOLUME", "green")]),
+        S("Aur sabse pehle: *stop loss* kahan, aur risk kitna. Ye video four me detail me hai.", "और सबसे पहले: स्टॉप लॉस कहाँ, और रिस्क कितना। ये वीडियो फ़ोर में डिटेल में है।",
+          [E("Pehle *stop loss*")], pops=[P("stop", "stop_sign", "STOP LOSS", "red"), P("risk", "shield", "RISK KITNA", "gold"), P("video", "video_camera", "VIDEO 4", "blue")]),
+    ]
+    sc += quiz(11, [
+        ("Pehla sawaal. Golden ratio kaunsa level hai? 50, ya 61.8?", "पहला सवाल। गोल्डन रेशियो कौनसा लेवल है? पचास, या इकसठ पॉइंट आठ?",
+         "Jawab: *61.8*. 50 asal me Fibonacci number hi nahi hai.", "जवाब: इकसठ पॉइंट आठ। पचास असल में फ़िबोनाची नंबर ही नहीं है।",
+         "*Golden* level?", ["A · 50%", "B · 61.8%"], 1),
+        ("Doosra. Rising wedge aksar kis taraf toot-ta hai?", "दूसरा। राइज़िंग वेज अक्सर किस तरफ़ टूटता है?",
+         "Jawab: *neeche*. Par aksar, hamesha nahi. Breakout ka wait karo.", "जवाब: नीचे। पर अक्सर, हमेशा नहीं। ब्रेकआउट का वेट करो।",
+         "*Rising wedge* kidhar?", ["A · Upar", "B · Neeche"], 1),
+        ("Teesra. Cup and handle poora kab hota hai? Handle bante hi, ya kinara tootne pe?",
+         "तीसरा। कप एंड हैंडल पूरा कब होता है? हैंडल बनते ही, या किनारा टूटने पे?",
+         "Jawab: *kinara* tootne pe. Usse pehle bas shape hai.", "जवाब: किनारा टूटने पे। उससे पहले बस शेप है।",
+         "Cup and handle *poora* kab?", ["A · Handle bante hi", "B · Kinara tootne pe"], 1)])
+    sc += outro("Ek line yaad rakho. Fibonacci ya pattern *akele* kuch nahi. Level, pattern aur risk, teeno saath.",
+                "एक लाइन याद रखो। फ़िबोनाची या पैटर्न अकेले कुछ नहीं। लेवल, पैटर्न और रिस्क, तीनों साथ।",
+                T(("Ek line yaad rakho", "thin"), ("Level + Pattern", "big"), ("+ *Risk*", "big")),
+                "Pehli paanch videos description me hain. Subscribe kar lo, agli video miss mat karna.",
+                "पहली पाँच वीडियोज़ डिस्क्रिप्शन में हैं। सब्सक्राइब कर लो, अगली वीडियो मिस मत करना।",
+                T(("Pehli 5 videos", "thin"), ("*Description* me", "big"), ("Subscribe", "thin")))
+    links = ("Step by step videos:\n1. Chart Kaise Padhe: https://youtu.be/bqnS5rEyjdc\n2. Candlestick + Chart Patterns: https://youtu.be/f8E16RGRRJg\n"
+             "3. Indicators (RSI, MACD, MA): https://youtu.be/AFbdEFmfaGg\n4. Stop Loss + Risk Management: https://youtu.be/CE47VUrtB8o\n"
+             "5. Share Market Kaise Sikhe (Roadmap): https://youtu.be/1Ybhqu36gi4")
+    yt = {"title": "Fibonacci Retracement Hindi Mein + 4 Chart Patterns (Cup and Handle, Wedge, Rectangle, Pennant)",
+          "description": desc("Fibonacci retracement Hindi mein: golden ratio 61.8, levels kaise lagaye, extension 161.8, aur common galtiyan. "
+                              "Saath me 4 chart patterns: cup and handle, rising aur falling wedge, rectangle aur pennant. Beginners ke liye, real chart ke saath.\n\n" + links,
+                              "FIBONACCI", "#Fibonacci #ChartPatterns #TechnicalAnalysisHindi"),
+          "tags": ["fibonacci retracement in hindi", "fibonacci kaise lagaye", "golden ratio trading", "fibonacci extension", "cup and handle pattern",
+                   "rising wedge falling wedge", "rectangle pattern", "pennant pattern", "chart patterns hindi", "technical analysis hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "61.8% Ka|Raaz|Fibonacci", "small": "Fibonacci + 4 patterns · Hindi", "tag": "GOLDEN RATIO"},
+                     {"variant": 2, "big": "Fibonacci|Hindi|Mein", "small": "Cup · Wedge · Rectangle · Pennant", "tag": "4 PATTERNS"},
+                     {"variant": 3, "big": "Ye Line|Dekhi?|61.8%", "small": "Retracement simple bhasha me", "tag": "BEGINNERS"}]}
+    return data, sc, yt, "Fibonacci + Chart Patterns", "Next"
+
+
 def write(name, fn):
     data, scenes, yt, topic, nxt = fn()
     ep = {"series": "Chart Padhna Seekho", "day": 1, "of": 7, "topic": topic, "next": nxt, "accent": "gold", "composition": "Long",
@@ -478,7 +697,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
