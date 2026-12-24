@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart Sawal</title>
+<meta name="claude:search" content="A chart quiz maker for the Stockwalo Instagram page. Pick one of 16 chart concepts and it draws a made-up candlestick chart with an A or B question, then exports a reel as MP4, a four-slide carousel or a story, with caption, pinned comment and a rules check. Teal and gold, Hinglish text. A quiz reel generator.">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/bc600.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(fonts/bc800.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/b500.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/b700.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#0a2f37,#eef7f7);--mut:light-dark(#46666d,#a5c3c7);--f:light-dark(#edf4f4,#143039);--line:light-dark(#7d989d,#55777e);--teal:#0c4550;--gold:#ffc94d;--bad:light-dark(#b3202a,#ff9a8f);--ok:light-dark(#0b7340,#5cf0a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:flex;gap:4px}.seg button{flex:1;padding:6px 10px;background:var(--f)}.seg [aria-pressed=true]{background:var(--gold);color:#1d1500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:18px 20px 0}header h1{font-size:38px}header p{margin:2px 0 12px;color:#c9e2e5}
+#st{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 16px;position:relative}
+#st button{flex:none;width:140px;padding:4px 4px 8px;background:#135a66;color:#fff;text-align:left;line-height:1.2}
+#st canvas{width:132px;height:64px;display:block;border-radius:8px}#st small,#st b{display:block;padding:0 6px}#st small{font-size:13px;margin-top:6px;color:#c9e2e5}
+#st [aria-pressed=true]{background:var(--gold);color:#1d1500}#st [aria-pressed=true] small{color:#1d1500}#st .done small::after{content:" ✓ posted"}
+</style>
+<header><h1>Chart Sawal</h1><p>Concept chuno, file download karo, caption copy karke post karo.</p><div id="st"></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#stage{background:#083740;color:#fff;padding:20px;display:grid;gap:12px;align-content:start;justify-items:center}
+#stage>*{width:min(100%,400px)}#stage .seg button{background:#135a66}#stage .seg [aria-pressed=true]{background:var(--gold)}
+#cv{height:auto;display:block;border-radius:14px}
+#pc{display:flex;gap:10px;align-items:center}#pc button{background:#135a66;padding:0 16px}#seek{flex:1;accent-color:var(--gold);height:44px}
+#th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#th button{padding:3px;background:none}#th [aria-pressed=true]{background:var(--gold)}#th canvas{width:100%;display:block;border-radius:7px}
+#go{min-height:56px;font-size:18px;color:#1d1500;background:linear-gradient(90deg,#fff calc(var(--k,0)*100%),var(--gold) 0)}
+#one{background:#135a66}#msg{margin:0;min-height:24px}#msg.bad{color:#ffb3a8}#stage label{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}#pl{margin:0}
+body:not([data-f=reel]) .r,body:not([data-f=carousel]) .c,body:not([data-f=story]) .s{display:none!important}
+</style>
+<main>
+<section id="stage" aria-label="Preview">
+<div class="seg"><button type="button" data-fmt="reel">Reel</button><button type="button" data-fmt="carousel">Carousel</button><button type="button" data-fmt="story">Story</button></div>
+<canvas id="cv" width="1080" height="1920" role="img" aria-label="Post ka preview"></canvas>
+<div id="pc" class="r"><button type="button" id="play">Play</button><input id="seek" type="range" min="0" max="20" step="0.05" value="0" aria-label="Reel ka time"><span id="tm"></span></div>
+<div id="th" class="c"><button type="button" aria-label="Slide 1"><canvas></canvas></button><button type="button" aria-label="Slide 2"><canvas></canvas></button><button type="button" aria-label="Slide 3"><canvas></canvas></button><button type="button" aria-label="Slide 4"><canvas></canvas></button></div>
+<p id="pl" class="s"></p>
+<button type="button" id="go">Reel banao (MP4)</button>
+<button type="button" id="one" class="c">Sirf ye slide download karo</button>
+<p id="msg" role="status"></p>
+<label class="r"><input type="checkbox" id="snd">Candle wali awaaz jodo</label>
+<label><input type="checkbox" id="done"><span id="dn">Post ho gaya</span></label>
+</section>
+<style>
+#ed{padding:24px;display:grid;gap:20px;align-content:start;max-width:720px}#ed h2{font-size:26px}#ed>div{display:grid;gap:8px}
+#ed label,.l{font-weight:700}#ed input,#ed textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
+#cap{height:330px}#pin{height:120px}.w{display:flex;gap:8px}.w>*{flex:1}.b{background:var(--f);padding:0 14px}#why{margin:0;color:var(--mut)}
+#chk{margin:0;padding:12px 14px;list-style:none;border-radius:10px;background:var(--f);font-weight:700}#chk.ok{color:var(--ok)}#chk.bad{color:var(--bad)}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}#stage #cv{width:min(72vw,320px)}#ed{padding:20px 16px}}
+</style>
+<section id="ed" aria-label="Badlav">
+<div><button type="button" id="new" class="b">Naya chart banao</button><span class="l">Sahi jawab</span><div class="seg"><button type="button" data-out="y" id="rA"></button><button type="button" data-out="n" id="rB"></button></div><p id="why"></p></div>
+<div><label for="hook">Hook</label><input id="hook" autocomplete="off"><button type="button" id="nh" class="b">Doosra hook</button></div>
+<div class="w"><div><label for="oa">Option A</label><input id="oa" autocomplete="off"></div><div><label for="ob">Option B</label><input id="ob" autocomplete="off"></div></div>
+<div><span class="l">Rang</span><div class="seg"><button type="button" data-theme="teal">Teal</button><button type="button" data-theme="dark">Dark</button><button type="button" data-theme="white">White</button></div></div>
+<div class="r"><span class="l">Jawab kahan dikhe</span><div class="seg"><button type="button" data-reveal="end">Reel ke end mein</button><button type="button" data-reveal="pin">Pinned comment mein</button></div></div>
+<div><label for="cap">Caption</label><textarea id="cap"></textarea><button type="button" id="cc" class="b">Caption copy karo</button></div>
+<div><label for="pin">Pinned comment</label><textarea id="pin"></textarea><button type="button" id="cp" class="b">Comment copy karo</button></div>
+<ul id="chk" aria-live="polite"></ul>
+</section>
+</main>
+<script src="concepts.js"></script><script src="engine.js"></script><script src="mp4-muxer.js"></script><script src="app.js"></script>
+</body>
+</html>
