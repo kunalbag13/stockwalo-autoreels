@@ -18,15 +18,17 @@ const T = (x, y, s, z = 40, o = {}) => {
   return ls.map((l, i) => `<text x="${x}" y="${y + i * lh - (o.mid ? (ls.length - 1) * lh / 2 : 0)}" font-size="${z}" font-weight="${o.w || 700}" font-family="${o.font || 'Kalam'}" text-anchor="${o.a || 'middle'}" fill="${o.f || INK}">${esc(l)}</text>`).join('');
 };
 const fitZ = (s, w, max) => Math.min(max, w / (Math.max(...String(s).split('|').map((l) => l.length)) * 0.52));
+const edge = () => 16 + (typeof INS === 'number' ? INS : 0); // side margin that keeps labels on the page when the scene is scaled up
 const Tag = (x, y, s, f = YL, z = 38, c = DK) => {
   const ls = String(s).split('|'), w = Math.max(...ls.map((l) => l.length)) * z * 0.54 + 34, h = ls.length * z * 1.08 + 20;
-  const e = 16 + (typeof INS === 'number' ? INS : 0); // stay on the page when the scene is scaled up
+  const e = edge();
   x = Math.max(w / 2 + e, Math.min(1080 - e - w / 2, x));
   return R(x - w / 2, y - h / 2, w, h, 8, f, 5) + T(x, y + z * 0.36, s, z, {f: c, mid: 1});
 };
 const Bub = (x, y, s, dir = 0, z = 42, f = WH) => { // speech bubble centred at x,y ; dir = x offset of the tail tip
   const ls = String(s).split('|'), w = Math.max(...ls.map((l) => l.length)) * z * 0.55 + 56, h = ls.length * z * 1.08 + 40, b = y + h / 2;
-  x = Math.max(w / 2 + 14, Math.min(1066 - w / 2, x));
+  const e = edge();
+  x = Math.max(w / 2 + e, Math.min(1080 - e - w / 2, x));
   const k = Math.sign(dir) * Math.min(Math.abs(dir), w / 2 - 40) * 0.5;
   return R(x - w / 2, y - h / 2, w, h, 30, f, 6) + P(`M${x + k - 20} ${b - 2}L${x + dir} ${b + 46}L${x + k + 20} ${b - 2}`, {f, w: 6}) + L(x + k - 15, b - 3, x + k + 15, b - 3, 9, f) + T(x, y + z * 0.36, s, z, {f: DK, mid: 1});
 };
