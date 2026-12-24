@@ -687,10 +687,15 @@ def fib6():
     return data, sc, yt, "Fibonacci + Chart Patterns", "Next"
 
 
+# one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
+# chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
+OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
+
+
 def write(name, fn):
     data, scenes, yt, topic, nxt = fn()
     ep = {"series": "Chart Padhna Seekho", "day": 1, "of": 7, "topic": topic, "next": nxt, "accent": "gold", "composition": "Long",
-          "voice_engine": "gemini", "chapter_chunks": True, "data": data, "scenes": scenes, "yt": yt}
+          "voice_engine": "gemini", "chapter_chunks": name in OLD_CHUNKS, "data": data, "scenes": scenes, "yt": yt}
     out = os.path.join(HERE, f"content/long/{name}.json")
     json.dump(ep, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{out}: {len(scenes)} scenes, {sum(len(s['say'][1]) for s in scenes)} voice chars, "
