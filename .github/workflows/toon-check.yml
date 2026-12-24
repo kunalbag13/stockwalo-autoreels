@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['toonday.py', 'toon/render.js', '.github/workflows/toon-check.yml']
+    paths: ['toonday.py', 'meta_post.py', 'toon/render.js', '.github/workflows/toon-check.yml']
 
 permissions:
   contents: write   # meta_post.host pushes the slides to the public 'media' branch

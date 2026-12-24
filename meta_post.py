@@ -119,10 +119,11 @@ def ig_carousel(paths, caption, publish=True):
         ok, js = _call("POST", f"{igid}/media", data={**item, "is_carousel_item": "true"})
         if not ok:
             return False, f"IG carousel item {os.path.basename(p)}: {js}"
-        ok, why = _wait(js["id"])
+        kids.append(js["id"])
+    for k in kids:  # Instagram processes them side by side: nine video slides one after the other took 6 min
+        ok, why = _wait(k)
         if not ok:
             return False, f"IG carousel item processing: {why}"
-        kids.append(js["id"])
     ok, js = _call("POST", f"{igid}/media", data={"media_type": "CAROUSEL", "children": ",".join(kids),
                                                    "caption": caption})
     if not ok:
