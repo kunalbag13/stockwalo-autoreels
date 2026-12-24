@@ -82,7 +82,7 @@ def main():
             nxt = next((n for n in plan if f"{n}.mp4" not in have), None)
             if nxt:
                 r = requests.post(f"{api}/actions/workflows/long-video.yml/dispatches", headers=h,
-                                  json={"ref": "main", "inputs": {"name": nxt}}, timeout=30)
+                                  json={"ref": "main", "inputs": {"name": nxt, "publish": "yes"}}, timeout=30)
                 print(f"[DUE] long video {nxt}: dispatch -> HTTP {r.status_code}")
         st["long/" + utc.strftime("%F")] = time.time()
     json.dump(st, open(STATE, "w"))
