@@ -1,0 +1,1449 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Market Kyu Gir Raha Hai",
+ "next": "SIP Loss",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "2 January 2026. Nifty record pe tha. Aur 8 October tak wahi Nifty *pandrah percent* se zyada gir chuka tha.",
+    "दो जनवरी दो हज़ार छब्बीस। निफ़्टी रिकॉर्ड पे था। और आठ अक्टूबर तक वही निफ़्टी पंद्रह परसेंट से ज़्यादा गिर चुका था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2026: Nifty *-15%*",
+     "hstyle": "red"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "january",
+     "col": "green",
+     "icon": "trophy",
+     "chip": "2 JAN: RECORD"
+    },
+    {
+     "on": "october",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "8 OCT"
+    },
+    {
+     "on": "pandrah",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "-15.6%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir November me thoda sambhla, aur December me phir girne laga. Sab pooch rahe hain: *market kyu gir raha hai?*",
+    "फिर नवंबर में थोड़ा संभला, और दिसंबर में फिर गिरने लगा। सब पूछ रहे हैं: मार्केट क्यों गिर रहा है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Market *kyu gir raha hai?*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "november",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "NOV: SAMBHLA"
+    },
+    {
+     "on": "december",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DEC: PHIR GIRA"
+    },
+    {
+     "on": "kyu",
+     "col": "gold",
+     "icon": "question",
+     "chip": "KYU?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj poori kahani, *asli numbers* ke saath. Kaun bech raha hai, kyu bech raha hai, aur market ko kisne sambhala.",
+    "आज पूरी कहानी, असली नंबर्स के साथ। कौन बेच रहा है, क्यों बेच रहा है, और मार्केट को किसने संभाला।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj ki *kahani*",
+     "items": [
+      {
+       "w": "01",
+       "t": "2026 ki timeline",
+       "d": "Record se -15% tak"
+      },
+      {
+       "w": "02 · 03",
+       "t": "FII + US bond yield",
+       "d": "Paisa bahar kyu gaya"
+      },
+      {
+       "w": "04",
+       "t": "Crude oil + tension",
+       "d": "Tel ka bill"
+      },
+      {
+       "w": "05 · 06",
+       "t": "SIP ne sambhala",
+       "d": "Aur aapke liye matlab"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Koi tip nahi, koi prediction nahi. Sirf samajh. Video kaam ki lage, to *subscribe* kar lo.",
+    "कोई टिप नहीं, कोई प्रेडिक्शन नहीं। सिर्फ़ समझ। वीडियो काम की लगे, तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *samajh*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO TIPS",
+     "strike": true
+    },
+    {
+     "on": "prediction",
+     "col": "red",
+     "icon": "crystal",
+     "chip": "NO PREDICTION",
+     "strike": true
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehle timeline. 2025 ke end me Nifty lagbhag *26,130* pe band hua tha.",
+    "पहले टाइमलाइन। दो हज़ार पच्चीस के एंड में निफ़्टी लगभग छब्बीस हज़ार एक सौ तीस पे बंद हुआ था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "2026 Ki Timeline"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Start: *26,130*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "2026 Ki Timeline"
+   },
+   "pops": [
+    {
+     "on": "2025",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "31 DEC 2025"
+    },
+    {
+     "on": "26",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "NIFTY 26,130",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "2 January ko record close aaya. Aur dhyan do, poore saal me ye *ek hi* record close tha.",
+    "दो जनवरी को रिकॉर्ड क्लोज़ आया। और ध्यान दो, पूरे साल में ये एक ही रिकॉर्ड क्लोज़ था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Saal ka *ek hi* record"
+    }
+   ],
+   "pops": [
+    {
+     "on": "record",
+     "col": "green",
+     "icon": "trophy",
+     "chip": "2 JAN RECORD"
+    },
+    {
+     "on": "ek",
+     "col": "gold",
+     "icon": "warning",
+     "chip": "SIRF 1 BAAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir girawat shuru. 8 October ko Nifty *22,232* tak aa gaya. Peak se lagbhag saadhe pandrah percent neeche.",
+    "फिर गिरावट शुरू। आठ अक्टूबर को निफ़्टी बाईस हज़ार दो सौ बत्तीस तक आ गया। पीक से लगभग साढ़े पंद्रह परसेंट नीचे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "8 Oct: *22,232*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "girawat",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "GIRAWAT"
+    },
+    {
+     "on": "22",
+     "col": "red",
+     "icon": "bar_chart",
+     "chip": "22,232",
+     "big": true
+    },
+    {
+     "on": "peak",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "PEAK SE -15.6%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "November me foreign investors ne achhi kharidaari ki, aur market *sambhla*.",
+    "नवंबर में फ़ॉरेन इन्वेस्टर्स ने अच्छी ख़रीदारी की, और मार्केट संभला।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "November: *sambhla*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "november",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "NOVEMBER"
+    },
+    {
+     "on": "kharidaari",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "FII BUY ₹1.36 LAKH CR"
+    },
+    {
+     "on": "sambhla",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "RECOVERY"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur 22 December ko Nifty *25,465* pe tha. Yani saal shuru hone se abhi bhi lagbhag dhai percent neeche.",
+    "और बाईस दिसंबर को निफ़्टी पच्चीस हज़ार चार सौ पैंसठ पे था। यानी साल शुरू होने से अभी भी लगभग ढाई परसेंट नीचे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "22 Dec: *25,465*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "22",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "22 DEC"
+    },
+    {
+     "on": "25",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "25,465",
+     "big": true
+    },
+    {
+     "on": "dhai",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "YTD -2.5%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Matlab saal bhar ka hisaab: pehle bada *gadda*, phir aadha bhara, aur abhi phir hil raha hai.",
+    "मतलब साल भर का हिसाब: पहले बड़ा गड्ढा, फिर आधा भरा, और अभी फिर हिल रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Gadda, *recovery*, phir hilna"
+    }
+   ],
+   "pops": [
+    {
+     "on": "gadda",
+     "col": "red",
+     "icon": "collision",
+     "chip": "BADA GADDA"
+    },
+    {
+     "on": "bhara",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "AADHA BHARA"
+    },
+    {
+     "on": "hil",
+     "col": "gold",
+     "icon": "spiral",
+     "chip": "PHIR HIL RAHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab sabse bada reason: *FII*. Matlab foreign institutional investors, videsh ke bade funds.",
+    "अब सबसे बड़ा रीज़न: एफ़ आई आई। मतलब फ़ॉरेन इंस्टिट्यूशनल इन्वेस्टर्स, विदेश के बड़े फ़ंड्स।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Reason 1: FII Selling"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*FII* = videsh ke funds"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Reason 1: FII Selling"
+   },
+   "pops": [
+    {
+     "on": "fii",
+     "col": "blue",
+     "icon": "world_map",
+     "chip": "FII",
+     "big": true
+    },
+    {
+     "on": "videsh",
+     "col": "gold",
+     "icon": "bank",
+     "chip": "VIDESH KE FUNDS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "2026 me 22 December tak FII ne cash market me lagbhag *3.15 lakh crore* rupaye ke shares net beche.",
+    "दो हज़ार छब्बीस में बाईस दिसंबर तक एफ़ आई आई ने कैश मार्केट में लगभग तीन पॉइंट एक पाँच लाख करोड़ रुपये के शेयर्स नेट बेचे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "FII: *-₹3.15 lakh cr*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "2026",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "1 JAN – 22 DEC"
+    },
+    {
+     "on": "3",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "-₹3.15 LAKH CR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "241 trading dino me se *152 din* wo bechne wale side pe the.",
+    "दो सौ इकतालीस ट्रेडिंग दिनों में से एक सौ बावन दिन वो बेचने वाले साइड पे थे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*152 / 241* din bechna"
+    }
+   ],
+   "pops": [
+    {
+     "on": "241",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "241 DIN"
+    },
+    {
+     "on": "152",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "152 DIN SELL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jab itna bada khiladi baar baar bechta hai, to price pe *dabaav* aata hi hai. Bechne wale zyada, price neeche.",
+    "जब इतना बड़ा खिलाड़ी बार बार बेचता है, तो प्राइस पे दबाव आता ही है। बेचने वाले ज़्यादा, प्राइस नीचे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bechne wale zyada = *dabaav*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "khiladi",
+     "col": "blue",
+     "icon": "person",
+     "chip": "BADA KHILADI"
+    },
+    {
+     "on": "dabaav",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DABAAV"
+    },
+    {
+     "on": "price",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "PRICE ↓"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par FII bech kyu rahe hain? Ek bada kaaran: America me *bond yield*.",
+    "पर एफ़ आई आई बेच क्यों रहे हैं? एक बड़ा कारण: अमेरिका में बॉन्ड यील्ड।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Reason 2: US Bond Yield"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Kaaran: *US bond yield*"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Reason 2: US Bond Yield"
+   },
+   "pops": [
+    {
+     "on": "kyu",
+     "col": "gold",
+     "icon": "question",
+     "chip": "KYU BECH RAHE?"
+    },
+    {
+     "on": "bond",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "US BOND YIELD",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bond yield matlab sarkar ko udhaar dene pe milne wala byaaj. December me America ka 10 saal ka yield phir *5 percent* ke upar gaya.",
+    "बॉन्ड यील्ड मतलब सरकार को उधार देने पे मिलने वाला ब्याज। दिसंबर में अमेरिका का दस साल का यील्ड फिर पाँच परसेंट के ऊपर गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "US 10Y yield *> 5%*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "byaaj",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "BYAAJ"
+    },
+    {
+     "on": "10",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "10 SAAL"
+    },
+    {
+     "on": "5",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "> 5%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Socho, ghar ke paas bank *safe* 5 percent de raha hai. To door ke risky bazaar me paisa kyu rakhoge?",
+    "सोचो, घर के पास बैंक सेफ़ पाँच परसेंट दे रहा है। तो दूर के रिस्की बाज़ार में पैसा क्यों रखोगे?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ghar pe *safe* 5%"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bank",
+     "col": "green",
+     "icon": "bank",
+     "chip": "GHAR PE SAFE 5%",
+     "big": true
+    },
+    {
+     "on": "risky",
+     "col": "red",
+     "icon": "warning",
+     "chip": "DOOR KA RISKY BAZAAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Bade funds bhi yahi sochte hain. Isliye US yield badhta hai, to paisa emerging markets se *wapas* America jaata hai.",
+    "बड़े फ़ंड्स भी यही सोचते हैं। इसलिए यू एस यील्ड बढ़ता है, तो पैसा इमर्जिंग मार्केट्स से वापस अमेरिका जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Paisa *wapas* America"
+    }
+   ],
+   "pops": [
+    {
+     "on": "yield",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "YIELD ↑"
+    },
+    {
+     "on": "wapas",
+     "col": "blue",
+     "icon": "arrow_right",
+     "chip": "PAISA WAPAS US"
+    },
+    {
+     "on": "america",
+     "col": "gold",
+     "icon": "world_map",
+     "chip": "AMERICA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jab dollar mazboot hota hai, to videshi investor ke liye rupee me kamaai *kam* dikhti hai. Ek aur wajah bechne ki.",
+    "और जब डॉलर मज़बूत होता है, तो विदेशी इन्वेस्टर के लिए रुपये में कमाई कम दिखती है। एक और वजह बेचने की।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Dollar *mazboot*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "dollar",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "DOLLAR MAZBOOT"
+    },
+    {
+     "on": "kam",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "RUPEE KAMAAI KAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra reason: *crude oil*. India apna zyada tar tel bahar se khareedta hai.",
+    "तीसरा रीज़न: क्रूड ऑयल। इंडिया अपना ज़्यादा तर तेल बाहर से ख़रीदता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Reason 3: Crude Oil"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Reason 3: *crude oil*"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Reason 3: Crude Oil"
+   },
+   "pops": [
+    {
+     "on": "crude",
+     "col": "gold",
+     "icon": "droplet",
+     "chip": "CRUDE OIL",
+     "big": true
+    },
+    {
+     "on": "bahar",
+     "col": "blue",
+     "icon": "world_map",
+     "chip": "ZYADA TAR IMPORT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "2026 me West Asia me tension rahi. Tel ke raaste pe khatre ki khabron se crude kai baar *100 dollar* ke paar gaya.",
+    "दो हज़ार छब्बीस में वेस्ट एशिया में टेंशन रही। तेल के रास्ते पे ख़तरे की ख़बरों से क्रूड कई बार सौ डॉलर के पार गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Crude *$100+*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tension",
+     "col": "red",
+     "icon": "warning",
+     "chip": "WEST ASIA TENSION"
+    },
+    {
+     "on": "raaste",
+     "col": "gold",
+     "icon": "newspaper",
+     "chip": "TEL KA RAASTA"
+    },
+    {
+     "on": "100",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "$100+",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Tel mehnga matlab petrol, transport, sab mehnga. Companies ka kharcha badhta hai, aur *mehngai* ka darr bhi.",
+    "तेल महँगा मतलब पेट्रोल, ट्रांसपोर्ट, सब महँगा। कंपनीज़ का ख़र्चा बढ़ता है, और महँगाई का डर भी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Tel mehnga = *sab mehnga*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "petrol",
+     "col": "red",
+     "icon": "racing_car",
+     "chip": "PETROL"
+    },
+    {
+     "on": "companies",
+     "col": "red",
+     "icon": "classical_building",
+     "chip": "KHARCHA ↑"
+    },
+    {
+     "on": "mehngai",
+     "col": "red",
+     "icon": "fire",
+     "chip": "MEHNGAI KA DARR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ghar ka budget jaisa socho: gas cylinder mehnga hua, to baaki kharche *kaatne* padte hain. Company ke saath bhi yahi.",
+    "घर का बजट जैसा सोचो: गैस सिलेंडर महँगा हुआ, तो बाक़ी ख़र्चे काटने पड़ते हैं। कंपनी के साथ भी यही।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ghar ka *budget*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "budget",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "GHAR KA BUDGET",
+     "big": true
+    },
+    {
+     "on": "kaatne",
+     "col": "red",
+     "icon": "cross",
+     "chip": "BAAKI KHARCHE KAATO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur kuch chhote kaaran bhi. Saal ke end me videshi funds *chhuttiyon* se pehle position kam karte hain.",
+    "और कुछ छोटे कारण भी। साल के एंड में विदेशी फ़ंड्स छुट्टियों से पहले पोज़िशन कम करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Aur Kaaran"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Year-end *selling*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Aur Kaaran"
+   },
+   "pops": [
+    {
+     "on": "chhuttiyon",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "CHHUTTIYAN"
+    },
+    {
+     "on": "position",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "POSITION KAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "November ki tezi ke baad *profit booking* bhi hui. Jo chadha, usme se log munafa nikaalte hain.",
+    "नवंबर की तेज़ी के बाद प्रॉफ़िट बुकिंग भी हुई। जो चढ़ा, उसमें से लोग मुनाफ़ा निकालते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Profit booking*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tezi",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "NOV TEZI"
+    },
+    {
+     "on": "profit",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "PROFIT BOOKING"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur bahut saare naye *IPO* aaye. Naye shares me paisa lagta hai, to purane shares se kuch paisa nikalta hai.",
+    "और बहुत सारे नए आई पी ओ आए। नए शेयर्स में पैसा लगता है, तो पुराने शेयर्स से कुछ पैसा निकलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Naye *IPO* = paisa bata"
+    }
+   ],
+   "pops": [
+    {
+     "on": "ipo",
+     "col": "blue",
+     "icon": "rocket",
+     "chip": "NAYE IPO"
+    },
+    {
+     "on": "purane",
+     "col": "gold",
+     "icon": "arrow_right",
+     "chip": "PAISA BATA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab kahani ka doosra hissa. Itni bikwaali ke baad bhi market *toota* kyu nahi?",
+    "अब कहानी का दूसरा हिस्सा। इतनी बिकवाली के बाद भी मार्केट टूटा क्यों नहीं?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Market Ko Kisne Sambhala"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Market *toota* kyu nahi?"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Market Ko Kisne Sambhala"
+   },
+   "pops": [
+    {
+     "on": "bikwaali",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "ITNI BIKWAALI"
+    },
+    {
+     "on": "toota",
+     "col": "green",
+     "icon": "shield",
+     "chip": "PHIR BHI TIKA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jawab: *DII*. Matlab Indian institutions, jaise mutual funds aur insurance companies.",
+    "जवाब: डी आई आई। मतलब इंडियन इंस्टिट्यूशन्स, जैसे म्यूचुअल फ़ंड्स और इंश्योरेंस कंपनीज़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*DII* = desi funds"
+    }
+   ],
+   "pops": [
+    {
+     "on": "dii",
+     "col": "green",
+     "icon": "shield",
+     "chip": "DII",
+     "big": true
+    },
+    {
+     "on": "mutual",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "MUTUAL FUNDS"
+    },
+    {
+     "on": "insurance",
+     "col": "gold",
+     "icon": "shield",
+     "chip": "INSURANCE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "2026 me DII ne lagbhag *6.8 lakh crore* rupaye ke shares net kharide. FII ki bikwaali se double se bhi zyada.",
+    "दो हज़ार छब्बीस में डी आई आई ने लगभग छह पॉइंट आठ लाख करोड़ रुपये के शेयर्स नेट ख़रीदे। एफ़ आई आई की बिकवाली से डबल से भी ज़्यादा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "DII: *+₹6.8 lakh cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "dii",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "+₹6.8 LAKH CR",
+     "big": true
+    },
+    {
+     "on": "double",
+     "col": "gold",
+     "icon": "balance_scale",
+     "chip": "FII SELL KA 2x+"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jin 152 dino me FII beche, unme se *147 din* DII khareed rahe the.",
+    "और जिन एक सौ बावन दिनों में एफ़ आई आई बेचे, उनमें से एक सौ सैंतालीस दिन डी आई आई ख़रीद रहे थे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*147 / 152* din DII ne khareeda"
+    }
+   ],
+   "pops": [
+    {
+     "on": "152",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "152 DIN FII SELL"
+    },
+    {
+     "on": "147",
+     "col": "green",
+     "icon": "shield",
+     "chip": "147 DIN DII BUY",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye paisa aaya kahan se? Aap jaise logon ki *SIP* se. November me hi SIP se lagbhag 31,965 crore rupaye aaye.",
+    "ये पैसा आया कहाँ से? आप जैसे लोगों की एस आई पी से। नवंबर में ही एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ रुपये आए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Har mahine *SIP*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sip",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "AAPKI SIP",
+     "big": true
+    },
+    {
+     "on": "november",
+     "col": "gold",
+     "icon": "calendar",
+     "chip": "NOV SIP ₹31,965 CR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Deewar jaisa socho: bahar se paani ka dhakka aaya, aur har mahine ki SIP ki *eenton* ne deewar khadi rakhi.",
+    "दीवार जैसा सोचो: बाहर से पानी का धक्का आया, और हर महीने की एस आई पी की ईंटों ने दीवार खड़ी रखी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "SIP ki *deewar*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "paani",
+     "col": "red",
+     "icon": "droplet",
+     "chip": "FII KA DHAKKA"
+    },
+    {
+     "on": "eenton",
+     "col": "green",
+     "icon": "brick",
+     "chip": "SIP KI EENTEIN",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "To aapke liye iska matlab kya? Pehli baat: *girawat* market ka normal hissa hai.",
+    "तो आपके लिए इसका मतलब क्या? पहली बात: गिरावट मार्केट का नॉर्मल हिस्सा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 7,
+     "title": "Aapke Liye Matlab"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Girawat = *normal*"
+    }
+   ],
+   "chapter": {
+    "n": 7,
+    "title": "Aapke Liye Matlab"
+   },
+   "pops": [
+    {
+     "on": "matlab",
+     "col": "gold",
+     "icon": "question",
+     "chip": "AAPKE LIYE?"
+    },
+    {
+     "on": "girawat",
+     "col": "blue",
+     "icon": "chart_down",
+     "chip": "GIRAWAT NORMAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosri: koi nahi jaanta kal kya hoga. Jo pakka bole \"ab upar\" ya \"ab neeche\", uski baat pe *sawaal* uthao.",
+    "दूसरी: कोई नहीं जानता कल क्या होगा। जो पक्का बोले \"अब ऊपर\" या \"अब नीचे\", उसकी बात पे सवाल उठाओ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Pakka koi *nahi jaanta*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kal",
+     "col": "gold",
+     "icon": "crystal",
+     "chip": "KAL? PATA NAHI"
+    },
+    {
+     "on": "pakka",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "PAKKA BOLE = RED FLAG"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesri: darr me liya faisla aksar *galat* hota hai. Plan pehle banao, girawat me nahi.",
+    "तीसरी: डर में लिया फ़ैसला अक्सर ग़लत होता है। प्लान पहले बनाओ, गिरावट में नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Darr me *faisla* nahi"
+    }
+   ],
+   "pops": [
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "DARR"
+    },
+    {
+     "on": "plan",
+     "col": "green",
+     "icon": "clipboard",
+     "chip": "PLAN PEHLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur trading karte ho, to *stop loss* aur position size, ye girawat me hi kaam aate hain. Poori baat video four me.",
+    "और ट्रेडिंग करते हो, तो स्टॉप लॉस और पोज़िशन साइज़, ये गिरावट में ही काम आते हैं। पूरी बात वीडियो फ़ोर में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Risk rules = *shield*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "stop",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "STOP LOSS"
+    },
+    {
+     "on": "position",
+     "col": "green",
+     "icon": "shield",
+     "chip": "POSITION SIZE"
+    },
+    {
+     "on": "video",
+     "col": "blue",
+     "icon": "video_camera",
+     "chip": "VIDEO 4"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 8,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 8,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. 2026 me sabse zyada bechne wala kaun tha? FII ya DII?",
+    "पहला सवाल। दो हज़ार छब्बीस में सबसे ज़्यादा बेचने वाला कौन था? एफ़ आई आई या डी आई आई?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "2026 ka *seller*?",
+     "options": [
+      "A · FII",
+      "B · DII"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *FII*. Lagbhag 3.15 lakh crore ki net bikwaali.",
+    "जवाब: एफ़ आई आई। लगभग तीन पॉइंट एक पाँच लाख करोड़ की नेट बिकवाली।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "2026 ka *seller*?",
+     "options": [
+      "A · FII",
+      "B · DII"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. US bond yield badhe, to videshi paisa aksar kidhar jaata hai?",
+    "दूसरा। यू एस बॉन्ड यील्ड बढ़े, तो विदेशी पैसा अक्सर किधर जाता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Yield ↑, paisa *kidhar*?",
+     "options": [
+      "A · India me aur",
+      "B · Wapas America"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: wapas *America*. Ghar pe safe byaaj mil raha ho, to risk kam lete hain.",
+    "जवाब: वापस अमेरिका। घर पे सेफ़ ब्याज मिल रहा हो, तो रिस्क कम लेते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Yield ↑, paisa *kidhar*?",
+     "options": [
+      "A · India me aur",
+      "B · Wapas America"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Market ko girne se kisne sambhala?",
+    "तीसरा। मार्केट को गिरने से किसने संभाला?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Market ko *kisne* sambhala?",
+     "options": [
+      "A · DII + SIP",
+      "B · FII"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *DII*, aur unke peeche aap jaise logon ki SIP.",
+    "जवाब: डी आई आई, और उनके पीछे आप जैसे लोगों की एस आई पी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Market ko *kisne* sambhala?",
+     "options": [
+      "A · DII + SIP",
+      "B · FII"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Market ki khabar samjho, par faisla *darr* me nahi, plan se.",
+    "एक लाइन याद रखो। मार्केट की ख़बर समझो, पर फ़ैसला डर में नहीं, प्लान से।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Khabar samjho,",
+       "s": "big"
+      },
+      {
+       "t": "Faisla *plan* se",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: SIP loss me hai, band karein ya chalu rakhein? Subscribe kar lo, miss mat karna.",
+    "कल की वीडियो: एस आई पी लॉस में है, बंद करें या चालू रखें? सब्सक्राइब कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*SIP loss* me?",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Share Market Kyu Gir Raha Hai? 2026 Ki Poori Kahani (FII, US Yield, Crude, SIP)",
+  "description": "Share market 2026 me kyu gira: Nifty 2 January ke record se 8 October tak 15% se zyada neeche, FII ki 3.15 lakh crore ki bikwaali, US bond yield 5% ke upar, crude oil aur West Asia tension. Aur market ko DII aur SIP ne kaise sambhala. Sirf samajh, koi tip ya prediction nahi.\n\nSources: marketcalls.in 2026 year in review (data 22 Dec 2026), AMFI November 2026 SIP data.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#StockMarketCrash #NiftyFall #ShareMarketHindi",
+  "tags": [
+   "share market kyu gir raha hai",
+   "why stock market is falling",
+   "nifty fall 2026",
+   "stock market crash 2026",
+   "fii selling",
+   "us bond yield",
+   "crude oil impact market",
+   "sip inflow",
+   "dii buying",
+   "share market news hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Market|Kyu Gir|Raha Hai?",
+    "small": "2026 ki poori kahani · Hindi",
+    "tag": "NIFTY -15%"
+   },
+   {
+    "variant": 2,
+    "big": "₹3.15 Lakh Cr|Kisne|Beche?",
+    "small": "FII vs SIP · 2026",
+    "tag": "FII SELLING"
+   },
+   {
+    "variant": 3,
+    "big": "2026|Crash Ki|Kahani",
+    "small": "US yield · crude · FII",
+    "tag": "MARKET NEWS"
+   }
+  ]
+ }
+}
