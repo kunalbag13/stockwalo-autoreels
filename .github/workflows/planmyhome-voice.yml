@@ -1,0 +1,41 @@
+name: PlanMyHome voice lines (side branch only, posts nothing)
+on:
+  push:
+    branches: ['claude/planmyhome']
+    paths: ['content/planmyhome/voice_lines.json']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q requests numpy imageio-ffmpeg
+      - name: Speak the lines that have no file yet
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: eleven_v4
+          ELEVENLABS_STABILITY: '0.0'
+          ELEVENLABS_SIMILARITY: '0.85'
+          VOICE_ENGINE: eleven
+        run: |
+          python - <<'PY'
+          import json, os, wave, hashlib, numpy as np, voice
+          L = json.load(open('content/planmyhome/voice_lines.json', encoding='utf-8')); D = 'content/planmyhome/voice'; os.makedirs(D, exist_ok=True)
+          for t in L:
+              p = f"{D}/{hashlib.sha1(t.encode()).hexdigest()[:12]}.wav"
+              if os.path.exists(p): continue
+              out, name = voice.speak([t])
+              if not out: raise SystemExit('no voice')
+              a = (np.clip(out[0], -1, 1) * 32767).astype(np.int16)
+              with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(voice.SR); w.writeframes(a.tobytes())
+          PY
+      - name: Save on this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/planmyhome/voice && git commit -qm "PlanMyHome voice lines" && git push -q || echo "nothing to save"
