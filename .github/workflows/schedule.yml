@@ -27,7 +27,7 @@ on:
         default: ''
   push:
     branches: ['claude/**']
-    paths: ['publish.py', '.github/workflows/schedule.yml']
+    paths: ['publish.py', 'toonday.py', 'toon/**', 'content/toon/**', '.github/workflows/schedule.yml']
 
 permissions:
   contents: write
@@ -75,6 +75,9 @@ jobs:
           fi
       - if: env.KIND == 'rates'
         run: cd remotion && npm ci --no-audit --no-fund
+      - if: env.KIND == 'carousel'
+        run: cd toon && npm ci --no-audit --no-fund && echo "TOON_CHROME=$(which google-chrome || which chromium)" >> $GITHUB_ENV
+        continue-on-error: true   # publish.py then falls back to the queue
       - if: env.SLOT_LATE == 'yes'
         run: echo "Cron fired more than 4 h after its slot ($SLOT_DATE), skipping. due.py re-dispatches missed slots within 4 h."
       - if: env.SLOT_LATE != 'yes'

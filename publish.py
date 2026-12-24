@@ -5,6 +5,7 @@
 Queue layout (branch 'queue', filled by enqueue.py after Kunal's OK):
     <date>/reel.mp4  reel_caption.txt  cover.jpg  story.jpg
     <date>/carousel/slide01.jpg ...    carousel_caption.txt
+A date in content/toon/schedule.json gets its cartoon carousel instead, rendered here (toonday.py); the queue is the fallback.
 The gold/silver post is not queued: it is rendered live from IBJA rates (rates.py).
 
 Real posting happens ONLY when config/live_on exists; otherwise every platform call is a dry run.
@@ -96,6 +97,32 @@ def with_music(kind, date, img, make):
         return None
 
 
+def moving_slides(date, videos):
+    """Instagram copies of the animated slides, the day's track running on from one slide to the next."""
+    import musicpost
+    mp3 = musicpost.get_track(musicpost.track_for(date))
+    return musicpost.score(videos, mp3, tempfile.mkdtemp())
+
+
+def ig_moving(meta_post, items, slides, cap):
+    """Animated slides; if Instagram refuses one of them (nothing is published yet then), post the still slides."""
+    ok, info = meta_post.ig_carousel(items, cap)
+    if not ok and str(info).startswith(("IG carousel item", "hosting failed")):
+        print(f"[PUBLISH] animated slides refused ({info}): posting stills")
+        return meta_post.ig_carousel(slides, cap)
+    return ok, info
+
+
+def toon(date):
+    """Today's cartoon carousel, rendered now. None (then the queue is used) if none is planned or rendering fails."""
+    try:
+        import toonday
+        return toonday.render(date, tempfile.mkdtemp())
+    except Exception as e:
+        print(f"[PUBLISH] cartoon carousel failed, using the queue: {e}")
+        return None
+
+
 def run_all(steps):
     """steps: list of (name, fn). Returns {name: (ok, info)}."""
     res = {}
@@ -143,7 +170,7 @@ def main(kind, date):
             save_log(key, {n: True for n, r in res.items() if r[0]})
         return 0 if all(r[0] for r in res.values()) else 1
 
-    d = fetch_queue(date)
+    d = (toon(date) if kind == "carousel" else None) or fetch_queue(date)
     if not d:
         print(f"[PUBLISH] nothing queued for {date}: skipping")
         return 0
@@ -153,9 +180,17 @@ def main(kind, date):
         if len(slides) < 2:
             print("[PUBLISH] no carousel today")
             return 0
-        mv = with_music("carousel", date, slides[0], lambda m, i, a, o: m.cover(i, a, o, dur=7))
-        ig_items = ([mv] + slides[1:]) if mv else slides
-        steps = [("Instagram", lambda: meta_post.ig_carousel(ig_items, cap)),
+        videos = [s[:-4] + ".mp4" for s in slides]
+        ig_items = None
+        if all(os.path.exists(v) for v in videos):
+            try:
+                ig_items = moving_slides(date, videos)
+            except Exception as e:
+                print(f"[PUBLISH] animated slides skipped: {e}")
+        if not ig_items:
+            mv = with_music("carousel", date, slides[0], lambda m, i, a, o: m.cover(i, a, o, dur=7))
+            ig_items = ([mv] + slides[1:]) if mv else slides
+        steps = [("Instagram", lambda: ig_moving(meta_post, ig_items, slides, cap)),
                  ("Facebook", lambda: meta_post.fb_multi(slides, cap)),
                  ("Telegram", lambda: tg(lambda: telegram_post.album(slides, cap)))]
         if has_threads:
