@@ -1,0 +1,1426 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "SIP Loss Me Hai",
+ "next": "Sona",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "Aapki SIP ki app kholi, aur upar *laal* number. Paanch hazaar laga diye, aur dikh raha hai minus.",
+    "आपकी एस आई पी की ऐप खोली, और ऊपर लाल नंबर। पाँच हज़ार लगा दिए, और दिख रहा है माइनस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "SIP me *laal* number",
+     "hstyle": "red"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "app",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "SIP APP"
+    },
+    {
+     "on": "laal",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "- RETURN",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Dil karta hai: *band* kar do. Aur aap akele nahi ho.",
+    "दिल करता है: बंद कर दो। और आप अकेले नहीं हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Band kar *doon?*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "band",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "BAND KARU?"
+    },
+    {
+     "on": "akele",
+     "col": "gold",
+     "icon": "person",
+     "chip": "AKELE NAHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sirf November 2026 me lagbhag *50.87 lakh* SIP band hui ya poori hui. Aur nayi shuru hui usse kam, 49.62 lakh.",
+    "सिर्फ़ नवंबर दो हज़ार छब्बीस में लगभग पचास पॉइंट आठ सात लाख एस आई पी बंद हुई या पूरी हुई। और नई शुरू हुई उससे कम, उनचास पॉइंट छह दो लाख।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Nov: *50.87 lakh* SIP band",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "november",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "NOV 2026"
+    },
+    {
+     "on": "50",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "50.87 LAKH BAND",
+     "big": true
+    },
+    {
+     "on": "nayi",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "49.62 LAKH NAYI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj seedha jawab: SIP loss me ho, to kya karein. Kab chalu rakhna samajhdari hai, aur kab *rokna* sahi ho sakta hai.",
+    "आज सीधा जवाब: एस आई पी लॉस में हो, तो क्या करें। कब चालू रखना समझदारी है, और कब रोकना सही हो सकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj ka *jawab*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Log SIP kyu rok rahe",
+       "d": "Nov 2026 data"
+      },
+      {
+       "w": "02",
+       "t": "Loss asli ya kaagzi?",
+       "d": "Bechoge tab loss"
+      },
+      {
+       "w": "03",
+       "t": "Girawat me SIP ka jaadu",
+       "d": "Zyada units"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Kab rokna sahi + checklist",
+       "d": "Aapka faisla"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Koi fund ka naam nahi, koi tip nahi. Sirf samajh. Kaam ki lage to *subscribe* kar lo.",
+    "कोई फ़ंड का नाम नहीं, कोई टिप नहीं। सिर्फ़ समझ। काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *samajh*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "fund",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO FUND NAAM",
+     "strike": true
+    },
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO TIPS",
+     "strike": true
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehle data. AMFI ke hisaab se November me SIP *stoppage ratio* 102.5 percent tha.",
+    "पहले डेटा। ए एम एफ़ आई के हिसाब से नवंबर में एस आई पी स्टॉपेज रेशियो एक सौ दो पॉइंट पाँच परसेंट था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Log SIP Kyu Rok Rahe"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Stoppage ratio *102.5%*",
+     "hstyle": "red"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Log SIP Kyu Rok Rahe"
+   },
+   "pops": [
+    {
+     "on": "amfi",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "AMFI DATA"
+    },
+    {
+     "on": "stoppage",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "102.5%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Matlab har sau nayi SIP ke saamne lagbhag *102* band ya poori hui. October me ye aur zyada tha, 116 percent.",
+    "मतलब हर सौ नई एस आई पी के सामने लगभग एक सौ दो बंद या पूरी हुई। अक्टूबर में ये और ज़्यादा था, एक सौ सोलह परसेंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "100 nayi, *102* band"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sau",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "100 NAYI"
+    },
+    {
+     "on": "102",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "102 BAND"
+    },
+    {
+     "on": "october",
+     "col": "red",
+     "icon": "calendar",
+     "chip": "OCT: 116%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyu? 2026 me Nifty 2 January ke record se 8 October tak *pandrah percent* se zyada gira. Purani SIP laal ho gayi.",
+    "क्यों? दो हज़ार छब्बीस में निफ़्टी दो जनवरी के रिकॉर्ड से आठ अक्टूबर तक पंद्रह परसेंट से ज़्यादा गिरा। पुरानी एस आई पी लाल हो गई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Nifty *-15.6%*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "nifty",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "NIFTY 2026"
+    },
+    {
+     "on": "pandrah",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "-15.6%",
+     "big": true
+    },
+    {
+     "on": "laal",
+     "col": "red",
+     "icon": "warning",
+     "chip": "SIP LAAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par dhyan do: band hone wali SIP me wo bhi hain jo apne time pe *poori* hui. Har band SIP darr wali nahi.",
+    "पर ध्यान दो: बंद होने वाली एस आई पी में वो भी हैं जो अपने टाइम पे पूरी हुई। हर बंद एस आई पी डर वाली नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Band = darr *ya* poori"
+    }
+   ],
+   "pops": [
+    {
+     "on": "poori",
+     "col": "green",
+     "icon": "check",
+     "chip": "POORI HUI"
+    },
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "DARR SE BAND"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur phir bhi November me SIP se lagbhag *31,965 crore* aaye. Yani crore log abhi bhi har mahine laga rahe hain.",
+    "और फिर भी नवंबर में एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ आए। यानी करोड़ों लोग अभी भी हर महीने लगा रहे हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Phir bhi *₹31,965 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "31",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "₹31,965 CR / MONTH",
+     "big": true
+    },
+    {
+     "on": "crore",
+     "col": "blue",
+     "icon": "person",
+     "chip": "~10 CR SIP ACCOUNTS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab sabse zaroori baat. Aapka loss abhi *kaagzi* hai.",
+    "अब सबसे ज़रूरी बात। आपका लॉस अभी काग़ज़ी है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Loss Asli Ya Kaagzi?"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Loss abhi *kaagzi*"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Loss Asli Ya Kaagzi?"
+   },
+   "pops": [
+    {
+     "on": "kaagzi",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "KAAGZI LOSS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ghar ka example lo. Aapne flat liya, aur aas paas rate kam ho gaye. Jab tak *bechoge* nahi, loss pakka nahi hua.",
+    "घर का एग्ज़ाम्पल लो। आपने फ़्लैट लिया, और आस पास रेट कम हो गए। जब तक बेचोगे नहीं, लॉस पक्का नहीं हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ghar ka *rate* gira"
+    }
+   ],
+   "pops": [
+    {
+     "on": "flat",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "AAPKA FLAT"
+    },
+    {
+     "on": "rate",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "RATE ↓"
+    },
+    {
+     "on": "bechoge",
+     "col": "gold",
+     "icon": "locked",
+     "chip": "BECHA? TABHI LOSS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Mutual fund me bhi units aapke paas hi hain. NAV gira hai, *units* nahi.",
+    "म्यूचुअल फ़ंड में भी यूनिट्स आपके पास ही हैं। एन ए वी गिरा है, यूनिट्स नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "NAV gira, *units* nahi"
+    }
+   ],
+   "pops": [
+    {
+     "on": "nav",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "NAV ↓"
+    },
+    {
+     "on": "units",
+     "col": "green",
+     "icon": "brick",
+     "chip": "UNITS SAME",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par darr me SIP band ki, aur units bech di, to wahi kaagzi loss *asli* ban jaata hai.",
+    "पर डर में एस आई पी बंद की, और यूनिट्स बेच दी, तो वही काग़ज़ी लॉस असली बन जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Becha = loss *pakka*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "DARR"
+    },
+    {
+     "on": "asli",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "LOSS PAKKA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesri baat, aur yahi SIP ka asli jaadu hai. Girawat me aapko *sasta* maal milta hai.",
+    "तीसरी बात, और यही एस आई पी का असली जादू है। गिरावट में आपको सस्ता माल मिलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Girawat Me SIP Ka Jaadu"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Girawat = *sasta* maal"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Girawat Me SIP Ka Jaadu"
+   },
+   "pops": [
+    {
+     "on": "jaadu",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "SIP KA JAADU"
+    },
+    {
+     "on": "sasta",
+     "col": "green",
+     "icon": "shopping_cart",
+     "chip": "SASTA MAAL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aam ka example. Har mahine sau rupaye ke aam lete ho. Jis mahine aam *saste*, us mahine thaili me zyada aam.",
+    "आम का एग्ज़ाम्पल। हर महीने सौ रुपये के आम लेते हो। जिस महीने आम सस्ते, उस महीने थैली में ज़्यादा आम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "₹100 ke *aam*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "aam",
+     "col": "gold",
+     "icon": "mango",
+     "chip": "₹100 KE AAM",
+     "big": true
+    },
+    {
+     "on": "saste",
+     "col": "green",
+     "icon": "shopping_cart",
+     "chip": "SASTE = ZYADA AAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab SIP. Maan lo har mahine ek hazaar lagate ho. Pehle mahine NAV sau tha, to *das* units mile.",
+    "अब एस आई पी। मान लो हर महीने एक हज़ार लगाते हो। पहले महीने एन ए वी सौ था, तो दस यूनिट्स मिले।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Maan lo: NAV 100 → *10 units*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "hazaar",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "₹1,000 / MONTH"
+    },
+    {
+     "on": "sau",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "NAV 100"
+    },
+    {
+     "on": "das",
+     "col": "green",
+     "icon": "brick",
+     "chip": "10 UNITS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosre mahine market gira, NAV assi. Ab usi hazaar me *saadhe baarah* units.",
+    "दूसरे महीने मार्केट गिरा, एन ए वी अस्सी। अब उसी हज़ार में साढ़े बारह यूनिट्स।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "NAV 80 → *12.5 units*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "assi",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "NAV 80"
+    },
+    {
+     "on": "baarah",
+     "col": "green",
+     "icon": "brick",
+     "chip": "12.5 UNITS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesre mahine NAV wapas sau, aur phir das units. Teen hazaar lagaye, kul units hue *saadhe battees*.",
+    "तीसरे महीने एन ए वी वापस सौ, और फिर दस यूनिट्स। तीन हज़ार लगाए, कुल यूनिट्स हुए साढ़े बत्तीस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Kul *32.5 units*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sau",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "NAV 100"
+    },
+    {
+     "on": "teen",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "₹3,000 LAGAYE"
+    },
+    {
+     "on": "battees",
+     "col": "green",
+     "icon": "brick",
+     "chip": "32.5 UNITS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab dekho. NAV sirf wahin wapas aaya jahan se shuru hua tha. Par aapke units ki value hai *3,250* rupaye.",
+    "अब देखो। एन ए वी सिर्फ़ वहीं वापस आया जहाँ से शुरू हुआ था। पर आपके यूनिट्स की वैल्यू है तीन हज़ार दो सौ पचास रुपये।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Value *₹3,250*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "wahin",
+     "col": "blue",
+     "icon": "rewind",
+     "chip": "NAV WAPAS 100"
+    },
+    {
+     "on": "3",
+     "col": "green",
+     "icon": "trophy",
+     "chip": "₹3,250",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Market wahin ka wahin, aur aap *250 rupaye* upar. Kyunki girawat wale mahine me zyada units mile. Isko rupee cost averaging kehte hain.",
+    "मार्केट वहीं का वहीं, और आप दो सौ पचास रुपये ऊपर। क्योंकि गिरावट वाले महीने में ज़्यादा यूनिट्स मिले। इसको रुपी कॉस्ट एवरेजिंग कहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Rupee cost* averaging"
+    }
+   ],
+   "pops": [
+    {
+     "on": "250",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "+₹250",
+     "big": true
+    },
+    {
+     "on": "rupee",
+     "col": "gold",
+     "icon": "balance_scale",
+     "chip": "RUPEE COST AVG"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jisne girawat wale mahine me SIP *band* kar di? Usne wahi saste units chhod diye.",
+    "और जिसने गिरावट वाले महीने में एस आई पी बंद कर दी? उसने वही सस्ते यूनिट्स छोड़ दिए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Band ki = sasta maal *chhoda*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "band",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "SIP BAND"
+    },
+    {
+     "on": "chhod",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SASTE UNITS MISS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek purana example. 23 March 2020, COVID ke darr me Nifty *7,610* pe band hua.",
+    "एक पुराना एग्ज़ाम्पल। तेईस मार्च दो हज़ार बीस, कोविड के डर में निफ़्टी सात हज़ार छह सौ दस पे बंद हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "23 Mar 2020: *7,610*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "march",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "23 MAR 2020"
+    },
+    {
+     "on": "7",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "NIFTY 7,610",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur usi saal 31 December ko Nifty *13,982* pe tha. Jo us darr me rukke, unhe sabse saste units mile. Par yaad rakho, purana record aage ki guarantee nahi.",
+    "और उसी साल इकतीस दिसंबर को निफ़्टी तेरह हज़ार नौ सौ बयासी पे था। जो उस डर में रुके, उन्हें सबसे सस्ते यूनिट्स मिले। पर याद रखो, पुराना रिकॉर्ड आगे की गारंटी नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "31 Dec 2020: *13,982*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "december",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "31 DEC 2020"
+    },
+    {
+     "on": "13",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "NIFTY 13,982",
+     "big": true
+    },
+    {
+     "on": "guarantee",
+     "col": "red",
+     "icon": "warning",
+     "chip": "NO GUARANTEE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab imaandari wali baat. Har baar SIP chalu rakhna *zaroori* nahi. Kuch situation me rokna sahi ho sakta hai.",
+    "अब ईमानदारी वाली बात। हर बार एस आई पी चालू रखना ज़रूरी नहीं। कुछ सिचुएशन में रोकना सही हो सकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Kab Rokna Sahi Ho Sakta Hai"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Kab rokna *sahi*"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Kab Rokna Sahi Ho Sakta Hai"
+   },
+   "pops": [
+    {
+     "on": "imaandari",
+     "col": "gold",
+     "icon": "balance_scale",
+     "chip": "IMAANDARI SE"
+    },
+    {
+     "on": "rokna",
+     "col": "blue",
+     "icon": "stop_sign",
+     "chip": "KAB ROKNA SAHI?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek: ghar me paise ki *zaroorat* aa gayi. Naukri gayi, ya EMI bhaari ho gayi. Ghar pehle, SIP baad me.",
+    "एक: घर में पैसे की ज़रूरत आ गई। नौकरी गई, या ई एम आई भारी हो गई। घर पहले, एस आई पी बाद में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "1. Ghar ki *zaroorat*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zaroorat",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "PAISE KI ZAROORAT"
+    },
+    {
+     "on": "emi",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "EMI BHAARI"
+    },
+    {
+     "on": "ghar",
+     "col": "green",
+     "icon": "shield",
+     "chip": "GHAR PEHLE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aise time ke liye kai fund houses SIP *pause* ka option dete hain. Band karne se pehle app me ye dekh lo.",
+    "ऐसे टाइम के लिए कई फ़ंड हाउसेज़ एस आई पी पॉज़ का ऑप्शन देते हैं। बंद करने से पहले ऐप में ये देख लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Band nahi, *pause*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "pause",
+     "col": "gold",
+     "icon": "hourglass_not_done",
+     "chip": "PAUSE OPTION",
+     "big": true
+    },
+    {
+     "on": "app",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "APP ME DEKHO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: aapka goal *paas* aa gaya. Ek do saal me paisa chahiye, to dheere dheere safe jagah shift karna samajhdari hai.",
+    "दो: आपका गोल पास आ गया। एक दो साल में पैसा चाहिए, तो धीरे धीरे सेफ़ जगह शिफ़्ट करना समझदारी है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. Goal *paas*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "goal",
+     "col": "gold",
+     "icon": "bullseye",
+     "chip": "GOAL PAAS",
+     "big": true
+    },
+    {
+     "on": "safe",
+     "col": "green",
+     "icon": "shield",
+     "chip": "SAFE JAGAH"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: fund khud *kamzor* hai. Sirf market ki wajah se nahi, balki saalon tak apne jaise funds se peeche.",
+    "तीन: फ़ंड ख़ुद कमज़ोर है। सिर्फ़ मार्केट की वजह से नहीं, बल्कि सालों तक अपने जैसे फ़ंड्स से पीछे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "3. Fund *kamzor*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kamzor",
+     "col": "red",
+     "icon": "turtle",
+     "chip": "FUND KAMZOR"
+    },
+    {
+     "on": "saalon",
+     "col": "red",
+     "icon": "calendar",
+     "chip": "SAALON TAK PEECHE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Tab SIP band nahi, fund *badalna* sochte hain. Aur ye check ek ya do saal pe karo, har hafte nahi.",
+    "तब एस आई पी बंद नहीं, फ़ंड बदलना सोचते हैं। और ये चेक एक या दो साल पे करो, हर हफ़्ते नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Band nahi, *badlo*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "badalna",
+     "col": "blue",
+     "icon": "arrow_right",
+     "chip": "FUND BADLO"
+    },
+    {
+     "on": "saal",
+     "col": "gold",
+     "icon": "calendar",
+     "chip": "1-2 SAAL PE CHECK"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sirf ek wajah galat hai: \"market gir raha hai, *darr* lag raha hai\". Yahi wo time hai jab SIP sabse zyada kaam karti hai.",
+    "और सिर्फ़ एक वजह ग़लत है: \"मार्केट गिर रहा है, डर लग रहा है\"। यही वो टाइम है जब एस आई पी सबसे ज़्यादा काम करती है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *darr* = galat wajah",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "SIRF DARR",
+     "strike": true
+    },
+    {
+     "on": "zyada",
+     "col": "green",
+     "icon": "sparkles",
+     "chip": "SIP KA TIME"
+    }
+   ]
+  },
+  {
+   "say": [
+    "To band karne se pehle, ye *paanch* sawaal khud se poochho.",
+    "तो बंद करने से पहले, ये पाँच सवाल ख़ुद से पूछो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "5 Sawaal Checklist"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*5 sawaal*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "5 Sawaal Checklist"
+   },
+   "pops": [
+    {
+     "on": "paanch",
+     "col": "gold",
+     "icon": "clipboard",
+     "chip": "5 SAWAAL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek: ye paisa mujhe kab chahiye? Paanch saal se zyada door hai, to aaj ka laal number *utna* maayne nahi rakhta.",
+    "एक: ये पैसा मुझे कब चाहिए? पाँच साल से ज़्यादा दूर है, तो आज का लाल नंबर उतना मायने नहीं रखता।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "1. Paisa *kab* chahiye?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kab",
+     "col": "gold",
+     "icon": "alarm_clock",
+     "chip": "KAB CHAHIYE?"
+    },
+    {
+     "on": "paanch",
+     "col": "green",
+     "icon": "calendar",
+     "chip": "5+ SAAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: kya mera emergency fund hai? Teen se chhe mahine ka kharcha *alag* rakha hai?",
+    "दो: क्या मेरा इमरजेंसी फ़ंड है? तीन से छह महीने का ख़र्चा अलग रखा है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. *Emergency* fund?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "emergency",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "EMERGENCY FUND"
+    },
+    {
+     "on": "alag",
+     "col": "green",
+     "icon": "shield",
+     "chip": "3-6 MAHINE KHARCHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: kya SIP ki rakam meri jeb pe *bhaari* hai? To band ki jagah amount kam karo.",
+    "तीन: क्या एस आई पी की रक़म मेरी जेब पे भारी है? तो बंद की जगह अमाउंट कम करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "3. Rakam *bhaari*?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bhaari",
+     "col": "red",
+     "icon": "brick",
+     "chip": "BHAARI?"
+    },
+    {
+     "on": "kam",
+     "col": "gold",
+     "icon": "chart_down",
+     "chip": "AMOUNT KAM KARO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chaar: fund kamzor hai, ya poora market gira hai? Poora market gira, to fund ki *galti* nahi.",
+    "चार: फ़ंड कमज़ोर है, या पूरा मार्केट गिरा है? पूरा मार्केट गिरा, तो फ़ंड की ग़लती नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "4. Fund ya *market*?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kamzor",
+     "col": "blue",
+     "icon": "magnifier",
+     "chip": "FUND YA MARKET?"
+    },
+    {
+     "on": "galti",
+     "col": "green",
+     "icon": "check",
+     "chip": "FUND KI GALTI NAHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paanch: main ye faisla *darr* me le raha hoon, ya plan se? Agar darr hai, to ek hafta ruk ke socho.",
+    "पाँच: मैं ये फ़ैसला डर में ले रहा हूँ, या प्लान से? अगर डर है, तो एक हफ़्ता रुक के सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "5. Darr ya *plan*?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "DARR?"
+    },
+    {
+     "on": "plan",
+     "col": "green",
+     "icon": "clipboard",
+     "chip": "PLAN?"
+    },
+    {
+     "on": "hafta",
+     "col": "gold",
+     "icon": "hourglass_not_done",
+     "chip": "1 HAFTA RUKO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. November 2026 me SIP stoppage ratio kitna tha?",
+    "पहला सवाल। नवंबर दो हज़ार छब्बीस में एस आई पी स्टॉपेज रेशियो कितना था?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Nov *stoppage* ratio?",
+     "options": [
+      "A · 52%",
+      "B · 102.5%"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: lagbhag *102.5 percent*. Nayi SIP se zyada band ya poori hui.",
+    "जवाब: लगभग एक सौ दो पॉइंट पाँच परसेंट। नई एस आई पी से ज़्यादा बंद या पूरी हुई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Nov *stoppage* ratio?",
+     "options": [
+      "A · 52%",
+      "B · 102.5%"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Market gire, to usi SIP amount me units kya hote hain?",
+    "दूसरा। मार्केट गिरे, तो उसी एस आई पी अमाउंट में यूनिट्स क्या होते हैं?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Girawat me *units*?",
+     "options": [
+      "A · Zyada",
+      "B · Kam"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *zyada* units. Yahi rupee cost averaging hai.",
+    "जवाब: ज़्यादा यूनिट्स। यही रुपी कॉस्ट एवरेजिंग है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Girawat me *units*?",
+     "options": [
+      "A · Zyada",
+      "B · Kam"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Ghar me paise ki tangi hai, to band karne se pehle kya dekhein?",
+    "तीसरा। घर में पैसे की तंगी है, तो बंद करने से पहले क्या देखें?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Tangi me *pehle*?",
+     "options": [
+      "A · Units bech do",
+      "B · Pause / amount kam"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *pause* ya amount kam karne ka option.",
+    "जवाब: पॉज़ या अमाउंट कम करने का ऑप्शन।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Tangi me *pehle*?",
+     "options": [
+      "A · Units bech do",
+      "B · Pause / amount kam"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Laal number kaagzi hai, jab tak darr me *bechte* nahi.",
+    "एक लाइन याद रखो। लाल नंबर काग़ज़ी है, जब तक डर में बेचते नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Laal number kaagzi,",
+       "s": "big"
+      },
+      {
+       "t": "Darr me *mat becho*",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: sona 1.81 lakh se 1.18 lakh kaise aaya? Subscribe kar lo, miss mat karna.",
+    "कल की वीडियो: सोना एक पॉइंट आठ एक लाख से एक पॉइंट एक आठ लाख कैसे आया? सब्सक्राइब कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*Sona* kaise gira?",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "SIP Loss Me Hai? Band Karein Ya Chalu Rakhein | 5 Sawaal Checklist (Hindi)",
+  "description": "SIP loss me hai to kya karein? November 2026 me 50.87 lakh SIP band ya poori hui, stoppage ratio 102.5%. Is video me: kaagzi loss vs asli loss, girawat me rupee cost averaging ka simple example, kab SIP rokna sahi ho sakta hai, aur band karne se pehle 5 sawaal. Koi fund ka naam ya tip nahi.\n\nSources: AMFI November 2026 data (Upstox, Outlook Money), NSE Nifty history.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#SIP #MutualFunds #SIPLoss",
+  "tags": [
+   "sip loss me hai kya kare",
+   "sip band kare ya nahi",
+   "sip stop karna chahiye",
+   "sip loss",
+   "mutual fund loss",
+   "sip stoppage ratio",
+   "rupee cost averaging hindi",
+   "sip pause",
+   "mutual fund hindi",
+   "sip kya hai",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "SIP Loss Me?|Band Karu|Ya Nahi?",
+    "small": "5 sawaal checklist · Hindi",
+    "tag": "SIP LOSS"
+   },
+   {
+    "variant": 2,
+    "big": "50 Lakh SIP|Band!|Aap Bhi?",
+    "small": "Nov 2026 AMFI data",
+    "tag": "SIP STOP"
+   },
+   {
+    "variant": 3,
+    "big": "Laal SIP|Ka Asli|Sach",
+    "small": "Kaagzi loss vs asli loss",
+    "tag": "MUTUAL FUND"
+   }
+  ]
+ }
+}
