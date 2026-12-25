@@ -23,7 +23,7 @@ Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 J
 - Live only when `config/live_on` exists AND the run is on `main` (claude/* runs are dry).
 - Auto-DM: `dm_bot.py`, keywords in `content/series30/keywords.json`, PDFs on the public `pdfs` branch (`pdfs-tips.yml`), state on `dm-state`.
 
-- Game: `game/` (intraday practice, made-up chart, one file) is copied to https://kunalbag13.github.io/stockwalo-autoreels/trade/ by `tools/site.py`. The chart changes by date on its own (#1 = 26 Dec 2026).
+- Game: `game/` (intraday practice, made-up chart). Live at https://stockwalo.pages.dev/ (Cloudflare Pages project `stockwalo`, direct upload: zip the contents of `game/` and upload it as a new deployment). The chart changes by date on its own (#1 = 26 Dec 2026).
 
 ## Making content
 - Episodes: `content/series30/dayNN.json`, written by `tools/week2.py`, `week3.py`, `week4.py` with helpers in `tools/sgen.py` (chart data, MA/EMA/RSI/MACD/Bollinger).
