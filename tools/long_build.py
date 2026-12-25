@@ -852,6 +852,168 @@ def crash7():
     return {}, sc, yt, "Market Kyu Gir Raha Hai", "SIP Loss"
 
 
+# ------------------------------------------------------------------ Video 8: SIP loss me hai, band karein ya chalu rakhein?
+# Facts (checked 25 Dec 2026): upstox.com (updated 14 Dec 2026, AMFI Nov 2026): 50.87 lakh SIPs discontinued/matured, 49.62 lakh new,
+# stoppage ratio 102.52% (Oct 116.65%), SIP inflow Rs 31,965 cr, avg instalment ~Rs 3,200. outlookmoney.com 11 Dec 2026: SIP accounts ~9.99 crore,
+# new registrations down from 66.40 lakh in August. Nifty 2026 low 22,231.80 on 8 Oct (marketcalls.in). Nifty 23 Mar 2020 close 7,610.25,
+# 31 Dec 2020 close 13,981.75 (NSE history). Rupee-cost example below is plain arithmetic with assumed NAVs (said as "maan lo").
+def sip8():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Aapki SIP ki app kholi, aur upar *laal* number. Paanch hazaar laga diye, aur dikh raha hai minus.",
+          "आपकी एस आई पी की ऐप खोली, और ऊपर लाल नंबर। पाँच हज़ार लगा दिए, और दिख रहा है माइनस।",
+          [E("SIP me *laal* number", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("app", "mobile_phone", "SIP APP", "blue"), P("laal", "chart_down", "- RETURN", "red", big=True)]),
+        S("Dil karta hai: *band* kar do. Aur aap akele nahi ho.",
+          "दिल करता है: बंद कर दो। और आप अकेले नहीं हो।",
+          [E("Band kar *doon?*")], pops=[P("band", "stop_sign", "BAND KARU?", "red"), P("akele", "person", "AKELE NAHI", "gold")]),
+        S("Sirf November 2026 me lagbhag *50.87 lakh* SIP band hui ya poori hui. Aur nayi shuru hui usse kam, 49.62 lakh.",
+          "सिर्फ़ नवंबर दो हज़ार छब्बीस में लगभग पचास पॉइंट आठ सात लाख एस आई पी बंद हुई या पूरी हुई। और नई शुरू हुई उससे कम, उनचास पॉइंट छह दो लाख।",
+          [E("Nov: *50.87 lakh* SIP band", "red")], pops=[P("november", "calendar", "NOV 2026", "blue"), P("50", "stop_sign", "50.87 LAKH BAND", "red", big=True), P("nayi", "seedling", "49.62 LAKH NAYI", "green")]),
+        S("Aaj seedha jawab: SIP loss me ho, to kya karein. Kab chalu rakhna samajhdari hai, aur kab *rokna* sahi ho sakta hai.",
+          "आज सीधा जवाब: एस आई पी लॉस में हो, तो क्या करें। कब चालू रखना समझदारी है, और कब रोकना सही हो सकता है।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj ka *jawab*", "items": [
+              {"w": "01", "t": "Log SIP kyu rok rahe", "d": "Nov 2026 data"}, {"w": "02", "t": "Loss asli ya kaagzi?", "d": "Bechoge tab loss"},
+              {"w": "03", "t": "Girawat me SIP ka jaadu", "d": "Zyada units"}, {"w": "04 · 05", "t": "Kab rokna sahi + checklist", "d": "Aapka faisla"}]}], min=7),
+        S("Koi fund ka naam nahi, koi tip nahi. Sirf samajh. Kaam ki lage to *subscribe* kar lo.",
+          "कोई फ़ंड का नाम नहीं, कोई टिप नहीं। सिर्फ़ समझ। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Sirf *samajh*")], pops=[P("fund", "cross", "NO FUND NAAM", "red", strike=True), P("tip", "cross", "NO TIPS", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 data
+        S("Pehle data. AMFI ke hisaab se November me SIP *stoppage ratio* 102.5 percent tha.",
+          "पहले डेटा। ए एम एफ़ आई के हिसाब से नवंबर में एस आई पी स्टॉपेज रेशियो एक सौ दो पॉइंट पाँच परसेंट था।",
+          [C(1, "Log SIP Kyu Rok Rahe"), E("Stoppage ratio *102.5%*", "red", at=0.3)], chapter=ch(1, "Log SIP Kyu Rok Rahe"),
+          pops=[P("amfi", "classical_building", "AMFI DATA", "blue"), P("stoppage", "stop_sign", "102.5%", "red", big=True)]),
+        S("Matlab har sau nayi SIP ke saamne lagbhag *102* band ya poori hui. October me ye aur zyada tha, 116 percent.",
+          "मतलब हर सौ नई एस आई पी के सामने लगभग एक सौ दो बंद या पूरी हुई। अक्टूबर में ये और ज़्यादा था, एक सौ सोलह परसेंट।",
+          [E("100 nayi, *102* band")], pops=[P("sau", "seedling", "100 NAYI", "green"), P("102", "stop_sign", "102 BAND", "red"), P("october", "calendar", "OCT: 116%", "red")]),
+        S("Kyu? 2026 me Nifty 2 January ke record se 8 October tak *pandrah percent* se zyada gira. Purani SIP laal ho gayi.",
+          "क्यों? दो हज़ार छब्बीस में निफ़्टी दो जनवरी के रिकॉर्ड से आठ अक्टूबर तक पंद्रह परसेंट से ज़्यादा गिरा। पुरानी एस आई पी लाल हो गई।",
+          [E("Nifty *-15.6%*", "red")], pops=[P("nifty", "bar_chart", "NIFTY 2026", "blue"), P("pandrah", "chart_down", "-15.6%", "red", big=True), P("laal", "warning", "SIP LAAL", "red")]),
+        S("Par dhyan do: band hone wali SIP me wo bhi hain jo apne time pe *poori* hui. Har band SIP darr wali nahi.",
+          "पर ध्यान दो: बंद होने वाली एस आई पी में वो भी हैं जो अपने टाइम पे पूरी हुई। हर बंद एस आई पी डर वाली नहीं।",
+          [E("Band = darr *ya* poori")], pops=[P("poori", "check", "POORI HUI", "green"), P("darr", "face_screaming_in_fear", "DARR SE BAND", "red")]),
+        S("Aur phir bhi November me SIP se lagbhag *31,965 crore* aaye. Yani crore log abhi bhi har mahine laga rahe hain.",
+          "और फिर भी नवंबर में एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ आए। यानी करोड़ों लोग अभी भी हर महीने लगा रहे हैं।",
+          [E("Phir bhi *₹31,965 cr*")], pops=[P("31", "money_bag", "₹31,965 CR / MONTH", "green", big=True), P("crore", "person", "~10 CR SIP ACCOUNTS", "blue")]),
+        # 2 paper loss
+        S("Ab sabse zaroori baat. Aapka loss abhi *kaagzi* hai.",
+          "अब सबसे ज़रूरी बात। आपका लॉस अभी काग़ज़ी है।",
+          [C(2, "Loss Asli Ya Kaagzi?"), E("Loss abhi *kaagzi*", at=0.3)], chapter=ch(2, "Loss Asli Ya Kaagzi?"),
+          pops=[P("kaagzi", "receipt", "KAAGZI LOSS", "gold", big=True)]),
+        S("Ghar ka example lo. Aapne flat liya, aur aas paas rate kam ho gaye. Jab tak *bechoge* nahi, loss pakka nahi hua.",
+          "घर का एग्ज़ाम्पल लो। आपने फ़्लैट लिया, और आस पास रेट कम हो गए। जब तक बेचोगे नहीं, लॉस पक्का नहीं हुआ।",
+          [E("Ghar ka *rate* gira")], pops=[P("flat", "classical_building", "AAPKA FLAT", "blue"), P("rate", "chart_down", "RATE ↓", "red"), P("bechoge", "locked", "BECHA? TABHI LOSS", "gold")]),
+        S("Mutual fund me bhi units aapke paas hi hain. NAV gira hai, *units* nahi.",
+          "म्यूचुअल फ़ंड में भी यूनिट्स आपके पास ही हैं। एन ए वी गिरा है, यूनिट्स नहीं।",
+          [E("NAV gira, *units* nahi")], pops=[P("nav", "chart_down", "NAV ↓", "red"), P("units", "brick", "UNITS SAME", "green", big=True)]),
+        S("Par darr me SIP band ki, aur units bech di, to wahi kaagzi loss *asli* ban jaata hai.",
+          "पर डर में एस आई पी बंद की, और यूनिट्स बेच दी, तो वही काग़ज़ी लॉस असली बन जाता है।",
+          [E("Becha = loss *pakka*", "red")], pops=[P("darr", "face_screaming_in_fear", "DARR", "red"), P("asli", "money_with_wings", "LOSS PAKKA", "red", big=True)]),
+        # 3 rupee cost averaging
+        S("Teesri baat, aur yahi SIP ka asli jaadu hai. Girawat me aapko *sasta* maal milta hai.",
+          "तीसरी बात, और यही एस आई पी का असली जादू है। गिरावट में आपको सस्ता माल मिलता है।",
+          [C(3, "Girawat Me SIP Ka Jaadu"), E("Girawat = *sasta* maal", at=0.3)], chapter=ch(3, "Girawat Me SIP Ka Jaadu"),
+          pops=[P("jaadu", "sparkles", "SIP KA JAADU", "gold"), P("sasta", "shopping_cart", "SASTA MAAL", "green", big=True)]),
+        S("Aam ka example. Har mahine sau rupaye ke aam lete ho. Jis mahine aam *saste*, us mahine thaili me zyada aam.",
+          "आम का एग्ज़ाम्पल। हर महीने सौ रुपये के आम लेते हो। जिस महीने आम सस्ते, उस महीने थैली में ज़्यादा आम।",
+          [E("₹100 ke *aam*")], pops=[P("aam", "mango", "₹100 KE AAM", "gold", big=True), P("saste", "shopping_cart", "SASTE = ZYADA AAM", "green")]),
+        S("Ab SIP. Maan lo har mahine ek hazaar lagate ho. Pehle mahine NAV sau tha, to *das* units mile.",
+          "अब एस आई पी। मान लो हर महीने एक हज़ार लगाते हो। पहले महीने एन ए वी सौ था, तो दस यूनिट्स मिले।",
+          [E("Maan lo: NAV 100 → *10 units*")], pops=[P("hazaar", "money_bag", "₹1,000 / MONTH", "gold"), P("sau", "bar_chart", "NAV 100", "blue"), P("das", "brick", "10 UNITS", "green")]),
+        S("Doosre mahine market gira, NAV assi. Ab usi hazaar me *saadhe baarah* units.",
+          "दूसरे महीने मार्केट गिरा, एन ए वी अस्सी। अब उसी हज़ार में साढ़े बारह यूनिट्स।",
+          [E("NAV 80 → *12.5 units*")], pops=[P("assi", "chart_down", "NAV 80", "red"), P("baarah", "brick", "12.5 UNITS", "green", big=True)]),
+        S("Teesre mahine NAV wapas sau, aur phir das units. Teen hazaar lagaye, kul units hue *saadhe battees*.",
+          "तीसरे महीने एन ए वी वापस सौ, और फिर दस यूनिट्स। तीन हज़ार लगाए, कुल यूनिट्स हुए साढ़े बत्तीस।",
+          [E("Kul *32.5 units*")], pops=[P("sau", "chart_up", "NAV 100", "green"), P("teen", "money_bag", "₹3,000 LAGAYE", "gold"), P("battees", "brick", "32.5 UNITS", "green", big=True)]),
+        S("Ab dekho. NAV sirf wahin wapas aaya jahan se shuru hua tha. Par aapke units ki value hai *3,250* rupaye.",
+          "अब देखो। एन ए वी सिर्फ़ वहीं वापस आया जहाँ से शुरू हुआ था। पर आपके यूनिट्स की वैल्यू है तीन हज़ार दो सौ पचास रुपये।",
+          [E("Value *₹3,250*")], pops=[P("wahin", "rewind", "NAV WAPAS 100", "blue"), P("3", "trophy", "₹3,250", "green", big=True)]),
+        S("Market wahin ka wahin, aur aap *250 rupaye* upar. Kyunki girawat wale mahine me zyada units mile. Isko rupee cost averaging kehte hain.",
+          "मार्केट वहीं का वहीं, और आप दो सौ पचास रुपये ऊपर। क्योंकि गिरावट वाले महीने में ज़्यादा यूनिट्स मिले। इसको रुपी कॉस्ट एवरेजिंग कहते हैं।",
+          [E("*Rupee cost* averaging")], pops=[P("250", "money_bag", "+₹250", "green", big=True), P("rupee", "balance_scale", "RUPEE COST AVG", "gold")]),
+        S("Aur jisne girawat wale mahine me SIP *band* kar di? Usne wahi saste units chhod diye.",
+          "और जिसने गिरावट वाले महीने में एस आई पी बंद कर दी? उसने वही सस्ते यूनिट्स छोड़ दिए।",
+          [E("Band ki = sasta maal *chhoda*", "red")], pops=[P("band", "stop_sign", "SIP BAND", "red"), P("chhod", "cross", "SASTE UNITS MISS", "red")]),
+        S("Ek purana example. 23 March 2020, COVID ke darr me Nifty *7,610* pe band hua.",
+          "एक पुराना एग्ज़ाम्पल। तेईस मार्च दो हज़ार बीस, कोविड के डर में निफ़्टी सात हज़ार छह सौ दस पे बंद हुआ।",
+          [E("23 Mar 2020: *7,610*", "red")], pops=[P("march", "calendar", "23 MAR 2020", "blue"), P("7", "chart_down", "NIFTY 7,610", "red", big=True)]),
+        S("Aur usi saal 31 December ko Nifty *13,982* pe tha. Jo us darr me rukke, unhe sabse saste units mile. Par yaad rakho, purana record aage ki guarantee nahi.",
+          "और उसी साल इकतीस दिसंबर को निफ़्टी तेरह हज़ार नौ सौ बयासी पे था। जो उस डर में रुके, उन्हें सबसे सस्ते यूनिट्स मिले। पर याद रखो, पुराना रिकॉर्ड आगे की गारंटी नहीं।",
+          [E("31 Dec 2020: *13,982*")], pops=[P("december", "calendar", "31 DEC 2020", "blue"), P("13", "chart_up", "NIFTY 13,982", "green", big=True), P("guarantee", "warning", "NO GUARANTEE", "red")]),
+        # 4 when stopping is fine
+        S("Ab imaandari wali baat. Har baar SIP chalu rakhna *zaroori* nahi. Kuch situation me rokna sahi ho sakta hai.",
+          "अब ईमानदारी वाली बात। हर बार एस आई पी चालू रखना ज़रूरी नहीं। कुछ सिचुएशन में रोकना सही हो सकता है।",
+          [C(4, "Kab Rokna Sahi Ho Sakta Hai"), E("Kab rokna *sahi*", at=0.3)], chapter=ch(4, "Kab Rokna Sahi Ho Sakta Hai"),
+          pops=[P("imaandari", "balance_scale", "IMAANDARI SE", "gold"), P("rokna", "stop_sign", "KAB ROKNA SAHI?", "blue")]),
+        S("Ek: ghar me paise ki *zaroorat* aa gayi. Naukri gayi, ya EMI bhaari ho gayi. Ghar pehle, SIP baad me.",
+          "एक: घर में पैसे की ज़रूरत आ गई। नौकरी गई, या ई एम आई भारी हो गई। घर पहले, एस आई पी बाद में।",
+          [E("1. Ghar ki *zaroorat*")], pops=[P("zaroorat", "receipt", "PAISE KI ZAROORAT", "red"), P("emi", "money_with_wings", "EMI BHAARI", "red"), P("ghar", "shield", "GHAR PEHLE", "green")]),
+        S("Aise time ke liye kai fund houses SIP *pause* ka option dete hain. Band karne se pehle app me ye dekh lo.",
+          "ऐसे टाइम के लिए कई फ़ंड हाउसेज़ एस आई पी पॉज़ का ऑप्शन देते हैं। बंद करने से पहले ऐप में ये देख लो।",
+          [E("Band nahi, *pause*")], pops=[P("pause", "hourglass_not_done", "PAUSE OPTION", "gold", big=True), P("app", "mobile_phone", "APP ME DEKHO", "blue")]),
+        S("Do: aapka goal *paas* aa gaya. Ek do saal me paisa chahiye, to dheere dheere safe jagah shift karna samajhdari hai.",
+          "दो: आपका गोल पास आ गया। एक दो साल में पैसा चाहिए, तो धीरे धीरे सेफ़ जगह शिफ़्ट करना समझदारी है।",
+          [E("2. Goal *paas*")], pops=[P("goal", "bullseye", "GOAL PAAS", "gold", big=True), P("safe", "shield", "SAFE JAGAH", "green")]),
+        S("Teen: fund khud *kamzor* hai. Sirf market ki wajah se nahi, balki saalon tak apne jaise funds se peeche.",
+          "तीन: फ़ंड ख़ुद कमज़ोर है। सिर्फ़ मार्केट की वजह से नहीं, बल्कि सालों तक अपने जैसे फ़ंड्स से पीछे।",
+          [E("3. Fund *kamzor*")], pops=[P("kamzor", "turtle", "FUND KAMZOR", "red"), P("saalon", "calendar", "SAALON TAK PEECHE", "red")]),
+        S("Tab SIP band nahi, fund *badalna* sochte hain. Aur ye check ek ya do saal pe karo, har hafte nahi.",
+          "तब एस आई पी बंद नहीं, फ़ंड बदलना सोचते हैं। और ये चेक एक या दो साल पे करो, हर हफ़्ते नहीं।",
+          [E("Band nahi, *badlo*")], pops=[P("badalna", "arrow_right", "FUND BADLO", "blue"), P("saal", "calendar", "1-2 SAAL PE CHECK", "gold")]),
+        S("Aur sirf ek wajah galat hai: \"market gir raha hai, *darr* lag raha hai\". Yahi wo time hai jab SIP sabse zyada kaam karti hai.",
+          "और सिर्फ़ एक वजह ग़लत है: \"मार्केट गिर रहा है, डर लग रहा है\"। यही वो टाइम है जब एस आई पी सबसे ज़्यादा काम करती है।",
+          [E("Sirf *darr* = galat wajah", "red")], pops=[P("darr", "face_screaming_in_fear", "SIRF DARR", "red", strike=True), P("zyada", "sparkles", "SIP KA TIME", "green")]),
+        # 5 checklist
+        S("To band karne se pehle, ye *paanch* sawaal khud se poochho.",
+          "तो बंद करने से पहले, ये पाँच सवाल ख़ुद से पूछो।",
+          [C(5, "5 Sawaal Checklist"), E("*5 sawaal*", at=0.3)], chapter=ch(5, "5 Sawaal Checklist"),
+          pops=[P("paanch", "clipboard", "5 SAWAAL", "gold", big=True)]),
+        S("Ek: ye paisa mujhe kab chahiye? Paanch saal se zyada door hai, to aaj ka laal number *utna* maayne nahi rakhta.",
+          "एक: ये पैसा मुझे कब चाहिए? पाँच साल से ज़्यादा दूर है, तो आज का लाल नंबर उतना मायने नहीं रखता।",
+          [E("1. Paisa *kab* chahiye?")], pops=[P("kab", "alarm_clock", "KAB CHAHIYE?", "gold"), P("paanch", "calendar", "5+ SAAL", "green")]),
+        S("Do: kya mera emergency fund hai? Teen se chhe mahine ka kharcha *alag* rakha hai?",
+          "दो: क्या मेरा इमरजेंसी फ़ंड है? तीन से छह महीने का ख़र्चा अलग रखा है?",
+          [E("2. *Emergency* fund?")], pops=[P("emergency", "police_car_light", "EMERGENCY FUND", "red"), P("alag", "shield", "3-6 MAHINE KHARCHA", "green")]),
+        S("Teen: kya SIP ki rakam meri jeb pe *bhaari* hai? To band ki jagah amount kam karo.",
+          "तीन: क्या एस आई पी की रक़म मेरी जेब पे भारी है? तो बंद की जगह अमाउंट कम करो।",
+          [E("3. Rakam *bhaari*?")], pops=[P("bhaari", "brick", "BHAARI?", "red"), P("kam", "chart_down", "AMOUNT KAM KARO", "gold")]),
+        S("Chaar: fund kamzor hai, ya poora market gira hai? Poora market gira, to fund ki *galti* nahi.",
+          "चार: फ़ंड कमज़ोर है, या पूरा मार्केट गिरा है? पूरा मार्केट गिरा, तो फ़ंड की ग़लती नहीं।",
+          [E("4. Fund ya *market*?")], pops=[P("kamzor", "magnifier", "FUND YA MARKET?", "blue"), P("galti", "check", "FUND KI GALTI NAHI", "green")]),
+        S("Paanch: main ye faisla *darr* me le raha hoon, ya plan se? Agar darr hai, to ek hafta ruk ke socho.",
+          "पाँच: मैं ये फ़ैसला डर में ले रहा हूँ, या प्लान से? अगर डर है, तो एक हफ़्ता रुक के सोचो।",
+          [E("5. Darr ya *plan*?")], pops=[P("darr", "face_screaming_in_fear", "DARR?", "red"), P("plan", "clipboard", "PLAN?", "green"), P("hafta", "hourglass_not_done", "1 HAFTA RUKO", "gold")]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. November 2026 me SIP stoppage ratio kitna tha?", "पहला सवाल। नवंबर दो हज़ार छब्बीस में एस आई पी स्टॉपेज रेशियो कितना था?",
+         "Jawab: lagbhag *102.5 percent*. Nayi SIP se zyada band ya poori hui.", "जवाब: लगभग एक सौ दो पॉइंट पाँच परसेंट। नई एस आई पी से ज़्यादा बंद या पूरी हुई।",
+         "Nov *stoppage* ratio?", ["A · 52%", "B · 102.5%"], 1),
+        ("Doosra. Market gire, to usi SIP amount me units kya hote hain?", "दूसरा। मार्केट गिरे, तो उसी एस आई पी अमाउंट में यूनिट्स क्या होते हैं?",
+         "Jawab: *zyada* units. Yahi rupee cost averaging hai.", "जवाब: ज़्यादा यूनिट्स। यही रुपी कॉस्ट एवरेजिंग है।",
+         "Girawat me *units*?", ["A · Zyada", "B · Kam"], 0),
+        ("Teesra. Ghar me paise ki tangi hai, to band karne se pehle kya dekhein?", "तीसरा। घर में पैसे की तंगी है, तो बंद करने से पहले क्या देखें?",
+         "Jawab: *pause* ya amount kam karne ka option.", "जवाब: पॉज़ या अमाउंट कम करने का ऑप्शन।",
+         "Tangi me *pehle*?", ["A · Units bech do", "B · Pause / amount kam"], 1)])
+    sc += outro("Ek line yaad rakho. Laal number kaagzi hai, jab tak darr me *bechte* nahi.",
+                "एक लाइन याद रखो। लाल नंबर काग़ज़ी है, जब तक डर में बेचते नहीं।",
+                T(("Ek line yaad rakho", "thin"), ("Laal number kaagzi,", "big"), ("Darr me *mat becho*", "big")),
+                "Kal ki video: sona 1.81 lakh se 1.18 lakh kaise aaya? Subscribe kar lo, miss mat karna.",
+                "कल की वीडियो: सोना एक पॉइंट आठ एक लाख से एक पॉइंट एक आठ लाख कैसे आया? सब्सक्राइब कर लो, मिस मत करना।",
+                T(("Kal ki video", "thin"), ("*Sona* kaise gira?", "big"), ("Subscribe", "thin")))
+    yt = {"title": "SIP Loss Me Hai? Band Karein Ya Chalu Rakhein | 5 Sawaal Checklist (Hindi)",
+          "description": desc("SIP loss me hai to kya karein? November 2026 me 50.87 lakh SIP band ya poori hui, stoppage ratio 102.5%. "
+                              "Is video me: kaagzi loss vs asli loss, girawat me rupee cost averaging ka simple example, kab SIP rokna sahi ho sakta hai, "
+                              "aur band karne se pehle 5 sawaal. Koi fund ka naam ya tip nahi.\n\nSources: AMFI November 2026 data (Upstox, Outlook Money), NSE Nifty history.",
+                              "SIP", "#SIP #MutualFunds #SIPLoss"),
+          "tags": ["sip loss me hai kya kare", "sip band kare ya nahi", "sip stop karna chahiye", "sip loss", "mutual fund loss", "sip stoppage ratio",
+                   "rupee cost averaging hindi", "sip pause", "mutual fund hindi", "sip kya hai", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "SIP Loss Me?|Band Karu|Ya Nahi?", "small": "5 sawaal checklist · Hindi", "tag": "SIP LOSS"},
+                     {"variant": 2, "big": "50 Lakh SIP|Band!|Aap Bhi?", "small": "Nov 2026 AMFI data", "tag": "SIP STOP"},
+                     {"variant": 3, "big": "Laal SIP|Ka Asli|Sach", "small": "Kaagzi loss vs asli loss", "tag": "MUTUAL FUND"}]}
+    return {}, sc, yt, "SIP Loss Me Hai", "Sona"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -867,7 +1029,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
