@@ -1,10 +1,13 @@
 """Daily publisher. Takes today's approved item from the 'queue' branch and posts it everywhere.
 
-    python publish.py carousel|reel|story|rates [YYYY-MM-DD]
+    python publish.py carousel|reel|story|rates|extra|game [YYYY-MM-DD]
 
 Queue layout (branch 'queue', filled by enqueue.py after Kunal's OK):
     <date>/reel.mp4  reel_caption.txt  cover.jpg  story.jpg
     <date>/carousel/slide01.jpg ...    carousel_caption.txt
+    <date>/extra/ = a second, one-off reel at 17:00 (same file names as the daily one; caption_link.txt is the text
+                    for Facebook, Telegram and YouTube, where a web address in the text can be opened)
+The daily game story (kind game) is not queued either: game_story.py draws it.
 The gold/silver post is not queued: it is rendered live from IBJA rates (rates.py).
 
 Real posting happens ONLY when config/live_on exists; otherwise every platform call is a dry run.
@@ -143,10 +146,12 @@ def main(kind, date):
             save_log(key, {n: True for n, r in res.items() if r[0]})
         return 0 if all(r[0] for r in res.values()) else 1
 
-    d = fetch_queue(date)
-    if not d:
+    d = "" if kind == "game" else fetch_queue(date)
+    if d is None:
         print(f"[PUBLISH] nothing queued for {date}: skipping")
         return 0
+    if kind == "extra":
+        d = os.path.join(d, "extra")
     if kind == "carousel":
         slides = sorted(glob.glob(os.path.join(d, "carousel", "*.jpg")))
         cap = read(os.path.join(d, "carousel_caption.txt"))
@@ -161,9 +166,10 @@ def main(kind, date):
         if has_threads:
             tcap = read(os.path.join(d, "carousel_caption_threads.txt")) or cap
             steps.append(("Threads", lambda: threads_post.carousel(tcap, [] if dry else list((meta_post.host(slides) or {}).values()))))
-    elif kind == "reel":
+    elif kind in ("reel", "extra"):
         reel, cover = os.path.join(d, "reel.mp4"), os.path.join(d, "cover.jpg")
         cap = read(os.path.join(d, "reel_caption.txt"))
+        lcap = read(os.path.join(d, "caption_link.txt")) or cap
         if not os.path.exists(reel):
             print("[PUBLISH] no reel today")
             return 0
@@ -171,11 +177,11 @@ def main(kind, date):
         urls = {} if dry else (meta_post.host([reel, cover] if has_cover else [reel]) or {})
         url, cover_url = urls.get(reel), urls.get(cover)
         steps = [("Instagram", lambda: meta_post.ig_reel(reel, cap, url=url, cover_url=cover_url)),
-                 ("Facebook", lambda: meta_post.fb_reel(reel, cap, cover=cover if has_cover else None)),
-                 ("Telegram", lambda: tg(lambda: telegram_post.send("video", reel, cap, cover if os.path.exists(cover) else None)))]
+                 ("Facebook", lambda: meta_post.fb_reel(reel, lcap, cover=cover if has_cover else None)),
+                 ("Telegram", lambda: tg(lambda: telegram_post.send("video", reel, lcap, cover if os.path.exists(cover) else None)))]
         if has_yt:
             meta = json.loads(read(os.path.join(d, "reel_meta.json"), "{}") or "{}")
-            steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], cap, meta.get("tags"),
+            steps.append(("YouTube", lambda: yt_post.upload(reel, meta.get("title") or cap.split("\n")[0], lcap, meta.get("tags"),
                                                          thumb=cover if has_cover else None)))
         if has_threads:
             tcap = read(os.path.join(d, "reel_caption_threads.txt")) or cap
@@ -185,6 +191,11 @@ def main(kind, date):
         if not os.path.exists(st):
             print("[PUBLISH] no story today")
             return 0
+        steps = [("Instagram story", lambda: meta_post.ig_story(st)),
+                 ("Facebook story", lambda: meta_post.fb_story(st))]
+    elif kind == "game":
+        import game_story
+        st = game_story.make(os.path.join(tempfile.mkdtemp(), f"game_{date}.jpg"), date)
         steps = [("Instagram story", lambda: meta_post.ig_story(st)),
                  ("Facebook story", lambda: meta_post.fb_story(st))]
     else:
