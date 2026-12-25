@@ -1,0 +1,24 @@
+name: Game reel voice (sample only, posts nothing)
+on:
+  push:
+    branches: ['claude/game-reel']
+    paths: ['game-reel/lines.json']
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/stockwalo-sfx
+          key: stockwalo-sfx-v2
+          restore-keys: stockwalo-sfx-
+      - run: pip install requests && python game-reel/tts.py game-reel/lines.json && (cp ~/.cache/stockwalo-sfx/*.mp3 out/ || true) && ls -la out
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      - uses: actions/upload-artifact@v4
+        with: {name: game-reel-voice, path: out/, retention-days: 1}
