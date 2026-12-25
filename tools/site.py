@@ -19,7 +19,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 LINKS = [("Instagram", "https://www.instagram.com/stockwalo/"), ("YouTube", "https://www.youtube.com/@stockwalo.official"),
          ("Telegram", "https://t.me/stockwalo")]
 # game/ is a standalone page (intraday practice game). It lives at stockwalo.pages.dev; /trade/ only forwards there.
-GAME = ('<a class="game" href="https://stockwalo.pages.dev/"><b>Aaj ka chart khelo</b><span>₹1,00,000 naqli paisa, 75 second. BUY, SELL, EXIT. Kitna bana loge?</span></a>')
+GAME = ('<a class="game" href="https://stockwalo.pages.dev/"><b>60 Second Trading Challenge</b><span>₹1,00,000 naqli paisa. BUY, SELL, EXIT. Kitna bana loge?</span></a>')
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#05070a;color:#f4f1ea;font:18px/1.65 Inter,system-ui,sans-serif}
 a{color:#f6b73c}main{max-width:760px;margin:auto;padding:28px 20px 60px}header a{color:#8e8a82;text-decoration:none;font-weight:600;letter-spacing:2px}
@@ -96,7 +96,7 @@ def main(out, today):
              GAME + intro + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
     os.makedirs(os.path.join(out, "trade"), exist_ok=True)
     open(os.path.join(out, "trade", "index.html"), "w", encoding="utf-8").write(
-        '<!DOCTYPE html><meta charset="utf-8"><title>Intraday challenge</title><meta http-equiv="refresh" content="0;url=https://stockwalo.pages.dev/">'
+        '<!DOCTYPE html><meta charset="utf-8"><title>60 Second Trading Challenge</title><meta http-equiv="refresh" content="0;url=https://stockwalo.pages.dev/">'
         '<a href="https://stockwalo.pages.dev/">Game yahan hai</a>')
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"[SITE] {len(cards)} lessons -> {out}")
