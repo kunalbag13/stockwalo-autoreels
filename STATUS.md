@@ -23,6 +23,7 @@ Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 J
 - Live only when `config/live_on` exists AND the run is on `main` (claude/* runs are dry).
 - Auto-DM: `dm_bot.py`, keywords in `content/series30/keywords.json`, PDFs on the public `pdfs` branch (`pdfs-tips.yml`), state on `dm-state`.
 
+- Public addresses: use https://stockwalo.pages.dev/ (game) and https://stockwalo.pages.dev/course/ (lesson site, PDFs at /course/pdf/<name>.pdf) in anything people see, never the github.io address. `cloudflare/_worker.js` fetches the nightly site and rewrites its links. To update: zip the contents of `game/` + `cloudflare/` together and upload as a new deployment of the Cloudflare Pages project `stockwalo`.
 - Game: `game/` (intraday practice, made-up chart). Live at https://stockwalo.pages.dev/ (Cloudflare Pages project `stockwalo`, direct upload: zip the contents of `game/` and upload it as a new deployment). The chart changes by date on its own (#1 = 26 Dec 2026).
 
 ## Making content
