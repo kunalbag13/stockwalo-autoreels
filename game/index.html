@@ -30,7 +30,7 @@ button:active{opacity:.8}:focus-visible{outline:3px solid #111418;outline-offset
 #buy{background:var(--up)}#sell{background:var(--dn)}.lt{background:#eff1f3;color:var(--ink);font-size:17px;min-height:54px}
 #note{text-align:center;color:var(--mut);font-size:15px;text-wrap:balance}#note b{color:var(--ink)}
 #res{text-align:center;padding:2px 0 4px}#rp{font-size:clamp(44px,13vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
-#res p{color:var(--mut)}small{display:block;text-align:center;color:var(--mut);font-size:13px}
+#res p{color:var(--mut)}#res #tagl{color:var(--ink);font-size:18px;margin-top:6px}small{display:block;text-align:center;color:var(--mut);font-size:13px}
 #ss{position:fixed;inset:0;background:#fff;z-index:9}#im{width:100%;height:100%;object-fit:contain}#tip{position:absolute;left:16px;right:16px;bottom:20px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;text-align:center;transition:opacity .4s}
 </style>
 </head>
@@ -42,11 +42,11 @@ button:active{opacity:.8}:focus-visible{outline:3px solid #111418;outline-offset
   <div id="open"><p id="note"><b>₹1,00,000 se ek din trade karo.</b><br>Upar jayega lage to BUY, neeche lage to SELL. Phir EXIT.</p><button id="go" style="width:100%;margin-top:12px">Market kholo</button><small style="margin-top:8px">Naqli paisa, banawati chart. Sirf practice, trading salah nahi.</small></div>
   <div id="ord" class="two" hidden><button id="buy">BUY</button><button id="sell">SELL</button></div>
   <button id="exit" hidden></button>
-  <div id="res" hidden><p id="rt"></p><div id="rp"></div><p id="rs"></p></div>
+  <div id="res" hidden><p id="rt"></p><div id="rp"></div><p id="rs"></p><p id="tagl"><b>Tum kitna bana loge?</b> @stockwalo</p></div>
   <button id="sh" hidden>Story par daalo</button>
   <div id="more" class="two" hidden><button id="cp" class="lt">Score copy karo</button><button id="ag" class="lt">Phir khelo</button></div>
 </div>
-<div id="ss" hidden><img id="im" alt="Score card"><div id="tip">Screenshot lo, story par lagao, @stockwalo tag karo</div></div>
+<div id="ss" hidden><img id="im" alt="Score card"><div id="tip">Screenshot lo aur story par lagao</div></div>
 </div>
 <script>
 {
@@ -70,8 +70,8 @@ function make(seed){
 const d0=new Date(),no=Math.round((new Date(d0.getFullYear(),d0.getMonth(),d0.getDate())-new Date(2026,11,26))/864e5)+1;
 let C,G,prev=0;
 const S0=PRE*TK;
-function load(daily){C=make(daily?31000+no*17:Math.random()*1e9|0);G={daily,i:S0,t:0,eq:BAL,pos:null,tr:[],run:false,done:false};
-  $('nm').textContent=daily?`Aaj ka chart #${no}`:'Practice chart';['ord','exit','res','sh','more'].forEach(x=>$(x).hidden=true);$('open').hidden=false;ui()}
+function load(daily,day=no,sd=Math.random()*1e9|0){const seed=daily?31000+day*17:sd;C=make(seed);G={daily,day,seed,i:S0,t:0,eq:BAL,pos:null,tr:[],run:false,done:false};
+  $('nm').textContent=daily?`Aaj ka chart #${G.day}`:'Extra chart';['ord','exit','res','sh','more'].forEach(x=>$(x).hidden=true);$('open').hidden=false;ui()}
 const price=()=>C.P[Math.min(G.i,C.n-1)],pnl=()=>G.pos?G.pos.d*G.pos.q*(price()-G.pos.p):0;
 const clock=()=>{const m=555+Math.min(DAY*5,Math.floor((G.i-S0)/TK*5)),h=m/60|0;return`${h>12?h-12:h}:${String(m%60).padStart(2,'0')}`};
 function order(d){if(!G.run||G.pos)return;G.pos={d,p:price(),i:G.i,q:Math.floor(G.eq*LEV/price())};snd(d>0?660:440);ui()}
@@ -101,22 +101,29 @@ function draw(){const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight,q=Math.min(3
 
 /* ---------- result ---------- */
 const line=()=>{const n=G.tr.length,w=G.tr.filter(t=>t.g>0).length;return n?`${n} trade, ${w} profit mein`:'Koi trade nahi liya'};
-const score=()=>{const t=G.eq-BAL;return`${G.daily?`Aaj ka chart #${no}`:'Practice chart'}\nMera P&L: ${sg(t)} (${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%)\n${line()}\nTumhara kitna? @stockwalo`};
-async function over(){G.run=false;G.done=true;const t=G.eq-BAL;if(G.daily){const s=db.get();s[no]=s[no]??Math.round(t);db.set(s)}
+const score=()=>{const t=G.eq-BAL;return`${G.daily?`Aaj ka chart #${G.day}`:'Extra chart'}\nMera P&L: ${sg(t)} (${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%)\n${line()}\nTumhara kitna? @stockwalo`};
+/* Instagram's own browser has no share sheet. On Android the finished result is handed to Chrome in the link
+   (?r=d2-b4fxa1-...), rebuilt there trade by trade, and shared in one tap. */
+const UA=navigator.userAgent,inApp=/Instagram|FBAN|FBAV/i.test(UA),droid=/Android/i.test(UA);
+const pack=()=>(G.daily?'d'+G.day:'p'+G.seed)+'-'+G.tr.map(t=>(t.d>0?'b':'s')+(t.i-S0).toString(32)+'x'+(t.x-S0).toString(32)).join('-');
+function unpack(v){const m=/^([dp])(-?\d+)-(.*)$/.exec(v||'');if(!m)return false;load(m[1]==='d',+m[2],+m[2]);
+  for(const q of m[3].split('-')){const t=/^([bs])([0-9a-v]+)x([0-9a-v]+)$/.exec(q);if(!t)continue;const d=t[1]==='b'?1:-1,i=S0+parseInt(t[2],32),x=S0+parseInt(t[3],32);if(!(i<=x&&x<C.n)||G.eq<=0)break;const a=C.P[i],k=Math.floor(G.eq*LEV/a),g=Math.max(-G.eq,d*k*(C.P[x]-a));G.eq+=g;G.tr.push({d,p:a,i,q:k,x,xp:C.P[x],g})}
+  G.i=C.n-1;$('open').hidden=true;over(true);return true}
+async function over(shown){G.run=false;G.done=true;const t=G.eq-BAL;if(G.daily&&!shown){const s=db.get();s[no]=s[no]??Math.round(t);db.set(s)}
   ['ord','exit'].forEach(x=>$(x).hidden=true);['res','sh','more'].forEach(x=>$(x).hidden=false);$('rt').textContent=G.eq<=0?'Account khaali':t>0?'Aaj profit hua':t<0?'Aaj loss hua':'Na profit, na loss';$('rp').textContent=t?sg(t):'₹0';$('rp').className=t>0?'up':t<0?'dn':'';$('rs').textContent=line();$('cp').textContent='Score copy karo';ui();
   G.file=null;try{const c=await card(t),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));$('im').src=URL.createObjectURL(b);G.file=new File([b],'intraday-challenge.jpg',{type:'image/jpeg'})}catch{}}
 async function card(t){try{await document.fonts.load('700 80px Mk','A₹')}catch{}const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),F=(s,b=700)=>x.font=`${b} ${s}px Mk,system-ui,Arial`;x.fillStyle='#fff';x.fillRect(0,0,1080,1920);
   const o=document.createElement('canvas');o.width=1000;o.height=760;paint(o.getContext('2d'),1000,760,2.1,true);x.drawImage(o,40,790);
-  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#6a717b';F(44,500);x.fillText(G.daily?`Intraday challenge #${no}`:'Intraday challenge',540,330);x.fillStyle='#111418';F(60);x.fillText(t>=0?'Aaj ka profit':'Aaj ka loss',540,425);
+  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#6a717b';F(44,500);x.fillText(G.daily?`Intraday challenge #${G.day}`:'Intraday challenge',540,330);x.fillStyle='#111418';F(60);x.fillText(t>=0?'Aaj ka profit':'Aaj ka loss',540,425);
   let z=196;x.fillStyle=t>=0?'#078a55':'#dc2f3a';do F(z-=4);while(x.measureText(sg(t)).width>980);x.fillText(sg(t),540,620);x.fillStyle='#6a717b';F(44,500);x.fillText(`₹1,00,000 par ${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%   |   ${line()}`,540,710);
   x.fillStyle='#111418';F(66);x.fillText('Tum kitna bana loge?',540,1650);F(48);x.fillText('@stockwalo',540,1722);x.fillStyle='#6a717b';F(28,500);x.fillText('Naqli paisa, banawati chart. Sirf practice.',540,1772);return c}
 
-$('go').onclick=()=>{$('open').hidden=true;G.run=true;snd(520,780);ui()};$('buy').onclick=()=>order(1);$('sell').onclick=()=>order(-1);$('exit').onclick=exit;$('ag').onclick=()=>load(false);
+$('go').onclick=()=>{$('open').hidden=true;G.run=true;snd(520,780);ui()};$('buy').onclick=()=>order(1);$('sell').onclick=()=>order(-1);$('exit').onclick=exit;$('ag').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch{}fresh()};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(score());$('cp').textContent='Copy ho gaya'}catch{$('cp').textContent='Copy nahi hua'}};
-let tt;$('sh').onclick=async()=>{try{if(G.file&&navigator.canShare?.({files:[G.file]})){await navigator.share({files:[G.file]});return}}catch(e){if(e.name==='AbortError')return}$('ss').hidden=false;$('tip').style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>$('tip').style.opacity=0,2600)};$('ss').onclick=()=>$('ss').hidden=true;
+let tt;$('sh').onclick=async()=>{if(inApp&&droid){const u=location.host+location.pathname+'?r='+pack();location.href=`intent://${u}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+u)};end`;return}try{if(G.file&&navigator.canShare?.({files:[G.file]})){await navigator.share({files:[G.file]});return}}catch(e){if(e.name==='AbortError')return}$('ss').hidden=false;$('tip').style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>$('tip').style.opacity=0,2600)};$('ss').onclick=()=>$('ss').hidden=true;
 addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='b')order(1);if(e.key==='s')order(-1);if(e.key==='e')exit()});
 const ro=new ResizeObserver(()=>C&&draw());ro.observe($('wrap'));
-load(db.get()[no]==null);if(db.get()[no]!=null)$('note').firstChild.textContent=`Aaj ka score: ${sg(db.get()[no])}. Ab practice karo.`;
+const fresh=()=>{load(db.get()[no]==null);if(db.get()[no]!=null)$('note').firstChild.textContent=`Aaj ka score: ${sg(db.get()[no])}. Ab extra chart khelo.`};if(!unpack(new URLSearchParams(location.search).get('r')))fresh();
 document.fonts.ready.then(draw);requestAnimationFrame(frame);
 window.__t={make,get G(){return G},get C(){return C},S0,TK};
 }
