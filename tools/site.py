@@ -9,6 +9,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -18,6 +19,8 @@ RAW = f"https://raw.githubusercontent.com/{REPO}"
 IST = timezone(timedelta(hours=5, minutes=30))
 LINKS = [("Instagram", "https://www.instagram.com/stockwalo/"), ("YouTube", "https://www.youtube.com/@stockwalo.official"),
          ("Telegram", "https://t.me/stockwalo")]
+# game/ is a standalone page (intraday practice game). It is copied to /trade/ on every rebuild.
+GAME = '<a class="card" href="trade/"><span class="day">GAME</span>Intraday challenge: ₹1,00,000 naqli paisa, 75 second. Kitna bana loge?</a>'
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#05070a;color:#f4f1ea;font:18px/1.65 Inter,system-ui,sans-serif}
 a{color:#f6b73c}main{max-width:760px;margin:auto;padding:28px 20px 60px}header a{color:#8e8a82;text-decoration:none;font-weight:600;letter-spacing:2px}
@@ -91,7 +94,8 @@ def main(out, today):
              f'<a class="card" href="{RAW}/pdfs/course30.pdf"><span class="day">📘 COURSE</span>Poore 30 din ka course (ek PDF) ⬇</a>')
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Chart Padhna Seekho: Share Market Chart Hindi Me | Stockwalo", "Share market chart kaise padhe, Hindi/Hinglish me free 30 din ka course.",
-             intro + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
+             intro + GAME + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
+    shutil.copytree(os.path.join(HERE, "game"), os.path.join(out, "trade"), dirs_exist_ok=True)
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"[SITE] {len(cards)} lessons -> {out}")
 
