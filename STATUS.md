@@ -15,6 +15,8 @@ Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 J
 |---|---|---|
 | 10:00 | Cheat-sheet carousel (topic of the previous day's reel) | IG, FB, Telegram, Threads |
 | 12:30 | Gold & silver rate post (IBJA, made live; skipped if data is missing or not sane) | IG, FB, Telegram, Threads |
+| 09:00 | 60 Second Trading Challenge story, that day's chart (`game_story.py`) | IG, FB stories |
+| 17:00 | Extra one-off reel, only if `<date>/extra/` is in the `queue` branch (`publish.py extra`) | IG, FB, Telegram, Threads, YouTube Shorts |
 | 19:30 | Series reel | IG, FB, Telegram, Threads, YouTube Shorts |
 | 20:00 | Story (reel cover) | IG, FB |
 | every 15 min | Auto-DM: comment keyword → PDF cheat sheet (private reply) | IG |
