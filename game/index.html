@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intraday challenge</title>
+<title>60 Second Trading Challenge</title>
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://stockwalo.pages.dev/">
-<meta name="description" content="₹1,00,000 naqli paisa, ek din ka chart, 75 second. BUY, SELL, EXIT. Tum kitna bana loge?">
-<meta property="og:title" content="Intraday challenge: tum kitna bana loge?">
-<meta property="og:description" content="₹1,00,000 naqli paisa, 75 second. BUY, SELL, EXIT. Roz naya chart.">
+<meta name="description" content="₹1,00,000 naqli paisa, ek din ka chart, 60 second. BUY, SELL, EXIT. Tum kitna bana loge?">
+<meta property="og:title" content="60 Second Trading Challenge: tum kitna bana loge?">
+<meta property="og:description" content="₹1,00,000 naqli paisa, 60 second. BUY, SELL, EXIT. Roz naya chart.">
 <meta property="og:image" content="https://stockwalo.pages.dev/og.jpg"><meta property="og:url" content="https://stockwalo.pages.dev/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A simple intraday trading simulator in Hinglish. One made-up trading day plays out on a live candlestick chart in about 75 seconds; the player taps Buy, Sell and Exit with virtual money and gets one profit or loss to share. Clean white broker-app look with green and red. Everyone gets the same chart each day. Also called paper trading or a chart replay game.">
+<meta name="claude:search" content="A simple intraday trading simulator in Hinglish. One made-up trading day plays out on a live candlestick chart in about 60 seconds; the player taps Buy, Sell and Exit with virtual money and gets one profit or loss to share. Clean white broker-app look with green and red. Everyone gets the same chart each day. Also called paper trading or a chart replay game.">
 <style>
 @font-face{font-family:Mk;font-weight:500 700;src:url(fonts/inter.woff2);font-display:swap}
 @font-face{font-family:Mk;font-weight:500 700;src:url(fonts/inter-x.woff2);unicode-range:U+20B9;font-display:swap}
@@ -28,7 +28,7 @@ header>div:last-child{text-align:right}header span{display:block;color:var(--mut
 button{font:700 20px/1.2 Mk,system-ui,Arial;min-height:62px;border:0;border-radius:12px;color:#fff;background:var(--ink);cursor:pointer;padding:8px 14px}
 button:active{opacity:.8}:focus-visible{outline:3px solid #111418;outline-offset:3px}
 #buy{background:var(--up)}#sell{background:var(--dn)}.lt{background:#eff1f3;color:var(--ink);font-size:17px;min-height:54px}
-#note{text-align:center;color:var(--mut);font-size:15px;text-wrap:balance}#note b{color:var(--ink)}
+#open h1{font-size:25px;line-height:1.15;text-align:center;margin-bottom:6px;letter-spacing:-.01em}#note{text-align:center;color:var(--mut);font-size:15px;text-wrap:balance}#note b{color:var(--ink)}
 #res{text-align:center;padding:2px 0 4px}#rp{font-size:clamp(44px,13vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
 #res p{color:var(--mut)}#res #tagl{color:var(--ink);font-size:18px;margin-top:6px}small{display:block;text-align:center;color:var(--mut);font-size:13px}
 #ss{position:fixed;inset:0;background:#fff;z-index:9}#im{width:100%;height:100%;object-fit:contain}#tip{position:absolute;left:16px;right:16px;bottom:20px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;text-align:center;transition:opacity .4s}
@@ -39,7 +39,7 @@ button:active{opacity:.8}:focus-visible{outline:3px solid #111418;outline-offset
 <header><div><span id="nm"></span><div id="px"></div><span id="ch"></span></div><div><span id="ck"></span><div id="pl"></div><span id="ps"></span></div></header>
 <div id="wrap"><canvas id="cv" aria-label="Intraday candlestick chart"></canvas></div>
 <div id="bar">
-  <div id="open"><p id="note"><b>₹1,00,000 se ek din trade karo.</b><br>Upar jayega lage to BUY, neeche lage to SELL. Phir EXIT.</p><button id="go" style="width:100%;margin-top:12px">Market kholo</button><small style="margin-top:8px">Naqli paisa, banawati chart. Sirf practice, trading salah nahi.</small></div>
+  <div id="open"><h1>60 Second Trading Challenge</h1><p id="note"><b>₹1,00,000 se shuru. Kitna bana loge?</b><br>Upar jayega lage to BUY, neeche lage to SELL. Phir EXIT.</p><button id="go" style="width:100%;margin-top:12px">Market kholo</button><small style="margin-top:8px">Naqli paisa, banawati chart. Sirf practice, trading salah nahi.</small></div>
   <div id="ord" class="two" hidden><button id="buy">BUY</button><button id="sell">SELL</button></div>
   <button id="exit" hidden></button>
   <div id="res" hidden><p id="rt"></p><div id="rp"></div><p id="rs"></p><p id="tagl"><b>Tum kitna bana loge?</b> @stockwalo</p></div>
@@ -50,7 +50,7 @@ button:active{opacity:.8}:focus-visible{outline:3px solid #111418;outline-offset
 </div>
 <script>
 {
-const $=i=>document.getElementById(i),DAY=75,PRE=26,TK=20,SPC=1.0,LEV=5,BAL=1e5,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const $=i=>document.getElementById(i),DAY=75,PRE=26,TK=20,SPC=.8,LEV=5,BAL=1e5,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const inr=n=>'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN'),sg=n=>(Math.round(n)<0?'-':'+')+inr(n);
 const db={get(){try{return JSON.parse(localStorage.intra||'{}')}catch{return{}}},set(v){try{localStorage.intra=JSON.stringify(v)}catch{}}};
@@ -71,7 +71,7 @@ const d0=new Date(),no=Math.round((new Date(d0.getFullYear(),d0.getMonth(),d0.ge
 let C,G,prev=0;
 const S0=PRE*TK;
 function load(daily,day=no,sd=Math.random()*1e9|0){const seed=daily?31000+day*17:sd;C=make(seed);G={daily,day,seed,i:S0,t:0,eq:BAL,pos:null,tr:[],run:false,done:false};
-  $('nm').textContent=daily?`Aaj ka chart #${G.day}`:'Extra chart';['ord','exit','res','sh','more'].forEach(x=>$(x).hidden=true);$('open').hidden=false;ui()}
+  $('nm').textContent=daily?`60 Sec Trading Challenge #${G.day}`:'Extra chart';['ord','exit','res','sh','more'].forEach(x=>$(x).hidden=true);$('open').hidden=false;ui()}
 const price=()=>C.P[Math.min(G.i,C.n-1)],pnl=()=>G.pos?G.pos.d*G.pos.q*(price()-G.pos.p):0;
 const clock=()=>{const m=555+Math.min(DAY*5,Math.floor((G.i-S0)/TK*5)),h=m/60|0;return`${h>12?h-12:h}:${String(m%60).padStart(2,'0')}`};
 function order(d){if(!G.run||G.pos)return;G.pos={d,p:price(),i:G.i,q:Math.floor(G.eq*LEV/price())};snd(d>0?660:440);ui()}
@@ -101,7 +101,7 @@ function draw(){const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight,q=Math.min(3
 
 /* ---------- result ---------- */
 const line=()=>{const n=G.tr.length,w=G.tr.filter(t=>t.g>0).length;return n?`${n} trade, ${w} profit mein`:'Koi trade nahi liya'};
-const score=()=>{const t=G.eq-BAL;return`${G.daily?`Aaj ka chart #${G.day}`:'Extra chart'}\nMera P&L: ${sg(t)} (${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%)\n${line()}\nTumhara kitna? @stockwalo`};
+const score=()=>{const t=G.eq-BAL;return`${G.daily?`60 Second Trading Challenge #${G.day}`:'60 Second Trading Challenge'}\nMera P&L: ${sg(t)} (${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%)\n${line()}\nTumhara kitna? @stockwalo`};
 /* Instagram's own browser has no share sheet. On Android the finished result is handed to Chrome in the link
    (?r=d2-b4fxa1-...), rebuilt there trade by trade, and shared in one tap. */
 const UA=navigator.userAgent,inApp=/Instagram|FBAN|FBAV/i.test(UA),droid=/Android/i.test(UA);
@@ -111,10 +111,10 @@ function unpack(v){const m=/^([dp])(-?\d+)-(.*)$/.exec(v||'');if(!m)return false
   G.i=C.n-1;$('open').hidden=true;over(true);return true}
 async function over(shown){G.run=false;G.done=true;const t=G.eq-BAL;if(G.daily&&!shown){const s=db.get();s[no]=s[no]??Math.round(t);db.set(s)}
   ['ord','exit'].forEach(x=>$(x).hidden=true);['res','sh','more'].forEach(x=>$(x).hidden=false);$('rt').textContent=G.eq<=0?'Account khaali':t>0?'Aaj profit hua':t<0?'Aaj loss hua':'Na profit, na loss';$('rp').textContent=t?sg(t):'₹0';$('rp').className=t>0?'up':t<0?'dn':'';$('rs').textContent=line();$('cp').textContent='Score copy karo';ui();
-  G.file=null;try{const c=await card(t),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));$('im').src=URL.createObjectURL(b);G.file=new File([b],'intraday-challenge.jpg',{type:'image/jpeg'})}catch{}}
+  G.file=null;try{const c=await card(t),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));$('im').src=URL.createObjectURL(b);G.file=new File([b],'60-second-trading-challenge.jpg',{type:'image/jpeg'})}catch{}}
 async function card(t){try{await document.fonts.load('700 80px Mk','A₹')}catch{}const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),F=(s,b=700)=>x.font=`${b} ${s}px Mk,system-ui,Arial`;x.fillStyle='#fff';x.fillRect(0,0,1080,1920);
   const o=document.createElement('canvas');o.width=1000;o.height=760;paint(o.getContext('2d'),1000,760,2.1,true);x.drawImage(o,40,790);
-  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#6a717b';F(44,500);x.fillText(G.daily?`Intraday challenge #${G.day}`:'Intraday challenge',540,330);x.fillStyle='#111418';F(60);x.fillText(t>=0?'Aaj ka profit':'Aaj ka loss',540,425);
+  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#6a717b';F(44,500);x.fillText(G.daily?`60 Second Trading Challenge #${G.day}`:'60 Second Trading Challenge',540,330);x.fillStyle='#111418';F(60);x.fillText(t>=0?'Aaj ka profit':'Aaj ka loss',540,425);
   let z=196;x.fillStyle=t>=0?'#078a55':'#dc2f3a';do F(z-=4);while(x.measureText(sg(t)).width>980);x.fillText(sg(t),540,620);x.fillStyle='#6a717b';F(44,500);x.fillText(`₹1,00,000 par ${t>=0?'+':'-'}${Math.abs(t/BAL*100).toFixed(1)}%   |   ${line()}`,540,710);
   x.fillStyle='#111418';F(66);x.fillText('Tum kitna bana loge?',540,1650);F(48);x.fillText('@stockwalo',540,1722);x.fillStyle='#6a717b';F(28,500);x.fillText('Naqli paisa, banawati chart. Sirf practice.',540,1772);return c}
 
