@@ -11,6 +11,9 @@ on:
       name:
         description: 'File in content/long/ (without .json)'
         default: week1
+      publish:
+        description: 'yes = upload to YouTube after render (daily auto run); empty = render only'
+        default: ''
   push:
     branches: ['claude/**']
     paths: ['content/long/next.txt', 'content/long/pops/**', 'long.py', 'remotion/src/Long.tsx', 'remotion/src/Pop.tsx', '.github/workflows/long-video.yml']
@@ -185,3 +188,29 @@ jobs:
           name: long-final
           path: final/
           retention-days: 14
+  youtube:
+    # daily publish (Kunal 24 Dec: one long video a day, no per-video review): scheduled runs and due.py dispatches on main
+    needs: mux
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event.inputs.publish == 'yes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-final
+          path: final
+      - name: Upload (7 PM IST, one per day)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          N=$(basename "$(ls final/*.mp4 | head -1)" .mp4)
+          python tools/long_publish.py "$N" final

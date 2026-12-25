@@ -13,8 +13,10 @@ Last updated: 16 Dec 2026 (live from 17 Dec)
 Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 Jan 2027, checklist carousel 17 Jan).
 | IST | What | Where |
 |---|---|---|
-| 10:00 | Cartoon psychology carousel, animated slides + music on IG, stills elsewhere (25 Dec 2026 to 3 Apr 2027) | IG, FB, Telegram, Threads |
+| 10:00 | Cartoon psychology carousel, animated slides + music on IG, stills elsewhere (26 Dec 2026 to 4 Apr 2027) | IG, FB, Telegram, Threads |
 | 12:30 | Gold & silver rate post (IBJA, made live; skipped if data is missing or not sane) | IG, FB, Telegram, Threads |
+| 09:00 | 60 Second Trading Challenge story, that day's chart (`game_story.py`) | IG, FB stories |
+| 17:00 | Extra one-off reel, only if `<date>/extra/` is in the `queue` branch (`publish.py extra`) | IG, FB, Telegram, Threads, YouTube Shorts |
 | 19:30 | Series reel | IG, FB, Telegram, Threads, YouTube Shorts |
 | 20:00 | Story (reel cover) | IG, FB |
 | every 15 min | Auto-DM: comment keyword → PDF cheat sheet (private reply) | IG |
@@ -22,6 +24,9 @@ Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 J
 - Posting: `.github/workflows/schedule.yml` → `publish.py` reads the `queue` branch (`<date>/reel.mp4, cover.jpg, story.jpg, carousel/*.jpg, *_caption*.txt, reel_meta.json`).
 - Live only when `config/live_on` exists AND the run is on `main` (claude/* runs are dry).
 - Auto-DM: `dm_bot.py`, keywords in `content/series30/keywords.json`, PDFs on the public `pdfs` branch (`pdfs-tips.yml`), state on `dm-state`.
+
+- Public addresses: use https://stockwalo.pages.dev/ (game) and https://stockwalo.pages.dev/course/ (lesson site, PDFs at /course/pdf/<name>.pdf) in anything people see, never the github.io address. `cloudflare/_worker.js` fetches the nightly site and rewrites its links. To update: zip the contents of `game/` + `cloudflare/` together and upload as a new deployment of the Cloudflare Pages project `stockwalo`.
+- Game: `game/` (60 Second Trading Challenge, made-up chart). Live at https://stockwalo.pages.dev/ (Cloudflare Pages project `stockwalo`, direct upload: zip the contents of `game/` and upload it as a new deployment). The chart changes by date on its own (#1 = 26 Dec 2026).
 
 ## Making content
 - Episodes: `content/series30/dayNN.json`, written by `tools/week2.py`, `week3.py`, `week4.py` with helpers in `tools/sgen.py` (chart data, MA/EMA/RSI/MACD/Bollinger).

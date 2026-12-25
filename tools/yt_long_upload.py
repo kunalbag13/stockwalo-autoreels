@@ -57,6 +57,7 @@ def main(video, meta, thumb, publish_at=None):
         t = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
                           headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=f, timeout=120)
     print("thumbnail", t.status_code, t.text[:300])
+    return vid, t.status_code == 200
 
 
 if __name__ == "__main__":

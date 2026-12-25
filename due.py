@@ -17,7 +17,7 @@ import toonday
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = [("carousel", "10:05"), ("rates", "12:35"), ("reel", "19:35"), ("story", "20:05")]  # a few min after the crons
+SLOTS = [("game", "09:05"), ("carousel", "10:05"), ("rates", "12:35"), ("extra", "17:05"), ("reel", "19:35"), ("story", "20:05")]  # a few min after the crons
 LATEST = timedelta(hours=4)          # don't post a slot more than 4 h late
 GAP = 25 * 60                        # one dispatch per slot per 25 min (a run takes 2-6 min)
 STATE = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "due_state.json")
@@ -31,7 +31,7 @@ def git_show(branch, path):
 
 
 def queued(day, kind):
-    if kind == "rates":
+    if kind in ("rates", "game"):
         return True
     if kind == "carousel" and toonday.slug_for(day):
         return True
@@ -39,7 +39,7 @@ def queued(day, kind):
         return False
     ls = subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD", day + "/"], cwd=HERE,
                         capture_output=True, text=True).stdout
-    need = {"carousel": "/carousel/", "reel": "reel.mp4", "story": "story.jpg"}[kind]
+    need = {"carousel": "/carousel/", "reel": f"{day}/reel.mp4", "extra": "/extra/reel.mp4", "story": "story.jpg"}[kind]
     return need in ls
 
 
@@ -86,7 +86,7 @@ def main():
             nxt = next((n for n in plan if f"{n}.mp4" not in have), None)
             if nxt:
                 r = requests.post(f"{api}/actions/workflows/long-video.yml/dispatches", headers=h,
-                                  json={"ref": "main", "inputs": {"name": nxt}}, timeout=30)
+                                  json={"ref": "main", "inputs": {"name": nxt, "publish": "yes"}}, timeout=30)
                 print(f"[DUE] long video {nxt}: dispatch -> HTTP {r.status_code}")
         st["long/" + utc.strftime("%F")] = time.time()
     json.dump(st, open(STATE, "w"))

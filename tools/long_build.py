@@ -92,7 +92,7 @@ DISCLAIMER = ("Disclaimer: Ye video sirf education ke liye hai. Hum SEBI registe
 
 def desc(summary, pdf_kw, tags_line):
     return (summary + "\n\nChapters:\n{CHAPTERS}\n\n"
-            "Free cheat sheet PDFs: https://kunalbag13.github.io/stockwalo-autoreels/\n"
+            "Free cheat sheet PDFs: https://stockwalo.pages.dev/course/\n"
             "Roz ek naya concept, 30 din: Instagram @stockwalo\n\n" + DISCLAIMER + "\n\n" + tags_line)
 
 
@@ -243,17 +243,793 @@ def week4():
     return data, sc, yt, "Risk + Psychology", "Full Course"
 
 
+# ------------------------------------------------------------------ Video 5: share market kaise sikhe (beginner roadmap, new script)
+E = lambda heading, hstyle=None, at=0: dict({"at": at, "type": "explain", "heading": heading}, **({"hstyle": hstyle} if hstyle else {}))
+C = lambda n, title, at=0: {"at": at, "type": "chapter", "n": n, "title": title}
+def P(on, icon=None, chip=None, col="gold", **kw):
+    d = {"on": on, "col": col}
+    if icon: d["icon"] = icon
+    if chip: d["chip"] = chip
+    d.update(kw)
+    return d
+
+
+def roadmap5():
+    d4 = json.load(open(os.path.join(HERE, "content/series30/day04.json"), encoding="utf-8"))
+    data = {"d4U": d4["data"]["U"]}
+    trend = next(sh for sc in d4["scenes"] for sh in sc["shots"] if sh.get("type") == "chart" and "HH" in sh.get("heading", ""))
+    trend = dict(copy.deepcopy(trend), data="d4U", at=0, heading="*HH + HL* = Uptrend")
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Share market seekhna hai, par shuru *kahan se* karein? YouTube pe hazaar videos, Telegram pe tips, aur sab alag baat bolte hain.",
+          "शेयर मार्केट सीखना है, पर शुरू कहाँ से करें? यूट्यूब पे हज़ार वीडियोज़, टेलीग्राम पे टिप्स, और सब अलग बात बोलते हैं।",
+          [{"at": 0, "type": "chart", "mode": "many", "heading": "Shuru *kahan se?*"}], min=4.5, chapter=ch(0, "Intro"),
+          pops=[P("youtube", "video_camera", "1000 VIDEOS", "red"), P("telegram", "speech_balloon", "TIPS", "blue"), P("alag", "thinking_face", "SAB ALAG", "gold")]),
+        S("Aaj ek seedha *roadmap*. Zero se shuru, step by step. Har step pe kya seekhna hai, aur kya nahi.",
+          "आज एक सीधा रोडमैप। ज़ीरो से शुरू, स्टेप बाय स्टेप। हर स्टेप पे क्या सीखना है, और क्या नहीं।",
+          [{"at": 0, "type": "roadmap", "heading": "Zero se *6 steps*", "items": [
+              {"w": "01", "t": "Account", "d": "Demat + trading"}, {"w": "02 · 03", "t": "Chart + Indicators", "d": "Price padhna"},
+              {"w": "04", "t": "Risk", "d": "Pehle bachna"}, {"w": "05 · 06", "t": "Practice + Chhota start", "d": "Bina paisa, phir thoda"}]}], min=7),
+        S("Is video me koi tip nahi, koi \"ye share lo\" nahi. Sirf seekhne ka *sahi raasta*.",
+          "इस वीडियो में कोई टिप नहीं, कोई \"ये शेयर लो\" नहीं। सिर्फ़ सीखने का सही रास्ता।",
+          [E("Sirf *sahi raasta*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("seekhne", "motorway", "SAHI RAASTA", "green")]),
+        S("Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.",
+          "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।",
+          [E("Chalo *shuru*")], pops=[P("subscribe", "bell", "SUBSCRIBE", "red"), P("shuru", "rocket", "SHURU", "gold")]),
+        # 1 basics
+        S("Pehle basics. Share matlab company ka ek chhota *hissa*. Share liya, matlab tum us company ke chhote se maalik.",
+          "पहले बेसिक्स। शेयर मतलब कंपनी का एक छोटा हिस्सा। शेयर लिया, मतलब तुम उस कंपनी के छोटे से मालिक।",
+          [C(1, "Share Market Kya Hai"), E("Share = company ka *hissa*", at=0.3)], chapter=ch(1, "Share Market Kya Hai"),
+          pops=[P("company", "classical_building", "COMPANY", "blue"), P("hissa", "puzzle_piece", "CHHOTA HISSA", "gold"), P("maalik", "trophy", "TUM MAALIK", "green")]),
+        S("Jaise ek dukaan ke sau hisse hon, aur tumne ek liya. Dukaan *badhi*, to hisse ki keemat bhi badh sakti hai.",
+          "जैसे एक दुकान के सौ हिस्से हों, और तुमने एक लिया। दुकान बढ़ी, तो हिस्से की कीमत भी बढ़ सकती है।",
+          [E("Dukaan *badhi*, hissa badha")], pops=[P("dukaan", "convenience_store", "1 DUKAAN", "gold", big=True), P("sau", "puzzle_piece", "100 HISSE", "blue"), P("badh", "chart_up", "KEEMAT ↑", "green")]),
+        S("Ye hisse kharidne bechne ki jagah hai *stock exchange*. India me do bade exchange hain: NSE aur BSE.",
+          "ये हिस्से ख़रीदने बेचने की जगह है स्टॉक एक्सचेंज। इंडिया में दो बड़े एक्सचेंज हैं: एन एस ई और बी एस ई।",
+          [E("Stock *exchange*")], pops=[P("exchange", "classical_building", "STOCK EXCHANGE", "gold"), P("nse", "check", "NSE", "blue"), P("bse", "check", "BSE", "blue")]),
+        S("Market subah nau baj ke pandrah minute pe khulta hai, aur dopahar saadhe teen baje *band*. Somvar se Shukravar.",
+          "मार्केट सुबह नौ बज के पंद्रह मिनट पे खुलता है, और दोपहर साढ़े तीन बजे बंद। सोमवार से शुक्रवार।",
+          [E("*9:15* se *3:30*")], pops=[P("subah", "sun", "9:15 AM KHULA", "green"), P("band", "crescent_moon", "3:30 PM BAND", "red"), P("somvar", "calendar", "MON – FRI", "blue")]),
+        S("Price kyun badalta hai? Kharidne wale zyada, to price *upar*. Bechne wale zyada, to price neeche.",
+          "प्राइस क्यों बदलता है? ख़रीदने वाले ज़्यादा, तो प्राइस ऊपर। बेचने वाले ज़्यादा, तो प्राइस नीचे।",
+          [{"at": 0, "type": "chart", "mode": "pair", "heading": "Buyers vs *Sellers*"}],
+          pops=[P("kharidne", "chart_up", "BUYERS ZYADA = ↑", "green"), P("bechne", "chart_down", "SELLERS ZYADA = ↓", "red")]),
+        # 2 account
+        S("Step one: *account*. Shares rakhne ke liye demat account chahiye, aur kharidne bechne ke liye trading account.",
+          "स्टेप वन: अकाउंट। शेयर्स रखने के लिए डीमैट अकाउंट चाहिए, और ख़रीदने बेचने के लिए ट्रेडिंग अकाउंट।",
+          [C(2, "Step 1: Account"), E("*Demat* + Trading", at=0.3)], chapter=ch(2, "Step 1: Account"),
+          pops=[P("demat", "bank", "DEMAT = RAKHO", "gold"), P("trading", "mobile_phone", "TRADING = KHARIDO/BECHO", "blue")]),
+        S("Demat matlab shares ka *locker*. Shares electronic form me CDSL ya NSDL ke paas safe rehte hain.",
+          "डीमैट मतलब शेयर्स का लॉकर। शेयर्स इलेक्ट्रॉनिक फ़ॉर्म में सी डी एस एल या एन एस डी एल के पास सेफ़ रहते हैं।",
+          [E("Demat = *locker*")], pops=[P("locker", "locked", "SHARES KA LOCKER", "gold", big=True), P("cdsl", "shield", "CDSL / NSDL", "green")]),
+        S("Account hamesha *SEBI registered* broker se kholo. KYC me PAN, Aadhaar aur bank account lagta hai.",
+          "अकाउंट हमेशा सेबी रजिस्टर्ड ब्रोकर से खोलो। के वाई सी में पैन, आधार और बैंक अकाउंट लगता है।",
+          [E("*SEBI registered* broker")], pops=[P("sebi", "shield", "SEBI REGISTERED", "green"), P("kyc", "identification_card", "KYC: PAN + AADHAAR", "blue"), P("bank", "bank", "BANK ACCOUNT", "gold")]),
+        S("Aur ek rule: apna password aur OTP kabhi kisi ko *mat do*. Koi bole \"main tumhara account chala dunga\", to mana karo.",
+          "और एक रूल: अपना पासवर्ड और ओ टी पी कभी किसी को मत दो। कोई बोले \"मैं तुम्हारा अकाउंट चला दूँगा\", तो मना करो।",
+          [E("OTP kisi ko *mat do*", "red")], pops=[P("password", "key", "PASSWORD", "red"), P("otp", "locked", "OTP", "red"), P("mana", "stop_sign", "MANA KARO", "red")]),
+        # 3 investing vs trading
+        S("Ab sabse zaroori sawaal: tumhe investing seekhni hai ya *trading*? Dono alag game hain.",
+          "अब सबसे ज़रूरी सवाल: तुम्हें इन्वेस्टिंग सीखनी है या ट्रेडिंग? दोनों अलग गेम हैं।",
+          [C(3, "Investing vs Trading"), E("Investing vs *Trading*", at=0.3)], chapter=ch(3, "Investing vs Trading"),
+          pops=[P("investing", "seedling", "INVESTING", "green"), P("trading", "stopwatch", "TRADING", "blue"), P("alag", "question", "ALAG GAME", "gold")]),
+        S("Investing matlab achhi company me *saalon* ke liye paisa lagana. Yahan company ka business sabse important hai.",
+          "इन्वेस्टिंग मतलब अच्छी कंपनी में सालों के लिए पैसा लगाना। यहाँ कंपनी का बिज़नेस सबसे इम्पॉर्टेंट है।",
+          [E("Investing = *saalon* ka game")], pops=[P("saalon", "calendar", "SAALON KE LIYE", "green"), P("business", "classical_building", "BUSINESS DEKHO", "gold")]),
+        S("Trading matlab din, hafte ya mahine ke price move se kamaana. Yahan chart, risk aur *discipline* sabse important hain.",
+          "ट्रेडिंग मतलब दिन, हफ़्ते या महीने के प्राइस मूव से कमाना। यहाँ चार्ट, रिस्क और डिसिप्लिन सबसे इम्पॉर्टेंट हैं।",
+          [E("Trading = *price move*")], pops=[P("din", "stopwatch", "DIN · HAFTA · MAHINA", "blue"), P("chart", "bar_chart", "CHART", "gold"), P("risk", "shield", "RISK", "red"), P("discipline", "brain", "DISCIPLINE", "green")]),
+        S("Aam ke ped jaisa socho: investor ped lagata hai aur saalon phal khata hai. Trader roz *mandi* me aam khareedta bechta hai.",
+          "आम के पेड़ जैसा सोचो: इन्वेस्टर पेड़ लगाता है और सालों फल खाता है। ट्रेडर रोज़ मंडी में आम ख़रीदता बेचता है।",
+          [E("Ped vs *mandi*")], pops=[P("ped", "deciduous_tree", "INVESTOR = PED", "green", big=True), P("mandi", "shopping_cart", "TRADER = MANDI", "blue"), P("aam", "mango", "ROZ KHAREED-BECH", "gold")]),
+        S("Beginner ho, to pehle dono ke basics seekho. Phir decide karo, tumhara time aur *nature* kis game me fit hai.",
+          "बिगिनर हो, तो पहले दोनों के बेसिक्स सीखो। फिर डिसाइड करो, तुम्हारा टाइम और नेचर किस गेम में फ़िट है।",
+          [E("Pehle basics, phir *decide*")], pops=[P("basics", "books", "PEHLE BASICS", "gold"), P("time", "alarm_clock", "TUMHARA TIME", "blue"), P("nature", "brain", "TUMHARA NATURE", "green")]),
+        # 4 charts
+        S("Step two: *chart* padhna. Investing ho ya trading, price ka chart padhna aana chahiye.",
+          "स्टेप टू: चार्ट पढ़ना। इन्वेस्टिंग हो या ट्रेडिंग, प्राइस का चार्ट पढ़ना आना चाहिए।",
+          [C(4, "Step 2: Chart Padhna"), {"at": 0.3, "type": "chart", "mode": "many", "heading": "Chart *padhna*"}], chapter=ch(4, "Step 2: Chart Padhna"),
+          pops=[P("chart", "bar_chart", "CHART PADHO", "gold")]),
+        S("Shuru karo *candlestick* se. Har candle batati hai open, high, low aur close. Hari matlab upar band, laal matlab neeche.",
+          "शुरू करो कैंडलस्टिक से। हर कैंडल बताती है ओपन, हाई, लो और क्लोज़। हरी मतलब ऊपर बंद, लाल मतलब नीचे।",
+          [{"at": 0, "type": "chart", "mode": "pair", "heading": "*Candle* = OHLC"}],
+          pops=[P("open", "check", "OPEN · HIGH · LOW · CLOSE", "blue"), P("hari", "chart_up", "HARI = UPAR", "green"), P("laal", "chart_down", "LAAL = NEECHE", "red")]),
+        S("Phir *support* aur resistance. Wo levels jahan price baar baar rukta hai, ya mudta hai.",
+          "फिर सपोर्ट और रेज़िस्टेंस। वो लेवल्स जहाँ प्राइस बार बार रुकता है, या मुड़ता है।",
+          [{"at": 0, "type": "chart", "mode": "sr", "from": 0, "to": 21, "notes": ["line", "touches"], "heading": "*Support* + Resistance"}],
+          pops=[P("support", "brick", "SUPPORT", "green"), P("rukta", "stop_sign", "BAAR BAAR RUKTA", "gold")]),
+        S("Phir *trend*. Higher highs matlab uptrend, lower lows matlab downtrend. Trend ke saath chalna seekho.",
+          "फिर ट्रेंड। हायर हाइज़ मतलब अपट्रेंड, लोअर लोज़ मतलब डाउनट्रेंड। ट्रेंड के साथ चलना सीखो।",
+          [trend], pops=[P("higher", "chart_up", "HH = UPTREND", "green"), P("lower", "chart_down", "LL = DOWNTREND", "red")]),
+        S("Ye sab hamari pehli do videos me *detail* me hai. Link description me hai.",
+          "ये सब हमारी पहली दो वीडियोज़ में डिटेल में है। लिंक डिस्क्रिप्शन में है।",
+          [E("Detail: *Video 1 + 2*")], pops=[P("videos", "video_camera", "VIDEO 1 + 2", "gold"), P("link", "arrow_right", "LINK DESCRIPTION ME", "blue")]),
+        # 5 indicators
+        S("Step three: *indicators*. Moving average, RSI, MACD. Ye price se hi bante hain, price ke helper hain.",
+          "स्टेप थ्री: इंडिकेटर्स। मूविंग एवरेज, आर एस आई, एम ए सी डी। ये प्राइस से ही बनते हैं, प्राइस के हेल्पर हैं।",
+          [C(5, "Step 3: Indicators"), E("Indicator = *helper*", at=0.3)], chapter=ch(5, "Step 3: Indicators"),
+          pops=[P("moving", "chart_up", "MA", "gold"), P("rsi", "stopwatch", "RSI", "blue"), P("macd", "bar_chart", "MACD", "green"), P("helper", "puzzle_piece", "PRICE KE HELPER", "gold")]),
+        S("Galti: das indicators ek saath laga dena. Itni lines me asli *price* hi dikhna band ho jaata hai.",
+          "ग़लती: दस इंडिकेटर्स एक साथ लगा देना। इतनी लाइन्स में असली प्राइस ही दिखना बंद हो जाता है।",
+          [E("10 indicators = *confusion*", "red")], pops=[P("das", "spiral", "10 INDICATORS", "red"), P("price", "eyes", "PRICE GAAYAB", "red")]),
+        S("Do ya teen kaafi hain. Pehle price aur level, phir indicator se *confirm*. Detail video three me.",
+          "दो या तीन काफ़ी हैं। पहले प्राइस और लेवल, फिर इंडिकेटर से कन्फ़र्म। डिटेल वीडियो थ्री में।",
+          [E("2-3 kaafi, phir *confirm*")], pops=[P("teen", "check", "2-3 KAAFI", "green"), P("pehle", "bullseye", "PEHLE PRICE + LEVEL", "gold"), P("video", "video_camera", "VIDEO 3", "blue")]),
+        # 6 risk
+        S("Step four, sabse zaroori: *risk management*. Yahi wo cheez hai jo zyada tar log skip kar dete hain.",
+          "स्टेप फ़ोर, सबसे ज़रूरी: रिस्क मैनेजमेंट। यही वो चीज़ है जो ज़्यादा तर लोग स्किप कर देते हैं।",
+          [C(6, "Step 4: Risk Management"), E("Sabse zaroori: *risk*", at=0.3)], chapter=ch(6, "Step 4: Risk Management"),
+          pops=[P("risk", "shield", "RISK MANAGEMENT", "green", big=True), P("skip", "warning", "LOG SKIP KARTE", "red")]),
+        S("Har trade se pehle *stop loss* tay karo. Matlab, price yahan aaya to main galat hoon, aur nikal jaunga.",
+          "हर ट्रेड से पहले स्टॉप लॉस तय करो। मतलब, प्राइस यहाँ आया तो मैं ग़लत हूँ, और निकल जाऊँगा।",
+          [E("Pehle *stop loss*")], pops=[P("stop", "stop_sign", "STOP LOSS PEHLE", "red"), P("galat", "cross", "YAHAN = MAIN GALAT", "red"), P("nikal", "arrow_right", "NIKAL JAUNGA", "gold")]),
+        S("Ek trade me account ka sirf *ek percent* risk. Ek lakh ka account, to ek trade me max hazaar rupaye ka risk.",
+          "एक ट्रेड में अकाउंट का सिर्फ़ एक परसेंट रिस्क। एक लाख का अकाउंट, तो एक ट्रेड में मैक्स हज़ार रुपये का रिस्क।",
+          [E("Max *1%* risk")], pops=[P("percent", "shield", "1% RISK", "green", big=True), P("lakh", "money_bag", "₹1,00,000", "blue"), P("hazaar", "check", "MAX ₹1,000", "gold")]),
+        S("SEBI ki apni study: F and O me teen saal me das me se *nau* se zyada individual traders ne loss kiya.",
+          "सेबी की अपनी स्टडी: एफ़ एंड ओ में तीन साल में दस में से नौ से ज़्यादा इंडिविजुअल ट्रेडर्स ने लॉस किया।",
+          [E("SEBI study: *9/10* loss", "red")], pops=[P("sebi", "magnifier", "SEBI STUDY · F&O", "blue"), P("nau", "chart_down", "9/10+ LOSS", "red", big=True)]),
+        S("Isliye pehle *bachna* seekho, kamaana baad me. Poori baat video four me hai.",
+          "इसलिए पहले बचना सीखो, कमाना बाद में। पूरी बात वीडियो फ़ोर में है।",
+          [E("Pehle *bachna*")], pops=[P("bachna", "shield", "PEHLE BACHO", "green"), P("kamaana", "money_bag", "PHIR KAMAAO", "gold"), P("video", "video_camera", "VIDEO 4", "blue")]),
+        # 7 practice
+        S("Step five: practice, *bina paisa*. Purane chart pe apna setup check karo. Isse backtest kehte hain.",
+          "स्टेप फ़ाइव: प्रैक्टिस, बिना पैसा। पुराने चार्ट पे अपना सेटअप चेक करो। इसे बैकटेस्ट कहते हैं।",
+          [C(7, "Step 5: Practice"), E("Practice, *bina paisa*", at=0.3)], chapter=ch(7, "Step 5: Practice"),
+          pops=[P("bina", "shield", "BINA PAISA", "green"), P("purane", "rewind", "PURANA CHART", "blue"), P("backtest", "magnifier", "BACKTEST", "gold")]),
+        S("Phir *paper trading*: live market me trade likho, par paisa mat lagao. Ek notebook bhi kaafi hai.",
+          "फिर पेपर ट्रेडिंग: लाइव मार्केट में ट्रेड लिखो, पर पैसा मत लगाओ। एक नोटबुक भी काफ़ी है।",
+          [E("*Paper* trading")], pops=[P("live", "chart_up", "LIVE MARKET", "blue"), P("paisa", "cross", "PAISA NAHI", "red", strike=True), P("notebook", "notebook", "NOTEBOOK KAAFI", "gold")]),
+        S("Har trade *journal* me likho: setup, entry, stop loss, result, aur us waqt ki feeling.",
+          "हर ट्रेड जर्नल में लिखो: सेटअप, एंट्री, स्टॉप लॉस, रिज़ल्ट, और उस वक़्त की फ़ीलिंग।",
+          [E("Har trade *journal* me")], pops=[P("journal", "notebook", "JOURNAL", "gold"), P("setup", "clipboard", "SETUP · ENTRY · SL", "blue"), P("result", "check", "RESULT", "green"), P("feeling", "brain", "FEELING", "gold")]),
+        S("Driving jaisa: pehle khaali ground me practice, phir *highway*.",
+          "ड्राइविंग जैसा: पहले ख़ाली ग्राउंड में प्रैक्टिस, फिर हाईवे।",
+          [E("Pehle ground, phir *highway*")], pops=[P("driving", "racing_car", "DRIVING", "gold", big=True), P("ground", "footprints", "PEHLE PRACTICE", "green"), P("highway", "motorway", "PHIR HIGHWAY", "blue")]),
+        # 8 small start
+        S("Step six: asli paisa, par *chhota*. Utna hi lagao jitna jaane pe tumhari zindagi pe asar na pade.",
+          "स्टेप सिक्स: असली पैसा, पर छोटा। उतना ही लगाओ जितना जाने पे तुम्हारी ज़िंदगी पे असर न पड़े।",
+          [C(8, "Step 6: Chhote Se Shuru"), E("Asli paisa, par *chhota*", at=0.3)], chapter=ch(8, "Step 6: Chhote Se Shuru"),
+          pops=[P("chhota", "seedling", "CHHOTA PAISA", "green", big=True), P("zindagi", "shield", "ZINDAGI PE ASAR NAHI", "gold")]),
+        S("*Loan* le ke, ya ghar ke zaroori kharche ka paisa, market me kabhi mat lagao.",
+          "लोन ले के, या घर के ज़रूरी ख़र्चे का पैसा, मार्केट में कभी मत लगाओ।",
+          [E("Loan ka paisa: *kabhi nahi*", "red")], pops=[P("loan", "money_with_wings", "LOAN", "red", strike=True), P("ghar", "convenience_store", "GHAR KA KHARCHA", "red", strike=True), P("kabhi", "stop_sign", "KABHI NAHI", "red")]),
+        S("Shuru me *F and O* se door raho. Pehle cash market me chhoti quantity se process seekho.",
+          "शुरू में एफ़ एंड ओ से दूर रहो। पहले कैश मार्केट में छोटी क्वांटिटी से प्रोसेस सीखो।",
+          [E("Pehle *cash*, F&O baad me")], pops=[P("door", "warning", "F&O SE DOOR", "red"), P("cash", "money_bag", "CASH MARKET", "green"), P("process", "clipboard", "PROCESS SEEKHO", "gold")]),
+        S("Pehle teen mahine ka goal profit nahi, *rules* follow karna hai. Rules aa gaye, to baaki dheere aata hai.",
+          "पहले तीन महीने का गोल प्रॉफ़िट नहीं, रूल्स फ़ॉलो करना है। रूल्स आ गए, तो बाक़ी धीरे आता है।",
+          [E("Goal = *rules*")], pops=[P("profit", "money_bag", "PROFIT", "red", strike=True), P("rules", "clipboard", "RULES FOLLOW", "green", big=True), P("dheere", "turtle", "BAAKI DHEERE", "blue")]),
+        # 9 mistakes
+        S("Ab wo *galtiyan* jo almost har beginner karta hai.",
+          "अब वो ग़लतियाँ जो ऑलमोस्ट हर बिगिनर करता है।",
+          [C(9, "Beginner Galtiyan"), E("4 *galtiyan*", "red", at=0.35)], chapter=ch(9, "Beginner Galtiyan"), min=4,
+          pops=[P("galtiyan", "warning", "4 GALTIYAN", "red", big=True)]),
+        S("Ek: Telegram ya WhatsApp ki *tips* pe trade. Jo \"pakka profit\" bole, wo red flag hai.",
+          "एक: टेलीग्राम या व्हाट्सऐप की टिप्स पे ट्रेड। जो \"पक्का प्रॉफ़िट\" बोले, वो रेड फ़्लैग है।",
+          [E("1. *Tips* pe trade", "red")], pops=[P("telegram", "speech_balloon", "TELEGRAM / WHATSAPP", "blue"), P("pakka", "police_car_light", "PAKKA PROFIT = RED FLAG", "red")]),
+        S("Paise le ke stock advice sirf *SEBI registered* investment adviser ya research analyst de sakta hai. SEBI website pe registration check karo.",
+          "पैसे ले के स्टॉक एडवाइस सिर्फ़ सेबी रजिस्टर्ड इन्वेस्टमेंट एडवाइज़र या रिसर्च एनालिस्ट दे सकता है। सेबी वेबसाइट पे रजिस्ट्रेशन चेक करो।",
+          [E("Advice = *SEBI registered*")], pops=[P("sebi", "shield", "SEBI RA / IA", "green"), P("website", "magnifier", "SEBI WEBSITE", "blue"), P("registration", "receipt", "REG. CHECK", "gold")]),
+        S("Do: roz trade karna zaroori samajhna. Achha setup nahi, to *trade nahi*. Ye bhi ek decision hai.",
+          "दो: रोज़ ट्रेड करना ज़रूरी समझना। अच्छा सेटअप नहीं, तो ट्रेड नहीं। ये भी एक डिसीज़न है।",
+          [E("2. Roz trade *zaroori nahi*", "red")], pops=[P("roz", "calendar", "ROZ TRADE?", "red", strike=True), P("setup", "cross", "SETUP NAHI = TRADE NAHI", "gold"), P("decision", "check", "YE BHI DECISION", "green")]),
+        S("Teen: loss ke baad turant badi quantity se recover karne ki koshish. Isse *revenge trading* kehte hain.",
+          "तीन: लॉस के बाद तुरंत बड़ी क्वांटिटी से रिकवर करने की कोशिश। इसे रिवेंज ट्रेडिंग कहते हैं।",
+          [E("3. *Revenge* trading", "red")], pops=[P("loss", "chart_down", "LOSS", "red"), P("badi", "warning", "BADI QUANTITY", "red"), P("revenge", "fire", "REVENGE", "red")]),
+        S("Chaar: jaldi *ameer* banne ki umeed. Market seekhne me mahine lagte hain, din nahi.",
+          "चार: जल्दी अमीर बनने की उम्मीद। मार्केट सीखने में महीने लगते हैं, दिन नहीं।",
+          [E("4. Jaldi *ameer*?", "red")], pops=[P("ameer", "money_with_wings", "JALDI AMEER?", "red"), P("mahine", "calendar", "MAHINE LAGTE HAIN", "gold")]),
+        # 10 plan
+        S("Ab poora roadmap ek *plan* me. Pehle tees din: basics, account, candlestick, support resistance aur trend.",
+          "अब पूरा रोडमैप एक प्लान में। पहले तीस दिन: बेसिक्स, अकाउंट, कैंडलस्टिक, सपोर्ट रेज़िस्टेंस और ट्रेंड।",
+          [C(10, "90 Din Ka Plan"), E("Din *1-30*", at=0.3)], chapter=ch(10, "90 Din Ka Plan"),
+          pops=[P("tees", "calendar", "DIN 1-30", "blue"), P("basics", "books", "BASICS + ACCOUNT", "gold"), P("candlestick", "bar_chart", "CANDLE · S/R · TREND", "green")]),
+        S("Agle tees din: indicators, risk reward, position size, aur purane chart pe kam se kam *pachaas* example ka backtest.",
+          "अगले तीस दिन: इंडिकेटर्स, रिस्क रिवॉर्ड, पोज़िशन साइज़, और पुराने चार्ट पे कम से कम पचास एग्ज़ाम्पल का बैकटेस्ट।",
+          [E("Din *31-60*")], pops=[P("indicators", "stopwatch", "INDICATORS", "blue"), P("risk", "balance_scale", "RISK REWARD + SIZE", "gold"), P("pachaas", "hundred_points", "50 BACKTEST", "green")]),
+        S("Aakhri tees din: paper trading aur journal. Rules follow ho rahe hain, tabhi *chhote* paise se shuru.",
+          "आख़िरी तीस दिन: पेपर ट्रेडिंग और जर्नल। रूल्स फ़ॉलो हो रहे हैं, तभी छोटे पैसे से शुरू।",
+          [E("Din *61-90*")], pops=[P("paper", "notebook", "PAPER + JOURNAL", "gold"), P("rules", "check", "RULES OK?", "green"), P("chhote", "seedling", "TABHI CHHOTA START", "green")]),
+        S("Roz sirf *tees minute*. Ek concept, ek chart. Instagram pe hamari tees din wali series bhi isi raaste pe chalti hai.",
+          "रोज़ सिर्फ़ तीस मिनट। एक कॉन्सेप्ट, एक चार्ट। इंस्टाग्राम पे हमारी तीस दिन वाली सीरीज़ भी इसी रास्ते पे चलती है।",
+          [E("Roz *30 minute*")], pops=[P("tees", "alarm_clock", "ROZ 30 MIN", "gold", big=True), P("concept", "light_bulb", "1 CONCEPT · 1 CHART", "blue"), P("instagram", "mobile_phone", "30 DIN SERIES", "green")]),
+    ]
+    sc += quiz(11, [
+        ("Pehla sawaal. Shares kis account me rakhe jaate hain?", "पहला सवाल। शेयर्स किस अकाउंट में रखे जाते हैं?",
+         "Jawab: *demat* account. Shares ka locker.", "जवाब: डीमैट अकाउंट। शेयर्स का लॉकर।",
+         "Shares *kahan* rehte hain?", ["A · Demat", "B · Bank savings"], 0),
+        ("Doosra. Ek lakh ke account me, ek trade pe max kitna risk?", "दूसरा। एक लाख के अकाउंट में, एक ट्रेड पे मैक्स कितना रिस्क?",
+         "Jawab: *hazaar* rupaye. Yani ek percent.", "जवाब: हज़ार रुपये। यानी एक परसेंट।",
+         "₹1 lakh: max *risk*?", ["A · ₹1,000", "B · ₹10,000"], 0),
+        ("Teesra. Telegram pe \"pakka profit\" wali tip aayi. Sabse pehle kya karoge?",
+         "तीसरा। टेलीग्राम पे \"पक्का प्रॉफ़िट\" वाली टिप आई। सबसे पहले क्या करोगे?",
+         "Jawab: SEBI pe *registration* check. Guaranteed return ka waada hi sabse bada red flag hai.",
+         "जवाब: सेबी पे रजिस्ट्रेशन चेक। गारंटीड रिटर्न का वादा ही सबसे बड़ा रेड फ़्लैग है।",
+         "*Pakka profit* tip?", ["A · Turant trade", "B · SEBI check"], 1)])
+    sc += outro("Ek line yaad rakho. Market me *jaldi* nahi, sahi raasta jeetata hai.",
+                "एक लाइन याद रखो। मार्केट में जल्दी नहीं, सही रास्ता जीतता है।",
+                T(("Ek line yaad rakho", "thin"), ("Jaldi nahi,", "big"), ("*Sahi raasta*", "big")),
+                "Pehli chaar videos description me hain. Wahan se step by step shuru karo. Subscribe kar lo.",
+                "पहली चार वीडियोज़ डिस्क्रिप्शन में हैं। वहाँ से स्टेप बाय स्टेप शुरू करो। सब्सक्राइब कर लो।",
+                T(("Ab shuru karo", "thin"), ("*Video 1* se", "big"), ("Subscribe", "thin")))
+    links = ("Step by step videos:\n1. Chart Kaise Padhe: https://youtu.be/bqnS5rEyjdc\n2. Candlestick + Chart Patterns: https://youtu.be/f8E16RGRRJg\n"
+             "3. Indicators (RSI, MACD, MA): https://youtu.be/AFbdEFmfaGg\n4. Stop Loss + Risk Management: https://youtu.be/CE47VUrtB8o")
+    yt = {"title": "Share Market Kaise Sikhe? Zero Se Beginner Roadmap (Hindi, Step by Step)",
+          "description": desc("Share market kaise sikhe, zero se: share kya hai, demat account, investing vs trading, chart padhna, indicators, "
+                              "risk management, paper trading aur 90 din ka plan. Beginners ke liye seedha roadmap, bina kisi tip ke.\n\n" + links,
+                              "ROADMAP", "#ShareMarketKaiseSikhe #StockMarketForBeginners #ShareMarketHindi"),
+          "tags": ["share market kaise sikhe", "share market for beginners in hindi", "stock market kaise seekhe", "share market basics hindi",
+                   "trading kaise sikhe", "demat account kya hai", "investing vs trading hindi", "technical analysis for beginners",
+                   "risk management hindi", "share market roadmap", "stockwalo"],
+          "thumbs": [{"variant": 1, "big": "Zero Se|Share|Market", "small": "6 steps · 90 din plan", "tag": "BEGINNER ROADMAP"},
+                     {"variant": 2, "big": "Share Market|Kaise|Sikhe?", "small": "Step by step · Hindi", "tag": "90 DIN PLAN"},
+                     {"variant": 3, "big": "Pehle|Ye|Seekho", "small": "Tips nahi, sahi raasta", "tag": "BEGINNERS"}]}
+    return data, sc, yt, "Share Market Kaise Sikhe", "Next"
+
+
+# ------------------------------------------------------------------ Video 6: Fibonacci + 4 new chart patterns (new script, Kunal OK 24 Dec)
+def _path(anchors, seed, noise=0.35):
+    """Example closes through (index, price) anchors with small deterministic wiggles (charts say EXAMPLE)."""
+    import random
+    rnd, out = random.Random(seed), []
+    for (i0, p0), (i1, p1) in zip(anchors, anchors[1:]):
+        for i in range(i0, i1):
+            out.append(round(p0 + (p1 - p0) * (i - i0) / (i1 - i0) + rnd.uniform(-noise, noise), 2))
+    out.append(anchors[-1][1])
+    return {"c": out, "o0": round(anchors[0][1] - 0.4, 2)}
+
+
+def fib6():
+    data = {
+        "fib": _path([(0, 100), (14, 120), (22, 107.8), (34, 131)], 61, 0.45),
+        "cup": _path([(0, 120), (6, 113), (12, 108), (18, 109), (24, 114), (30, 119.5), (33, 117.5), (36, 119), (40, 124)], 62, 0.4),
+        "rw": _path([(0, 100), (5, 105), (8, 102.5), (13, 107), (16, 105.5), (20, 108.2), (22, 107.3), (24, 108.6), (30, 101)], 63, 0.25),
+        "rect": _path([(0, 100), (4, 110), (8, 100.6), (12, 109.6), (16, 100.8), (20, 109.8), (24, 101), (28, 109.5), (32, 116)], 64, 0.35),
+        "pen": _path([(0, 100), (8, 115), (11, 112.5), (13, 114.2), (15, 113), (17, 113.8), (22, 121)], 65, 0.25),
+    }
+    lo, hi = 100, 120
+    lv = lambda r: round(hi - (hi - lo) * r, 2)
+    fibl = [{"p": lv(r), "col": c, "label": f"{r * 100:.1f}%".replace(".0%", "%"), "dash": True}
+            for r, c in [(0.236, "blue"), (0.382, "green"), (0.5, "gold"), (0.618, "gold"), (0.786, "red")]]
+    FIB = lambda heading, frm=0, to=22, at=0, **kw: dict({"at": at, "type": "chart", "mode": "custom", "data": "fib", "from": frm, "to": to,
+                                                       "heading": heading, "hlines": fibl}, **kw)
+    CH = lambda d, heading, frm=0, to=None, at=0, **kw: dict({"at": at, "type": "chart", "mode": "custom", "data": d, "from": frm,
+                                                            "to": len(data[d]["c"]) - 1 if to is None else to, "heading": heading}, **kw)
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Price upar gaya, phir thoda gira, aur ek line pe aake *ruk* gaya. Log kehte hain, ye 61.8 percent wali line hai. Ye kya hai?",
+          "प्राइस ऊपर गया, फिर थोड़ा गिरा, और एक लाइन पे आके रुक गया। लोग कहते हैं, ये इकसठ पॉइंट आठ परसेंट वाली लाइन है। ये क्या है?",
+          [FIB("Ye line *kya hai?*", 0, 22, hlines=[fibl[3]])], min=5, chapter=ch(0, "Intro"),
+          pops=[P("upar", "chart_up", "UPAR", "green"), P("ruk", "stop_sign", "YAHAN RUKA", "gold"), P("61", "question", "61.8%?", "gold")]),
+        S("Aaj do cheezein. Pehle *Fibonacci*, phir chaar naye chart patterns.", "आज दो चीज़ें। पहले फ़िबोनाची, फिर चार नए चार्ट पैटर्न्स।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj *Fibonacci* + 4 patterns", "items": [
+              {"w": "01 · 02", "t": "Fibonacci levels", "d": "Retracement, kaise lagaye"}, {"w": "03", "t": "Extension + galtiyan", "d": "Kahan tak, kya nahi"},
+              {"w": "04 · 05", "t": "Cup and Handle + Wedge", "d": "Naye patterns"}, {"w": "06 · 07", "t": "Rectangle + Pennant", "d": "Range aur jhanda"}]}], min=7),
+        S("Har cheez seedhi bhasha me, *chart* ke saath. Aur end me ek chhota sa quiz.", "हर चीज़ सीधी भाषा में, चार्ट के साथ। और एंड में एक छोटा सा क्विज़।",
+          [E("Seedhi bhasha, *real chart*")], pops=[P("seedhi", "light_bulb", "SEEDHI BHASHA", "green"), P("chart", "bar_chart", "CHART KE SAATH", "blue"), P("quiz", "question", "END ME QUIZ", "gold")]),
+        S("Video kaam ki lage, to channel *subscribe* kar lo. Chalo, shuru karte hain.", "वीडियो काम की लगे, तो चैनल सब्सक्राइब कर लो। चलो, शुरू करते हैं।",
+          [E("Chalo *shuru*")], pops=[P("subscribe", "bell", "SUBSCRIBE", "red"), P("shuru", "rocket", "SHURU", "gold")]),
+        # 1 what is fib
+        S("*Fibonacci* ek number series hai. Zero, ek, ek, do, teen, paanch, aath, terah. Har number pichhle do numbers ka jod hai.",
+          "फ़िबोनाची एक नंबर सीरीज़ है। ज़ीरो, एक, एक, दो, तीन, पाँच, आठ, तेरह। हर नंबर पिछले दो नंबर्स का जोड़ है।",
+          [C(1, "Fibonacci Kya Hai"), E("0, 1, 1, 2, 3, *5, 8, 13*", at=0.3)], chapter=ch(1, "Fibonacci Kya Hai"),
+          pops=[P("series", "abacus", "NUMBER SERIES", "blue"), P("paanch", "plus", "2 + 3 = 5", "gold"), P("jod", "plus", "PICHHLE 2 KA JOD", "green")]),
+        S("Is series me ek number ko agle number se bhaag do, to lagbhag 0.618 aata hai. Isse *golden ratio* kehte hain.",
+          "इस सीरीज़ में एक नंबर को अगले नंबर से भाग दो, तो लगभग ज़ीरो पॉइंट छह एक आठ आता है। इसे गोल्डन रेशियो कहते हैं।",
+          [E("*0.618* = golden ratio")], pops=[P("bhaag", "divide", "55 ÷ 89", "blue"), P("0", "abacus", "≈ 0.618", "gold", big=True), P("golden", "sparkles", "GOLDEN RATIO", "gold")]),
+        S("Ye ratio phoolon, shankh aur buildings ke design me bhi dikhta hai. Isliye log ise *market* pe bhi lagate hain.",
+          "ये रेशियो फूलों, शंख और बिल्डिंग्स के डिज़ाइन में भी दिखता है। इसलिए लोग इसे मार्केट पे भी लगाते हैं।",
+          [E("Nature se *market* tak")], pops=[P("phoolon", "seedling", "PHOOL", "green"), P("shankh", "spiral", "SHANKH", "blue"), P("buildings", "classical_building", "BUILDINGS", "gold"), P("market", "chart_up", "MARKET", "green")]),
+        S("Par yaad rakho, market koi phool nahi. Fibonacci sirf levels dikhata hai, *guarantee* nahi deta.",
+          "पर याद रखो, मार्केट कोई फूल नहीं। फ़िबोनाची सिर्फ़ लेवल्स दिखाता है, गारंटी नहीं देता।",
+          [E("Levels haan, *guarantee* nahi", "red")], pops=[P("levels", "straight_ruler", "SIRF LEVELS", "blue"), P("guarantee", "cross", "GUARANTEE", "red", strike=True)]),
+        # 2 retracement
+        S("Market seedha nahi chalta. Upar jaata hai, phir thoda wapas aata hai. Is wapas aane ko *retracement* kehte hain.",
+          "मार्केट सीधा नहीं चलता। ऊपर जाता है, फिर थोड़ा वापस आता है। इस वापस आने को रिट्रेसमेंट कहते हैं।",
+          [C(2, "Retracement Levels"), CH("fib", "Wapas aana = *retracement*", 0, 22, at=0.3, hlines=[])], chapter=ch(2, "Retracement Levels"),
+          pops=[P("upar", "chart_up", "UPAR", "green"), P("wapas", "rewind", "THODA WAPAS", "red"), P("retracement", "magnifier", "RETRACEMENT", "gold")]),
+        S("Sawaal ye hai: wapas *kitna* aayega? Fibonacci kuch levels deta hai jahan log dhyan dete hain.",
+          "सवाल ये है: वापस कितना आएगा? फ़िबोनाची कुछ लेवल्स देता है जहाँ लोग ध्यान देते हैं।",
+          [FIB("Wapas *kitna?*", 0, 16)], pops=[P("kitna", "question", "KITNA WAPAS?", "gold"), P("levels", "straight_ruler", "FIB LEVELS", "blue")]),
+        S("Main levels hain: 23.6, 38.2, 50, 61.8 aur 78.6 *percent*.", "मेन लेवल्स हैं: तेईस पॉइंट छह, अड़तीस पॉइंट दो, पचास, इकसठ पॉइंट आठ और अठहत्तर पॉइंट छह परसेंट।",
+          [FIB("5 main *levels*", 0, 16)], min=6, pops=[P("main", "straight_ruler", "23.6 · 38.2 · 50", "blue"), P("aur", "straight_ruler", "61.8 · 78.6", "gold")]),
+        S("38.2 matlab move ka thoda sa hissa wapas. Strong trend me aksar itna hi *pullback* hota hai.",
+          "अड़तीस पॉइंट दो मतलब मूव का थोड़ा सा हिस्सा वापस। स्ट्रॉन्ग ट्रेंड में अक्सर इतना ही पुलबैक होता है।",
+          [FIB("38.2% = *halka* pullback", 0, 17, hlines=[fibl[1]])], pops=[P("thoda", "check", "THODA WAPAS", "green"), P("strong", "rocket", "STRONG TREND", "green")]),
+        S("50 percent asal me Fibonacci number *nahi* hai. Par traders ise itna dekhte hain ki ye bhi list me aa gaya.",
+          "पचास परसेंट असल में फ़िबोनाची नंबर नहीं है। पर ट्रेडर्स इसे इतना देखते हैं कि ये भी लिस्ट में आ गया।",
+          [FIB("50% = *Fibonacci nahi*", 0, 20, hlines=[fibl[2]])], pops=[P("50", "cross", "50% FIB NAHI", "red"), P("traders", "eyes", "PAR SAB DEKHTE", "gold")]),
+        S("61.8 ko *golden level* kehte hain. Bahut se traders yahan buyers ka wait karte hain.",
+          "इकसठ पॉइंट आठ को गोल्डन लेवल कहते हैं। बहुत से ट्रेडर्स यहाँ बायर्स का वेट करते हैं।",
+          [FIB("61.8% = *golden level*", 0, 24, hlines=[fibl[3]])], pops=[P("golden", "sparkles", "GOLDEN LEVEL", "gold", big=True), P("buyers", "eyes", "BUYERS KA WAIT", "green")]),
+        S("Seedhi chadhai socho: beech ki seedhi pe ruk ke saans lena normal hai. Neeche tak gir jaana, wo *khatra* hai.",
+          "सीढ़ी चढ़ाई सोचो: बीच की सीढ़ी पे रुक के साँस लेना नॉर्मल है। नीचे तक गिर जाना, वो ख़तरा है।",
+          [E("Seedhi pe *saans* lo")], pops=[P("seedhi", "classical_building", "SEEDHI", "gold", big=True), P("saans", "check", "RUKNA = NORMAL", "green"), P("khatra", "warning", "NEECHE GIRNA = KHATRA", "red")]),
+        # 3 how to draw
+        S("Fibonacci lagane ke liye do points chahiye: ek *swing low*, ek swing high.",
+          "फ़िबोनाची लगाने के लिए दो पॉइंट्स चाहिए: एक स्विंग लो, एक स्विंग हाई।",
+          [C(3, "Chart Pe Kaise Lagaye"), CH("fib", "*Swing low* → swing high", 0, 14, at=0.3, marks=[{"i": 0, "pos": "below", "text": "SWING LOW"}, {"i": 14, "pos": "above", "text": "SWING HIGH"}])],
+          chapter=ch(3, "Chart Pe Kaise Lagaye"), pops=[P("low", "chart_down", "SWING LOW", "red"), P("high", "chart_up", "SWING HIGH", "green")]),
+        S("Uptrend me swing low se swing high tak tool *kheencho*. Levels apne aap ban jaate hain.",
+          "अपट्रेंड में स्विंग लो से स्विंग हाई तक टूल खींचो। लेवल्स अपने आप बन जाते हैं।",
+          [FIB("Low → high *kheencho*", 0, 14)], pops=[P("uptrend", "chart_up", "UPTREND", "green"), P("kheencho", "writing_hand", "TOOL KHEENCHO", "gold"), P("levels", "straight_ruler", "LEVELS READY", "blue")]),
+        S("Downtrend me *ulta*: swing high se swing low tak.", "डाउनट्रेंड में उल्टा: स्विंग हाई से स्विंग लो तक।",
+          [E("Downtrend: *high → low*")], pops=[P("downtrend", "chart_down", "DOWNTREND", "red"), P("ulta", "rewind", "HIGH → LOW", "gold")]),
+        S("Sabse zaroori: swing *saaf* hona chahiye. Chhote chhote hil dul pe Fibonacci lagaoge, to har jagah line hi line hogi.",
+          "सबसे ज़रूरी: स्विंग साफ़ होना चाहिए। छोटे छोटे हिल डुल पे फ़िबोनाची लगाओगे, तो हर जगह लाइन ही लाइन होगी।",
+          [E("Swing *saaf* chahiye")], pops=[P("saaf", "sparkles", "SAAF SWING", "green"), P("hil", "spiral", "HIL-DUL", "red", strike=True), P("har", "warning", "LINE HI LINE", "red")]),
+        S("Bade timeframe pe lagao, jaise *daily*. Wahan levels zyada log dekhte hain.", "बड़े टाइमफ़्रेम पे लगाओ, जैसे डेली। वहाँ लेवल्स ज़्यादा लोग देखते हैं।",
+          [E("Pehle *daily* chart")], pops=[P("daily", "calendar", "DAILY CHART", "gold"), P("zyada", "eyes", "ZYADA LOG DEKHTE", "blue")]),
+        # 4 extension
+        S("Retracement batata hai price kitna wapas aaya. *Extension* batata hai pichhla high todne ke baad move kahan tak gaya.",
+          "रिट्रेसमेंट बताता है प्राइस कितना वापस आया। एक्सटेंशन बताता है पिछला हाई तोड़ने के बाद मूव कहाँ तक गया।",
+          [C(4, "Extension"), CH("fib", "High ke paar = *extension*", 0, 34, at=0.3,
+                                  hlines=[{"p": 120, "col": "blue", "label": "PICHHLA HIGH", "dash": True}])], chapter=ch(4, "Extension"),
+          pops=[P("retracement", "rewind", "RETRACEMENT = WAPAS", "blue"), P("extension", "rocket", "EXTENSION = AAGE", "green")]),
+        S("Common extension levels hain 127.2 aur *161.8* percent.", "कॉमन एक्सटेंशन लेवल्स हैं एक सौ सत्ताईस पॉइंट दो और एक सौ इकसठ पॉइंट आठ परसेंट।",
+          [CH("fib", "*127.2%* · *161.8%*", 0, 34, lo=98, hi=134, hlines=[{"p": round(lo + (hi - lo) * 1.272, 2), "col": "blue", "label": "127.2%", "dash": True},
+                                                        {"p": round(lo + (hi - lo) * 1.618, 2), "col": "gold", "label": "161.8%", "dash": True}])],
+          min=5, pops=[P("127", "straight_ruler", "127.2%", "blue"), P("161", "straight_ruler", "161.8%", "gold")]),
+        S("Bahut se traders in levels pe dekhte hain ki move *thak* raha hai ya nahi.", "बहुत से ट्रेडर्स इन लेवल्स पे देखते हैं कि मूव थक रहा है या नहीं।",
+          [E("Move *thak* raha?")], pops=[P("traders", "eyes", "TRADERS DEKHTE", "blue"), P("thak", "zzz", "MOVE THAKA?", "gold")]),
+        S("Par ye *bhavishyavani* nahi hai. Price 161.8 ke paar bhi ja sakta hai, aur pehle bhi ruk sakta hai.",
+          "पर ये भविष्यवाणी नहीं है। प्राइस एक सौ इकसठ पॉइंट आठ के पार भी जा सकता है, और पहले भी रुक सकता है।",
+          [E("*Bhavishyavani* nahi", "red")], pops=[P("bhavishyavani", "crystal", "BHAVISHYAVANI", "red", strike=True), P("paar", "chart_up", "PAAR BHI JA SAKTA", "green"), P("pehle", "stop_sign", "PEHLE BHI RUK SAKTA", "red")]),
+        # 5 mistakes
+        S("Pehli galti: har level pe *trade* lena. Paanch levels hain, to koi na koi to chhoo hi jayega.",
+          "पहली ग़लती: हर लेवल पे ट्रेड लेना। पाँच लेवल्स हैं, तो कोई न कोई तो छू ही जाएगा।",
+          [C(5, "Fibonacci Galtiyan"), E("1. Har level pe *trade*", "red", at=0.3)], chapter=ch(5, "Fibonacci Galtiyan"),
+          pops=[P("har", "cross", "HAR LEVEL PE TRADE", "red", strike=True), P("paanch", "straight_ruler", "5 LEVELS", "gold"), P("chhoo", "warning", "KOI NA KOI CHHOOYEGA", "red")]),
+        S("Doosri galti: galat swing chun-na, phir levels ko sahi saabit karne ke liye baar baar line *hilana*.",
+          "दूसरी ग़लती: ग़लत स्विंग चुनना, फिर लेवल्स को सही साबित करने के लिए बार बार लाइन हिलाना।",
+          [E("2. Line *hilana*", "red")], pops=[P("galat", "cross", "GALAT SWING", "red"), P("hilana", "spiral", "LINE HILANA", "red")]),
+        S("Teesri galti: *sirf* Fibonacci dekhna. Level tab kaam ka hai jab wahan support, candle ya volume bhi saath ho.",
+          "तीसरी ग़लती: सिर्फ़ फ़िबोनाची देखना। लेवल तब काम का है जब वहाँ सपोर्ट, कैंडल या वॉल्यूम भी साथ हो।",
+          [E("3. *Sirf* Fibonacci", "red")], pops=[P("sirf", "cross", "SIRF FIB", "red", strike=True), P("support", "brick", "SUPPORT", "green"), P("candle", "bar_chart", "CANDLE", "gold"), P("volume", "bar_chart", "VOLUME", "blue")]),
+        S("Isse *confluence* kehte hain. Ek jagah do teen reason, tabhi level strong.", "इसे कॉन्फ़्लुएंस कहते हैं। एक जगह दो तीन रीज़न, तभी लेवल स्ट्रॉन्ग।",
+          [E("*Confluence* = strong")], pops=[P("confluence", "bullseye", "CONFLUENCE", "gold", big=True), P("teen", "check", "2-3 REASON", "green")]),
+        # 6 cup and handle
+        S("Ab chart patterns. Pehla: *cup and handle*.", "अब चार्ट पैटर्न्स। पहला: कप एंड हैंडल।",
+          [C(6, "Cup and Handle"), CH("cup", "*Cup and Handle*", 0, 30, at=0.3)], chapter=ch(6, "Cup and Handle"), min=4,
+          pops=[P("cup", "trophy", "CUP AND HANDLE", "gold")]),
+        S("Price dheere dheere gira, *gol* bottom banaya, aur wapas upar aaya. Ye bana cup.",
+          "प्राइस धीरे धीरे गिरा, गोल बॉटम बनाया, और वापस ऊपर आया। ये बना कप।",
+          [CH("cup", "Gol bottom = *cup*", 0, 30)], pops=[P("gira", "chart_down", "DHEERE GIRA", "red"), P("gol", "spiral", "GOL BOTTOM", "gold"), P("upar", "chart_up", "WAPAS UPAR", "green")]),
+        S("Phir upar pahunch ke thoda sa neeche aaya, chhota sa. Ye bana *handle*.", "फिर ऊपर पहुँच के थोड़ा सा नीचे आया, छोटा सा। ये बना हैंडल।",
+          [CH("cup", "Chhota dip = *handle*", 0, 36)], pops=[P("neeche", "chart_down", "CHHOTA DIP", "red"), P("handle", "check", "HANDLE", "gold")]),
+        S("Chai ke cup jaisa: gol *katori*, aur side me chhota handle.", "चाय के कप जैसा: गोल कटोरी, और साइड में छोटा हैंडल।",
+          [E("Chai ka *cup*")], pops=[P("chai", "trophy", "CHAI KA CUP", "gold", big=True), P("katori", "spiral", "GOL KATORI", "blue"), P("handle", "check", "CHHOTA HANDLE", "green")]),
+        S("Pattern tab poora hota hai jab price cup ke upar wale *kinare* ko todta hai. Usse pehle bas shape hai.",
+          "पैटर्न तब पूरा होता है जब प्राइस कप के ऊपर वाले किनारे को तोड़ता है। उससे पहले बस शेप है।",
+          [CH("cup", "Kinara toota = *poora*", 0, 40, hlines=[{"p": 120, "col": "gold", "label": "KINARA", "dash": True}])],
+          pops=[P("kinare", "collision", "KINARA TOOTA", "green"), P("shape", "question", "PEHLE = BAS SHAPE", "gold")]),
+        # 7 wedge
+        S("Doosra pattern: *wedge*. Do lines, jo dheere dheere paas aati hain, aur dono ek hi taraf jhuki hoti hain.",
+          "दूसरा पैटर्न: वेज। दो लाइन्स, जो धीरे धीरे पास आती हैं, और दोनों एक ही तरफ़ झुकी होती हैं।",
+          [C(7, "Wedge"), CH("rw", "*Wedge* = do jhuki lines", 0, 24, at=0.3)], chapter=ch(7, "Wedge"),
+          pops=[P("wedge", "straight_ruler", "WEDGE", "gold"), P("paas", "arrow_right", "LINES PAAS", "blue"), P("jhuki", "chart_up", "EK HI TARAF JHUKI", "green")]),
+        S("Rising wedge: dono lines upar jaa rahi, par upar wali dheemi. Price chadh raha hai, par *taqat* kam ho rahi hai.",
+          "राइज़िंग वेज: दोनों लाइन्स ऊपर जा रहीं, पर ऊपर वाली धीमी। प्राइस चढ़ रहा है, पर ताक़त कम हो रही है।",
+          [CH("rw", "Rising wedge: *taqat kam*", 0, 24)], pops=[P("rising", "chart_up", "RISING WEDGE", "green"), P("dheemi", "turtle", "UPAR WALI DHEEMI", "blue"), P("taqat", "hourglass_not_done", "TAQAT KAM", "red")]),
+        S("Rising wedge aksar *neeche* toot-ta hai. Aksar, hamesha nahi.", "राइज़िंग वेज अक्सर नीचे टूटता है। अक्सर, हमेशा नहीं।",
+          [CH("rw", "Aksar *neeche* toota", 0, 30, hstyle="red")], pops=[P("neeche", "chart_down", "AKSAR NEECHE", "red"), P("hamesha", "cross", "HAMESHA NAHI", "gold")]),
+        S("Falling wedge iska *ulta*. Dono lines neeche, aur aksar upar ki taraf toot-ta hai.", "फ़ॉलिंग वेज इसका उल्टा। दोनों लाइन्स नीचे, और अक्सर ऊपर की तरफ़ टूटता है।",
+          [E("Falling wedge = *ulta*")], pops=[P("falling", "chart_down", "FALLING WEDGE", "red"), P("upar", "chart_up", "AKSAR UPAR", "green")]),
+        S("Galti: wedge ke andar hi andaza laga ke kood jaana. *Breakout* ka wait karo.", "ग़लती: वेज के अंदर ही अंदाज़ा लगा के कूद जाना। ब्रेकआउट का वेट करो।",
+          [E("Pehle *breakout*", "red")], pops=[P("andaza", "thinking_face", "ANDAZA", "red", strike=True), P("breakout", "collision", "BREAKOUT KA WAIT", "green")]),
+        # 8 rectangle
+        S("Teesra pattern: *rectangle*. Price ek seedhe upar aur seedhe neeche level ke beech ghoomta rehta hai.",
+          "तीसरा पैटर्न: रेक्टेंगल। प्राइस एक सीधे ऊपर और सीधे नीचे लेवल के बीच घूमता रहता है।",
+          [C(8, "Rectangle"), CH("rect", "*Rectangle* = range", 0, 28, at=0.3, zones=[{"lo": 100.3, "hi": 110.1, "col": "blue"}])], chapter=ch(8, "Rectangle"),
+          pops=[P("rectangle", "straight_ruler", "RECTANGLE", "gold"), P("ghoomta", "spiral", "RANGE ME GHOOMTA", "blue")]),
+        S("Upar resistance, neeche support. Beech me buyers aur sellers ki *rassa kashi*.", "ऊपर रेज़िस्टेंस, नीचे सपोर्ट। बीच में बायर्स और सेलर्स की रस्सा कशी।",
+          [CH("rect", "Buyers vs sellers *rassa kashi*", 0, 28, hlines=[{"p": 110, "col": "red", "label": "RESISTANCE"}, {"p": 100.4, "col": "green", "label": "SUPPORT"}])],
+          pops=[P("resistance", "brick", "RESISTANCE", "red"), P("support", "brick", "SUPPORT", "green"), P("rassa", "balance_scale", "RASSA KASHI", "gold")]),
+        S("Jab price kisi ek side ko *volume* ke saath todta hai, tab rectangle ka faisla hota hai.", "जब प्राइस किसी एक साइड को वॉल्यूम के साथ तोड़ता है, तब रेक्टेंगल का फ़ैसला होता है।",
+          [CH("rect", "Volume + toota = *faisla*", 0, 32, hlines=[{"p": 110, "col": "gold", "label": "RESISTANCE"}])],
+          pops=[P("volume", "bar_chart", "VOLUME SAATH", "blue"), P("faisla", "collision", "FAISLA", "green")]),
+        S("Beech me hi trade lena sabse *risky* hai. Wahan direction pata hi nahi.", "बीच में ही ट्रेड लेना सबसे रिस्की है। वहाँ डायरेक्शन पता ही नहीं।",
+          [E("Beech me = *risky*", "red")], pops=[P("beech", "warning", "BEECH ME TRADE", "red"), P("direction", "question", "DIRECTION?", "gold")]),
+        # 9 pennant
+        S("Chautha pattern: *pennant*. Pehle ek tez move, jaise ek lamba danda.", "चौथा पैटर्न: पेनेंट। पहले एक तेज़ मूव, जैसे एक लंबा डंडा।",
+          [C(9, "Pennant"), CH("pen", "Pehle *danda*", 0, 8, at=0.3)], chapter=ch(9, "Pennant"),
+          pops=[P("pennant", "straight_ruler", "PENNANT", "gold"), P("tez", "rocket", "TEZ MOVE", "green"), P("danda", "straight_ruler", "DANDA", "blue")]),
+        S("Phir chhota sa triangle, jahan price thoda *aaram* karta hai. Ye hai jhanda.", "फिर छोटा सा ट्रायंगल, जहाँ प्राइस थोड़ा आराम करता है। ये है झंडा।",
+          [CH("pen", "Phir chhota *jhanda*", 0, 17)], pops=[P("triangle", "straight_ruler", "CHHOTA TRIANGLE", "blue"), P("aaram", "zzz", "AARAM", "gold"), P("jhanda", "check", "JHANDA", "green")]),
+        S("Flag me lines parallel hoti hain. Pennant me lines *paas* aati hain. Bas itna fark.", "फ़्लैग में लाइन्स पैरेलल होती हैं। पेनेंट में लाइन्स पास आती हैं। बस इतना फ़र्क।",
+          [E("Flag vs *Pennant*")], pops=[P("flag", "straight_ruler", "FLAG = PARALLEL", "blue"), P("paas", "arrow_right", "PENNANT = PAAS", "gold")]),
+        S("Pennant chhota hota hai, kuch hi candles ka. Bahut *lamba* chale, to wo pennant nahi raha.", "पेनेंट छोटा होता है, कुछ ही कैंडल्स का। बहुत लंबा चले, तो वो पेनेंट नहीं रहा।",
+          [CH("pen", "Chhota = *pennant*", 0, 22)], pops=[P("chhota", "check", "KUCH CANDLES", "green"), P("lamba", "cross", "LAMBA = PENNANT NAHI", "red")]),
+        # 10 combine
+        S("Ab dono ko saath *jodo*. Pattern shape dikhata hai, Fibonacci level dikhata hai.", "अब दोनों को साथ जोड़ो। पैटर्न शेप दिखाता है, फ़िबोनाची लेवल दिखाता है।",
+          [C(10, "Pattern + Fibonacci"), E("Pattern + *Fibonacci*", at=0.3)], chapter=ch(10, "Pattern + Fibonacci"),
+          pops=[P("pattern", "puzzle_piece", "PATTERN = SHAPE", "blue"), P("fibonacci", "straight_ruler", "FIB = LEVEL", "gold")]),
+        S("Jaise handle ka neeche wala point 38.2 ya 50 ke paas ho, to wo level aur bhi *dhyan* dene layak.",
+          "जैसे हैंडल का नीचे वाला पॉइंट अड़तीस पॉइंट दो या पचास के पास हो, तो वो लेवल और भी ध्यान देने लायक।",
+          [E("Handle + Fib = *dhyan do*")], pops=[P("handle", "trophy", "HANDLE", "gold"), P("38", "straight_ruler", "38.2 / 50", "blue"), P("dhyan", "eyes", "DHYAN DO", "green")]),
+        S("Checklist: trend kya hai? Pattern poora hua? Level pe confluence hai? *Volume* saath hai?",
+          "चेकलिस्ट: ट्रेंड क्या है? पैटर्न पूरा हुआ? लेवल पे कॉन्फ़्लुएंस है? वॉल्यूम साथ है?",
+          [E("*Checklist*")], pops=[P("trend", "chart_up", "1. TREND", "green"), P("pattern", "check", "2. PATTERN POORA", "gold"), P("confluence", "bullseye", "3. CONFLUENCE", "blue"), P("volume", "bar_chart", "4. VOLUME", "green")]),
+        S("Aur sabse pehle: *stop loss* kahan, aur risk kitna. Ye video four me detail me hai.", "और सबसे पहले: स्टॉप लॉस कहाँ, और रिस्क कितना। ये वीडियो फ़ोर में डिटेल में है।",
+          [E("Pehle *stop loss*")], pops=[P("stop", "stop_sign", "STOP LOSS", "red"), P("risk", "shield", "RISK KITNA", "gold"), P("video", "video_camera", "VIDEO 4", "blue")]),
+    ]
+    sc += quiz(11, [
+        ("Pehla sawaal. Golden ratio kaunsa level hai? 50, ya 61.8?", "पहला सवाल। गोल्डन रेशियो कौनसा लेवल है? पचास, या इकसठ पॉइंट आठ?",
+         "Jawab: *61.8*. 50 asal me Fibonacci number hi nahi hai.", "जवाब: इकसठ पॉइंट आठ। पचास असल में फ़िबोनाची नंबर ही नहीं है।",
+         "*Golden* level?", ["A · 50%", "B · 61.8%"], 1),
+        ("Doosra. Rising wedge aksar kis taraf toot-ta hai?", "दूसरा। राइज़िंग वेज अक्सर किस तरफ़ टूटता है?",
+         "Jawab: *neeche*. Par aksar, hamesha nahi. Breakout ka wait karo.", "जवाब: नीचे। पर अक्सर, हमेशा नहीं। ब्रेकआउट का वेट करो।",
+         "*Rising wedge* kidhar?", ["A · Upar", "B · Neeche"], 1),
+        ("Teesra. Cup and handle poora kab hota hai? Handle bante hi, ya kinara tootne pe?",
+         "तीसरा। कप एंड हैंडल पूरा कब होता है? हैंडल बनते ही, या किनारा टूटने पे?",
+         "Jawab: *kinara* tootne pe. Usse pehle bas shape hai.", "जवाब: किनारा टूटने पे। उससे पहले बस शेप है।",
+         "Cup and handle *poora* kab?", ["A · Handle bante hi", "B · Kinara tootne pe"], 1)])
+    sc += outro("Ek line yaad rakho. Fibonacci ya pattern *akele* kuch nahi. Level, pattern aur risk, teeno saath.",
+                "एक लाइन याद रखो। फ़िबोनाची या पैटर्न अकेले कुछ नहीं। लेवल, पैटर्न और रिस्क, तीनों साथ।",
+                T(("Ek line yaad rakho", "thin"), ("Level + Pattern", "big"), ("+ *Risk*", "big")),
+                "Pehli paanch videos description me hain. Subscribe kar lo, agli video miss mat karna.",
+                "पहली पाँच वीडियोज़ डिस्क्रिप्शन में हैं। सब्सक्राइब कर लो, अगली वीडियो मिस मत करना।",
+                T(("Pehli 5 videos", "thin"), ("*Description* me", "big"), ("Subscribe", "thin")))
+    links = ("Step by step videos:\n1. Chart Kaise Padhe: https://youtu.be/bqnS5rEyjdc\n2. Candlestick + Chart Patterns: https://youtu.be/f8E16RGRRJg\n"
+             "3. Indicators (RSI, MACD, MA): https://youtu.be/AFbdEFmfaGg\n4. Stop Loss + Risk Management: https://youtu.be/CE47VUrtB8o\n"
+             "5. Share Market Kaise Sikhe (Roadmap): https://youtu.be/1Ybhqu36gi4")
+    yt = {"title": "Fibonacci Retracement Hindi Mein + 4 Chart Patterns (Cup and Handle, Wedge, Rectangle, Pennant)",
+          "description": desc("Fibonacci retracement Hindi mein: golden ratio 61.8, levels kaise lagaye, extension 161.8, aur common galtiyan. "
+                              "Saath me 4 chart patterns: cup and handle, rising aur falling wedge, rectangle aur pennant. Beginners ke liye, real chart ke saath.\n\n" + links,
+                              "FIBONACCI", "#Fibonacci #ChartPatterns #TechnicalAnalysisHindi"),
+          "tags": ["fibonacci retracement in hindi", "fibonacci kaise lagaye", "golden ratio trading", "fibonacci extension", "cup and handle pattern",
+                   "rising wedge falling wedge", "rectangle pattern", "pennant pattern", "chart patterns hindi", "technical analysis hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "61.8% Ka|Raaz|Fibonacci", "small": "Fibonacci + 4 patterns · Hindi", "tag": "GOLDEN RATIO"},
+                     {"variant": 2, "big": "Fibonacci|Hindi|Mein", "small": "Cup · Wedge · Rectangle · Pennant", "tag": "4 PATTERNS"},
+                     {"variant": 3, "big": "Ye Line|Dekhi?|61.8%", "small": "Retracement simple bhasha me", "tag": "BEGINNERS"}]}
+    return data, sc, yt, "Fibonacci + Chart Patterns", "Next"
+
+
+# ------------------------------------------------------------------ Video 7: market kyu gir raha hai (2026 story)
+# Facts (checked 24 Dec 2026): marketcalls.in 2026 year in review (data to 22 Dec): Nifty 2025 close 26,129.60, only record close
+# 2 Jan 2026, low 22,231.80 on 8 Oct (-15.56% from peak), 25,465.20 on 22 Dec (-2.54% YTD); FII net -Rs 3,15,168.8 cr (sold on 152 of
+# 241 sessions), DII +Rs 6,79,787.2 cr (bought on 147 of those 152 days), November FII +Rs 1.36 lakh cr.
+# kalingatv.com 22 Dec 2026: US 10-year yield back above 5%, Brent $85-90, West Asia / Hormuz tension, year-end selling, new listings.
+# newkerala.com 12 Dec 2026 (AMFI): November SIP inflow Rs 31,965 crore.
+def crash7():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("2 January 2026. Nifty record pe tha. Aur 8 October tak wahi Nifty *pandrah percent* se zyada gir chuka tha.",
+          "दो जनवरी दो हज़ार छब्बीस। निफ़्टी रिकॉर्ड पे था। और आठ अक्टूबर तक वही निफ़्टी पंद्रह परसेंट से ज़्यादा गिर चुका था।",
+          [E("2026: Nifty *-15%*", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("january", "trophy", "2 JAN: RECORD", "green"), P("october", "calendar", "8 OCT", "blue"), P("pandrah", "chart_down", "-15.6%", "red", big=True)]),
+        S("Phir November me thoda sambhla, aur December me phir girne laga. Sab pooch rahe hain: *market kyu gir raha hai?*",
+          "फिर नवंबर में थोड़ा संभला, और दिसंबर में फिर गिरने लगा। सब पूछ रहे हैं: मार्केट क्यों गिर रहा है?",
+          [E("Market *kyu gir raha hai?*")], pops=[P("november", "chart_up", "NOV: SAMBHLA", "green"), P("december", "chart_down", "DEC: PHIR GIRA", "red"), P("kyu", "question", "KYU?", "gold")]),
+        S("Aaj poori kahani, *asli numbers* ke saath. Kaun bech raha hai, kyu bech raha hai, aur market ko kisne sambhala.",
+          "आज पूरी कहानी, असली नंबर्स के साथ। कौन बेच रहा है, क्यों बेच रहा है, और मार्केट को किसने संभाला।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj ki *kahani*", "items": [
+              {"w": "01", "t": "2026 ki timeline", "d": "Record se -15% tak"}, {"w": "02 · 03", "t": "FII + US bond yield", "d": "Paisa bahar kyu gaya"},
+              {"w": "04", "t": "Crude oil + tension", "d": "Tel ka bill"}, {"w": "05 · 06", "t": "SIP ne sambhala", "d": "Aur aapke liye matlab"}]}], min=7),
+        S("Koi tip nahi, koi prediction nahi. Sirf samajh. Video kaam ki lage, to *subscribe* kar lo.",
+          "कोई टिप नहीं, कोई प्रेडिक्शन नहीं। सिर्फ़ समझ। वीडियो काम की लगे, तो सब्सक्राइब कर लो।",
+          [E("Sirf *samajh*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("prediction", "crystal", "NO PREDICTION", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 timeline
+        S("Pehle timeline. 2025 ke end me Nifty lagbhag *26,130* pe band hua tha.",
+          "पहले टाइमलाइन। दो हज़ार पच्चीस के एंड में निफ़्टी लगभग छब्बीस हज़ार एक सौ तीस पे बंद हुआ था।",
+          [C(1, "2026 Ki Timeline"), E("Start: *26,130*", at=0.3)], chapter=ch(1, "2026 Ki Timeline"),
+          pops=[P("2025", "calendar", "31 DEC 2025", "blue"), P("26", "bar_chart", "NIFTY 26,130", "gold", big=True)]),
+        S("2 January ko record close aaya. Aur dhyan do, poore saal me ye *ek hi* record close tha.",
+          "दो जनवरी को रिकॉर्ड क्लोज़ आया। और ध्यान दो, पूरे साल में ये एक ही रिकॉर्ड क्लोज़ था।",
+          [E("Saal ka *ek hi* record")], pops=[P("record", "trophy", "2 JAN RECORD", "green"), P("ek", "warning", "SIRF 1 BAAR", "gold")]),
+        S("Phir girawat shuru. 8 October ko Nifty *22,232* tak aa gaya. Peak se lagbhag saadhe pandrah percent neeche.",
+          "फिर गिरावट शुरू। आठ अक्टूबर को निफ़्टी बाईस हज़ार दो सौ बत्तीस तक आ गया। पीक से लगभग साढ़े पंद्रह परसेंट नीचे।",
+          [E("8 Oct: *22,232*", "red")], pops=[P("girawat", "chart_down", "GIRAWAT", "red"), P("22", "bar_chart", "22,232", "red", big=True), P("peak", "chart_down", "PEAK SE -15.6%", "red")]),
+        S("November me foreign investors ne achhi kharidaari ki, aur market *sambhla*.",
+          "नवंबर में फ़ॉरेन इन्वेस्टर्स ने अच्छी ख़रीदारी की, और मार्केट संभला।",
+          [E("November: *sambhla*")], pops=[P("november", "calendar", "NOVEMBER", "blue"), P("kharidaari", "money_bag", "FII BUY ₹1.36 LAKH CR", "green"), P("sambhla", "chart_up", "RECOVERY", "green")]),
+        S("Aur 22 December ko Nifty *25,465* pe tha. Yani saal shuru hone se abhi bhi lagbhag dhai percent neeche.",
+          "और बाईस दिसंबर को निफ़्टी पच्चीस हज़ार चार सौ पैंसठ पे था। यानी साल शुरू होने से अभी भी लगभग ढाई परसेंट नीचे।",
+          [E("22 Dec: *25,465*")], pops=[P("22", "calendar", "22 DEC", "blue"), P("25", "bar_chart", "25,465", "gold", big=True), P("dhai", "chart_down", "YTD -2.5%", "red")]),
+        S("Matlab saal bhar ka hisaab: pehle bada *gadda*, phir aadha bhara, aur abhi phir hil raha hai.",
+          "मतलब साल भर का हिसाब: पहले बड़ा गड्ढा, फिर आधा भरा, और अभी फिर हिल रहा है।",
+          [E("Gadda, *recovery*, phir hilna")], pops=[P("gadda", "collision", "BADA GADDA", "red"), P("bhara", "chart_up", "AADHA BHARA", "green"), P("hil", "spiral", "PHIR HIL RAHA", "gold")]),
+        # 2 FII
+        S("Ab sabse bada reason: *FII*. Matlab foreign institutional investors, videsh ke bade funds.",
+          "अब सबसे बड़ा रीज़न: एफ़ आई आई। मतलब फ़ॉरेन इंस्टिट्यूशनल इन्वेस्टर्स, विदेश के बड़े फ़ंड्स।",
+          [C(2, "Reason 1: FII Selling"), E("*FII* = videsh ke funds", at=0.3)], chapter=ch(2, "Reason 1: FII Selling"),
+          pops=[P("fii", "world_map", "FII", "blue", big=True), P("videsh", "bank", "VIDESH KE FUNDS", "gold")]),
+        S("2026 me 22 December tak FII ne cash market me lagbhag *3.15 lakh crore* rupaye ke shares net beche.",
+          "दो हज़ार छब्बीस में बाईस दिसंबर तक एफ़ आई आई ने कैश मार्केट में लगभग तीन पॉइंट एक पाँच लाख करोड़ रुपये के शेयर्स नेट बेचे।",
+          [E("FII: *-₹3.15 lakh cr*", "red")], pops=[P("2026", "calendar", "1 JAN – 22 DEC", "blue"), P("3", "money_with_wings", "-₹3.15 LAKH CR", "red", big=True)]),
+        S("241 trading dino me se *152 din* wo bechne wale side pe the.",
+          "दो सौ इकतालीस ट्रेडिंग दिनों में से एक सौ बावन दिन वो बेचने वाले साइड पे थे।",
+          [E("*152 / 241* din bechna")], pops=[P("241", "calendar", "241 DIN", "blue"), P("152", "chart_down", "152 DIN SELL", "red", big=True)]),
+        S("Jab itna bada khiladi baar baar bechta hai, to price pe *dabaav* aata hi hai. Bechne wale zyada, price neeche.",
+          "जब इतना बड़ा खिलाड़ी बार बार बेचता है, तो प्राइस पे दबाव आता ही है। बेचने वाले ज़्यादा, प्राइस नीचे।",
+          [E("Bechne wale zyada = *dabaav*")], pops=[P("khiladi", "person", "BADA KHILADI", "blue"), P("dabaav", "chart_down", "DABAAV", "red"), P("price", "chart_down", "PRICE ↓", "red")]),
+        # 3 US yields
+        S("Par FII bech kyu rahe hain? Ek bada kaaran: America me *bond yield*.",
+          "पर एफ़ आई आई बेच क्यों रहे हैं? एक बड़ा कारण: अमेरिका में बॉन्ड यील्ड।",
+          [C(3, "Reason 2: US Bond Yield"), E("Kaaran: *US bond yield*", at=0.3)], chapter=ch(3, "Reason 2: US Bond Yield"),
+          pops=[P("kyu", "question", "KYU BECH RAHE?", "gold"), P("bond", "bank", "US BOND YIELD", "blue", big=True)]),
+        S("Bond yield matlab sarkar ko udhaar dene pe milne wala byaaj. December me America ka 10 saal ka yield phir *5 percent* ke upar gaya.",
+          "बॉन्ड यील्ड मतलब सरकार को उधार देने पे मिलने वाला ब्याज। दिसंबर में अमेरिका का दस साल का यील्ड फिर पाँच परसेंट के ऊपर गया।",
+          [E("US 10Y yield *> 5%*")], pops=[P("byaaj", "money_bag", "BYAAJ", "gold"), P("10", "calendar", "10 SAAL", "blue"), P("5", "chart_up", "> 5%", "red", big=True)]),
+        S("Socho, ghar ke paas bank *safe* 5 percent de raha hai. To door ke risky bazaar me paisa kyu rakhoge?",
+          "सोचो, घर के पास बैंक सेफ़ पाँच परसेंट दे रहा है। तो दूर के रिस्की बाज़ार में पैसा क्यों रखोगे?",
+          [E("Ghar pe *safe* 5%")], pops=[P("bank", "bank", "GHAR PE SAFE 5%", "green", big=True), P("risky", "warning", "DOOR KA RISKY BAZAAR", "red")]),
+        S("Bade funds bhi yahi sochte hain. Isliye US yield badhta hai, to paisa emerging markets se *wapas* America jaata hai.",
+          "बड़े फ़ंड्स भी यही सोचते हैं। इसलिए यू एस यील्ड बढ़ता है, तो पैसा इमर्जिंग मार्केट्स से वापस अमेरिका जाता है।",
+          [E("Paisa *wapas* America")], pops=[P("yield", "chart_up", "YIELD ↑", "red"), P("wapas", "arrow_right", "PAISA WAPAS US", "blue"), P("america", "world_map", "AMERICA", "gold")]),
+        S("Aur jab dollar mazboot hota hai, to videshi investor ke liye rupee me kamaai *kam* dikhti hai. Ek aur wajah bechne ki.",
+          "और जब डॉलर मज़बूत होता है, तो विदेशी इन्वेस्टर के लिए रुपये में कमाई कम दिखती है। एक और वजह बेचने की।",
+          [E("Dollar *mazboot*")], pops=[P("dollar", "money_bag", "DOLLAR MAZBOOT", "green"), P("kam", "chart_down", "RUPEE KAMAAI KAM", "red")]),
+        # 4 oil
+        S("Teesra reason: *crude oil*. India apna zyada tar tel bahar se khareedta hai.",
+          "तीसरा रीज़न: क्रूड ऑयल। इंडिया अपना ज़्यादा तर तेल बाहर से ख़रीदता है।",
+          [C(4, "Reason 3: Crude Oil"), E("Reason 3: *crude oil*", at=0.3)], chapter=ch(4, "Reason 3: Crude Oil"),
+          pops=[P("crude", "droplet", "CRUDE OIL", "gold", big=True), P("bahar", "world_map", "ZYADA TAR IMPORT", "blue")]),
+        S("2026 me West Asia me tension rahi. Tel ke raaste pe khatre ki khabron se crude kai baar *100 dollar* ke paar gaya.",
+          "दो हज़ार छब्बीस में वेस्ट एशिया में टेंशन रही। तेल के रास्ते पे ख़तरे की ख़बरों से क्रूड कई बार सौ डॉलर के पार गया।",
+          [E("Crude *$100+*", "red")], pops=[P("tension", "warning", "WEST ASIA TENSION", "red"), P("raaste", "newspaper", "TEL KA RAASTA", "gold"), P("100", "chart_up", "$100+", "red", big=True)]),
+        S("Tel mehnga matlab petrol, transport, sab mehnga. Companies ka kharcha badhta hai, aur *mehngai* ka darr bhi.",
+          "तेल महँगा मतलब पेट्रोल, ट्रांसपोर्ट, सब महँगा। कंपनीज़ का ख़र्चा बढ़ता है, और महँगाई का डर भी।",
+          [E("Tel mehnga = *sab mehnga*")], pops=[P("petrol", "racing_car", "PETROL", "red"), P("companies", "classical_building", "KHARCHA ↑", "red"), P("mehngai", "fire", "MEHNGAI KA DARR", "red")]),
+        S("Ghar ka budget jaisa socho: gas cylinder mehnga hua, to baaki kharche *kaatne* padte hain. Company ke saath bhi yahi.",
+          "घर का बजट जैसा सोचो: गैस सिलेंडर महँगा हुआ, तो बाक़ी ख़र्चे काटने पड़ते हैं। कंपनी के साथ भी यही।",
+          [E("Ghar ka *budget*")], pops=[P("budget", "receipt", "GHAR KA BUDGET", "gold", big=True), P("kaatne", "cross", "BAAKI KHARCHE KAATO", "red")]),
+        # 5 other
+        S("Aur kuch chhote kaaran bhi. Saal ke end me videshi funds *chhuttiyon* se pehle position kam karte hain.",
+          "और कुछ छोटे कारण भी। साल के एंड में विदेशी फ़ंड्स छुट्टियों से पहले पोज़िशन कम करते हैं।",
+          [C(5, "Aur Kaaran"), E("Year-end *selling*", at=0.3)], chapter=ch(5, "Aur Kaaran"),
+          pops=[P("chhuttiyon", "calendar", "CHHUTTIYAN", "blue"), P("position", "chart_down", "POSITION KAM", "red")]),
+        S("November ki tezi ke baad *profit booking* bhi hui. Jo chadha, usme se log munafa nikaalte hain.",
+          "नवंबर की तेज़ी के बाद प्रॉफ़िट बुकिंग भी हुई। जो चढ़ा, उसमें से लोग मुनाफ़ा निकालते हैं।",
+          [E("*Profit booking*")], pops=[P("tezi", "chart_up", "NOV TEZI", "green"), P("profit", "money_bag", "PROFIT BOOKING", "gold")]),
+        S("Aur bahut saare naye *IPO* aaye. Naye shares me paisa lagta hai, to purane shares se kuch paisa nikalta hai.",
+          "और बहुत सारे नए आई पी ओ आए। नए शेयर्स में पैसा लगता है, तो पुराने शेयर्स से कुछ पैसा निकलता है।",
+          [E("Naye *IPO* = paisa bata")], pops=[P("ipo", "rocket", "NAYE IPO", "blue"), P("purane", "arrow_right", "PAISA BATA", "gold")]),
+        # 6 who held
+        S("Ab kahani ka doosra hissa. Itni bikwaali ke baad bhi market *toota* kyu nahi?",
+          "अब कहानी का दूसरा हिस्सा। इतनी बिकवाली के बाद भी मार्केट टूटा क्यों नहीं?",
+          [C(6, "Market Ko Kisne Sambhala"), E("Market *toota* kyu nahi?", at=0.3)], chapter=ch(6, "Market Ko Kisne Sambhala"),
+          pops=[P("bikwaali", "chart_down", "ITNI BIKWAALI", "red"), P("toota", "shield", "PHIR BHI TIKA", "green")]),
+        S("Jawab: *DII*. Matlab Indian institutions, jaise mutual funds aur insurance companies.",
+          "जवाब: डी आई आई। मतलब इंडियन इंस्टिट्यूशन्स, जैसे म्यूचुअल फ़ंड्स और इंश्योरेंस कंपनीज़।",
+          [E("*DII* = desi funds")], pops=[P("dii", "shield", "DII", "green", big=True), P("mutual", "bank", "MUTUAL FUNDS", "blue"), P("insurance", "shield", "INSURANCE", "gold")]),
+        S("2026 me DII ne lagbhag *6.8 lakh crore* rupaye ke shares net kharide. FII ki bikwaali se double se bhi zyada.",
+          "दो हज़ार छब्बीस में डी आई आई ने लगभग छह पॉइंट आठ लाख करोड़ रुपये के शेयर्स नेट ख़रीदे। एफ़ आई आई की बिकवाली से डबल से भी ज़्यादा।",
+          [E("DII: *+₹6.8 lakh cr*")], pops=[P("dii", "money_bag", "+₹6.8 LAKH CR", "green", big=True), P("double", "balance_scale", "FII SELL KA 2x+", "gold")]),
+        S("Aur jin 152 dino me FII beche, unme se *147 din* DII khareed rahe the.",
+          "और जिन एक सौ बावन दिनों में एफ़ आई आई बेचे, उनमें से एक सौ सैंतालीस दिन डी आई आई ख़रीद रहे थे।",
+          [E("*147 / 152* din DII ne khareeda")], pops=[P("152", "chart_down", "152 DIN FII SELL", "red"), P("147", "shield", "147 DIN DII BUY", "green", big=True)]),
+        S("Ye paisa aaya kahan se? Aap jaise logon ki *SIP* se. November me hi SIP se lagbhag 31,965 crore rupaye aaye.",
+          "ये पैसा आया कहाँ से? आप जैसे लोगों की एस आई पी से। नवंबर में ही एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ रुपये आए।",
+          [E("Har mahine *SIP*")], pops=[P("sip", "seedling", "AAPKI SIP", "green", big=True), P("november", "calendar", "NOV SIP ₹31,965 CR", "gold")]),
+        S("Deewar jaisa socho: bahar se paani ka dhakka aaya, aur har mahine ki SIP ki *eenton* ne deewar khadi rakhi.",
+          "दीवार जैसा सोचो: बाहर से पानी का धक्का आया, और हर महीने की एस आई पी की ईंटों ने दीवार खड़ी रखी।",
+          [E("SIP ki *deewar*")], pops=[P("paani", "droplet", "FII KA DHAKKA", "red"), P("eenton", "brick", "SIP KI EENTEIN", "green", big=True)]),
+        # 7 what it means
+        S("To aapke liye iska matlab kya? Pehli baat: *girawat* market ka normal hissa hai.",
+          "तो आपके लिए इसका मतलब क्या? पहली बात: गिरावट मार्केट का नॉर्मल हिस्सा है।",
+          [C(7, "Aapke Liye Matlab"), E("Girawat = *normal*", at=0.3)], chapter=ch(7, "Aapke Liye Matlab"),
+          pops=[P("matlab", "question", "AAPKE LIYE?", "gold"), P("girawat", "chart_down", "GIRAWAT NORMAL", "blue")]),
+        S("Doosri: koi nahi jaanta kal kya hoga. Jo pakka bole \"ab upar\" ya \"ab neeche\", uski baat pe *sawaal* uthao.",
+          "दूसरी: कोई नहीं जानता कल क्या होगा। जो पक्का बोले \"अब ऊपर\" या \"अब नीचे\", उसकी बात पे सवाल उठाओ।",
+          [E("Pakka koi *nahi jaanta*")], pops=[P("kal", "crystal", "KAL? PATA NAHI", "gold"), P("pakka", "police_car_light", "PAKKA BOLE = RED FLAG", "red")]),
+        S("Teesri: darr me liya faisla aksar *galat* hota hai. Plan pehle banao, girawat me nahi.",
+          "तीसरी: डर में लिया फ़ैसला अक्सर ग़लत होता है। प्लान पहले बनाओ, गिरावट में नहीं।",
+          [E("Darr me *faisla* nahi")], pops=[P("darr", "face_screaming_in_fear", "DARR", "red"), P("plan", "clipboard", "PLAN PEHLE", "green")]),
+        S("Aur trading karte ho, to *stop loss* aur position size, ye girawat me hi kaam aate hain. Poori baat video four me.",
+          "और ट्रेडिंग करते हो, तो स्टॉप लॉस और पोज़िशन साइज़, ये गिरावट में ही काम आते हैं। पूरी बात वीडियो फ़ोर में।",
+          [E("Risk rules = *shield*")], pops=[P("stop", "stop_sign", "STOP LOSS", "red"), P("position", "shield", "POSITION SIZE", "green"), P("video", "video_camera", "VIDEO 4", "blue")]),
+    ]
+    sc += quiz(8, [
+        ("Pehla sawaal. 2026 me sabse zyada bechne wala kaun tha? FII ya DII?", "पहला सवाल। दो हज़ार छब्बीस में सबसे ज़्यादा बेचने वाला कौन था? एफ़ आई आई या डी आई आई?",
+         "Jawab: *FII*. Lagbhag 3.15 lakh crore ki net bikwaali.", "जवाब: एफ़ आई आई। लगभग तीन पॉइंट एक पाँच लाख करोड़ की नेट बिकवाली।",
+         "2026 ka *seller*?", ["A · FII", "B · DII"], 0),
+        ("Doosra. US bond yield badhe, to videshi paisa aksar kidhar jaata hai?", "दूसरा। यू एस बॉन्ड यील्ड बढ़े, तो विदेशी पैसा अक्सर किधर जाता है?",
+         "Jawab: wapas *America*. Ghar pe safe byaaj mil raha ho, to risk kam lete hain.", "जवाब: वापस अमेरिका। घर पे सेफ़ ब्याज मिल रहा हो, तो रिस्क कम लेते हैं।",
+         "Yield ↑, paisa *kidhar*?", ["A · India me aur", "B · Wapas America"], 1),
+        ("Teesra. Market ko girne se kisne sambhala?", "तीसरा। मार्केट को गिरने से किसने संभाला?",
+         "Jawab: *DII*, aur unke peeche aap jaise logon ki SIP.", "जवाब: डी आई आई, और उनके पीछे आप जैसे लोगों की एस आई पी।",
+         "Market ko *kisne* sambhala?", ["A · DII + SIP", "B · FII"], 0)])
+    sc += outro("Ek line yaad rakho. Market ki khabar samjho, par faisla *darr* me nahi, plan se.",
+                "एक लाइन याद रखो। मार्केट की ख़बर समझो, पर फ़ैसला डर में नहीं, प्लान से।",
+                T(("Ek line yaad rakho", "thin"), ("Khabar samjho,", "big"), ("Faisla *plan* se", "big")),
+                "Kal ki video: SIP loss me hai, band karein ya chalu rakhein? Subscribe kar lo, miss mat karna.",
+                "कल की वीडियो: एस आई पी लॉस में है, बंद करें या चालू रखें? सब्सक्राइब कर लो, मिस मत करना।",
+                T(("Kal ki video", "thin"), ("*SIP loss* me?", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Share Market Kyu Gir Raha Hai? 2026 Ki Poori Kahani (FII, US Yield, Crude, SIP)",
+          "description": desc("Share market 2026 me kyu gira: Nifty 2 January ke record se 8 October tak 15% se zyada neeche, FII ki 3.15 lakh crore "
+                              "ki bikwaali, US bond yield 5% ke upar, crude oil aur West Asia tension. Aur market ko DII aur SIP ne kaise sambhala. "
+                              "Sirf samajh, koi tip ya prediction nahi.\n\nSources: marketcalls.in 2026 year in review (data 22 Dec 2026), AMFI November 2026 SIP data.",
+                              "CRASH", "#StockMarketCrash #NiftyFall #ShareMarketHindi"),
+          "tags": ["share market kyu gir raha hai", "why stock market is falling", "nifty fall 2026", "stock market crash 2026", "fii selling",
+                   "us bond yield", "crude oil impact market", "sip inflow", "dii buying", "share market news hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Market|Kyu Gir|Raha Hai?", "small": "2026 ki poori kahani · Hindi", "tag": "NIFTY -15%"},
+                     {"variant": 2, "big": "₹3.15 Lakh Cr|Kisne|Beche?", "small": "FII vs SIP · 2026", "tag": "FII SELLING"},
+                     {"variant": 3, "big": "2026|Crash Ki|Kahani", "small": "US yield · crude · FII", "tag": "MARKET NEWS"}]}
+    return {}, sc, yt, "Market Kyu Gir Raha Hai", "SIP Loss"
+
+
+# ------------------------------------------------------------------ Video 8: SIP loss me hai, band karein ya chalu rakhein?
+# Facts (checked 25 Dec 2026): upstox.com (updated 14 Dec 2026, AMFI Nov 2026): 50.87 lakh SIPs discontinued/matured, 49.62 lakh new,
+# stoppage ratio 102.52% (Oct 116.65%), SIP inflow Rs 31,965 cr, avg instalment ~Rs 3,200. outlookmoney.com 11 Dec 2026: SIP accounts ~9.99 crore,
+# new registrations down from 66.40 lakh in August. Nifty 2026 low 22,231.80 on 8 Oct (marketcalls.in). Nifty 23 Mar 2020 close 7,610.25,
+# 31 Dec 2020 close 13,981.75 (NSE history). Rupee-cost example below is plain arithmetic with assumed NAVs (said as "maan lo").
+def sip8():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Aapki SIP ki app kholi, aur upar *laal* number. Paanch hazaar laga diye, aur dikh raha hai minus.",
+          "आपकी एस आई पी की ऐप खोली, और ऊपर लाल नंबर। पाँच हज़ार लगा दिए, और दिख रहा है माइनस।",
+          [E("SIP me *laal* number", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("app", "mobile_phone", "SIP APP", "blue"), P("laal", "chart_down", "- RETURN", "red", big=True)]),
+        S("Dil karta hai: *band* kar do. Aur aap akele nahi ho.",
+          "दिल करता है: बंद कर दो। और आप अकेले नहीं हो।",
+          [E("Band kar *doon?*")], pops=[P("band", "stop_sign", "BAND KARU?", "red"), P("akele", "person", "AKELE NAHI", "gold")]),
+        S("Sirf November 2026 me lagbhag *50.87 lakh* SIP band hui ya poori hui. Aur nayi shuru hui usse kam, 49.62 lakh.",
+          "सिर्फ़ नवंबर दो हज़ार छब्बीस में लगभग पचास पॉइंट आठ सात लाख एस आई पी बंद हुई या पूरी हुई। और नई शुरू हुई उससे कम, उनचास पॉइंट छह दो लाख।",
+          [E("Nov: *50.87 lakh* SIP band", "red")], pops=[P("november", "calendar", "NOV 2026", "blue"), P("50", "stop_sign", "50.87 LAKH BAND", "red", big=True), P("nayi", "seedling", "49.62 LAKH NAYI", "green")]),
+        S("Aaj seedha jawab: SIP loss me ho, to kya karein. Kab chalu rakhna samajhdari hai, aur kab *rokna* sahi ho sakta hai.",
+          "आज सीधा जवाब: एस आई पी लॉस में हो, तो क्या करें। कब चालू रखना समझदारी है, और कब रोकना सही हो सकता है।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj ka *jawab*", "items": [
+              {"w": "01", "t": "Log SIP kyu rok rahe", "d": "Nov 2026 data"}, {"w": "02", "t": "Loss asli ya kaagzi?", "d": "Bechoge tab loss"},
+              {"w": "03", "t": "Girawat me SIP ka jaadu", "d": "Zyada units"}, {"w": "04 · 05", "t": "Kab rokna sahi + checklist", "d": "Aapka faisla"}]}], min=7),
+        S("Koi fund ka naam nahi, koi tip nahi. Sirf samajh. Kaam ki lage to *subscribe* kar lo.",
+          "कोई फ़ंड का नाम नहीं, कोई टिप नहीं। सिर्फ़ समझ। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Sirf *samajh*")], pops=[P("fund", "cross", "NO FUND NAAM", "red", strike=True), P("tip", "cross", "NO TIPS", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 data
+        S("Pehle data. AMFI ke hisaab se November me SIP *stoppage ratio* 102.5 percent tha.",
+          "पहले डेटा। ए एम एफ़ आई के हिसाब से नवंबर में एस आई पी स्टॉपेज रेशियो एक सौ दो पॉइंट पाँच परसेंट था।",
+          [C(1, "Log SIP Kyu Rok Rahe"), E("Stoppage ratio *102.5%*", "red", at=0.3)], chapter=ch(1, "Log SIP Kyu Rok Rahe"),
+          pops=[P("amfi", "classical_building", "AMFI DATA", "blue"), P("stoppage", "stop_sign", "102.5%", "red", big=True)]),
+        S("Matlab har sau nayi SIP ke saamne lagbhag *102* band ya poori hui. October me ye aur zyada tha, 116 percent.",
+          "मतलब हर सौ नई एस आई पी के सामने लगभग एक सौ दो बंद या पूरी हुई। अक्टूबर में ये और ज़्यादा था, एक सौ सोलह परसेंट।",
+          [E("100 nayi, *102* band")], pops=[P("sau", "seedling", "100 NAYI", "green"), P("102", "stop_sign", "102 BAND", "red"), P("october", "calendar", "OCT: 116%", "red")]),
+        S("Kyu? 2026 me Nifty 2 January ke record se 8 October tak *pandrah percent* se zyada gira. Purani SIP laal ho gayi.",
+          "क्यों? दो हज़ार छब्बीस में निफ़्टी दो जनवरी के रिकॉर्ड से आठ अक्टूबर तक पंद्रह परसेंट से ज़्यादा गिरा। पुरानी एस आई पी लाल हो गई।",
+          [E("Nifty *-15.6%*", "red")], pops=[P("nifty", "bar_chart", "NIFTY 2026", "blue"), P("pandrah", "chart_down", "-15.6%", "red", big=True), P("laal", "warning", "SIP LAAL", "red")]),
+        S("Par dhyan do: band hone wali SIP me wo bhi hain jo apne time pe *poori* hui. Har band SIP darr wali nahi.",
+          "पर ध्यान दो: बंद होने वाली एस आई पी में वो भी हैं जो अपने टाइम पे पूरी हुई। हर बंद एस आई पी डर वाली नहीं।",
+          [E("Band = darr *ya* poori")], pops=[P("poori", "check", "POORI HUI", "green"), P("darr", "face_screaming_in_fear", "DARR SE BAND", "red")]),
+        S("Aur phir bhi November me SIP se lagbhag *31,965 crore* aaye. Yani crore log abhi bhi har mahine laga rahe hain.",
+          "और फिर भी नवंबर में एस आई पी से लगभग इकतीस हज़ार नौ सौ पैंसठ करोड़ आए। यानी करोड़ों लोग अभी भी हर महीने लगा रहे हैं।",
+          [E("Phir bhi *₹31,965 cr*")], pops=[P("31", "money_bag", "₹31,965 CR / MONTH", "green", big=True), P("crore", "person", "~10 CR SIP ACCOUNTS", "blue")]),
+        # 2 paper loss
+        S("Ab sabse zaroori baat. Aapka loss abhi *kaagzi* hai.",
+          "अब सबसे ज़रूरी बात। आपका लॉस अभी काग़ज़ी है।",
+          [C(2, "Loss Asli Ya Kaagzi?"), E("Loss abhi *kaagzi*", at=0.3)], chapter=ch(2, "Loss Asli Ya Kaagzi?"),
+          pops=[P("kaagzi", "receipt", "KAAGZI LOSS", "gold", big=True)]),
+        S("Ghar ka example lo. Aapne flat liya, aur aas paas rate kam ho gaye. Jab tak *bechoge* nahi, loss pakka nahi hua.",
+          "घर का एग्ज़ाम्पल लो। आपने फ़्लैट लिया, और आस पास रेट कम हो गए। जब तक बेचोगे नहीं, लॉस पक्का नहीं हुआ।",
+          [E("Ghar ka *rate* gira")], pops=[P("flat", "classical_building", "AAPKA FLAT", "blue"), P("rate", "chart_down", "RATE ↓", "red"), P("bechoge", "locked", "BECHA? TABHI LOSS", "gold")]),
+        S("Mutual fund me bhi units aapke paas hi hain. NAV gira hai, *units* nahi.",
+          "म्यूचुअल फ़ंड में भी यूनिट्स आपके पास ही हैं। एन ए वी गिरा है, यूनिट्स नहीं।",
+          [E("NAV gira, *units* nahi")], pops=[P("nav", "chart_down", "NAV ↓", "red"), P("units", "brick", "UNITS SAME", "green", big=True)]),
+        S("Par darr me SIP band ki, aur units bech di, to wahi kaagzi loss *asli* ban jaata hai.",
+          "पर डर में एस आई पी बंद की, और यूनिट्स बेच दी, तो वही काग़ज़ी लॉस असली बन जाता है।",
+          [E("Becha = loss *pakka*", "red")], pops=[P("darr", "face_screaming_in_fear", "DARR", "red"), P("asli", "money_with_wings", "LOSS PAKKA", "red", big=True)]),
+        # 3 rupee cost averaging
+        S("Teesri baat, aur yahi SIP ka asli jaadu hai. Girawat me aapko *sasta* maal milta hai.",
+          "तीसरी बात, और यही एस आई पी का असली जादू है। गिरावट में आपको सस्ता माल मिलता है।",
+          [C(3, "Girawat Me SIP Ka Jaadu"), E("Girawat = *sasta* maal", at=0.3)], chapter=ch(3, "Girawat Me SIP Ka Jaadu"),
+          pops=[P("jaadu", "sparkles", "SIP KA JAADU", "gold"), P("sasta", "shopping_cart", "SASTA MAAL", "green", big=True)]),
+        S("Aam ka example. Har mahine sau rupaye ke aam lete ho. Jis mahine aam *saste*, us mahine thaili me zyada aam.",
+          "आम का एग्ज़ाम्पल। हर महीने सौ रुपये के आम लेते हो। जिस महीने आम सस्ते, उस महीने थैली में ज़्यादा आम।",
+          [E("₹100 ke *aam*")], pops=[P("aam", "mango", "₹100 KE AAM", "gold", big=True), P("saste", "shopping_cart", "SASTE = ZYADA AAM", "green")]),
+        S("Ab SIP. Maan lo har mahine ek hazaar lagate ho. Pehle mahine NAV sau tha, to *das* units mile.",
+          "अब एस आई पी। मान लो हर महीने एक हज़ार लगाते हो। पहले महीने एन ए वी सौ था, तो दस यूनिट्स मिले।",
+          [E("Maan lo: NAV 100 → *10 units*")], pops=[P("hazaar", "money_bag", "₹1,000 / MONTH", "gold"), P("sau", "bar_chart", "NAV 100", "blue"), P("das", "brick", "10 UNITS", "green")]),
+        S("Doosre mahine market gira, NAV assi. Ab usi hazaar me *saadhe baarah* units.",
+          "दूसरे महीने मार्केट गिरा, एन ए वी अस्सी। अब उसी हज़ार में साढ़े बारह यूनिट्स।",
+          [E("NAV 80 → *12.5 units*")], pops=[P("assi", "chart_down", "NAV 80", "red"), P("baarah", "brick", "12.5 UNITS", "green", big=True)]),
+        S("Teesre mahine NAV wapas sau, aur phir das units. Teen hazaar lagaye, kul units hue *saadhe battees*.",
+          "तीसरे महीने एन ए वी वापस सौ, और फिर दस यूनिट्स। तीन हज़ार लगाए, कुल यूनिट्स हुए साढ़े बत्तीस।",
+          [E("Kul *32.5 units*")], pops=[P("sau", "chart_up", "NAV 100", "green"), P("teen", "money_bag", "₹3,000 LAGAYE", "gold"), P("battees", "brick", "32.5 UNITS", "green", big=True)]),
+        S("Ab dekho. NAV sirf wahin wapas aaya jahan se shuru hua tha. Par aapke units ki value hai *3,250* rupaye.",
+          "अब देखो। एन ए वी सिर्फ़ वहीं वापस आया जहाँ से शुरू हुआ था। पर आपके यूनिट्स की वैल्यू है तीन हज़ार दो सौ पचास रुपये।",
+          [E("Value *₹3,250*")], pops=[P("wahin", "rewind", "NAV WAPAS 100", "blue"), P("3", "trophy", "₹3,250", "green", big=True)]),
+        S("Market wahin ka wahin, aur aap *250 rupaye* upar. Kyunki girawat wale mahine me zyada units mile. Isko rupee cost averaging kehte hain.",
+          "मार्केट वहीं का वहीं, और आप दो सौ पचास रुपये ऊपर। क्योंकि गिरावट वाले महीने में ज़्यादा यूनिट्स मिले। इसको रुपी कॉस्ट एवरेजिंग कहते हैं।",
+          [E("*Rupee cost* averaging")], pops=[P("250", "money_bag", "+₹250", "green", big=True), P("rupee", "balance_scale", "RUPEE COST AVG", "gold")]),
+        S("Aur jisne girawat wale mahine me SIP *band* kar di? Usne wahi saste units chhod diye.",
+          "और जिसने गिरावट वाले महीने में एस आई पी बंद कर दी? उसने वही सस्ते यूनिट्स छोड़ दिए।",
+          [E("Band ki = sasta maal *chhoda*", "red")], pops=[P("band", "stop_sign", "SIP BAND", "red"), P("chhod", "cross", "SASTE UNITS MISS", "red")]),
+        S("Ek purana example. 23 March 2020, COVID ke darr me Nifty *7,610* pe band hua.",
+          "एक पुराना एग्ज़ाम्पल। तेईस मार्च दो हज़ार बीस, कोविड के डर में निफ़्टी सात हज़ार छह सौ दस पे बंद हुआ।",
+          [E("23 Mar 2020: *7,610*", "red")], pops=[P("march", "calendar", "23 MAR 2020", "blue"), P("7", "chart_down", "NIFTY 7,610", "red", big=True)]),
+        S("Aur usi saal 31 December ko Nifty *13,982* pe tha. Jo us darr me rukke, unhe sabse saste units mile. Par yaad rakho, purana record aage ki guarantee nahi.",
+          "और उसी साल इकतीस दिसंबर को निफ़्टी तेरह हज़ार नौ सौ बयासी पे था। जो उस डर में रुके, उन्हें सबसे सस्ते यूनिट्स मिले। पर याद रखो, पुराना रिकॉर्ड आगे की गारंटी नहीं।",
+          [E("31 Dec 2020: *13,982*")], pops=[P("december", "calendar", "31 DEC 2020", "blue"), P("13", "chart_up", "NIFTY 13,982", "green", big=True), P("guarantee", "warning", "NO GUARANTEE", "red")]),
+        # 4 when stopping is fine
+        S("Ab imaandari wali baat. Har baar SIP chalu rakhna *zaroori* nahi. Kuch situation me rokna sahi ho sakta hai.",
+          "अब ईमानदारी वाली बात। हर बार एस आई पी चालू रखना ज़रूरी नहीं। कुछ सिचुएशन में रोकना सही हो सकता है।",
+          [C(4, "Kab Rokna Sahi Ho Sakta Hai"), E("Kab rokna *sahi*", at=0.3)], chapter=ch(4, "Kab Rokna Sahi Ho Sakta Hai"),
+          pops=[P("imaandari", "balance_scale", "IMAANDARI SE", "gold"), P("rokna", "stop_sign", "KAB ROKNA SAHI?", "blue")]),
+        S("Ek: ghar me paise ki *zaroorat* aa gayi. Naukri gayi, ya EMI bhaari ho gayi. Ghar pehle, SIP baad me.",
+          "एक: घर में पैसे की ज़रूरत आ गई। नौकरी गई, या ई एम आई भारी हो गई। घर पहले, एस आई पी बाद में।",
+          [E("1. Ghar ki *zaroorat*")], pops=[P("zaroorat", "receipt", "PAISE KI ZAROORAT", "red"), P("emi", "money_with_wings", "EMI BHAARI", "red"), P("ghar", "shield", "GHAR PEHLE", "green")]),
+        S("Aise time ke liye kai fund houses SIP *pause* ka option dete hain. Band karne se pehle app me ye dekh lo.",
+          "ऐसे टाइम के लिए कई फ़ंड हाउसेज़ एस आई पी पॉज़ का ऑप्शन देते हैं। बंद करने से पहले ऐप में ये देख लो।",
+          [E("Band nahi, *pause*")], pops=[P("pause", "hourglass_not_done", "PAUSE OPTION", "gold", big=True), P("app", "mobile_phone", "APP ME DEKHO", "blue")]),
+        S("Do: aapka goal *paas* aa gaya. Ek do saal me paisa chahiye, to dheere dheere safe jagah shift karna samajhdari hai.",
+          "दो: आपका गोल पास आ गया। एक दो साल में पैसा चाहिए, तो धीरे धीरे सेफ़ जगह शिफ़्ट करना समझदारी है।",
+          [E("2. Goal *paas*")], pops=[P("goal", "bullseye", "GOAL PAAS", "gold", big=True), P("safe", "shield", "SAFE JAGAH", "green")]),
+        S("Teen: fund khud *kamzor* hai. Sirf market ki wajah se nahi, balki saalon tak apne jaise funds se peeche.",
+          "तीन: फ़ंड ख़ुद कमज़ोर है। सिर्फ़ मार्केट की वजह से नहीं, बल्कि सालों तक अपने जैसे फ़ंड्स से पीछे।",
+          [E("3. Fund *kamzor*")], pops=[P("kamzor", "turtle", "FUND KAMZOR", "red"), P("saalon", "calendar", "SAALON TAK PEECHE", "red")]),
+        S("Tab SIP band nahi, fund *badalna* sochte hain. Aur ye check ek ya do saal pe karo, har hafte nahi.",
+          "तब एस आई पी बंद नहीं, फ़ंड बदलना सोचते हैं। और ये चेक एक या दो साल पे करो, हर हफ़्ते नहीं।",
+          [E("Band nahi, *badlo*")], pops=[P("badalna", "arrow_right", "FUND BADLO", "blue"), P("saal", "calendar", "1-2 SAAL PE CHECK", "gold")]),
+        S("Aur sirf ek wajah galat hai: \"market gir raha hai, *darr* lag raha hai\". Yahi wo time hai jab SIP sabse zyada kaam karti hai.",
+          "और सिर्फ़ एक वजह ग़लत है: \"मार्केट गिर रहा है, डर लग रहा है\"। यही वो टाइम है जब एस आई पी सबसे ज़्यादा काम करती है।",
+          [E("Sirf *darr* = galat wajah", "red")], pops=[P("darr", "face_screaming_in_fear", "SIRF DARR", "red", strike=True), P("zyada", "sparkles", "SIP KA TIME", "green")]),
+        # 5 checklist
+        S("To band karne se pehle, ye *paanch* sawaal khud se poochho.",
+          "तो बंद करने से पहले, ये पाँच सवाल ख़ुद से पूछो।",
+          [C(5, "5 Sawaal Checklist"), E("*5 sawaal*", at=0.3)], chapter=ch(5, "5 Sawaal Checklist"),
+          pops=[P("paanch", "clipboard", "5 SAWAAL", "gold", big=True)]),
+        S("Ek: ye paisa mujhe kab chahiye? Paanch saal se zyada door hai, to aaj ka laal number *utna* maayne nahi rakhta.",
+          "एक: ये पैसा मुझे कब चाहिए? पाँच साल से ज़्यादा दूर है, तो आज का लाल नंबर उतना मायने नहीं रखता।",
+          [E("1. Paisa *kab* chahiye?")], pops=[P("kab", "alarm_clock", "KAB CHAHIYE?", "gold"), P("paanch", "calendar", "5+ SAAL", "green")]),
+        S("Do: kya mera emergency fund hai? Teen se chhe mahine ka kharcha *alag* rakha hai?",
+          "दो: क्या मेरा इमरजेंसी फ़ंड है? तीन से छह महीने का ख़र्चा अलग रखा है?",
+          [E("2. *Emergency* fund?")], pops=[P("emergency", "police_car_light", "EMERGENCY FUND", "red"), P("alag", "shield", "3-6 MAHINE KHARCHA", "green")]),
+        S("Teen: kya SIP ki rakam meri jeb pe *bhaari* hai? To band ki jagah amount kam karo.",
+          "तीन: क्या एस आई पी की रक़म मेरी जेब पे भारी है? तो बंद की जगह अमाउंट कम करो।",
+          [E("3. Rakam *bhaari*?")], pops=[P("bhaari", "brick", "BHAARI?", "red"), P("kam", "chart_down", "AMOUNT KAM KARO", "gold")]),
+        S("Chaar: fund kamzor hai, ya poora market gira hai? Poora market gira, to fund ki *galti* nahi.",
+          "चार: फ़ंड कमज़ोर है, या पूरा मार्केट गिरा है? पूरा मार्केट गिरा, तो फ़ंड की ग़लती नहीं।",
+          [E("4. Fund ya *market*?")], pops=[P("kamzor", "magnifier", "FUND YA MARKET?", "blue"), P("galti", "check", "FUND KI GALTI NAHI", "green")]),
+        S("Paanch: main ye faisla *darr* me le raha hoon, ya plan se? Agar darr hai, to ek hafta ruk ke socho.",
+          "पाँच: मैं ये फ़ैसला डर में ले रहा हूँ, या प्लान से? अगर डर है, तो एक हफ़्ता रुक के सोचो।",
+          [E("5. Darr ya *plan*?")], pops=[P("darr", "face_screaming_in_fear", "DARR?", "red"), P("plan", "clipboard", "PLAN?", "green"), P("hafta", "hourglass_not_done", "1 HAFTA RUKO", "gold")]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. November 2026 me SIP stoppage ratio kitna tha?", "पहला सवाल। नवंबर दो हज़ार छब्बीस में एस आई पी स्टॉपेज रेशियो कितना था?",
+         "Jawab: lagbhag *102.5 percent*. Nayi SIP se zyada band ya poori hui.", "जवाब: लगभग एक सौ दो पॉइंट पाँच परसेंट। नई एस आई पी से ज़्यादा बंद या पूरी हुई।",
+         "Nov *stoppage* ratio?", ["A · 52%", "B · 102.5%"], 1),
+        ("Doosra. Market gire, to usi SIP amount me units kya hote hain?", "दूसरा। मार्केट गिरे, तो उसी एस आई पी अमाउंट में यूनिट्स क्या होते हैं?",
+         "Jawab: *zyada* units. Yahi rupee cost averaging hai.", "जवाब: ज़्यादा यूनिट्स। यही रुपी कॉस्ट एवरेजिंग है।",
+         "Girawat me *units*?", ["A · Zyada", "B · Kam"], 0),
+        ("Teesra. Ghar me paise ki tangi hai, to band karne se pehle kya dekhein?", "तीसरा। घर में पैसे की तंगी है, तो बंद करने से पहले क्या देखें?",
+         "Jawab: *pause* ya amount kam karne ka option.", "जवाब: पॉज़ या अमाउंट कम करने का ऑप्शन।",
+         "Tangi me *pehle*?", ["A · Units bech do", "B · Pause / amount kam"], 1)])
+    sc += outro("Ek line yaad rakho. Laal number kaagzi hai, jab tak darr me *bechte* nahi.",
+                "एक लाइन याद रखो। लाल नंबर काग़ज़ी है, जब तक डर में बेचते नहीं।",
+                T(("Ek line yaad rakho", "thin"), ("Laal number kaagzi,", "big"), ("Darr me *mat becho*", "big")),
+                "Kal ki video: sona 1.81 lakh se 1.18 lakh kaise aaya? Subscribe kar lo, miss mat karna.",
+                "कल की वीडियो: सोना एक पॉइंट आठ एक लाख से एक पॉइंट एक आठ लाख कैसे आया? सब्सक्राइब कर लो, मिस मत करना।",
+                T(("Kal ki video", "thin"), ("*Sona* kaise gira?", "big"), ("Subscribe", "thin")))
+    yt = {"title": "SIP Loss Me Hai? Band Karein Ya Chalu Rakhein | 5 Sawaal Checklist (Hindi)",
+          "description": desc("SIP loss me hai to kya karein? November 2026 me 50.87 lakh SIP band ya poori hui, stoppage ratio 102.5%. "
+                              "Is video me: kaagzi loss vs asli loss, girawat me rupee cost averaging ka simple example, kab SIP rokna sahi ho sakta hai, "
+                              "aur band karne se pehle 5 sawaal. Koi fund ka naam ya tip nahi.\n\nSources: AMFI November 2026 data (Upstox, Outlook Money), NSE Nifty history.",
+                              "SIP", "#SIP #MutualFunds #SIPLoss"),
+          "tags": ["sip loss me hai kya kare", "sip band kare ya nahi", "sip stop karna chahiye", "sip loss", "mutual fund loss", "sip stoppage ratio",
+                   "rupee cost averaging hindi", "sip pause", "mutual fund hindi", "sip kya hai", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "SIP Loss Me?|Band Karu|Ya Nahi?", "small": "5 sawaal checklist · Hindi", "tag": "SIP LOSS"},
+                     {"variant": 2, "big": "50 Lakh SIP|Band!|Aap Bhi?", "small": "Nov 2026 AMFI data", "tag": "SIP STOP"},
+                     {"variant": 3, "big": "Laal SIP|Ka Asli|Sach", "small": "Kaagzi loss vs asli loss", "tag": "MUTUAL FUND"}]}
+    return {}, sc, yt, "SIP Loss Me Hai", "Sona"
+
+# one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
+# chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
+OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
+
+
 def write(name, fn):
     data, scenes, yt, topic, nxt = fn()
     ep = {"series": "Chart Padhna Seekho", "day": 1, "of": 7, "topic": topic, "next": nxt, "accent": "gold", "composition": "Long",
-          "voice_engine": "gemini", "chapter_chunks": True, "data": data, "scenes": scenes, "yt": yt}
+          "voice_engine": "gemini", "chapter_chunks": name in OLD_CHUNKS, "data": data, "scenes": scenes, "yt": yt}
     out = os.path.join(HERE, f"content/long/{name}.json")
     json.dump(ep, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{out}: {len(scenes)} scenes, {sum(len(s['say'][1]) for s in scenes)} voice chars, "
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:

@@ -18,13 +18,15 @@ RAW = f"https://raw.githubusercontent.com/{REPO}"
 IST = timezone(timedelta(hours=5, minutes=30))
 LINKS = [("Instagram", "https://www.instagram.com/stockwalo/"), ("YouTube", "https://www.youtube.com/@stockwalo.official"),
          ("Telegram", "https://t.me/stockwalo")]
+# game/ is a standalone page (intraday practice game). It lives at stockwalo.pages.dev; /trade/ only forwards there.
+GAME = ('<a class="game" href="https://stockwalo.pages.dev/"><b>60 Second Trading Challenge</b><span>₹1,00,000 naqli paisa. BUY, SELL, EXIT. Kitna bana loge?</span></a>')
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#05070a;color:#f4f1ea;font:18px/1.65 Inter,system-ui,sans-serif}
 a{color:#f6b73c}main{max-width:760px;margin:auto;padding:28px 20px 60px}header a{color:#8e8a82;text-decoration:none;font-weight:600;letter-spacing:2px}
 h1{font-size:34px;line-height:1.2;margin:18px 0 6px}h2{font-size:22px;margin:34px 0 8px;color:#f6b73c}.muted{color:#8e8a82}
 .card{display:block;padding:16px 18px;border:1px solid #1d2230;border-radius:14px;margin:10px 0;color:#f4f1ea;text-decoration:none}
 .card:hover{border-color:#f6b73c}.day{color:#f6b73c;font-weight:700;margin-right:8px}img{max-width:100%;border-radius:14px;margin:12px 0}
-ul{padding-left:22px}.cta{background:#111622;border-radius:14px;padding:16px 18px;margin-top:30px}footer{margin-top:40px;font-size:14px;color:#8e8a82}
+ul{padding-left:22px}.game{display:block;background:#f6b73c;color:#05070a;border-radius:16px;padding:20px 22px;margin:22px 0 30px;text-decoration:none}.game b{display:block;font-size:28px;line-height:1.2;margin-bottom:4px}.cta{background:#111622;border-radius:14px;padding:16px 18px;margin-top:30px}footer{margin-top:40px;font-size:14px;color:#8e8a82}
 """
 
 
@@ -91,7 +93,11 @@ def main(out, today):
              f'<a class="card" href="{RAW}/pdfs/course30.pdf"><span class="day">📘 COURSE</span>Poore 30 din ka course (ek PDF) ⬇</a>')
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Chart Padhna Seekho: Share Market Chart Hindi Me | Stockwalo", "Share market chart kaise padhe, Hindi/Hinglish me free 30 din ka course.",
-             intro + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
+             GAME + intro + "".join(reversed(pdfs)) + "<h2>Lessons</h2>" + "".join(cards)))
+    os.makedirs(os.path.join(out, "trade"), exist_ok=True)
+    open(os.path.join(out, "trade", "index.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html><meta charset="utf-8"><title>60 Second Trading Challenge</title><meta http-equiv="refresh" content="0;url=https://stockwalo.pages.dev/">'
+        '<a href="https://stockwalo.pages.dev/">Game yahan hai</a>')
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"[SITE] {len(cards)} lessons -> {out}")
 

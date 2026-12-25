@@ -5,8 +5,10 @@ name: Daily posting (carousel, gold, reel, story)
 # Scheduled runs only work once this file is on the default branch (main).
 on:
   schedule:
+    - cron: '30 3 * * *'    # 09:00 IST game story (60 Second Trading Challenge)
     - cron: '30 4 * * *'    # 10:00 IST carousel
     - cron: '0 7 * * *'     # 12:30 IST gold & silver
+    - cron: '30 11 * * *'   # 17:00 IST extra reel (only on days that have one queued)
     - cron: '0 14 * * *'    # 19:30 IST reel
     - cron: '30 14 * * *'   # 20:00 IST story
     # Backups: GitHub cron can be late or skipped. publish.py keeps a log on the 'posted' branch,
@@ -18,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'carousel / rates / reel / story'
+        description: 'carousel / rates / game / extra / reel / story'
         required: true
         default: 'carousel'
       date:
@@ -53,7 +55,7 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             '30 4 * * *'|'15 5 * * *') k=carousel;; '0 7 * * *'|'0 8 * * *') k=rates;;
-            '0 14 * * *'|'0 15 * * *') k=reel;; '30 14 * * *'|'30 15 * * *') k=story;;
+            '30 3 * * *') k=game;; '30 11 * * *') k=extra;; '0 14 * * *'|'0 15 * * *') k=reel;; '30 14 * * *'|'30 15 * * *') k=story;;
             *) k="${{ github.event.inputs.kind || 'carousel' }}";;
           esac
           echo "KIND=$k" >> $GITHUB_ENV
@@ -78,6 +80,8 @@ jobs:
       - if: env.KIND == 'carousel'
         run: cd toon && npm ci --no-audit --no-fund && echo "TOON_CHROME=$(which google-chrome || which chromium)" >> $GITHUB_ENV
         continue-on-error: true   # publish.py then falls back to the queue
+      - if: env.KIND == 'game'
+        run: pip install playwright && playwright install --with-deps chromium
       - if: env.SLOT_LATE == 'yes'
         run: echo "Cron fired more than 4 h after its slot ($SLOT_DATE), skipping. due.py re-dispatches missed slots within 4 h."
       - if: env.SLOT_LATE != 'yes'
