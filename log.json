@@ -176,5 +176,10 @@
   "Facebook": true,
   "Telegram": true,
   "Threads": true
+ },
+ "long/fib6": {
+  "youtube": "GICQxXV1zeE",
+  "day": "2026-12-25",
+  "thumb": true
  }
 }
