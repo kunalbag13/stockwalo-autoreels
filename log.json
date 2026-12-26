@@ -194,6 +194,13 @@
   "Telegram": true,
   "Threads": true
  },
+ "2026-12-26/extra": {
+  "Instagram": true,
+  "Facebook": true,
+  "Telegram": true,
+  "YouTube": true,
+  "Threads": true
+ },
  "2026-12-26/game": {
   "Instagram story": true,
   "Facebook story": true
