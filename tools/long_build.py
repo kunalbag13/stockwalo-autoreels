@@ -1014,6 +1014,141 @@ def sip8():
                      {"variant": 3, "big": "Laal SIP|Ka Asli|Sach", "small": "Kaagzi loss vs asli loss", "tag": "MUTUAL FUND"}]}
     return {}, sc, yt, "SIP Loss Me Hai", "Sona"
 
+# ------------------------------------------------------------------ Video 9: sona 1.81 lakh se 1.18 lakh kaise aaya
+# Facts (checked 26 Dec 2026): businesstoday.in 11 Dec 2026: domestic ~Rs 1.81 lakh/10g at the January peak -> ~Rs 1.18 lakh (~35% range);
+# Moody's: -25% from Jan peak incl. -12% in November; international record $5,608/oz -> ~$3,425 in November; Fed hiked 25 bp in December;
+# gold ETF net inflow Nov Rs 9,077 cr (+161% vs Oct Rs 3,474 cr); SGB 2.5% interest. utkarsh.com + observervoice.com 20 Nov 2026: first Fed hike
+# since 2023, US 10Y ~5.10%, dollar index at 18-month high, US-Iran conflict pushed crude above $120, central banks bought 321 t in Q3.
+def gold9():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("January 2026. Das gram sona lagbhag *1.81 lakh* rupaye. Sab bol rahe the, sona to bas upar hi jaata hai.",
+          "जनवरी दो हज़ार छब्बीस। दस ग्राम सोना लगभग एक पॉइंट आठ एक लाख रुपये। सब बोल रहे थे, सोना तो बस ऊपर ही जाता है।",
+          [E("Jan 2026: *₹1.81 lakh*")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("january", "calendar", "JAN 2026", "blue"), P("1", "trophy", "₹1.81 LAKH / 10g", "gold", big=True)]),
+        S("December aate aate wahi sona lagbhag *1.18 lakh*. Peak se kareeb 35 percent neeche.",
+          "दिसंबर आते आते वही सोना लगभग एक पॉइंट एक आठ लाख। पीक से क़रीब पैंतीस परसेंट नीचे।",
+          [E("Dec: *₹1.18 lakh*", "red")], pops=[P("december", "calendar", "DEC 2026", "blue"), P("1", "chart_down", "₹1.18 LAKH", "red", big=True), P("35", "chart_down", "~ -35%", "red")]),
+        S("Jo sona \"safe\" maana jaata hai, wo ek saal me itna kaise *gira*? Aaj poori kahani.",
+          "जो सोना \"सेफ़\" माना जाता है, वो एक साल में इतना कैसे गिरा? आज पूरी कहानी।",
+          [{"at": 0, "type": "roadmap", "heading": "Sone ki *kahani*", "items": [
+              {"w": "01", "t": "2026 ki timeline", "d": "Record se girawat"}, {"w": "02", "t": "Byaaj ka khel", "d": "Fed + US yield"},
+              {"w": "03", "t": "Dollar aur profit booking", "d": "Aur kaaran"}, {"w": "04 · 05", "t": "Kaun khareed raha + seekh", "d": "Aapke liye"}]}], min=7),
+        S("Koi tip nahi, koi prediction nahi ki sona ab kidhar jayega. Sirf samajh. Kaam ki lage to *subscribe* kar lo.",
+          "कोई टिप नहीं, कोई प्रेडिक्शन नहीं कि सोना अब किधर जाएगा। सिर्फ़ समझ। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Sirf *samajh*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("prediction", "crystal", "NO PREDICTION", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 timeline
+        S("Pehle duniya ka bhaav. International market me sona ek ounce ke *5,608 dollar* ke record tak gaya.",
+          "पहले दुनिया का भाव। इंटरनेशनल मार्केट में सोना एक औंस के पाँच हज़ार छह सौ आठ डॉलर के रिकॉर्ड तक गया।",
+          [C(1, "2026 Ki Timeline"), E("Record *$5,608*/oz", at=0.3)], chapter=ch(1, "2026 Ki Timeline"),
+          pops=[P("international", "world_map", "DUNIYA KA BHAAV", "blue"), P("5", "trophy", "$5,608 / OZ", "gold", big=True)]),
+        S("Aur November tak wahi sona lagbhag *3,425 dollar* pe aa gaya.",
+          "और नवंबर तक वही सोना लगभग तीन हज़ार चार सौ पच्चीस डॉलर पे आ गया।",
+          [E("Nov: *$3,425*", "red")], pops=[P("november", "calendar", "NOVEMBER", "blue"), P("3", "chart_down", "$3,425", "red", big=True)]),
+        S("India me Moody's ke hisaab se sirf November me hi sona lagbhag *12 percent* gira.",
+          "इंडिया में मूडीज़ के हिसाब से सिर्फ़ नवंबर में ही सोना लगभग बारह परसेंट गिरा।",
+          [E("Sirf Nov: *-12%*", "red")], pops=[P("moody", "classical_building", "MOODY'S", "blue"), P("12", "chart_down", "NOV -12%", "red", big=True)]),
+        S("Socho, kisi ne shaadi ke liye January me sona liya. Kaagaz pe uski value ek tihaai *kam* ho gayi.",
+          "सोचो, किसी ने शादी के लिए जनवरी में सोना लिया। काग़ज़ पे उसकी वैल्यू एक तिहाई कम हो गई।",
+          [E("Kaagaz pe *-1/3*")], pops=[P("shaadi", "sparkles", "SHAADI KA SONA", "gold"), P("kam", "chart_down", "VALUE ~1/3 KAM", "red")]),
+        S("Par India me girawat dollar wale bhaav se thodi *kam* dikhi. Kyunki rupee ka bhaav, import duty aur local premium bhi daam me judte hain.",
+          "पर इंडिया में गिरावट डॉलर वाले भाव से थोड़ी कम दिखी। क्योंकि रुपये का भाव, इम्पोर्ट ड्यूटी और लोकल प्रीमियम भी दाम में जुड़ते हैं।",
+          [E("India ka daam = *dollar* + rupee + duty")], pops=[P("rupee", "money_bag", "RUPEE", "blue"), P("import", "receipt", "IMPORT DUTY", "gold"), P("local", "convenience_store", "LOCAL PREMIUM", "gold")]),
+        # 2 interest
+        S("Ab sabse bada kaaran: *byaaj*. Sone pe koi byaaj nahi milta.",
+          "अब सबसे बड़ा कारण: ब्याज। सोने पे कोई ब्याज नहीं मिलता।",
+          [C(2, "Byaaj Ka Khel"), E("Sone pe *byaaj* zero", at=0.3)], chapter=ch(2, "Byaaj Ka Khel"),
+          pops=[P("byaaj", "money_bag", "BYAAJ", "gold", big=True), P("nahi", "cross", "SONA = 0% BYAAJ", "red")]),
+        S("Jab bank ya bond *zyada* byaaj dene lagte hain, to bade investors sochte hain: sona kyu rakhein, jab bond se kamaai ho rahi hai?",
+          "जब बैंक या बॉन्ड ज़्यादा ब्याज देने लगते हैं, तो बड़े इन्वेस्टर्स सोचते हैं: सोना क्यों रखें, जब बॉन्ड से कमाई हो रही है?",
+          [E("Bond ka byaaj *↑* = sona *↓*")], pops=[P("zyada", "chart_up", "BOND BYAAJ ↑", "green"), P("sona", "chart_down", "SONA KYU?", "red")]),
+        S("2026 me America ke Fed ne 2023 ke baad *pehli baar* byaaj badhaya. Aur December me phir 25 basis point.",
+          "दो हज़ार छब्बीस में अमेरिका के फ़ेड ने दो हज़ार तेईस के बाद पहली बार ब्याज बढ़ाया। और दिसंबर में फिर पच्चीस बेसिस पॉइंट।",
+          [E("Fed: *rate hike*")], pops=[P("fed", "bank", "US FED", "blue", big=True), P("pehli", "warning", "2023 KE BAAD PEHLI HIKE", "red"), P("december", "chart_up", "DEC +0.25%", "red")]),
+        S("Aur America ka 10 saal ka bond yield lagbhag *5.1 percent* tak gaya. Ghar baithe safe kamaai.",
+          "और अमेरिका का दस साल का बॉन्ड यील्ड लगभग पाँच पॉइंट एक परसेंट तक गया। घर बैठे सेफ़ कमाई।",
+          [E("US 10Y *~5.1%*")], pops=[P("10", "calendar", "10 SAAL BOND", "blue"), P("5", "chart_up", "~5.1%", "red", big=True)]),
+        S("Byaaj kyu badha? US Iran tension me ek waqt crude *120 dollar* ke paar gaya. Tel mehnga, mehngai ka darr, to byaaj upar.",
+          "ब्याज क्यों बढ़ा? यू एस ईरान टेंशन में एक वक़्त क्रूड एक सौ बीस डॉलर के पार गया। तेल महँगा, महँगाई का डर, तो ब्याज ऊपर।",
+          [E("Crude *$120+* → mehngai → byaaj")], pops=[P("tension", "warning", "US-IRAN TENSION", "red"), P("120", "droplet", "CRUDE $120+", "red", big=True), P("mehngai", "fire", "MEHNGAI KA DARR", "red")]),
+        S("Kai log sochte hain, tension badhe to sona *badhta* hai. Is baar tension ne byaaj badhaya, aur byaaj ne sona giraya.",
+          "कई लोग सोचते हैं, टेंशन बढ़े तो सोना बढ़ता है। इस बार टेंशन ने ब्याज बढ़ाया, और ब्याज ने सोना गिराया।",
+          [E("Is baar *ulta*")], pops=[P("badhta", "thinking_face", "TENSION = SONA ↑ ?", "gold"), P("giraya", "chart_down", "IS BAAR ULTA", "red")]),
+        # 3 dollar + profit booking
+        S("Teesra kaaran: *dollar*. Dollar index 18 mahine ke sabse upar wale level pe gaya.",
+          "तीसरा कारण: डॉलर। डॉलर इंडेक्स अठारह महीने के सबसे ऊपर वाले लेवल पे गया।",
+          [C(3, "Dollar + Profit Booking"), E("Dollar *18 mahine* ka high", at=0.3)], chapter=ch(3, "Dollar + Profit Booking"),
+          pops=[P("dollar", "money_bag", "DOLLAR ↑", "green", big=True), P("18", "calendar", "18 MAHINE KA HIGH", "blue")]),
+        S("Sona duniya bhar me dollar me bikta hai. Dollar mazboot, to baaki deshon ke liye sona *mehnga*, aur demand kam.",
+          "सोना दुनिया भर में डॉलर में बिकता है। डॉलर मज़बूत, तो बाक़ी देशों के लिए सोना महँगा, और डिमांड कम।",
+          [E("Dollar *↑* = demand *↓*")], pops=[P("duniya", "world_map", "DOLLAR ME BIKTA", "blue"), P("mehnga", "chart_up", "BAAKI DESH: MEHNGA", "red"), P("demand", "chart_down", "DEMAND ↓", "red")]),
+        S("Chautha: *profit booking*. Sona pehle bahut tezi se chadha tha. Jinhe munafa tha, unhone becha.",
+          "चौथा: प्रॉफ़िट बुकिंग। सोना पहले बहुत तेज़ी से चढ़ा था। जिन्हें मुनाफ़ा था, उन्होंने बेचा।",
+          [E("*Profit booking*")], pops=[P("profit", "money_bag", "PROFIT BOOKING", "gold", big=True), P("tezi", "rocket", "PEHLE TEZ CHADHA", "green")]),
+        S("Seedhi baat: jo cheez bahut tez *chadhti* hai, wo gir bhi tez sakti hai. Sona bhi isse bahar nahi.",
+          "सीधी बात: जो चीज़ बहुत तेज़ चढ़ती है, वो गिर भी तेज़ सकती है। सोना भी इससे बाहर नहीं।",
+          [E("Tez chadha, *tez gira*")], pops=[P("chadhti", "rocket", "TEZ CHADHA", "green"), P("gir", "collision", "TEZ GIRA", "red")]),
+        # 4 who is buying
+        S("Ab doosra pehlu. Girawat me *kaun* khareed raha hai?",
+          "अब दूसरा पहलू। गिरावट में कौन ख़रीद रहा है?",
+          [C(4, "Kaun Khareed Raha Hai"), E("*Kaun* khareed raha?", at=0.3)], chapter=ch(4, "Kaun Khareed Raha Hai"),
+          pops=[P("kaun", "magnifier", "KAUN KHAREED RAHA?", "gold")]),
+        S("Duniya ke central banks ne teesri timahi me lagbhag *321 tonne* sona khareeda.",
+          "दुनिया के सेंट्रल बैंक्स ने तीसरी तिमाही में लगभग तीन सौ इक्कीस टन सोना ख़रीदा।",
+          [E("Central banks: *321 tonne*")], pops=[P("central", "bank", "CENTRAL BANKS", "blue"), P("321", "brick", "321 TONNE (Q3)", "gold", big=True)]),
+        S("Aur India me November me gold ETF me *9,077 crore* aaye. October ke 3,474 crore se lagbhag dhai guna.",
+          "और इंडिया में नवंबर में गोल्ड ई टी एफ़ में नौ हज़ार सतहत्तर करोड़ आए। अक्टूबर के तीन हज़ार चार सौ चौहत्तर करोड़ से लगभग ढाई गुना।",
+          [E("Gold ETF: *₹9,077 cr*")], pops=[P("etf", "bar_chart", "GOLD ETF", "blue"), P("9", "money_bag", "₹9,077 CR (NOV)", "green", big=True), P("dhai", "chart_up", "~2.6x OCT", "green")]),
+        S("Matlab jahan kuch log darr me bech rahe the, wahin kuch log girawat me *khareed* rahe the. Kaun sahi, ye waqt batayega.",
+          "मतलब जहाँ कुछ लोग डर में बेच रहे थे, वहीं कुछ लोग गिरावट में ख़रीद रहे थे। कौन सही, ये वक़्त बताएगा।",
+          [E("Koi becha, koi *khareeda*")], pops=[P("bech", "chart_down", "DARR ME BECHA", "red"), P("khareed", "shopping_cart", "GIRAWAT ME KHAREEDA", "green"), P("waqt", "hourglass_not_done", "WAQT BATAYEGA", "gold")]),
+        # 5 lessons
+        S("To aapke liye seekh kya? Ek: sona bhi *risk* wala asset hai. Safe ka matlab ye nahi ki girega nahi.",
+          "तो आपके लिए सीख क्या? एक: सोना भी रिस्क वाला एसेट है। सेफ़ का मतलब ये नहीं कि गिरेगा नहीं।",
+          [C(5, "Aapke Liye Seekh"), E("Sona bhi *risk*", at=0.3)], chapter=ch(5, "Aapke Liye Seekh"),
+          pops=[P("seekh", "light_bulb", "SEEKH", "gold"), P("risk", "warning", "SONA BHI RISK", "red", big=True)]),
+        S("Do: saara paisa *ek* jagah mat rakho. Kuch FD, kuch equity, kuch sona. Jab ek girta hai, doosra sambhal sakta hai.",
+          "दो: सारा पैसा एक जगह मत रखो। कुछ एफ़ डी, कुछ इक्विटी, कुछ सोना। जब एक गिरता है, दूसरा संभाल सकता है।",
+          [E("Sab *ek jagah* nahi")], pops=[P("ek", "cross", "SAB EK JAGAH ✗", "red"), P("fd", "bank", "FD", "blue"), P("equity", "chart_up", "EQUITY", "green"), P("sona", "trophy", "SONA", "gold")]),
+        S("Teen: khareedna ho to ek saath nahi, *thoda thoda*. SIP jaisa. Isse sahi time pakadne ka tension kam hota hai.",
+          "तीन: ख़रीदना हो तो एक साथ नहीं, थोड़ा थोड़ा। एस आई पी जैसा। इससे सही टाइम पकड़ने का टेंशन कम होता है।",
+          [E("*Thoda thoda* khareedo")], pops=[P("ek", "cross", "EK SAATH ✗", "red"), P("thoda", "footprints", "THODA THODA", "green", big=True)]),
+        S("Chaar: zevar aur investment *alag* hain. Zevar me making charge lagta hai, jo bechte waqt wapas nahi milta.",
+          "चार: ज़ेवर और इन्वेस्टमेंट अलग हैं। ज़ेवर में मेकिंग चार्ज लगता है, जो बेचते वक़्त वापस नहीं मिलता।",
+          [E("Zevar ≠ *investment*")], pops=[P("zevar", "sparkles", "ZEVAR", "gold"), P("making", "receipt", "MAKING CHARGE", "red")]),
+        S("Sona khareedne ke tareeke, jaise ETF, gold fund aur digital gold, inki poori video jald aa rahi hai. Bell daba do.",
+          "सोना ख़रीदने के तरीक़े, जैसे ई टी एफ़, गोल्ड फ़ंड और डिजिटल गोल्ड, इनकी पूरी वीडियो जल्द आ रही है। बेल दबा दो।",
+          [E("Agli video: *kaise khareedein*")], pops=[P("etf", "bar_chart", "ETF", "blue"), P("digital", "mobile_phone", "DIGITAL GOLD", "gold"), P("bell", "bell", "BELL DABAO", "gold")]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. Sone pe har saal kitna byaaj milta hai?", "पहला सवाल। सोने पे हर साल कितना ब्याज मिलता है?",
+         "Jawab: *zero*. Isliye bond ka byaaj badhe, to sona kam pasand aata hai.", "जवाब: ज़ीरो। इसलिए बॉन्ड का ब्याज बढ़े, तो सोना कम पसंद आता है।",
+         "Sone pe *byaaj*?", ["A · 0%", "B · 7%"], 0),
+        ("Doosra. Dollar mazboot ho, to duniya me sone ki demand pe kya asar?", "दूसरा। डॉलर मज़बूत हो, तो दुनिया में सोने की डिमांड पे क्या असर?",
+         "Jawab: demand aksar *kam*, kyunki baaki deshon ke liye sona mehnga.", "जवाब: डिमांड अक्सर कम, क्योंकि बाक़ी देशों के लिए सोना महँगा।",
+         "Dollar ↑, *demand*?", ["A · Badhti", "B · Ghatti"], 1),
+        ("Teesra. Kya sona kabhi nahi girta?", "तीसरा। क्या सोना कभी नहीं गिरता?",
+         "Jawab: *galat*. 2026 me hi peak se lagbhag 35 percent ka farak aaya.", "जवाब: ग़लत। दो हज़ार छब्बीस में ही पीक से लगभग पैंतीस परसेंट का फ़र्क़ आया।",
+         "Sona *kabhi* nahi girta?", ["A · Sahi", "B · Galat"], 1)])
+    sc += outro("Ek line yaad rakho. Safe ka matlab ye nahi ki girega nahi. *Baant* ke rakho.",
+                "एक लाइन याद रखो। सेफ़ का मतलब ये नहीं कि गिरेगा नहीं। बाँट के रखो।",
+                T(("Ek line yaad rakho", "thin"), ("Safe ≠ girega nahi", "big"), ("*Baant* ke rakho", "big")),
+                "Kal ki video: ek chhoti si company Zerodha, India ka sabse bada broker kaise bani? Subscribe kar lo.",
+                "कल की वीडियो: एक छोटी सी कंपनी ज़ेरोधा, इंडिया का सबसे बड़ा ब्रोकर कैसे बनी? सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("*Zerodha* ki kahani", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Sona ₹1.81 Lakh Se ₹1.18 Lakh Kaise Aaya? Gold Crash 2026 Ki Poori Kahani",
+          "description": desc("Gold price 2026 me kyu gira: January me 10 gram ₹1.81 lakh, December me lagbhag ₹1.18 lakh. International $5,608 record se "
+                              "November me $3,425. Fed rate hike, US bond yield 5.1%, dollar mazboot, profit booking. Aur kaun khareed raha hai: central "
+                              "banks 321 tonne, gold ETF ₹9,077 crore (Nov). Sirf samajh, koi tip ya prediction nahi.\n\nSources: Business Today (11 Dec 2026), "
+                              "Moody's via Business Today, Observer Voice / Utkarsh (20 Nov 2026).", "GOLD", "#GoldPrice #GoldCrash #SonaKaBhaav"),
+          "tags": ["gold price fall 2026", "sona kyu gir raha hai", "gold rate down", "gold crash 2026", "sone ka bhav", "gold price hindi",
+                   "gold etf", "fed rate hike gold", "dollar index gold", "gold investment hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "₹1.81L →|₹1.18L|Kaise?", "small": "Gold 2026 ki kahani · Hindi", "tag": "GOLD CRASH"},
+                     {"variant": 2, "big": "Sona|Safe|Nahi?", "small": "2026 me -35% kyu", "tag": "GOLD 2026"},
+                     {"variant": 3, "big": "Sona Kyu|Gira?", "small": "Fed · dollar · byaaj", "tag": "SONA KA BHAAV"}]}
+    return {}, sc, yt, "Sona Kaise Gira", "Zerodha"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1029,7 +1164,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:

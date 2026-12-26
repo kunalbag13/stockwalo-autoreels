@@ -1,0 +1,1185 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Sona Kaise Gira",
+ "next": "Zerodha",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "January 2026. Das gram sona lagbhag *1.81 lakh* rupaye. Sab bol rahe the, sona to bas upar hi jaata hai.",
+    "जनवरी दो हज़ार छब्बीस। दस ग्राम सोना लगभग एक पॉइंट आठ एक लाख रुपये। सब बोल रहे थे, सोना तो बस ऊपर ही जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Jan 2026: *₹1.81 lakh*"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "january",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "JAN 2026"
+    },
+    {
+     "on": "1",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "₹1.81 LAKH / 10g",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "December aate aate wahi sona lagbhag *1.18 lakh*. Peak se kareeb 35 percent neeche.",
+    "दिसंबर आते आते वही सोना लगभग एक पॉइंट एक आठ लाख। पीक से क़रीब पैंतीस परसेंट नीचे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Dec: *₹1.18 lakh*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "december",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "DEC 2026"
+    },
+    {
+     "on": "1",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "₹1.18 LAKH",
+     "big": true
+    },
+    {
+     "on": "35",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "~ -35%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jo sona \"safe\" maana jaata hai, wo ek saal me itna kaise *gira*? Aaj poori kahani.",
+    "जो सोना \"सेफ़\" माना जाता है, वो एक साल में इतना कैसे गिरा? आज पूरी कहानी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Sone ki *kahani*",
+     "items": [
+      {
+       "w": "01",
+       "t": "2026 ki timeline",
+       "d": "Record se girawat"
+      },
+      {
+       "w": "02",
+       "t": "Byaaj ka khel",
+       "d": "Fed + US yield"
+      },
+      {
+       "w": "03",
+       "t": "Dollar aur profit booking",
+       "d": "Aur kaaran"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Kaun khareed raha + seekh",
+       "d": "Aapke liye"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Koi tip nahi, koi prediction nahi ki sona ab kidhar jayega. Sirf samajh. Kaam ki lage to *subscribe* kar lo.",
+    "कोई टिप नहीं, कोई प्रेडिक्शन नहीं कि सोना अब किधर जाएगा। सिर्फ़ समझ। काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *samajh*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO TIPS",
+     "strike": true
+    },
+    {
+     "on": "prediction",
+     "col": "red",
+     "icon": "crystal",
+     "chip": "NO PREDICTION",
+     "strike": true
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehle duniya ka bhaav. International market me sona ek ounce ke *5,608 dollar* ke record tak gaya.",
+    "पहले दुनिया का भाव। इंटरनेशनल मार्केट में सोना एक औंस के पाँच हज़ार छह सौ आठ डॉलर के रिकॉर्ड तक गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "2026 Ki Timeline"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Record *$5,608*/oz"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "2026 Ki Timeline"
+   },
+   "pops": [
+    {
+     "on": "international",
+     "col": "blue",
+     "icon": "world_map",
+     "chip": "DUNIYA KA BHAAV"
+    },
+    {
+     "on": "5",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "$5,608 / OZ",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur November tak wahi sona lagbhag *3,425 dollar* pe aa gaya.",
+    "और नवंबर तक वही सोना लगभग तीन हज़ार चार सौ पच्चीस डॉलर पे आ गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Nov: *$3,425*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "november",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "NOVEMBER"
+    },
+    {
+     "on": "3",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "$3,425",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "India me Moody's ke hisaab se sirf November me hi sona lagbhag *12 percent* gira.",
+    "इंडिया में मूडीज़ के हिसाब से सिर्फ़ नवंबर में ही सोना लगभग बारह परसेंट गिरा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf Nov: *-12%*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "moody",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "MOODY'S"
+    },
+    {
+     "on": "12",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "NOV -12%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Socho, kisi ne shaadi ke liye January me sona liya. Kaagaz pe uski value ek tihaai *kam* ho gayi.",
+    "सोचो, किसी ने शादी के लिए जनवरी में सोना लिया। काग़ज़ पे उसकी वैल्यू एक तिहाई कम हो गई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Kaagaz pe *-1/3*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "shaadi",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "SHAADI KA SONA"
+    },
+    {
+     "on": "kam",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "VALUE ~1/3 KAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par India me girawat dollar wale bhaav se thodi *kam* dikhi. Kyunki rupee ka bhaav, import duty aur local premium bhi daam me judte hain.",
+    "पर इंडिया में गिरावट डॉलर वाले भाव से थोड़ी कम दिखी। क्योंकि रुपये का भाव, इम्पोर्ट ड्यूटी और लोकल प्रीमियम भी दाम में जुड़ते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "India ka daam = *dollar* + rupee + duty"
+    }
+   ],
+   "pops": [
+    {
+     "on": "rupee",
+     "col": "blue",
+     "icon": "money_bag",
+     "chip": "RUPEE"
+    },
+    {
+     "on": "import",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "IMPORT DUTY"
+    },
+    {
+     "on": "local",
+     "col": "gold",
+     "icon": "convenience_store",
+     "chip": "LOCAL PREMIUM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab sabse bada kaaran: *byaaj*. Sone pe koi byaaj nahi milta.",
+    "अब सबसे बड़ा कारण: ब्याज। सोने पे कोई ब्याज नहीं मिलता।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Byaaj Ka Khel"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Sone pe *byaaj* zero"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Byaaj Ka Khel"
+   },
+   "pops": [
+    {
+     "on": "byaaj",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "BYAAJ",
+     "big": true
+    },
+    {
+     "on": "nahi",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SONA = 0% BYAAJ"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jab bank ya bond *zyada* byaaj dene lagte hain, to bade investors sochte hain: sona kyu rakhein, jab bond se kamaai ho rahi hai?",
+    "जब बैंक या बॉन्ड ज़्यादा ब्याज देने लगते हैं, तो बड़े इन्वेस्टर्स सोचते हैं: सोना क्यों रखें, जब बॉन्ड से कमाई हो रही है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bond ka byaaj *↑* = sona *↓*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zyada",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "BOND BYAAJ ↑"
+    },
+    {
+     "on": "sona",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "SONA KYU?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "2026 me America ke Fed ne 2023 ke baad *pehli baar* byaaj badhaya. Aur December me phir 25 basis point.",
+    "दो हज़ार छब्बीस में अमेरिका के फ़ेड ने दो हज़ार तेईस के बाद पहली बार ब्याज बढ़ाया। और दिसंबर में फिर पच्चीस बेसिस पॉइंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Fed: *rate hike*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "fed",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "US FED",
+     "big": true
+    },
+    {
+     "on": "pehli",
+     "col": "red",
+     "icon": "warning",
+     "chip": "2023 KE BAAD PEHLI HIKE"
+    },
+    {
+     "on": "december",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "DEC +0.25%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur America ka 10 saal ka bond yield lagbhag *5.1 percent* tak gaya. Ghar baithe safe kamaai.",
+    "और अमेरिका का दस साल का बॉन्ड यील्ड लगभग पाँच पॉइंट एक परसेंट तक गया। घर बैठे सेफ़ कमाई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "US 10Y *~5.1%*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "10",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "10 SAAL BOND"
+    },
+    {
+     "on": "5",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "~5.1%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Byaaj kyu badha? US Iran tension me ek waqt crude *120 dollar* ke paar gaya. Tel mehnga, mehngai ka darr, to byaaj upar.",
+    "ब्याज क्यों बढ़ा? यू एस ईरान टेंशन में एक वक़्त क्रूड एक सौ बीस डॉलर के पार गया। तेल महँगा, महँगाई का डर, तो ब्याज ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Crude *$120+* → mehngai → byaaj"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tension",
+     "col": "red",
+     "icon": "warning",
+     "chip": "US-IRAN TENSION"
+    },
+    {
+     "on": "120",
+     "col": "red",
+     "icon": "droplet",
+     "chip": "CRUDE $120+",
+     "big": true
+    },
+    {
+     "on": "mehngai",
+     "col": "red",
+     "icon": "fire",
+     "chip": "MEHNGAI KA DARR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kai log sochte hain, tension badhe to sona *badhta* hai. Is baar tension ne byaaj badhaya, aur byaaj ne sona giraya.",
+    "कई लोग सोचते हैं, टेंशन बढ़े तो सोना बढ़ता है। इस बार टेंशन ने ब्याज बढ़ाया, और ब्याज ने सोना गिराया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Is baar *ulta*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "badhta",
+     "col": "gold",
+     "icon": "thinking_face",
+     "chip": "TENSION = SONA ↑ ?"
+    },
+    {
+     "on": "giraya",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "IS BAAR ULTA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra kaaran: *dollar*. Dollar index 18 mahine ke sabse upar wale level pe gaya.",
+    "तीसरा कारण: डॉलर। डॉलर इंडेक्स अठारह महीने के सबसे ऊपर वाले लेवल पे गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Dollar + Profit Booking"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Dollar *18 mahine* ka high"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Dollar + Profit Booking"
+   },
+   "pops": [
+    {
+     "on": "dollar",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "DOLLAR ↑",
+     "big": true
+    },
+    {
+     "on": "18",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "18 MAHINE KA HIGH"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sona duniya bhar me dollar me bikta hai. Dollar mazboot, to baaki deshon ke liye sona *mehnga*, aur demand kam.",
+    "सोना दुनिया भर में डॉलर में बिकता है। डॉलर मज़बूत, तो बाक़ी देशों के लिए सोना महँगा, और डिमांड कम।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Dollar *↑* = demand *↓*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "duniya",
+     "col": "blue",
+     "icon": "world_map",
+     "chip": "DOLLAR ME BIKTA"
+    },
+    {
+     "on": "mehnga",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "BAAKI DESH: MEHNGA"
+    },
+    {
+     "on": "demand",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DEMAND ↓"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chautha: *profit booking*. Sona pehle bahut tezi se chadha tha. Jinhe munafa tha, unhone becha.",
+    "चौथा: प्रॉफ़िट बुकिंग। सोना पहले बहुत तेज़ी से चढ़ा था। जिन्हें मुनाफ़ा था, उन्होंने बेचा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Profit booking*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "profit",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "PROFIT BOOKING",
+     "big": true
+    },
+    {
+     "on": "tezi",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "PEHLE TEZ CHADHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Seedhi baat: jo cheez bahut tez *chadhti* hai, wo gir bhi tez sakti hai. Sona bhi isse bahar nahi.",
+    "सीधी बात: जो चीज़ बहुत तेज़ चढ़ती है, वो गिर भी तेज़ सकती है। सोना भी इससे बाहर नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Tez chadha, *tez gira*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "chadhti",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "TEZ CHADHA"
+    },
+    {
+     "on": "gir",
+     "col": "red",
+     "icon": "collision",
+     "chip": "TEZ GIRA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab doosra pehlu. Girawat me *kaun* khareed raha hai?",
+    "अब दूसरा पहलू। गिरावट में कौन ख़रीद रहा है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Kaun Khareed Raha Hai"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Kaun* khareed raha?"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Kaun Khareed Raha Hai"
+   },
+   "pops": [
+    {
+     "on": "kaun",
+     "col": "gold",
+     "icon": "magnifier",
+     "chip": "KAUN KHAREED RAHA?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Duniya ke central banks ne teesri timahi me lagbhag *321 tonne* sona khareeda.",
+    "दुनिया के सेंट्रल बैंक्स ने तीसरी तिमाही में लगभग तीन सौ इक्कीस टन सोना ख़रीदा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Central banks: *321 tonne*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "central",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "CENTRAL BANKS"
+    },
+    {
+     "on": "321",
+     "col": "gold",
+     "icon": "brick",
+     "chip": "321 TONNE (Q3)",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur India me November me gold ETF me *9,077 crore* aaye. October ke 3,474 crore se lagbhag dhai guna.",
+    "और इंडिया में नवंबर में गोल्ड ई टी एफ़ में नौ हज़ार सतहत्तर करोड़ आए। अक्टूबर के तीन हज़ार चार सौ चौहत्तर करोड़ से लगभग ढाई गुना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Gold ETF: *₹9,077 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "etf",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "GOLD ETF"
+    },
+    {
+     "on": "9",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "₹9,077 CR (NOV)",
+     "big": true
+    },
+    {
+     "on": "dhai",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "~2.6x OCT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Matlab jahan kuch log darr me bech rahe the, wahin kuch log girawat me *khareed* rahe the. Kaun sahi, ye waqt batayega.",
+    "मतलब जहाँ कुछ लोग डर में बेच रहे थे, वहीं कुछ लोग गिरावट में ख़रीद रहे थे। कौन सही, ये वक़्त बताएगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Koi becha, koi *khareeda*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bech",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "DARR ME BECHA"
+    },
+    {
+     "on": "khareed",
+     "col": "green",
+     "icon": "shopping_cart",
+     "chip": "GIRAWAT ME KHAREEDA"
+    },
+    {
+     "on": "waqt",
+     "col": "gold",
+     "icon": "hourglass_not_done",
+     "chip": "WAQT BATAYEGA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "To aapke liye seekh kya? Ek: sona bhi *risk* wala asset hai. Safe ka matlab ye nahi ki girega nahi.",
+    "तो आपके लिए सीख क्या? एक: सोना भी रिस्क वाला एसेट है। सेफ़ का मतलब ये नहीं कि गिरेगा नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Aapke Liye Seekh"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Sona bhi *risk*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Aapke Liye Seekh"
+   },
+   "pops": [
+    {
+     "on": "seekh",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "SEEKH"
+    },
+    {
+     "on": "risk",
+     "col": "red",
+     "icon": "warning",
+     "chip": "SONA BHI RISK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: saara paisa *ek* jagah mat rakho. Kuch FD, kuch equity, kuch sona. Jab ek girta hai, doosra sambhal sakta hai.",
+    "दो: सारा पैसा एक जगह मत रखो। कुछ एफ़ डी, कुछ इक्विटी, कुछ सोना। जब एक गिरता है, दूसरा संभाल सकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sab *ek jagah* nahi"
+    }
+   ],
+   "pops": [
+    {
+     "on": "ek",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SAB EK JAGAH ✗"
+    },
+    {
+     "on": "fd",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "FD"
+    },
+    {
+     "on": "equity",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "EQUITY"
+    },
+    {
+     "on": "sona",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "SONA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: khareedna ho to ek saath nahi, *thoda thoda*. SIP jaisa. Isse sahi time pakadne ka tension kam hota hai.",
+    "तीन: ख़रीदना हो तो एक साथ नहीं, थोड़ा थोड़ा। एस आई पी जैसा। इससे सही टाइम पकड़ने का टेंशन कम होता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Thoda thoda* khareedo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "ek",
+     "col": "red",
+     "icon": "cross",
+     "chip": "EK SAATH ✗"
+    },
+    {
+     "on": "thoda",
+     "col": "green",
+     "icon": "footprints",
+     "chip": "THODA THODA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chaar: zevar aur investment *alag* hain. Zevar me making charge lagta hai, jo bechte waqt wapas nahi milta.",
+    "चार: ज़ेवर और इन्वेस्टमेंट अलग हैं। ज़ेवर में मेकिंग चार्ज लगता है, जो बेचते वक़्त वापस नहीं मिलता।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Zevar ≠ *investment*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zevar",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "ZEVAR"
+    },
+    {
+     "on": "making",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "MAKING CHARGE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sona khareedne ke tareeke, jaise ETF, gold fund aur digital gold, inki poori video jald aa rahi hai. Bell daba do.",
+    "सोना ख़रीदने के तरीक़े, जैसे ई टी एफ़, गोल्ड फ़ंड और डिजिटल गोल्ड, इनकी पूरी वीडियो जल्द आ रही है। बेल दबा दो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Agli video: *kaise khareedein*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "etf",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "ETF"
+    },
+    {
+     "on": "digital",
+     "col": "gold",
+     "icon": "mobile_phone",
+     "chip": "DIGITAL GOLD"
+    },
+    {
+     "on": "bell",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "BELL DABAO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Sone pe har saal kitna byaaj milta hai?",
+    "पहला सवाल। सोने पे हर साल कितना ब्याज मिलता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sone pe *byaaj*?",
+     "options": [
+      "A · 0%",
+      "B · 7%"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *zero*. Isliye bond ka byaaj badhe, to sona kam pasand aata hai.",
+    "जवाब: ज़ीरो। इसलिए बॉन्ड का ब्याज बढ़े, तो सोना कम पसंद आता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sone pe *byaaj*?",
+     "options": [
+      "A · 0%",
+      "B · 7%"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Dollar mazboot ho, to duniya me sone ki demand pe kya asar?",
+    "दूसरा। डॉलर मज़बूत हो, तो दुनिया में सोने की डिमांड पे क्या असर?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Dollar ↑, *demand*?",
+     "options": [
+      "A · Badhti",
+      "B · Ghatti"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: demand aksar *kam*, kyunki baaki deshon ke liye sona mehnga.",
+    "जवाब: डिमांड अक्सर कम, क्योंकि बाक़ी देशों के लिए सोना महँगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Dollar ↑, *demand*?",
+     "options": [
+      "A · Badhti",
+      "B · Ghatti"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Kya sona kabhi nahi girta?",
+    "तीसरा। क्या सोना कभी नहीं गिरता?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sona *kabhi* nahi girta?",
+     "options": [
+      "A · Sahi",
+      "B · Galat"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *galat*. 2026 me hi peak se lagbhag 35 percent ka farak aaya.",
+    "जवाब: ग़लत। दो हज़ार छब्बीस में ही पीक से लगभग पैंतीस परसेंट का फ़र्क़ आया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sona *kabhi* nahi girta?",
+     "options": [
+      "A · Sahi",
+      "B · Galat"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Safe ka matlab ye nahi ki girega nahi. *Baant* ke rakho.",
+    "एक लाइन याद रखो। सेफ़ का मतलब ये नहीं कि गिरेगा नहीं। बाँट के रखो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Safe ≠ girega nahi",
+       "s": "big"
+      },
+      {
+       "t": "*Baant* ke rakho",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: ek chhoti si company Zerodha, India ka sabse bada broker kaise bani? Subscribe kar lo.",
+    "कल की वीडियो: एक छोटी सी कंपनी ज़ेरोधा, इंडिया का सबसे बड़ा ब्रोकर कैसे बनी? सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*Zerodha* ki kahani",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Sona ₹1.81 Lakh Se ₹1.18 Lakh Kaise Aaya? Gold Crash 2026 Ki Poori Kahani",
+  "description": "Gold price 2026 me kyu gira: January me 10 gram ₹1.81 lakh, December me lagbhag ₹1.18 lakh. International $5,608 record se November me $3,425. Fed rate hike, US bond yield 5.1%, dollar mazboot, profit booking. Aur kaun khareed raha hai: central banks 321 tonne, gold ETF ₹9,077 crore (Nov). Sirf samajh, koi tip ya prediction nahi.\n\nSources: Business Today (11 Dec 2026), Moody's via Business Today, Observer Voice / Utkarsh (20 Nov 2026).\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#GoldPrice #GoldCrash #SonaKaBhaav",
+  "tags": [
+   "gold price fall 2026",
+   "sona kyu gir raha hai",
+   "gold rate down",
+   "gold crash 2026",
+   "sone ka bhav",
+   "gold price hindi",
+   "gold etf",
+   "fed rate hike gold",
+   "dollar index gold",
+   "gold investment hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "₹1.81L →|₹1.18L|Kaise?",
+    "small": "Gold 2026 ki kahani · Hindi",
+    "tag": "GOLD CRASH"
+   },
+   {
+    "variant": 2,
+    "big": "Sona|Safe|Nahi?",
+    "small": "2026 me -35% kyu",
+    "tag": "GOLD 2026"
+   },
+   {
+    "variant": 3,
+    "big": "Sona Kyu|Gira?",
+    "small": "Fed · dollar · byaaj",
+    "tag": "SONA KA BHAAV"
+   }
+  ]
+ }
+}
