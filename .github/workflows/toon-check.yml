@@ -1,0 +1,45 @@
+name: Cartoon carousel check (posts nothing)
+
+# Renders one planned carousel with music and lets Instagram process every animated slide, WITHOUT publishing it.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['toonday.py', 'meta_post.py', 'toon/render.js', '.github/workflows/toon-check.yml']
+
+permissions:
+  contents: write   # meta_post.host pushes the slides to the public 'media' branch
+
+concurrency:
+  group: publish    # shares the 'media' branch with real posts, so never at the same time
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DAY: '2026-12-28'   # nine slides, the longest kind
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
+      - run: cd toon && npm ci --no-audit --no-fund && echo "TOON_CHROME=$(which google-chrome || which chromium)" >> $GITHUB_ENV
+      - run: mkdir out && time python toonday.py "$DAY" out && ls -la out/carousel
+      - name: Instagram check (NOT published)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import glob, os, sys, meta_post, publish
+          items = publish.moving_slides(os.environ["DAY"], sorted(glob.glob("out/carousel/*.mp4")))
+          print([(os.path.basename(p), os.path.getsize(p)) for p in items])
+          ok, info = meta_post.ig_carousel(items, "test", publish=False)
+          print(ok, info)
+          sys.exit(0 if ok else 1)
+          PY

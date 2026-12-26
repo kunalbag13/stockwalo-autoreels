@@ -29,7 +29,7 @@ on:
         default: ''
   push:
     branches: ['claude/**']
-    paths: ['publish.py', '.github/workflows/schedule.yml']
+    paths: ['publish.py', 'toonday.py', 'toon/**', 'content/toon/**', '.github/workflows/schedule.yml']
 
 permissions:
   contents: write
@@ -77,6 +77,9 @@ jobs:
           fi
       - if: env.KIND == 'rates'
         run: cd remotion && npm ci --no-audit --no-fund
+      - if: env.KIND == 'carousel'
+        run: cd toon && npm ci --no-audit --no-fund && echo "TOON_CHROME=$(which google-chrome || which chromium)" >> $GITHUB_ENV
+        continue-on-error: true   # publish.py then falls back to the queue
       - if: env.KIND == 'game'
         run: pip install playwright && playwright install --with-deps chromium
       - if: env.SLOT_LATE == 'yes'

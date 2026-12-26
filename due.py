@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+import toonday
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get("GITHUB_REPOSITORY", "kunalbag13/stockwalo-autoreels")
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -30,6 +32,8 @@ def git_show(branch, path):
 
 def queued(day, kind):
     if kind in ("rates", "game"):
+        return True
+    if kind == "carousel" and toonday.slug_for(day):
         return True
     if subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "queue"], cwd=HERE, capture_output=True).returncode:
         return False
