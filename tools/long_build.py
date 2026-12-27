@@ -1149,6 +1149,155 @@ def gold9():
                      {"variant": 3, "big": "Sona Kyu|Gira?", "small": "Fed · dollar · byaaj", "tag": "SONA KA BHAAV"}]}
     return {}, sc, yt, "Sona Kaise Gira", "Zerodha"
 
+# ------------------------------------------------------------------ Video 10: Zerodha ki kahani
+# Facts (checked 27 Dec 2026): en.wikipedia.org/wiki/Zerodha: founded Aug 2010 Bengaluru by Nithin + Nikhil Kamath, 6 employees, Rs 2 cr seed from
+# savings + a friend, name = zero + rodha (barrier), delivery commission-free, flat up to Rs 20, largest by active clients 2019 (overtook ICICI
+# Securities), ~1.3M customers early 2020 -> ~10M end 2022, Kamath family 100%, 2020 ESOP buyback ~$1 bn valuation, Rainmatter 2014, SEBI F&O
+# changes 2024 (Kamath: revenue could fall 30-50%), Kite outages on busy days. pagetwentyone.com (9 Nov 2026): FY24 revenue Rs 9,973 cr / profit
+# Rs 5,495 cr; FY26 revenue Rs 7,464 cr / profit Rs 4,283 cr; FY26 brokerage Rs 2,738 cr, interest income Rs 2,269 cr, MTF+DPC Rs 448 cr, AMC Rs 180 cr;
+# NSE ~72.6 lakh active users (~15.8%).
+def zerodha10():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("2010, Bengaluru. Do bhai, chhe log, aur lagbhag *do crore* rupaye. Na koi bada investor, na koi bada office.",
+          "दो हज़ार दस, बेंगलुरु। दो भाई, छह लोग, और लगभग दो करोड़ रुपये। न कोई बड़ा इन्वेस्टर, न कोई बड़ा ऑफ़िस।",
+          [E("2010: *6 log*, ₹2 crore")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("2010", "calendar", "AUG 2010", "blue"), P("chhe", "person", "6 LOG", "gold"), P("do", "money_bag", "₹2 CRORE", "green", big=True)]),
+        S("Aaj wahi company Zerodha, India ke sabse bade brokers me se ek. FY 2024 me iska profit tha lagbhag *5,495 crore*.",
+          "आज वही कंपनी ज़ेरोधा, इंडिया के सबसे बड़े ब्रोकर्स में से एक। एफ़ वाई दो हज़ार चौबीस में इसका प्रॉफ़िट था लगभग पाँच हज़ार चार सौ पचानवे करोड़।",
+          [E("FY24 profit *₹5,495 cr*")], pops=[P("zerodha", "rocket", "ZERODHA", "blue", big=True), P("5", "trophy", "FY24 PROFIT ₹5,495 CR", "green")]),
+        S("Aur sawaal ye hai: jo broker delivery pe *zero* brokerage leta hai, wo itna kamaata kaise hai?",
+          "और सवाल ये है: जो ब्रोकर डिलीवरी पे ज़ीरो ब्रोकरेज लेता है, वो इतना कमाता कैसे है?",
+          [E("Zero brokerage, *phir kamaai?*")], pops=[P("zero", "cross", "₹0 DELIVERY", "gold"), P("kamaata", "question", "KAMAAI KAISE?", "gold")]),
+        S("Aaj poori kahani. Shuruaat, wo ek idea jisne game badla, paisa kahan se aata hai, aur 2024 ke baad kya hua.",
+          "आज पूरी कहानी। शुरुआत, वो एक आइडिया जिसने गेम बदला, पैसा कहाँ से आता है, और दो हज़ार चौबीस के बाद क्या हुआ।",
+          [{"at": 0, "type": "roadmap", "heading": "Zerodha ki *kahani*", "items": [
+              {"w": "01", "t": "Shuruaat", "d": "2 bhai, ₹2 crore"}, {"w": "02", "t": "Game badalne wala idea", "d": "Flat ₹20"},
+              {"w": "03", "t": "Paisa kahan se aata", "d": "Asli business model"}, {"w": "04 · 05", "t": "2024 ka jhatka + seekh", "d": "SEBI rules"}]}], min=7),
+        S("Ye koi promotion nahi hai, aur koi broker recommend nahi kar rahe. Sirf ek business ki kahani. Pasand aaye to *subscribe*.",
+          "ये कोई प्रमोशन नहीं है, और कोई ब्रोकर रिकमेंड नहीं कर रहे। सिर्फ़ एक बिज़नेस की कहानी। पसंद आए तो सब्सक्राइब।",
+          [E("Sirf *business* ki kahani")], pops=[P("promotion", "cross", "NO PROMOTION", "red", strike=True), P("kahani", "books", "BUSINESS STORY", "blue"), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 start
+        S("Nithin aur Nikhil Kamath. Dono bhai khud trader the, aur dono ko ek cheez bahut *chubhti* thi.",
+          "नितिन और निखिल कामथ। दोनों भाई ख़ुद ट्रेडर थे, और दोनों को एक चीज़ बहुत चुभती थी।",
+          [C(1, "Shuruaat"), E("2 bhai, *khud trader*", at=0.3)], chapter=ch(1, "Shuruaat"),
+          pops=[P("nithin", "person", "NITHIN", "blue"), P("nikhil", "person", "NIKHIL", "blue"), P("chubhti", "warning", "EK PROBLEM", "red")]),
+        S("Us time zyada tar brokers har trade pe *percent* me brokerage lete the. Jitna bada trade, utni badi fees.",
+          "उस टाइम ज़्यादा तर ब्रोकर्स हर ट्रेड पे परसेंट में ब्रोकरेज लेते थे। जितना बड़ा ट्रेड, उतनी बड़ी फ़ीस।",
+          [E("Fees = trade ka *percent*")], pops=[P("percent", "receipt", "% BROKERAGE", "red", big=True), P("bada", "chart_up", "BADA TRADE = BADI FEES", "red")]),
+        S("Aur naam me hi unka iraada tha. *Zerodha* matlab zero plus rodha. Rodha matlab rukawat. Yani zero rukawat.",
+          "और नाम में ही उनका इरादा था। ज़ेरोधा मतलब ज़ीरो प्लस रोधा। रोधा मतलब रुकावट। यानी ज़ीरो रुकावट।",
+          [E("Zero + rodha = *zero rukawat*")], pops=[P("zerodha", "light_bulb", "ZERO + RODHA", "gold", big=True), P("rukawat", "brick", "RODHA = RUKAWAT", "blue")]),
+        S("August 2010 me shuruaat. Chhe employees, aur lagbhag do crore ka paisa, jo Nithin ki *bachat* aur ek dost se aaya.",
+          "अगस्त दो हज़ार दस में शुरुआत। छह एम्प्लॉयीज़, और लगभग दो करोड़ का पैसा, जो नितिन की बचत और एक दोस्त से आया।",
+          [E("Bachat se *shuruaat*")], pops=[P("august", "calendar", "AUG 2010", "blue"), P("bachat", "money_bag", "APNI BACHAT", "green", big=True), P("dost", "speech_balloon", "+ EK DOST", "gold")]),
+        S("Aur aaj tak company ka maalikana lagbhag poora Kamath family ke paas hai. Startup duniya me ye *bahut kam* dekhne ko milta hai.",
+          "और आज तक कंपनी का मालिकाना लगभग पूरा कामथ फ़ैमिली के पास है। स्टार्टअप दुनिया में ये बहुत कम देखने को मिलता है।",
+          [E("Bina bade *investor* ke")], pops=[P("maalikana", "key", "100% FAMILY", "gold", big=True), P("kam", "sparkles", "BAHUT RARE", "blue")]),
+        # 2 idea
+        S("Ab wo idea jisne game badal diya: *flat fee*. Trade chhota ho ya bada, ek fixed fees.",
+          "अब वो आइडिया जिसने गेम बदल दिया: फ़्लैट फ़ी। ट्रेड छोटा हो या बड़ा, एक फ़िक्स्ड फ़ीस।",
+          [C(2, "Game Badalne Wala Idea"), E("*Flat fee*", at=0.3)], chapter=ch(2, "Game Badalne Wala Idea"),
+          pops=[P("flat", "straight_ruler", "FLAT FEE", "gold", big=True), P("fixed", "locked", "FIXED", "blue")]),
+        S("Intraday aur F&O me har order pe *zyada se zyada 20 rupaye*. Aur delivery wale shares pe brokerage zero.",
+          "इंट्राडे और एफ़ एंड ओ में हर ऑर्डर पे ज़्यादा से ज़्यादा बीस रुपये। और डिलीवरी वाले शेयर्स पे ब्रोकरेज ज़ीरो।",
+          [E("Max *₹20* / order")], pops=[P("intraday", "stopwatch", "INTRADAY + F&O", "blue"), P("20", "receipt", "MAX ₹20", "green", big=True), P("delivery", "check", "DELIVERY ₹0", "green")]),
+        S("Restaurant jaisa socho. Ek dhaba plate ke hisaab se *percent* leta hai, doosra bolta hai jitna khao, fixed bill. Bade khane wale kahan jayenge?",
+          "रेस्टोरेंट जैसा सोचो। एक ढाबा प्लेट के हिसाब से परसेंट लेता है, दूसरा बोलता है जितना खाओ, फ़िक्स्ड बिल। बड़े खाने वाले कहाँ जाएँगे?",
+          [E("Fixed *bill* wala dhaba")], pops=[P("dhaba", "convenience_store", "DHABA 1: %", "red"), P("fixed", "receipt", "DHABA 2: FIXED", "green", big=True)]),
+        S("Phir aaya *Kite*, ek simple trading app. Aur Varsity, jahan share market free me seekh sakte ho.",
+          "फिर आया काइट, एक सिंपल ट्रेडिंग ऐप। और वर्सिटी, जहाँ शेयर मार्केट फ़्री में सीख सकते हो।",
+          [E("*Kite* + Varsity")], pops=[P("kite", "mobile_phone", "KITE APP", "blue", big=True), P("varsity", "graduation_cap", "VARSITY: FREE SEEKHO", "gold")]),
+        S("Shuruaat 2020 me lagbhag *13 lakh* customers the. 2022 ke end tak kareeb ek crore.",
+          "शुरुआत दो हज़ार बीस में लगभग तेरह लाख कस्टमर्स थे। दो हज़ार बाईस के एंड तक क़रीब एक करोड़।",
+          [E("13 lakh → *~1 crore*")], pops=[P("2020", "calendar", "EARLY 2020", "blue"), P("13", "person", "13 LAKH", "gold"), P("crore", "rocket", "~1 CRORE (2022)", "green", big=True)]),
+        S("Lockdown me bahut log ghar baithe market me aaye. Aur 2019 me hi Zerodha active clients me ICICI Securities ko peeche chhod ke *number one* ban chuka tha.",
+          "लॉकडाउन में बहुत लोग घर बैठे मार्केट में आए। और दो हज़ार उन्नीस में ही ज़ेरोधा एक्टिव क्लाइंट्स में आई सी आई सी आई सिक्योरिटीज़ को पीछे छोड़ के नंबर वन बन चुका था।",
+          [E("2019: *No. 1* broker")], pops=[P("lockdown", "locked", "LOCKDOWN", "blue"), P("2019", "calendar", "2019", "blue"), P("number", "trophy", "NO. 1 ACTIVE CLIENTS", "gold", big=True)]),
+        S("2020 me employees se shares wapas khareede gaye, aur us hisaab se company ki value lagbhag *1 billion dollar* lagi. Bina bahar ke investor ke unicorn.",
+          "दो हज़ार बीस में एम्प्लॉयीज़ से शेयर्स वापस ख़रीदे गए, और उस हिसाब से कंपनी की वैल्यू लगभग एक बिलियन डॉलर लगी। बिना बाहर के इन्वेस्टर के यूनिकॉर्न।",
+          [E("~*$1 billion* (2020)")], pops=[P("employees", "person", "ESOP BUYBACK", "blue"), P("1", "sparkles", "~$1 BILLION", "gold", big=True)]),
+        # 3 money
+        S("Ab asli sawaal. Zero aur 20 rupaye me paisa *kahan* se aata hai? Chalo FY 2026 ka hisaab dekhte hain.",
+          "अब असली सवाल। ज़ीरो और बीस रुपये में पैसा कहाँ से आता है? चलो एफ़ वाई दो हज़ार छब्बीस का हिसाब देखते हैं।",
+          [C(3, "Paisa Kahan Se Aata Hai"), E("FY26 ka *hisaab*", at=0.3)], chapter=ch(3, "Paisa Kahan Se Aata Hai"),
+          pops=[P("kahan", "magnifier", "PAISA KAHAN SE?", "gold"), P("2026", "clipboard", "FY26 HISAAB", "blue")]),
+        S("Sabse bada hissa: *brokerage*, lagbhag 2,738 crore. Ek ek order ke 20 rupaye, crore order, aur bada paisa.",
+          "सबसे बड़ा हिस्सा: ब्रोकरेज, लगभग दो हज़ार सात सौ अड़तीस करोड़। एक एक ऑर्डर के बीस रुपये, करोड़ों ऑर्डर, और बड़ा पैसा।",
+          [E("Brokerage *₹2,738 cr*")], pops=[P("brokerage", "receipt", "BROKERAGE ₹2,738 CR", "green", big=True), P("crore", "bar_chart", "CRORE ORDERS", "blue")]),
+        S("Doosra bada hissa: *byaaj*, lagbhag 2,269 crore. Customers ka jo paisa account me pada rehta hai, us pe byaaj.",
+          "दूसरा बड़ा हिस्सा: ब्याज, लगभग दो हज़ार दो सौ उनहत्तर करोड़। कस्टमर्स का जो पैसा अकाउंट में पड़ा रहता है, उस पे ब्याज।",
+          [E("Byaaj *₹2,269 cr*")], pops=[P("byaaj", "bank", "INTEREST ₹2,269 CR", "green", big=True), P("pada", "hourglass_not_done", "PADA HUA PAISA", "gold")]),
+        S("Aur chhote hisse: margin trading aur late payment se lagbhag 448 crore, aur demat ke *saalana charge* se 180 crore.",
+          "और छोटे हिस्से: मार्जिन ट्रेडिंग और लेट पेमेंट से लगभग चार सौ अड़तालीस करोड़, और डीमैट के सालाना चार्ज से एक सौ अस्सी करोड़।",
+          [E("MTF *₹448 cr* · AMC ₹180 cr")], pops=[P("margin", "money_with_wings", "MTF ₹448 CR", "gold"), P("saalana", "calendar", "AMC ₹180 CR", "blue")]),
+        S("Matlab \"zero\" ka matlab muft nahi. Company ka business *volume* pe chalta hai: crore log, chhota chhota charge.",
+          "मतलब \"ज़ीरो\" का मतलब मुफ़्त नहीं। कंपनी का बिज़नेस वॉल्यूम पे चलता है: करोड़ों लोग, छोटा छोटा चार्ज।",
+          [E("Zero ≠ *muft*")], pops=[P("muft", "cross", "MUFT NAHI", "red", strike=True), P("volume", "bar_chart", "VOLUME BUSINESS", "green", big=True)]),
+        S("Aur dhyan do: brokerage ka bada hissa F&O traders se aata hai. Wahi F&O jahan, SEBI ke data ke hisaab se, zyada tar log *paisa ganwate* hain.",
+          "और ध्यान दो: ब्रोकरेज का बड़ा हिस्सा एफ़ एंड ओ ट्रेडर्स से आता है। वही एफ़ एंड ओ जहाँ, सेबी के डेटा के हिसाब से, ज़्यादा तर लोग पैसा गँवाते हैं।",
+          [E("F&O = *zyada tar loss*", "red")], pops=[P("f", "chart_down", "F&O TRADERS", "blue"), P("sebi", "classical_building", "SEBI DATA", "blue"), P("ganwate", "money_with_wings", "ZYADA TAR LOSS", "red", big=True)]),
+        # 4 2024 shock
+        S("Phir aaya *jhatka*. 2024 ke end me SEBI ne F&O ke rules sakht kiye.",
+          "फिर आया झटका। दो हज़ार चौबीस के एंड में सेबी ने एफ़ एंड ओ के रूल्स सख़्त किए।",
+          [C(4, "2024 Ka Jhatka"), E("SEBI ke *naye rules*", at=0.3)], chapter=ch(4, "2024 Ka Jhatka"),
+          pops=[P("jhatka", "collision", "JHATKA", "red", big=True), P("sebi", "classical_building", "SEBI F&O RULES", "blue")]),
+        S("Weekly expiry kam hui, contract ka size bada hua, options pe tax *badha*. Aur exchange se milne wali chhoot band.",
+          "वीकली एक्सपायरी कम हुई, कॉन्ट्रैक्ट का साइज़ बड़ा हुआ, ऑप्शन्स पे टैक्स बढ़ा। और एक्सचेंज से मिलने वाली छूट बंद।",
+          [E("4 *badlaav*")], pops=[P("weekly", "calendar", "EXPIRY KAM", "red"), P("contract", "brick", "LOT BADA", "red"), P("tax", "receipt", "TAX ↑", "red"), P("chhoot", "cross", "REBATE BAND", "red")]),
+        S("Nithin Kamath ne khud kaha tha ki revenue 30 se 50 percent tak gir sakta hai. Aur hua bhi. FY 2024 me revenue *9,973 crore*, FY 2026 me 7,464 crore.",
+          "नितिन कामथ ने ख़ुद कहा था कि रेवेन्यू तीस से पचास परसेंट तक गिर सकता है। और हुआ भी। एफ़ वाई दो हज़ार चौबीस में रेवेन्यू नौ हज़ार नौ सौ तिहत्तर करोड़, एफ़ वाई दो हज़ार छब्बीस में सात हज़ार चार सौ चौंसठ करोड़।",
+          [E("Revenue: *₹9,973* → ₹7,464 cr", "red")], pops=[P("30", "warning", "-30 SE -50%?", "red"), P("9", "bar_chart", "FY24 ₹9,973 CR", "blue"), P("7", "chart_down", "FY26 ₹7,464 CR", "red", big=True)]),
+        S("Profit bhi 5,495 crore se ghat ke lagbhag *4,283 crore* pe aaya. Phir bhi, chhe logon se shuru hui company ke liye bahut bada number.",
+          "प्रॉफ़िट भी पाँच हज़ार चार सौ पचानवे करोड़ से घट के लगभग चार हज़ार दो सौ तिरासी करोड़ पे आया। फिर भी, छह लोगों से शुरू हुई कंपनी के लिए बहुत बड़ा नंबर।",
+          [E("Profit *₹4,283 cr* (FY26)")], pops=[P("5", "bar_chart", "FY24 ₹5,495 CR", "blue"), P("4", "money_bag", "FY26 ₹4,283 CR", "green", big=True)]),
+        S("Aur competition bhi aaya. NSE ke data me abhi Zerodha ke paas lagbhag *72 lakh* active users, kareeb 16 percent hissa. Number one ki kursi ab pakki nahi.",
+          "और कॉम्पिटिशन भी आया। एन एस ई के डेटा में अभी ज़ेरोधा के पास लगभग बहत्तर लाख एक्टिव यूज़र्स, क़रीब सोलह परसेंट हिस्सा। नंबर वन की कुर्सी अब पक्की नहीं।",
+          [E("~*72 lakh* active users")], pops=[P("competition", "racing_car", "COMPETITION", "red"), P("72", "person", "~72 LAKH USERS", "blue", big=True), P("16", "bar_chart", "~16% SHARE", "gold")]),
+        # 5 lessons
+        S("To is kahani se *seekh* kya hai? Teen baatein.",
+          "तो इस कहानी से सीख क्या है? तीन बातें।",
+          [C(5, "Kahani Ki Seekh"), E("*3 seekh*", at=0.3)], chapter=ch(5, "Kahani Ki Seekh"),
+          pops=[P("seekh", "light_bulb", "3 SEEKH", "gold", big=True)]),
+        S("Ek: business ke liye hamesha bada funding *zaroori* nahi. Ek asli problem pakdo, aur use sasta aur simple hal karo.",
+          "एक: बिज़नेस के लिए हमेशा बड़ा फ़ंडिंग ज़रूरी नहीं। एक असली प्रॉब्लम पकड़ो, और उसे सस्ता और सिंपल हल करो।",
+          [E("1. Asli *problem* pakdo")], pops=[P("funding", "money_bag", "BADI FUNDING?", "gold", strike=True), P("problem", "puzzle_piece", "ASLI PROBLEM", "green", big=True)]),
+        S("Do: koi bhi \"free\" service ho, to poochho, ye *kamaate* kaise hain? Jawab samajh aaya, to aap behtar customer ban jaate ho.",
+          "दो: कोई भी \"फ़्री\" सर्विस हो, तो पूछो, ये कमाते कैसे हैं? जवाब समझ आया, तो आप बेहतर कस्टमर बन जाते हो।",
+          [E("2. Free hai to *kamaai kahan?*")], pops=[P("free", "question", "FREE?", "gold"), P("kamaate", "magnifier", "KAMAAI KAHAN?", "blue", big=True)]),
+        S("Teen: sasta brokerage ka matlab ye nahi ki *zyada* trade karo. Kam fees me bhi galat trade, galat hi rehta hai.",
+          "तीन: सस्ता ब्रोकरेज का मतलब ये नहीं कि ज़्यादा ट्रेड करो। कम फ़ीस में भी ग़लत ट्रेड, ग़लत ही रहता है।",
+          [E("3. Sasta ≠ *zyada trade*", "red")], pops=[P("sasta", "receipt", "SASTI FEES", "green"), P("zyada", "warning", "ZYADA TRADE ✗", "red", big=True)]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. Zerodha naam me rodha ka matlab kya hai?", "पहला सवाल। ज़ेरोधा नाम में रोधा का मतलब क्या है?",
+         "Jawab: *rukawat*. Zero plus rodha, yani zero rukawat.", "जवाब: रुकावट। ज़ीरो प्लस रोधा, यानी ज़ीरो रुकावट।",
+         "Rodha = *?*", ["A · Rukawat", "B · Raasta"], 0),
+        ("Doosra. FY 2026 me brokerage ke baad Zerodha ki sabse badi kamaai kahan se thi?", "दूसरा। एफ़ वाई दो हज़ार छब्बीस में ब्रोकरेज के बाद ज़ेरोधा की सबसे बड़ी कमाई कहाँ से थी?",
+         "Jawab: *byaaj*, lagbhag 2,269 crore.", "जवाब: ब्याज, लगभग दो हज़ार दो सौ उनहत्तर करोड़।",
+         "No. 2 *kamaai*?", ["A · Ads", "B · Byaaj"], 1),
+        ("Teesra. 2024 ke SEBI F&O rules ke baad Zerodha ka revenue badha ya ghata?", "तीसरा। दो हज़ार चौबीस के सेबी एफ़ एंड ओ रूल्स के बाद ज़ेरोधा का रेवेन्यू बढ़ा या घटा?",
+         "Jawab: *ghata*. 9,973 crore se 7,464 crore.", "जवाब: घटा। नौ हज़ार नौ सौ तिहत्तर करोड़ से सात हज़ार चार सौ चौंसठ करोड़।",
+         "Revenue *?*", ["A · Badha", "B · Ghata"], 1)])
+    sc += outro("Ek line yaad rakho. Free kuch nahi hota. Pehle samjho, *kamaai kahan* se hai.",
+                "एक लाइन याद रखो। फ़्री कुछ नहीं होता। पहले समझो, कमाई कहाँ से है।",
+                T(("Ek line yaad rakho", "thin"), ("Free kuch nahi hota", "big"), ("*Kamaai kahan* se?", "big")),
+                "Kal ki video: 1 January 2027 se paise ke naye rules. Subscribe kar lo, miss mat karna.",
+                "कल की वीडियो: एक जनवरी दो हज़ार सत्ताईस से पैसे के नए रूल्स। सब्सक्राइब कर लो, मिस मत करना।",
+                T(("Kal ki video", "thin"), ("*1 Jan 2027* ke rules", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Zerodha Ki Kahani: ₹2 Crore Se ₹4,283 Crore Profit | Zero Brokerage Se Kamaai Kaise?",
+          "description": desc("Zerodha success story Hindi me: 2010 me Bengaluru, 2 bhai, 6 log, ₹2 crore. Flat ₹20 aur zero delivery brokerage ka idea, "
+                              "Kite, Varsity, 2019 me no. 1 broker. Zerodha paisa kaise kamata hai (FY26: brokerage ₹2,738 cr, byaaj ₹2,269 cr), aur 2024 ke "
+                              "SEBI F&O rules ke baad revenue ₹9,973 cr se ₹7,464 cr. Ye promotion nahi, sirf business story.\n\nSources: Wikipedia (Zerodha), "
+                              "pagetwentyone.com FY26 analysis (Nov 2026), NSE data.", "ZERODHA", "#Zerodha #BusinessStory #NithinKamath"),
+          "tags": ["zerodha ki kahani", "zerodha success story hindi", "zerodha business model", "zerodha kaise paisa kamata hai", "nithin kamath",
+                   "zero brokerage", "business case study hindi", "startup story hindi", "sebi f&o rules", "stock broker india", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "₹2 Crore Se|₹4,283 Cr|Profit!", "small": "Zerodha ki kahani · Hindi", "tag": "BUSINESS STORY"},
+                     {"variant": 2, "big": "Zero Fees|Phir Kamaai|Kaise?", "small": "Zerodha business model", "tag": "ZERODHA"},
+                     {"variant": 3, "big": "2 Bhai|6 Log|No. 1 Broker", "small": "2010 se 2026", "tag": "STARTUP STORY"}]}
+    return {}, sc, yt, "Zerodha Ki Kahani", "Naye Rules"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1164,7 +1313,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:

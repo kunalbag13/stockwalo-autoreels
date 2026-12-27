@@ -1,0 +1,1310 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Zerodha Ki Kahani",
+ "next": "Naye Rules",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "2010, Bengaluru. Do bhai, chhe log, aur lagbhag *do crore* rupaye. Na koi bada investor, na koi bada office.",
+    "दो हज़ार दस, बेंगलुरु। दो भाई, छह लोग, और लगभग दो करोड़ रुपये। न कोई बड़ा इन्वेस्टर, न कोई बड़ा ऑफ़िस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2010: *6 log*, ₹2 crore"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "2010",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "AUG 2010"
+    },
+    {
+     "on": "chhe",
+     "col": "gold",
+     "icon": "person",
+     "chip": "6 LOG"
+    },
+    {
+     "on": "do",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "₹2 CRORE",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj wahi company Zerodha, India ke sabse bade brokers me se ek. FY 2024 me iska profit tha lagbhag *5,495 crore*.",
+    "आज वही कंपनी ज़ेरोधा, इंडिया के सबसे बड़े ब्रोकर्स में से एक। एफ़ वाई दो हज़ार चौबीस में इसका प्रॉफ़िट था लगभग पाँच हज़ार चार सौ पचानवे करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "FY24 profit *₹5,495 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zerodha",
+     "col": "blue",
+     "icon": "rocket",
+     "chip": "ZERODHA",
+     "big": true
+    },
+    {
+     "on": "5",
+     "col": "green",
+     "icon": "trophy",
+     "chip": "FY24 PROFIT ₹5,495 CR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur sawaal ye hai: jo broker delivery pe *zero* brokerage leta hai, wo itna kamaata kaise hai?",
+    "और सवाल ये है: जो ब्रोकर डिलीवरी पे ज़ीरो ब्रोकरेज लेता है, वो इतना कमाता कैसे है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Zero brokerage, *phir kamaai?*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zero",
+     "col": "gold",
+     "icon": "cross",
+     "chip": "₹0 DELIVERY"
+    },
+    {
+     "on": "kamaata",
+     "col": "gold",
+     "icon": "question",
+     "chip": "KAMAAI KAISE?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj poori kahani. Shuruaat, wo ek idea jisne game badla, paisa kahan se aata hai, aur 2024 ke baad kya hua.",
+    "आज पूरी कहानी। शुरुआत, वो एक आइडिया जिसने गेम बदला, पैसा कहाँ से आता है, और दो हज़ार चौबीस के बाद क्या हुआ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Zerodha ki *kahani*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Shuruaat",
+       "d": "2 bhai, ₹2 crore"
+      },
+      {
+       "w": "02",
+       "t": "Game badalne wala idea",
+       "d": "Flat ₹20"
+      },
+      {
+       "w": "03",
+       "t": "Paisa kahan se aata",
+       "d": "Asli business model"
+      },
+      {
+       "w": "04 · 05",
+       "t": "2024 ka jhatka + seekh",
+       "d": "SEBI rules"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Ye koi promotion nahi hai, aur koi broker recommend nahi kar rahe. Sirf ek business ki kahani. Pasand aaye to *subscribe*.",
+    "ये कोई प्रमोशन नहीं है, और कोई ब्रोकर रिकमेंड नहीं कर रहे। सिर्फ़ एक बिज़नेस की कहानी। पसंद आए तो सब्सक्राइब।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *business* ki kahani"
+    }
+   ],
+   "pops": [
+    {
+     "on": "promotion",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO PROMOTION",
+     "strike": true
+    },
+    {
+     "on": "kahani",
+     "col": "blue",
+     "icon": "books",
+     "chip": "BUSINESS STORY"
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nithin aur Nikhil Kamath. Dono bhai khud trader the, aur dono ko ek cheez bahut *chubhti* thi.",
+    "नितिन और निखिल कामथ। दोनों भाई ख़ुद ट्रेडर थे, और दोनों को एक चीज़ बहुत चुभती थी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Shuruaat"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "2 bhai, *khud trader*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Shuruaat"
+   },
+   "pops": [
+    {
+     "on": "nithin",
+     "col": "blue",
+     "icon": "person",
+     "chip": "NITHIN"
+    },
+    {
+     "on": "nikhil",
+     "col": "blue",
+     "icon": "person",
+     "chip": "NIKHIL"
+    },
+    {
+     "on": "chubhti",
+     "col": "red",
+     "icon": "warning",
+     "chip": "EK PROBLEM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Us time zyada tar brokers har trade pe *percent* me brokerage lete the. Jitna bada trade, utni badi fees.",
+    "उस टाइम ज़्यादा तर ब्रोकर्स हर ट्रेड पे परसेंट में ब्रोकरेज लेते थे। जितना बड़ा ट्रेड, उतनी बड़ी फ़ीस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Fees = trade ka *percent*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "percent",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "% BROKERAGE",
+     "big": true
+    },
+    {
+     "on": "bada",
+     "col": "red",
+     "icon": "chart_up",
+     "chip": "BADA TRADE = BADI FEES"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur naam me hi unka iraada tha. *Zerodha* matlab zero plus rodha. Rodha matlab rukawat. Yani zero rukawat.",
+    "और नाम में ही उनका इरादा था। ज़ेरोधा मतलब ज़ीरो प्लस रोधा। रोधा मतलब रुकावट। यानी ज़ीरो रुकावट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Zero + rodha = *zero rukawat*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "zerodha",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "ZERO + RODHA",
+     "big": true
+    },
+    {
+     "on": "rukawat",
+     "col": "blue",
+     "icon": "brick",
+     "chip": "RODHA = RUKAWAT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "August 2010 me shuruaat. Chhe employees, aur lagbhag do crore ka paisa, jo Nithin ki *bachat* aur ek dost se aaya.",
+    "अगस्त दो हज़ार दस में शुरुआत। छह एम्प्लॉयीज़, और लगभग दो करोड़ का पैसा, जो नितिन की बचत और एक दोस्त से आया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bachat se *shuruaat*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "august",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "AUG 2010"
+    },
+    {
+     "on": "bachat",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "APNI BACHAT",
+     "big": true
+    },
+    {
+     "on": "dost",
+     "col": "gold",
+     "icon": "speech_balloon",
+     "chip": "+ EK DOST"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur aaj tak company ka maalikana lagbhag poora Kamath family ke paas hai. Startup duniya me ye *bahut kam* dekhne ko milta hai.",
+    "और आज तक कंपनी का मालिकाना लगभग पूरा कामथ फ़ैमिली के पास है। स्टार्टअप दुनिया में ये बहुत कम देखने को मिलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bina bade *investor* ke"
+    }
+   ],
+   "pops": [
+    {
+     "on": "maalikana",
+     "col": "gold",
+     "icon": "key",
+     "chip": "100% FAMILY",
+     "big": true
+    },
+    {
+     "on": "kam",
+     "col": "blue",
+     "icon": "sparkles",
+     "chip": "BAHUT RARE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab wo idea jisne game badal diya: *flat fee*. Trade chhota ho ya bada, ek fixed fees.",
+    "अब वो आइडिया जिसने गेम बदल दिया: फ़्लैट फ़ी। ट्रेड छोटा हो या बड़ा, एक फ़िक्स्ड फ़ीस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Game Badalne Wala Idea"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Flat fee*"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Game Badalne Wala Idea"
+   },
+   "pops": [
+    {
+     "on": "flat",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "FLAT FEE",
+     "big": true
+    },
+    {
+     "on": "fixed",
+     "col": "blue",
+     "icon": "locked",
+     "chip": "FIXED"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Intraday aur F&O me har order pe *zyada se zyada 20 rupaye*. Aur delivery wale shares pe brokerage zero.",
+    "इंट्राडे और एफ़ एंड ओ में हर ऑर्डर पे ज़्यादा से ज़्यादा बीस रुपये। और डिलीवरी वाले शेयर्स पे ब्रोकरेज ज़ीरो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Max *₹20* / order"
+    }
+   ],
+   "pops": [
+    {
+     "on": "intraday",
+     "col": "blue",
+     "icon": "stopwatch",
+     "chip": "INTRADAY + F&O"
+    },
+    {
+     "on": "20",
+     "col": "green",
+     "icon": "receipt",
+     "chip": "MAX ₹20",
+     "big": true
+    },
+    {
+     "on": "delivery",
+     "col": "green",
+     "icon": "check",
+     "chip": "DELIVERY ₹0"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Restaurant jaisa socho. Ek dhaba plate ke hisaab se *percent* leta hai, doosra bolta hai jitna khao, fixed bill. Bade khane wale kahan jayenge?",
+    "रेस्टोरेंट जैसा सोचो। एक ढाबा प्लेट के हिसाब से परसेंट लेता है, दूसरा बोलता है जितना खाओ, फ़िक्स्ड बिल। बड़े खाने वाले कहाँ जाएँगे?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Fixed *bill* wala dhaba"
+    }
+   ],
+   "pops": [
+    {
+     "on": "dhaba",
+     "col": "red",
+     "icon": "convenience_store",
+     "chip": "DHABA 1: %"
+    },
+    {
+     "on": "fixed",
+     "col": "green",
+     "icon": "receipt",
+     "chip": "DHABA 2: FIXED",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir aaya *Kite*, ek simple trading app. Aur Varsity, jahan share market free me seekh sakte ho.",
+    "फिर आया काइट, एक सिंपल ट्रेडिंग ऐप। और वर्सिटी, जहाँ शेयर मार्केट फ़्री में सीख सकते हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Kite* + Varsity"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kite",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "KITE APP",
+     "big": true
+    },
+    {
+     "on": "varsity",
+     "col": "gold",
+     "icon": "graduation_cap",
+     "chip": "VARSITY: FREE SEEKHO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Shuruaat 2020 me lagbhag *13 lakh* customers the. 2022 ke end tak kareeb ek crore.",
+    "शुरुआत दो हज़ार बीस में लगभग तेरह लाख कस्टमर्स थे। दो हज़ार बाईस के एंड तक क़रीब एक करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "13 lakh → *~1 crore*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "2020",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "EARLY 2020"
+    },
+    {
+     "on": "13",
+     "col": "gold",
+     "icon": "person",
+     "chip": "13 LAKH"
+    },
+    {
+     "on": "crore",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "~1 CRORE (2022)",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Lockdown me bahut log ghar baithe market me aaye. Aur 2019 me hi Zerodha active clients me ICICI Securities ko peeche chhod ke *number one* ban chuka tha.",
+    "लॉकडाउन में बहुत लोग घर बैठे मार्केट में आए। और दो हज़ार उन्नीस में ही ज़ेरोधा एक्टिव क्लाइंट्स में आई सी आई सी आई सिक्योरिटीज़ को पीछे छोड़ के नंबर वन बन चुका था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2019: *No. 1* broker"
+    }
+   ],
+   "pops": [
+    {
+     "on": "lockdown",
+     "col": "blue",
+     "icon": "locked",
+     "chip": "LOCKDOWN"
+    },
+    {
+     "on": "2019",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "2019"
+    },
+    {
+     "on": "number",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "NO. 1 ACTIVE CLIENTS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "2020 me employees se shares wapas khareede gaye, aur us hisaab se company ki value lagbhag *1 billion dollar* lagi. Bina bahar ke investor ke unicorn.",
+    "दो हज़ार बीस में एम्प्लॉयीज़ से शेयर्स वापस ख़रीदे गए, और उस हिसाब से कंपनी की वैल्यू लगभग एक बिलियन डॉलर लगी। बिना बाहर के इन्वेस्टर के यूनिकॉर्न।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "~*$1 billion* (2020)"
+    }
+   ],
+   "pops": [
+    {
+     "on": "employees",
+     "col": "blue",
+     "icon": "person",
+     "chip": "ESOP BUYBACK"
+    },
+    {
+     "on": "1",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "~$1 BILLION",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab asli sawaal. Zero aur 20 rupaye me paisa *kahan* se aata hai? Chalo FY 2026 ka hisaab dekhte hain.",
+    "अब असली सवाल। ज़ीरो और बीस रुपये में पैसा कहाँ से आता है? चलो एफ़ वाई दो हज़ार छब्बीस का हिसाब देखते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Paisa Kahan Se Aata Hai"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "FY26 ka *hisaab*"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Paisa Kahan Se Aata Hai"
+   },
+   "pops": [
+    {
+     "on": "kahan",
+     "col": "gold",
+     "icon": "magnifier",
+     "chip": "PAISA KAHAN SE?"
+    },
+    {
+     "on": "2026",
+     "col": "blue",
+     "icon": "clipboard",
+     "chip": "FY26 HISAAB"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse bada hissa: *brokerage*, lagbhag 2,738 crore. Ek ek order ke 20 rupaye, crore order, aur bada paisa.",
+    "सबसे बड़ा हिस्सा: ब्रोकरेज, लगभग दो हज़ार सात सौ अड़तीस करोड़। एक एक ऑर्डर के बीस रुपये, करोड़ों ऑर्डर, और बड़ा पैसा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Brokerage *₹2,738 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "brokerage",
+     "col": "green",
+     "icon": "receipt",
+     "chip": "BROKERAGE ₹2,738 CR",
+     "big": true
+    },
+    {
+     "on": "crore",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "CRORE ORDERS"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra bada hissa: *byaaj*, lagbhag 2,269 crore. Customers ka jo paisa account me pada rehta hai, us pe byaaj.",
+    "दूसरा बड़ा हिस्सा: ब्याज, लगभग दो हज़ार दो सौ उनहत्तर करोड़। कस्टमर्स का जो पैसा अकाउंट में पड़ा रहता है, उस पे ब्याज।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Byaaj *₹2,269 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "byaaj",
+     "col": "green",
+     "icon": "bank",
+     "chip": "INTEREST ₹2,269 CR",
+     "big": true
+    },
+    {
+     "on": "pada",
+     "col": "gold",
+     "icon": "hourglass_not_done",
+     "chip": "PADA HUA PAISA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur chhote hisse: margin trading aur late payment se lagbhag 448 crore, aur demat ke *saalana charge* se 180 crore.",
+    "और छोटे हिस्से: मार्जिन ट्रेडिंग और लेट पेमेंट से लगभग चार सौ अड़तालीस करोड़, और डीमैट के सालाना चार्ज से एक सौ अस्सी करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "MTF *₹448 cr* · AMC ₹180 cr"
+    }
+   ],
+   "pops": [
+    {
+     "on": "margin",
+     "col": "gold",
+     "icon": "money_with_wings",
+     "chip": "MTF ₹448 CR"
+    },
+    {
+     "on": "saalana",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "AMC ₹180 CR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Matlab \"zero\" ka matlab muft nahi. Company ka business *volume* pe chalta hai: crore log, chhota chhota charge.",
+    "मतलब \"ज़ीरो\" का मतलब मुफ़्त नहीं। कंपनी का बिज़नेस वॉल्यूम पे चलता है: करोड़ों लोग, छोटा छोटा चार्ज।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Zero ≠ *muft*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "muft",
+     "col": "red",
+     "icon": "cross",
+     "chip": "MUFT NAHI",
+     "strike": true
+    },
+    {
+     "on": "volume",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "VOLUME BUSINESS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur dhyan do: brokerage ka bada hissa F&O traders se aata hai. Wahi F&O jahan, SEBI ke data ke hisaab se, zyada tar log *paisa ganwate* hain.",
+    "और ध्यान दो: ब्रोकरेज का बड़ा हिस्सा एफ़ एंड ओ ट्रेडर्स से आता है। वही एफ़ एंड ओ जहाँ, सेबी के डेटा के हिसाब से, ज़्यादा तर लोग पैसा गँवाते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "F&O = *zyada tar loss*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "f",
+     "col": "blue",
+     "icon": "chart_down",
+     "chip": "F&O TRADERS"
+    },
+    {
+     "on": "sebi",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "SEBI DATA"
+    },
+    {
+     "on": "ganwate",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "ZYADA TAR LOSS",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir aaya *jhatka*. 2024 ke end me SEBI ne F&O ke rules sakht kiye.",
+    "फिर आया झटका। दो हज़ार चौबीस के एंड में सेबी ने एफ़ एंड ओ के रूल्स सख़्त किए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "2024 Ka Jhatka"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "SEBI ke *naye rules*"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "2024 Ka Jhatka"
+   },
+   "pops": [
+    {
+     "on": "jhatka",
+     "col": "red",
+     "icon": "collision",
+     "chip": "JHATKA",
+     "big": true
+    },
+    {
+     "on": "sebi",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "SEBI F&O RULES"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Weekly expiry kam hui, contract ka size bada hua, options pe tax *badha*. Aur exchange se milne wali chhoot band.",
+    "वीकली एक्सपायरी कम हुई, कॉन्ट्रैक्ट का साइज़ बड़ा हुआ, ऑप्शन्स पे टैक्स बढ़ा। और एक्सचेंज से मिलने वाली छूट बंद।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "4 *badlaav*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "weekly",
+     "col": "red",
+     "icon": "calendar",
+     "chip": "EXPIRY KAM"
+    },
+    {
+     "on": "contract",
+     "col": "red",
+     "icon": "brick",
+     "chip": "LOT BADA"
+    },
+    {
+     "on": "tax",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "TAX ↑"
+    },
+    {
+     "on": "chhoot",
+     "col": "red",
+     "icon": "cross",
+     "chip": "REBATE BAND"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nithin Kamath ne khud kaha tha ki revenue 30 se 50 percent tak gir sakta hai. Aur hua bhi. FY 2024 me revenue *9,973 crore*, FY 2026 me 7,464 crore.",
+    "नितिन कामथ ने ख़ुद कहा था कि रेवेन्यू तीस से पचास परसेंट तक गिर सकता है। और हुआ भी। एफ़ वाई दो हज़ार चौबीस में रेवेन्यू नौ हज़ार नौ सौ तिहत्तर करोड़, एफ़ वाई दो हज़ार छब्बीस में सात हज़ार चार सौ चौंसठ करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Revenue: *₹9,973* → ₹7,464 cr",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "30",
+     "col": "red",
+     "icon": "warning",
+     "chip": "-30 SE -50%?"
+    },
+    {
+     "on": "9",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "FY24 ₹9,973 CR"
+    },
+    {
+     "on": "7",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "FY26 ₹7,464 CR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Profit bhi 5,495 crore se ghat ke lagbhag *4,283 crore* pe aaya. Phir bhi, chhe logon se shuru hui company ke liye bahut bada number.",
+    "प्रॉफ़िट भी पाँच हज़ार चार सौ पचानवे करोड़ से घट के लगभग चार हज़ार दो सौ तिरासी करोड़ पे आया। फिर भी, छह लोगों से शुरू हुई कंपनी के लिए बहुत बड़ा नंबर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Profit *₹4,283 cr* (FY26)"
+    }
+   ],
+   "pops": [
+    {
+     "on": "5",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "FY24 ₹5,495 CR"
+    },
+    {
+     "on": "4",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "FY26 ₹4,283 CR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur competition bhi aaya. NSE ke data me abhi Zerodha ke paas lagbhag *72 lakh* active users, kareeb 16 percent hissa. Number one ki kursi ab pakki nahi.",
+    "और कॉम्पिटिशन भी आया। एन एस ई के डेटा में अभी ज़ेरोधा के पास लगभग बहत्तर लाख एक्टिव यूज़र्स, क़रीब सोलह परसेंट हिस्सा। नंबर वन की कुर्सी अब पक्की नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "~*72 lakh* active users"
+    }
+   ],
+   "pops": [
+    {
+     "on": "competition",
+     "col": "red",
+     "icon": "racing_car",
+     "chip": "COMPETITION"
+    },
+    {
+     "on": "72",
+     "col": "blue",
+     "icon": "person",
+     "chip": "~72 LAKH USERS",
+     "big": true
+    },
+    {
+     "on": "16",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "~16% SHARE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "To is kahani se *seekh* kya hai? Teen baatein.",
+    "तो इस कहानी से सीख क्या है? तीन बातें।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Kahani Ki Seekh"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*3 seekh*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Kahani Ki Seekh"
+   },
+   "pops": [
+    {
+     "on": "seekh",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "3 SEEKH",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek: business ke liye hamesha bada funding *zaroori* nahi. Ek asli problem pakdo, aur use sasta aur simple hal karo.",
+    "एक: बिज़नेस के लिए हमेशा बड़ा फ़ंडिंग ज़रूरी नहीं। एक असली प्रॉब्लम पकड़ो, और उसे सस्ता और सिंपल हल करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "1. Asli *problem* pakdo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "funding",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "BADI FUNDING?",
+     "strike": true
+    },
+    {
+     "on": "problem",
+     "col": "green",
+     "icon": "puzzle_piece",
+     "chip": "ASLI PROBLEM",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: koi bhi \"free\" service ho, to poochho, ye *kamaate* kaise hain? Jawab samajh aaya, to aap behtar customer ban jaate ho.",
+    "दो: कोई भी \"फ़्री\" सर्विस हो, तो पूछो, ये कमाते कैसे हैं? जवाब समझ आया, तो आप बेहतर कस्टमर बन जाते हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. Free hai to *kamaai kahan?*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "free",
+     "col": "gold",
+     "icon": "question",
+     "chip": "FREE?"
+    },
+    {
+     "on": "kamaate",
+     "col": "blue",
+     "icon": "magnifier",
+     "chip": "KAMAAI KAHAN?",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: sasta brokerage ka matlab ye nahi ki *zyada* trade karo. Kam fees me bhi galat trade, galat hi rehta hai.",
+    "तीन: सस्ता ब्रोकरेज का मतलब ये नहीं कि ज़्यादा ट्रेड करो। कम फ़ीस में भी ग़लत ट्रेड, ग़लत ही रहता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "3. Sasta ≠ *zyada trade*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sasta",
+     "col": "green",
+     "icon": "receipt",
+     "chip": "SASTI FEES"
+    },
+    {
+     "on": "zyada",
+     "col": "red",
+     "icon": "warning",
+     "chip": "ZYADA TRADE ✗",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Zerodha naam me rodha ka matlab kya hai?",
+    "पहला सवाल। ज़ेरोधा नाम में रोधा का मतलब क्या है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Rodha = *?*",
+     "options": [
+      "A · Rukawat",
+      "B · Raasta"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *rukawat*. Zero plus rodha, yani zero rukawat.",
+    "जवाब: रुकावट। ज़ीरो प्लस रोधा, यानी ज़ीरो रुकावट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Rodha = *?*",
+     "options": [
+      "A · Rukawat",
+      "B · Raasta"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. FY 2026 me brokerage ke baad Zerodha ki sabse badi kamaai kahan se thi?",
+    "दूसरा। एफ़ वाई दो हज़ार छब्बीस में ब्रोकरेज के बाद ज़ेरोधा की सबसे बड़ी कमाई कहाँ से थी?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "No. 2 *kamaai*?",
+     "options": [
+      "A · Ads",
+      "B · Byaaj"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *byaaj*, lagbhag 2,269 crore.",
+    "जवाब: ब्याज, लगभग दो हज़ार दो सौ उनहत्तर करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "No. 2 *kamaai*?",
+     "options": [
+      "A · Ads",
+      "B · Byaaj"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. 2024 ke SEBI F&O rules ke baad Zerodha ka revenue badha ya ghata?",
+    "तीसरा। दो हज़ार चौबीस के सेबी एफ़ एंड ओ रूल्स के बाद ज़ेरोधा का रेवेन्यू बढ़ा या घटा?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Revenue *?*",
+     "options": [
+      "A · Badha",
+      "B · Ghata"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *ghata*. 9,973 crore se 7,464 crore.",
+    "जवाब: घटा। नौ हज़ार नौ सौ तिहत्तर करोड़ से सात हज़ार चार सौ चौंसठ करोड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Revenue *?*",
+     "options": [
+      "A · Badha",
+      "B · Ghata"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Free kuch nahi hota. Pehle samjho, *kamaai kahan* se hai.",
+    "एक लाइन याद रखो। फ़्री कुछ नहीं होता। पहले समझो, कमाई कहाँ से है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Free kuch nahi hota",
+       "s": "big"
+      },
+      {
+       "t": "*Kamaai kahan* se?",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: 1 January 2027 se paise ke naye rules. Subscribe kar lo, miss mat karna.",
+    "कल की वीडियो: एक जनवरी दो हज़ार सत्ताईस से पैसे के नए रूल्स। सब्सक्राइब कर लो, मिस मत करना।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*1 Jan 2027* ke rules",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Zerodha Ki Kahani: ₹2 Crore Se ₹4,283 Crore Profit | Zero Brokerage Se Kamaai Kaise?",
+  "description": "Zerodha success story Hindi me: 2010 me Bengaluru, 2 bhai, 6 log, ₹2 crore. Flat ₹20 aur zero delivery brokerage ka idea, Kite, Varsity, 2019 me no. 1 broker. Zerodha paisa kaise kamata hai (FY26: brokerage ₹2,738 cr, byaaj ₹2,269 cr), aur 2024 ke SEBI F&O rules ke baad revenue ₹9,973 cr se ₹7,464 cr. Ye promotion nahi, sirf business story.\n\nSources: Wikipedia (Zerodha), pagetwentyone.com FY26 analysis (Nov 2026), NSE data.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#Zerodha #BusinessStory #NithinKamath",
+  "tags": [
+   "zerodha ki kahani",
+   "zerodha success story hindi",
+   "zerodha business model",
+   "zerodha kaise paisa kamata hai",
+   "nithin kamath",
+   "zero brokerage",
+   "business case study hindi",
+   "startup story hindi",
+   "sebi f&o rules",
+   "stock broker india",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "₹2 Crore Se|₹4,283 Cr|Profit!",
+    "small": "Zerodha ki kahani · Hindi",
+    "tag": "BUSINESS STORY"
+   },
+   {
+    "variant": 2,
+    "big": "Zero Fees|Phir Kamaai|Kaise?",
+    "small": "Zerodha business model",
+    "tag": "ZERODHA"
+   },
+   {
+    "variant": 3,
+    "big": "2 Bhai|6 Log|No. 1 Broker",
+    "small": "2010 se 2026",
+    "tag": "STARTUP STORY"
+   }
+  ]
+ }
+}
