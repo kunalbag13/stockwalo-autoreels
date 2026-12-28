@@ -1298,6 +1298,132 @@ def zerodha10():
                      {"variant": 3, "big": "2 Bhai|6 Log|No. 1 Broker", "small": "2010 se 2026", "tag": "STARTUP STORY"}]}
     return {}, sc, yt, "Zerodha Ki Kahani", "Naye Rules"
 
+# ------------------------------------------------------------------ Video 11: 1 January 2027 se paise ke naye rules
+# Facts (checked 28 Dec 2026): bharatsamachar.com explainer (21 Dec 2026) citing RBI Responsible Business Conduct (Third Amendment) Directions
+# 2026 (24 Jun 2026): SMS alerts mandatory only above Rs 500, optional (free) at or below, email for all; fraud liability zero if bank's fault,
+# zero for third-party breach if reported within 5 calendar days; small-fraud compensation 85% of net loss or Rs 25,000 (lower), once in a
+# lifetime; mis-selling directions (15 Jun 2026): explicit per-product consent, default "No", full refund; recovery agents (6 Aug 2026):
+# 8 am-7 pm, calls recorded, financed phone lock not before 30 days overdue; DoT SIM binding for new WhatsApp/Telegram/Signal accounts
+# (clarified 12 Dec 2026); Consumer Protection (E-Commerce) (Amendment) Rules 2026: "prior price" = lowest of previous 30 days;
+# Income Tax s.234-I: revising AY 2026-27 return 1 Jan-31 Mar 2027 costs Rs 1,000 (income up to Rs 5 lakh) / Rs 5,000, free till 31 Dec;
+# KCC Directions 2026: six-year composite facility for loans from 1 Jan 2027. dailypioneer.com (17 Dec 2026) confirms SMS + KCC items,
+# HDFC SMS change from 1 Jan, ICICI from 7 Jan.
+def rules11():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("1 January 2027 se aapke bank, phone aur online shopping ke kuch rules *badal* rahe hain. Aur ek kaam aisa hai jo 31 December se pehle karna hai.",
+          "एक जनवरी दो हज़ार सत्ताईस से आपके बैंक, फ़ोन और ऑनलाइन शॉपिंग के कुछ रूल्स बदल रहे हैं। और एक काम ऐसा है जो इकतीस दिसंबर से पहले करना है।",
+          [E("1 Jan 2027: *naye rules*")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("1", "calendar", "1 JAN 2027", "blue", big=True), P("badal", "spiral", "RULES BADLE", "gold"), P("31", "alarm_clock", "31 DEC DEADLINE", "red")]),
+        S("Aaj *nau* badlaav, simple bhasha me. Kaunsa aapke liye fayde ka hai, aur kahan dhyan rakhna hai.",
+          "आज नौ बदलाव, सिंपल भाषा में। कौनसा आपके लिए फ़ायदे का है, और कहाँ ध्यान रखना है।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj *9 badlaav*", "items": [
+              {"w": "01", "t": "Bank SMS + fraud", "d": "₹500 ka rule, 5 din"}, {"w": "02", "t": "Mis-selling + recovery", "d": "Aapki suraksha"},
+              {"w": "03", "t": "Phone + shopping", "d": "SIM, discount"}, {"w": "04", "t": "Tax + kisan", "d": "31 Dec deadline"}]}], min=7),
+        S("Ye official circulars aur news reports pe based hai. Apne bank ke message bhi zaroor padhna. Kaam ki lage to *subscribe* kar lo.",
+          "ये ऑफ़िशियल सर्कुलर्स और न्यूज़ रिपोर्ट्स पे बेस्ड है। अपने बैंक के मैसेज भी ज़रूर पढ़ना। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Apne *bank* ka message padho")], pops=[P("official", "classical_building", "RBI · DoT · TAX DEPT", "blue"), P("bank", "bank", "BANK KA MESSAGE", "gold"), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1 SMS
+        S("Pehla badlaav: bank ka *SMS*. Ab 500 rupaye se upar ke electronic transaction pe SMS zaroori hai.",
+          "पहला बदलाव: बैंक का एस एम एस। अब पाँच सौ रुपये से ऊपर के इलेक्ट्रॉनिक ट्रांज़ैक्शन पे एस एम एस ज़रूरी है।",
+          [C(1, "Bank SMS + Fraud"), E("SMS: *₹500 se upar*", at=0.3)], chapter=ch(1, "Bank SMS + Fraud"),
+          pops=[P("sms", "mobile_phone", "BANK SMS", "blue", big=True), P("500", "receipt", "> ₹500 = SMS ZAROORI", "green")]),
+        S("500 ya usse kam ke payment pe SMS ab *optional* hai. Bank chahe to bheje, par iske liye charge nahi le sakta. Email alert sab pe milta rahega.",
+          "पाँच सौ या उससे कम के पेमेंट पे एस एम एस अब ऑप्शनल है। बैंक चाहे तो भेजे, पर इसके लिए चार्ज नहीं ले सकता। ईमेल अलर्ट सब पे मिलता रहेगा।",
+          [E("≤ ₹500: SMS *optional*")], pops=[P("optional", "question", "≤ ₹500 OPTIONAL", "gold"), P("charge", "cross", "NO CHARGE", "green"), P("email", "speech_balloon", "EMAIL: SAB PE", "blue")]),
+        S("Reports ke hisaab se HDFC 1 January se aur ICICI 7 January se chhote UPI payment ke SMS band kar rahe hain. To chhote kharche ka hisaab *app* me check karte raho.",
+          "रिपोर्ट्स के हिसाब से एच डी एफ़ सी एक जनवरी से और आई सी आई सी आई सात जनवरी से छोटे यू पी आई पेमेंट के एस एम एस बंद कर रहे हैं। तो छोटे ख़र्चे का हिसाब ऐप में चेक करते रहो।",
+          [E("Chhote kharche: *app* me check")], pops=[P("hdfc", "bank", "HDFC: 1 JAN", "blue"), P("icici", "bank", "ICICI: 7 JAN", "blue"), P("app", "mobile_phone", "APP ME CHECK", "gold", big=True)]),
+        S("Doosra, *fraud* ka rule. Galti bank ki hai, to aapki zimmedari zero.",
+          "दूसरा, फ़्रॉड का रूल। ग़लती बैंक की है, तो आपकी ज़िम्मेदारी ज़ीरो।",
+          [E("Bank ki galti = *zero* loss")], pops=[P("fraud", "police_car_light", "FRAUD RULE", "red", big=True), P("zero", "shield", "AAPKA LOSS ₹0", "green")]),
+        S("Aur kisi bahar wale ne gadbad ki, to bhi zimmedari zero, par sirf tab jab aap *5 din* ke andar bank ko bata do.",
+          "और किसी बाहर वाले ने गड़बड़ की, तो भी ज़िम्मेदारी ज़ीरो, पर सिर्फ़ तब जब आप पाँच दिन के अंदर बैंक को बता दो।",
+          [E("Report *5 din* ke andar", "red")], pops=[P("bahar", "person", "THIRD PARTY", "blue"), P("5", "alarm_clock", "5 DIN ME REPORT", "red", big=True)]),
+        S("Par agar aapne khud OTP ya PIN de diya, yani *laaparwahi* aapki, to loss aapka. Isliye OTP kabhi kisi ko nahi.",
+          "पर अगर आपने ख़ुद ओ टी पी या पिन दे दिया, यानी लापरवाही आपकी, तो लॉस आपका। इसलिए ओ टी पी कभी किसी को नहीं।",
+          [E("OTP diya = *loss aapka*", "red")], pops=[P("otp", "key", "OTP / PIN", "gold"), P("laaparwahi", "warning", "LAAPARWAHI", "red"), P("kabhi", "locked", "OTP KISI KO NAHI", "green", big=True)]),
+        S("Teesra, chhote fraud ka *muavza*. Net loss ka 85 percent ya 25,000 rupaye, jo bhi kam ho. Zindagi me ek baar.",
+          "तीसरा, छोटे फ़्रॉड का मुआवज़ा। नेट लॉस का पचासी परसेंट या पच्चीस हज़ार रुपये, जो भी कम हो। ज़िंदगी में एक बार।",
+          [E("85% ya *₹25,000*")], pops=[P("muavza", "money_bag", "MUAVZA", "green", big=True), P("85", "bar_chart", "85% / ₹25,000", "gold"), P("ek", "check", "EK BAAR", "blue")]),
+        # 2 mis-selling + recovery
+        S("Chautha, *mis-selling* pe rok. Loan lene gaye aur zabardasti insurance ya card chipka diya? Ab ye nahi chalega.",
+          "चौथा, मिस सेलिंग पे रोक। लोन लेने गए और ज़बरदस्ती इंश्योरेंस या कार्ड चिपका दिया? अब ये नहीं चलेगा।",
+          [C(2, "Mis-selling + Recovery"), E("*Mis-selling* pe rok", at=0.3)], chapter=ch(2, "Mis-selling + Recovery"),
+          pops=[P("mis", "stop_sign", "MIS-SELLING BAN", "red", big=True), P("insurance", "shield", "ZABARDASTI INSURANCE", "red", strike=True)]),
+        S("Har product ke liye aapki *alag* haan chahiye. Aur default jawab \"No\" maana jayega. Mis-selling saabit hui, to poora paisa wapas.",
+          "हर प्रोडक्ट के लिए आपकी अलग हाँ चाहिए। और डिफ़ॉल्ट जवाब \"नो\" माना जाएगा। मिस सेलिंग साबित हुई, तो पूरा पैसा वापस।",
+          [E("Default = *No*")], pops=[P("alag", "check", "HAR PRODUCT: ALAG HAAN", "green"), P("default", "cross", "DEFAULT: NO", "gold", big=True), P("wapas", "money_bag", "FULL REFUND", "green")]),
+        S("Paanchva, *recovery agent*. Call ya visit sirf subah 8 se shaam 7 baje tak. Calls record hongi, aur dhamki band.",
+          "पाँचवा, रिकवरी एजेंट। कॉल या विज़िट सिर्फ़ सुबह आठ से शाम सात बजे तक। कॉल्स रिकॉर्ड होंगी, और धमकी बंद।",
+          [E("Recovery: *8 AM – 7 PM*")], pops=[P("recovery", "person", "RECOVERY AGENT", "blue"), P("8", "alarm_clock", "8 AM – 7 PM", "gold", big=True), P("dhamki", "stop_sign", "DHAMKI BAN", "red")]),
+        S("Aur EMI pe liya phone, kist chhooti to bhi 30 din se pehle *lock* nahi kar sakte. Wo bhi tab, jab contract me likha ho.",
+          "और ई एम आई पे लिया फ़ोन, किस्त छूटी तो भी तीस दिन से पहले लॉक नहीं कर सकते। वो भी तब, जब कॉन्ट्रैक्ट में लिखा हो।",
+          [E("Phone lock: *30 din* se pehle nahi")], pops=[P("emi", "mobile_phone", "EMI PHONE", "blue"), P("30", "calendar", "30 DIN TAK NO LOCK", "green", big=True)]),
+        # 3 phone + shopping
+        S("Chhatta, *WhatsApp* aur Telegram. Naya account banane ke liye wahi SIM phone me hona chahiye.",
+          "छठा, व्हाट्सऐप और टेलीग्राम। नया अकाउंट बनाने के लिए वही सिम फ़ोन में होना चाहिए।",
+          [C(3, "Phone + Shopping"), E("Naya account = *SIM* zaroori", at=0.3)], chapter=ch(3, "Phone + Shopping"),
+          pops=[P("whatsapp", "speech_balloon", "WHATSAPP · TELEGRAM", "green", big=True), P("sim", "identification_card", "SIM ZAROORI", "blue")]),
+        S("Purane users ek dam log out nahi honge. Checks dheere dheere background me chalenge. Iska maksad *fake* account aur fraud kam karna hai.",
+          "पुराने यूज़र्स एक दम लॉग आउट नहीं होंगे। चेक्स धीरे धीरे बैकग्राउंड में चलेंगे। इसका मक़सद फ़ेक अकाउंट और फ़्रॉड कम करना है।",
+          [E("Maksad: *fake* account kam")], pops=[P("purane", "check", "PURANE USERS SAFE", "green"), P("fake", "police_car_light", "FAKE ACCOUNT ↓", "red")]),
+        S("Saatva, online *discount*. Ab \"pehle ka price\" matlab pichhle 30 din ka sabse kam price.",
+          "सातवाँ, ऑनलाइन डिस्काउंट। अब \"पहले का प्राइस\" मतलब पिछले तीस दिन का सबसे कम प्राइस।",
+          [E("Prior price = *30 din ka lowest*")], pops=[P("discount", "shopping_cart", "ONLINE DISCOUNT", "gold", big=True), P("30", "calendar", "30 DIN KA LOWEST", "blue")]),
+        S("Yani sale se pehle price badha ke \"70 percent off\" wala *khel* mushkil. Aur sponsored product pe label lagana padega.",
+          "यानी सेल से पहले प्राइस बढ़ा के \"सत्तर परसेंट ऑफ़\" वाला खेल मुश्किल। और स्पॉन्सर्ड प्रोडक्ट पे लेबल लगाना पड़ेगा।",
+          [E("Nakli *discount* ka khel band")], pops=[P("70", "receipt", "\"70% OFF\"?", "red", strike=True), P("sponsored", "eyes", "SPONSORED LABEL", "gold")]),
+        # 4 tax + KCC
+        S("Aathva, aur ye sabse *urgent* hai. Income tax return me galti hai aur revise karna hai, to 31 December tak free hai.",
+          "आठवाँ, और ये सबसे अर्जेंट है। इनकम टैक्स रिटर्न में ग़लती है और रिवाइज़ करना है, तो इकतीस दिसंबर तक फ़्री है।",
+          [C(4, "Tax + Kisan"), E("ITR revise: *31 Dec* tak free", "red", at=0.3)], chapter=ch(4, "Tax + Kisan"),
+          pops=[P("urgent", "alarm_clock", "URGENT", "red", big=True), P("revise", "writing_hand", "ITR REVISE", "blue"), P("31", "calendar", "31 DEC: FREE", "green")]),
+        S("1 January se 31 March 2027 ke beech revise kiya, to fees lagegi: income 5 lakh tak ho to *1,000* rupaye, usse zyada ho to 5,000.",
+          "एक जनवरी से इकतीस मार्च दो हज़ार सत्ताईस के बीच रिवाइज़ किया, तो फ़ीस लगेगी: इनकम पाँच लाख तक हो तो एक हज़ार रुपये, उससे ज़्यादा हो तो पाँच हज़ार।",
+          [E("Baad me: *₹1,000* / ₹5,000", "red")], pops=[P("january", "calendar", "1 JAN – 31 MAR", "blue"), P("1", "receipt", "≤ ₹5L: ₹1,000", "red"), P("5", "receipt", "> ₹5L: ₹5,000", "red", big=True)]),
+        S("Ye AY 2026-27 wale return ke liye hai. Shak ho, to apne CA ya tax portal pe *aaj hi* check karo.",
+          "ये ए वाई दो हज़ार छब्बीस सत्ताईस वाले रिटर्न के लिए है। शक हो, तो अपने सी ए या टैक्स पोर्टल पे आज ही चेक करो।",
+          [E("*Aaj hi* check karo")], pops=[P("ay", "clipboard", "AY 2026-27", "blue"), P("aaj", "alarm_clock", "AAJ HI CHECK", "gold", big=True)]),
+        S("Nauva, kisanon ke liye. 1 January ke baad manzoor hone wale *Kisan Credit Card* loan ab chhe saal ki ek hi facility honge.",
+          "नौवाँ, किसानों के लिए। एक जनवरी के बाद मंज़ूर होने वाले किसान क्रेडिट कार्ड लोन अब छह साल की एक ही फ़ैसिलिटी होंगे।",
+          [E("KCC: *6 saal* facility")], pops=[P("kisan", "seedling", "KISAN CREDIT CARD", "green", big=True), P("chhe", "calendar", "6 SAAL", "blue")]),
+        S("Ghar me koi kisan hai, to unhe ye video *bhej* do. Purane loan pe purane rules hi chalenge.",
+          "घर में कोई किसान है, तो उन्हें ये वीडियो भेज दो। पुराने लोन पे पुराने रूल्स ही चलेंगे।",
+          [E("Ghar ke kisan ko *bhejo*")], pops=[P("kisan", "deciduous_tree", "GHAR KE KISAN", "green"), P("bhej", "arrow_right", "VIDEO BHEJO", "gold")]),
+        S("To jaldi se yaad karo: SMS 500 se upar, fraud 5 din me report, OTP kisi ko nahi, ITR revise 31 December tak free, aur discount ka *30 din* wala rule.",
+          "तो जल्दी से याद करो: एस एम एस पाँच सौ से ऊपर, फ़्रॉड पाँच दिन में रिपोर्ट, ओ टी पी किसी को नहीं, आई टी आर रिवाइज़ इकतीस दिसंबर तक फ़्री, और डिस्काउंट का तीस दिन वाला रूल।",
+          [{"at": 0, "type": "roadmap", "heading": "Jaldi *recap*", "items": [
+              {"w": "01", "t": "SMS > ₹500", "d": "Chhote kharche app me"}, {"w": "02", "t": "Fraud: 5 din", "d": "OTP kisi ko nahi"},
+              {"w": "03", "t": "ITR revise", "d": "31 Dec tak free"}, {"w": "04", "t": "Discount", "d": "30 din ka lowest"}]}], min=7),
+    ]
+    sc += quiz(5, [
+        ("Pehla sawaal. 1 January 2027 se kitne rupaye se upar ke transaction pe bank SMS zaroori hai?", "पहला सवाल। एक जनवरी दो हज़ार सत्ताईस से कितने रुपये से ऊपर के ट्रांज़ैक्शन पे बैंक एस एम एस ज़रूरी है?",
+         "Jawab: *500 rupaye* se upar.", "जवाब: पाँच सौ रुपये से ऊपर।", "SMS *kab* zaroori?", ["A · > ₹500", "B · > ₹5,000"], 0),
+        ("Doosra. Bahar wale ke fraud me zero loss ke liye kitne din me bank ko batana hai?", "दूसरा। बाहर वाले के फ़्रॉड में ज़ीरो लॉस के लिए कितने दिन में बैंक को बताना है?",
+         "Jawab: *5 din* ke andar.", "जवाब: पाँच दिन के अंदर।", "Fraud report *kitne din*?", ["A · 30 din", "B · 5 din"], 1),
+        ("Teesra. ITR free me revise karne ki aakhri tareekh?", "तीसरा। आई टी आर फ़्री में रिवाइज़ करने की आख़िरी तारीख़?",
+         "Jawab: *31 December*. Uske baad fees.", "जवाब: इकतीस दिसंबर। उसके बाद फ़ीस।", "Free revise *kab tak*?", ["A · 31 Dec", "B · 31 Mar"], 0)])
+    sc += outro("Ek line yaad rakho. Naya rule tabhi kaam ka, jab aapko *pata* ho.",
+                "एक लाइन याद रखो। नया रूल तभी काम का, जब आपको पता हो।",
+                T(("Ek line yaad rakho", "thin"), ("Rule tabhi kaam ka,", "big"), ("Jab *pata* ho", "big")),
+                "Kal ki video: 2027 ke 7 money rules, jo pura saal kaam aayenge. Subscribe kar lo.",
+                "कल की वीडियो: दो हज़ार सत्ताईस के सात मनी रूल्स, जो पूरा साल काम आएँगे। सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("2027 ke *7 money rules*", "big"), ("Subscribe", "thin")))
+    yt = {"title": "1 January 2027 Se Naye Rules: Bank SMS, Fraud, WhatsApp SIM, ITR Revise Fees (Hindi)",
+          "description": desc("1 January 2027 se kya badal raha hai: bank SMS sirf ₹500 se upar zaroori, fraud me 5 din me report to zero liability, "
+                              "chhote fraud pe 85% ya ₹25,000 muavza, mis-selling ban, recovery agent 8 AM-7 PM, WhatsApp/Telegram SIM binding, "
+                              "online discount ka 30-din rule, ITR revise 31 Dec tak free (baad me ₹1,000/₹5,000), Kisan Credit Card 6 saal.\n\n"
+                              "Sources: RBI directions 2026 (via bharatsamachar.com explainer, 21 Dec 2026), dailypioneer.com (17 Dec 2026). "
+                              "Apne bank aur official portal se zaroor confirm karein.", "RULES", "#NewRules2027 #BankRules #ITR"),
+          "tags": ["new rules from 1 january 2027", "1 january 2027 new rules", "rbi new rules 2027", "bank sms alert rule", "itr revise last date",
+                   "whatsapp sim binding", "upi new rules", "kisan credit card new rules", "money rules hindi", "naye niyam 2027", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "1 Jan 2027|Se Naye|Rules!", "small": "Bank · WhatsApp · ITR", "tag": "NEW RULES"},
+                     {"variant": 2, "big": "31 Dec Se|Pehle Ye|Kaam Karo", "small": "ITR revise free", "tag": "DEADLINE"},
+                     {"variant": 3, "big": "Bank SMS|Band?", "small": "₹500 ka naya rule", "tag": "RBI RULE"}]}
+    return {}, sc, yt, "Naye Rules 2027", "7 Money Rules"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1313,7 +1439,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:

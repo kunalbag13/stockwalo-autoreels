@@ -8,3 +8,4 @@ crash7
 sip8
 gold9
 zerodha10
+rules11
