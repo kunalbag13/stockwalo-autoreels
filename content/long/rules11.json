@@ -1,0 +1,1079 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Naye Rules 2027",
+ "next": "7 Money Rules",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "1 January 2027 se aapke bank, phone aur online shopping ke kuch rules *badal* rahe hain. Aur ek kaam aisa hai jo 31 December se pehle karna hai.",
+    "एक जनवरी दो हज़ार सत्ताईस से आपके बैंक, फ़ोन और ऑनलाइन शॉपिंग के कुछ रूल्स बदल रहे हैं। और एक काम ऐसा है जो इकतीस दिसंबर से पहले करना है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "1 Jan 2027: *naye rules*"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "1",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "1 JAN 2027",
+     "big": true
+    },
+    {
+     "on": "badal",
+     "col": "gold",
+     "icon": "spiral",
+     "chip": "RULES BADLE"
+    },
+    {
+     "on": "31",
+     "col": "red",
+     "icon": "alarm_clock",
+     "chip": "31 DEC DEADLINE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj *nau* badlaav, simple bhasha me. Kaunsa aapke liye fayde ka hai, aur kahan dhyan rakhna hai.",
+    "आज नौ बदलाव, सिंपल भाषा में। कौनसा आपके लिए फ़ायदे का है, और कहाँ ध्यान रखना है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Aaj *9 badlaav*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Bank SMS + fraud",
+       "d": "₹500 ka rule, 5 din"
+      },
+      {
+       "w": "02",
+       "t": "Mis-selling + recovery",
+       "d": "Aapki suraksha"
+      },
+      {
+       "w": "03",
+       "t": "Phone + shopping",
+       "d": "SIM, discount"
+      },
+      {
+       "w": "04",
+       "t": "Tax + kisan",
+       "d": "31 Dec deadline"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Ye official circulars aur news reports pe based hai. Apne bank ke message bhi zaroor padhna. Kaam ki lage to *subscribe* kar lo.",
+    "ये ऑफ़िशियल सर्कुलर्स और न्यूज़ रिपोर्ट्स पे बेस्ड है। अपने बैंक के मैसेज भी ज़रूर पढ़ना। काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Apne *bank* ka message padho"
+    }
+   ],
+   "pops": [
+    {
+     "on": "official",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "RBI · DoT · TAX DEPT"
+    },
+    {
+     "on": "bank",
+     "col": "gold",
+     "icon": "bank",
+     "chip": "BANK KA MESSAGE"
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Pehla badlaav: bank ka *SMS*. Ab 500 rupaye se upar ke electronic transaction pe SMS zaroori hai.",
+    "पहला बदलाव: बैंक का एस एम एस। अब पाँच सौ रुपये से ऊपर के इलेक्ट्रॉनिक ट्रांज़ैक्शन पे एस एम एस ज़रूरी है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Bank SMS + Fraud"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "SMS: *₹500 se upar*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Bank SMS + Fraud"
+   },
+   "pops": [
+    {
+     "on": "sms",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "BANK SMS",
+     "big": true
+    },
+    {
+     "on": "500",
+     "col": "green",
+     "icon": "receipt",
+     "chip": "> ₹500 = SMS ZAROORI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "500 ya usse kam ke payment pe SMS ab *optional* hai. Bank chahe to bheje, par iske liye charge nahi le sakta. Email alert sab pe milta rahega.",
+    "पाँच सौ या उससे कम के पेमेंट पे एस एम एस अब ऑप्शनल है। बैंक चाहे तो भेजे, पर इसके लिए चार्ज नहीं ले सकता। ईमेल अलर्ट सब पे मिलता रहेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "≤ ₹500: SMS *optional*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "optional",
+     "col": "gold",
+     "icon": "question",
+     "chip": "≤ ₹500 OPTIONAL"
+    },
+    {
+     "on": "charge",
+     "col": "green",
+     "icon": "cross",
+     "chip": "NO CHARGE"
+    },
+    {
+     "on": "email",
+     "col": "blue",
+     "icon": "speech_balloon",
+     "chip": "EMAIL: SAB PE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Reports ke hisaab se HDFC 1 January se aur ICICI 7 January se chhote UPI payment ke SMS band kar rahe hain. To chhote kharche ka hisaab *app* me check karte raho.",
+    "रिपोर्ट्स के हिसाब से एच डी एफ़ सी एक जनवरी से और आई सी आई सी आई सात जनवरी से छोटे यू पी आई पेमेंट के एस एम एस बंद कर रहे हैं। तो छोटे ख़र्चे का हिसाब ऐप में चेक करते रहो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Chhote kharche: *app* me check"
+    }
+   ],
+   "pops": [
+    {
+     "on": "hdfc",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "HDFC: 1 JAN"
+    },
+    {
+     "on": "icici",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "ICICI: 7 JAN"
+    },
+    {
+     "on": "app",
+     "col": "gold",
+     "icon": "mobile_phone",
+     "chip": "APP ME CHECK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra, *fraud* ka rule. Galti bank ki hai, to aapki zimmedari zero.",
+    "दूसरा, फ़्रॉड का रूल। ग़लती बैंक की है, तो आपकी ज़िम्मेदारी ज़ीरो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bank ki galti = *zero* loss"
+    }
+   ],
+   "pops": [
+    {
+     "on": "fraud",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "FRAUD RULE",
+     "big": true
+    },
+    {
+     "on": "zero",
+     "col": "green",
+     "icon": "shield",
+     "chip": "AAPKA LOSS ₹0"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur kisi bahar wale ne gadbad ki, to bhi zimmedari zero, par sirf tab jab aap *5 din* ke andar bank ko bata do.",
+    "और किसी बाहर वाले ने गड़बड़ की, तो भी ज़िम्मेदारी ज़ीरो, पर सिर्फ़ तब जब आप पाँच दिन के अंदर बैंक को बता दो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Report *5 din* ke andar",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bahar",
+     "col": "blue",
+     "icon": "person",
+     "chip": "THIRD PARTY"
+    },
+    {
+     "on": "5",
+     "col": "red",
+     "icon": "alarm_clock",
+     "chip": "5 DIN ME REPORT",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par agar aapne khud OTP ya PIN de diya, yani *laaparwahi* aapki, to loss aapka. Isliye OTP kabhi kisi ko nahi.",
+    "पर अगर आपने ख़ुद ओ टी पी या पिन दे दिया, यानी लापरवाही आपकी, तो लॉस आपका। इसलिए ओ टी पी कभी किसी को नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "OTP diya = *loss aapka*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "otp",
+     "col": "gold",
+     "icon": "key",
+     "chip": "OTP / PIN"
+    },
+    {
+     "on": "laaparwahi",
+     "col": "red",
+     "icon": "warning",
+     "chip": "LAAPARWAHI"
+    },
+    {
+     "on": "kabhi",
+     "col": "green",
+     "icon": "locked",
+     "chip": "OTP KISI KO NAHI",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra, chhote fraud ka *muavza*. Net loss ka 85 percent ya 25,000 rupaye, jo bhi kam ho. Zindagi me ek baar.",
+    "तीसरा, छोटे फ़्रॉड का मुआवज़ा। नेट लॉस का पचासी परसेंट या पच्चीस हज़ार रुपये, जो भी कम हो। ज़िंदगी में एक बार।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "85% ya *₹25,000*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "muavza",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "MUAVZA",
+     "big": true
+    },
+    {
+     "on": "85",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "85% / ₹25,000"
+    },
+    {
+     "on": "ek",
+     "col": "blue",
+     "icon": "check",
+     "chip": "EK BAAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chautha, *mis-selling* pe rok. Loan lene gaye aur zabardasti insurance ya card chipka diya? Ab ye nahi chalega.",
+    "चौथा, मिस सेलिंग पे रोक। लोन लेने गए और ज़बरदस्ती इंश्योरेंस या कार्ड चिपका दिया? अब ये नहीं चलेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Mis-selling + Recovery"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Mis-selling* pe rok"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Mis-selling + Recovery"
+   },
+   "pops": [
+    {
+     "on": "mis",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "MIS-SELLING BAN",
+     "big": true
+    },
+    {
+     "on": "insurance",
+     "col": "red",
+     "icon": "shield",
+     "chip": "ZABARDASTI INSURANCE",
+     "strike": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har product ke liye aapki *alag* haan chahiye. Aur default jawab \"No\" maana jayega. Mis-selling saabit hui, to poora paisa wapas.",
+    "हर प्रोडक्ट के लिए आपकी अलग हाँ चाहिए। और डिफ़ॉल्ट जवाब \"नो\" माना जाएगा। मिस सेलिंग साबित हुई, तो पूरा पैसा वापस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Default = *No*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "alag",
+     "col": "green",
+     "icon": "check",
+     "chip": "HAR PRODUCT: ALAG HAAN"
+    },
+    {
+     "on": "default",
+     "col": "gold",
+     "icon": "cross",
+     "chip": "DEFAULT: NO",
+     "big": true
+    },
+    {
+     "on": "wapas",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "FULL REFUND"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Paanchva, *recovery agent*. Call ya visit sirf subah 8 se shaam 7 baje tak. Calls record hongi, aur dhamki band.",
+    "पाँचवा, रिकवरी एजेंट। कॉल या विज़िट सिर्फ़ सुबह आठ से शाम सात बजे तक। कॉल्स रिकॉर्ड होंगी, और धमकी बंद।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Recovery: *8 AM – 7 PM*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "recovery",
+     "col": "blue",
+     "icon": "person",
+     "chip": "RECOVERY AGENT"
+    },
+    {
+     "on": "8",
+     "col": "gold",
+     "icon": "alarm_clock",
+     "chip": "8 AM – 7 PM",
+     "big": true
+    },
+    {
+     "on": "dhamki",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "DHAMKI BAN"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur EMI pe liya phone, kist chhooti to bhi 30 din se pehle *lock* nahi kar sakte. Wo bhi tab, jab contract me likha ho.",
+    "और ई एम आई पे लिया फ़ोन, किस्त छूटी तो भी तीस दिन से पहले लॉक नहीं कर सकते। वो भी तब, जब कॉन्ट्रैक्ट में लिखा हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Phone lock: *30 din* se pehle nahi"
+    }
+   ],
+   "pops": [
+    {
+     "on": "emi",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "EMI PHONE"
+    },
+    {
+     "on": "30",
+     "col": "green",
+     "icon": "calendar",
+     "chip": "30 DIN TAK NO LOCK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chhatta, *WhatsApp* aur Telegram. Naya account banane ke liye wahi SIM phone me hona chahiye.",
+    "छठा, व्हाट्सऐप और टेलीग्राम। नया अकाउंट बनाने के लिए वही सिम फ़ोन में होना चाहिए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Phone + Shopping"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Naya account = *SIM* zaroori"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Phone + Shopping"
+   },
+   "pops": [
+    {
+     "on": "whatsapp",
+     "col": "green",
+     "icon": "speech_balloon",
+     "chip": "WHATSAPP · TELEGRAM",
+     "big": true
+    },
+    {
+     "on": "sim",
+     "col": "blue",
+     "icon": "identification_card",
+     "chip": "SIM ZAROORI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Purane users ek dam log out nahi honge. Checks dheere dheere background me chalenge. Iska maksad *fake* account aur fraud kam karna hai.",
+    "पुराने यूज़र्स एक दम लॉग आउट नहीं होंगे। चेक्स धीरे धीरे बैकग्राउंड में चलेंगे। इसका मक़सद फ़ेक अकाउंट और फ़्रॉड कम करना है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Maksad: *fake* account kam"
+    }
+   ],
+   "pops": [
+    {
+     "on": "purane",
+     "col": "green",
+     "icon": "check",
+     "chip": "PURANE USERS SAFE"
+    },
+    {
+     "on": "fake",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "FAKE ACCOUNT ↓"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saatva, online *discount*. Ab \"pehle ka price\" matlab pichhle 30 din ka sabse kam price.",
+    "सातवाँ, ऑनलाइन डिस्काउंट। अब \"पहले का प्राइस\" मतलब पिछले तीस दिन का सबसे कम प्राइस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Prior price = *30 din ka lowest*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "discount",
+     "col": "gold",
+     "icon": "shopping_cart",
+     "chip": "ONLINE DISCOUNT",
+     "big": true
+    },
+    {
+     "on": "30",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "30 DIN KA LOWEST"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Yani sale se pehle price badha ke \"70 percent off\" wala *khel* mushkil. Aur sponsored product pe label lagana padega.",
+    "यानी सेल से पहले प्राइस बढ़ा के \"सत्तर परसेंट ऑफ़\" वाला खेल मुश्किल। और स्पॉन्सर्ड प्रोडक्ट पे लेबल लगाना पड़ेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Nakli *discount* ka khel band"
+    }
+   ],
+   "pops": [
+    {
+     "on": "70",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "\"70% OFF\"?",
+     "strike": true
+    },
+    {
+     "on": "sponsored",
+     "col": "gold",
+     "icon": "eyes",
+     "chip": "SPONSORED LABEL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aathva, aur ye sabse *urgent* hai. Income tax return me galti hai aur revise karna hai, to 31 December tak free hai.",
+    "आठवाँ, और ये सबसे अर्जेंट है। इनकम टैक्स रिटर्न में ग़लती है और रिवाइज़ करना है, तो इकतीस दिसंबर तक फ़्री है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Tax + Kisan"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "ITR revise: *31 Dec* tak free",
+     "hstyle": "red"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Tax + Kisan"
+   },
+   "pops": [
+    {
+     "on": "urgent",
+     "col": "red",
+     "icon": "alarm_clock",
+     "chip": "URGENT",
+     "big": true
+    },
+    {
+     "on": "revise",
+     "col": "blue",
+     "icon": "writing_hand",
+     "chip": "ITR REVISE"
+    },
+    {
+     "on": "31",
+     "col": "green",
+     "icon": "calendar",
+     "chip": "31 DEC: FREE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "1 January se 31 March 2027 ke beech revise kiya, to fees lagegi: income 5 lakh tak ho to *1,000* rupaye, usse zyada ho to 5,000.",
+    "एक जनवरी से इकतीस मार्च दो हज़ार सत्ताईस के बीच रिवाइज़ किया, तो फ़ीस लगेगी: इनकम पाँच लाख तक हो तो एक हज़ार रुपये, उससे ज़्यादा हो तो पाँच हज़ार।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Baad me: *₹1,000* / ₹5,000",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "january",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "1 JAN – 31 MAR"
+    },
+    {
+     "on": "1",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "≤ ₹5L: ₹1,000"
+    },
+    {
+     "on": "5",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "> ₹5L: ₹5,000",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ye AY 2026-27 wale return ke liye hai. Shak ho, to apne CA ya tax portal pe *aaj hi* check karo.",
+    "ये ए वाई दो हज़ार छब्बीस सत्ताईस वाले रिटर्न के लिए है। शक हो, तो अपने सी ए या टैक्स पोर्टल पे आज ही चेक करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Aaj hi* check karo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "ay",
+     "col": "blue",
+     "icon": "clipboard",
+     "chip": "AY 2026-27"
+    },
+    {
+     "on": "aaj",
+     "col": "gold",
+     "icon": "alarm_clock",
+     "chip": "AAJ HI CHECK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Nauva, kisanon ke liye. 1 January ke baad manzoor hone wale *Kisan Credit Card* loan ab chhe saal ki ek hi facility honge.",
+    "नौवाँ, किसानों के लिए। एक जनवरी के बाद मंज़ूर होने वाले किसान क्रेडिट कार्ड लोन अब छह साल की एक ही फ़ैसिलिटी होंगे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "KCC: *6 saal* facility"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kisan",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "KISAN CREDIT CARD",
+     "big": true
+    },
+    {
+     "on": "chhe",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "6 SAAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ghar me koi kisan hai, to unhe ye video *bhej* do. Purane loan pe purane rules hi chalenge.",
+    "घर में कोई किसान है, तो उन्हें ये वीडियो भेज दो। पुराने लोन पे पुराने रूल्स ही चलेंगे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ghar ke kisan ko *bhejo*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kisan",
+     "col": "green",
+     "icon": "deciduous_tree",
+     "chip": "GHAR KE KISAN"
+    },
+    {
+     "on": "bhej",
+     "col": "gold",
+     "icon": "arrow_right",
+     "chip": "VIDEO BHEJO"
+    }
+   ]
+  },
+  {
+   "say": [
+    "To jaldi se yaad karo: SMS 500 se upar, fraud 5 din me report, OTP kisi ko nahi, ITR revise 31 December tak free, aur discount ka *30 din* wala rule.",
+    "तो जल्दी से याद करो: एस एम एस पाँच सौ से ऊपर, फ़्रॉड पाँच दिन में रिपोर्ट, ओ टी पी किसी को नहीं, आई टी आर रिवाइज़ इकतीस दिसंबर तक फ़्री, और डिस्काउंट का तीस दिन वाला रूल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Jaldi *recap*",
+     "items": [
+      {
+       "w": "01",
+       "t": "SMS > ₹500",
+       "d": "Chhote kharche app me"
+      },
+      {
+       "w": "02",
+       "t": "Fraud: 5 din",
+       "d": "OTP kisi ko nahi"
+      },
+      {
+       "w": "03",
+       "t": "ITR revise",
+       "d": "31 Dec tak free"
+      },
+      {
+       "w": "04",
+       "t": "Discount",
+       "d": "30 din ka lowest"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. 1 January 2027 se kitne rupaye se upar ke transaction pe bank SMS zaroori hai?",
+    "पहला सवाल। एक जनवरी दो हज़ार सत्ताईस से कितने रुपये से ऊपर के ट्रांज़ैक्शन पे बैंक एस एम एस ज़रूरी है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "SMS *kab* zaroori?",
+     "options": [
+      "A · > ₹500",
+      "B · > ₹5,000"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *500 rupaye* se upar.",
+    "जवाब: पाँच सौ रुपये से ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "SMS *kab* zaroori?",
+     "options": [
+      "A · > ₹500",
+      "B · > ₹5,000"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Bahar wale ke fraud me zero loss ke liye kitne din me bank ko batana hai?",
+    "दूसरा। बाहर वाले के फ़्रॉड में ज़ीरो लॉस के लिए कितने दिन में बैंक को बताना है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Fraud report *kitne din*?",
+     "options": [
+      "A · 30 din",
+      "B · 5 din"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *5 din* ke andar.",
+    "जवाब: पाँच दिन के अंदर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Fraud report *kitne din*?",
+     "options": [
+      "A · 30 din",
+      "B · 5 din"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. ITR free me revise karne ki aakhri tareekh?",
+    "तीसरा। आई टी आर फ़्री में रिवाइज़ करने की आख़िरी तारीख़?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Free revise *kab tak*?",
+     "options": [
+      "A · 31 Dec",
+      "B · 31 Mar"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *31 December*. Uske baad fees.",
+    "जवाब: इकतीस दिसंबर। उसके बाद फ़ीस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Free revise *kab tak*?",
+     "options": [
+      "A · 31 Dec",
+      "B · 31 Mar"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Naya rule tabhi kaam ka, jab aapko *pata* ho.",
+    "एक लाइन याद रखो। नया रूल तभी काम का, जब आपको पता हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Rule tabhi kaam ka,",
+       "s": "big"
+      },
+      {
+       "t": "Jab *pata* ho",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: 2027 ke 7 money rules, jo pura saal kaam aayenge. Subscribe kar lo.",
+    "कल की वीडियो: दो हज़ार सत्ताईस के सात मनी रूल्स, जो पूरा साल काम आएँगे। सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "2027 ke *7 money rules*",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "1 January 2027 Se Naye Rules: Bank SMS, Fraud, WhatsApp SIM, ITR Revise Fees (Hindi)",
+  "description": "1 January 2027 se kya badal raha hai: bank SMS sirf ₹500 se upar zaroori, fraud me 5 din me report to zero liability, chhote fraud pe 85% ya ₹25,000 muavza, mis-selling ban, recovery agent 8 AM-7 PM, WhatsApp/Telegram SIM binding, online discount ka 30-din rule, ITR revise 31 Dec tak free (baad me ₹1,000/₹5,000), Kisan Credit Card 6 saal.\n\nSources: RBI directions 2026 (via bharatsamachar.com explainer, 21 Dec 2026), dailypioneer.com (17 Dec 2026). Apne bank aur official portal se zaroor confirm karein.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#NewRules2027 #BankRules #ITR",
+  "tags": [
+   "new rules from 1 january 2027",
+   "1 january 2027 new rules",
+   "rbi new rules 2027",
+   "bank sms alert rule",
+   "itr revise last date",
+   "whatsapp sim binding",
+   "upi new rules",
+   "kisan credit card new rules",
+   "money rules hindi",
+   "naye niyam 2027",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "1 Jan 2027|Se Naye|Rules!",
+    "small": "Bank · WhatsApp · ITR",
+    "tag": "NEW RULES"
+   },
+   {
+    "variant": 2,
+    "big": "31 Dec Se|Pehle Ye|Kaam Karo",
+    "small": "ITR revise free",
+    "tag": "DEADLINE"
+   },
+   {
+    "variant": 3,
+    "big": "Bank SMS|Band?",
+    "small": "₹500 ka naya rule",
+    "tag": "RBI RULE"
+   }
+  ]
+ }
+}
