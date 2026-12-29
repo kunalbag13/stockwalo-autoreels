@@ -264,6 +264,12 @@
   "Instagram story": true,
   "Facebook story": true
  },
+ "2026-12-29/carousel": {
+  "Instagram": true,
+  "Facebook": true,
+  "Telegram": true,
+  "Threads": true
+ },
  "2026-12-29/game": {
   "Instagram story": true,
   "Facebook story": true
