@@ -1424,6 +1424,138 @@ def rules11():
                      {"variant": 3, "big": "Bank SMS|Band?", "small": "₹500 ka naya rule", "tag": "RBI RULE"}]}
     return {}, sc, yt, "Naye Rules 2027", "7 Money Rules"
 
+# ------------------------------------------------------------------ Video 12: 2027 ke 7 money rules
+# Facts (checked 29 Dec 2026): bajajfinservmarkets.in credit card interest page: India cards ~3-4% per month (~36-48% a year), e.g. SBI Card
+# 3.35-3.5%/month (40.2-42%), Kotak 3.5-3.75% (42-45%); paying only minimum due -> interest on unpaid part, and carrying any balance loses the
+# interest-free period (interest from transaction date on all purchases). 2026 examples from earlier videos: Nifty -15.56% (2 Jan peak to
+# 8 Oct low, marketcalls.in); gold ~Rs 1.81 lakh -> ~1.18 lakh (Business Today 11 Dec 2026). RBI 2027 fraud rule: report within 5 days.
+# National cyber crime helpline 1930 / cybercrime.gov.in. Thumb rules (emergency fund 3-6 months, term cover 10-15x income) said as thumb rules.
+def money12():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("2026 ne sabko ek baat sikhaayi. Share market *15 percent* se zyada gira, aur \"safe\" sona bhi peak se lagbhag 35 percent neeche aaya.",
+          "दो हज़ार छब्बीस ने सबको एक बात सिखाई। शेयर मार्केट पंद्रह परसेंट से ज़्यादा गिरा, और \"सेफ़\" सोना भी पीक से लगभग पैंतीस परसेंट नीचे आया।",
+          [E("2026: *sabak* ka saal", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("share", "chart_down", "NIFTY -15.6%", "red"), P("sona", "chart_down", "SONA ~-35%", "red", big=True)]),
+        S("To 2027 me paisa kaise sambhalein? Aaj *7 money rules*. Simple, aur har salary wale ke kaam ke.",
+          "तो दो हज़ार सत्ताईस में पैसा कैसे संभालें? आज सात मनी रूल्स। सिंपल, और हर सैलरी वाले के काम के।",
+          [{"at": 0, "type": "roadmap", "heading": "2027 ke *7 rules*", "items": [
+              {"w": "01 · 02", "t": "Pehle bachat + emergency fund", "d": "Neev"}, {"w": "03 · 04", "t": "Credit card + insurance", "d": "Suraksha"},
+              {"w": "05 · 06", "t": "Baant ke rakho + scam se bacho", "d": "Risk"}, {"w": "07", "t": "Har saal review", "d": "Badhte raho"}]}], min=7),
+        S("Koi stock tip nahi, koi product bechna nahi. Sirf aadatein. Video kaam ki lage to *subscribe* kar lo.",
+          "कोई स्टॉक टिप नहीं, कोई प्रोडक्ट बेचना नहीं। सिर्फ़ आदतें। वीडियो काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Sirf *aadatein*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("aadatein", "seedling", "AADATEIN", "green"), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # rule 1
+        S("Rule ek: *pehle khud ko pay karo*. Salary aate hi pehle bachat alag, phir kharcha.",
+          "रूल एक: पहले ख़ुद को पे करो। सैलरी आते ही पहले बचत अलग, फिर ख़र्चा।",
+          [C(1, "Rule 1: Pehle Bachat"), E("*Pehle* bachat, phir kharcha", at=0.3)], chapter=ch(1, "Rule 1: Pehle Bachat"),
+          pops=[P("pehle", "trophy", "PEHLE KHUD KO PAY", "gold", big=True), P("bachat", "money_bag", "BACHAT ALAG", "green")]),
+        S("Zyada tar log ulta karte hain. Mahine bhar kharcha, aur jo *bacha*, wo bachat. Aksar kuch bachta hi nahi.",
+          "ज़्यादा तर लोग उल्टा करते हैं। महीने भर ख़र्चा, और जो बचा, वो बचत। अक्सर कुछ बचता ही नहीं।",
+          [E("Ulta tareeka = *zero* bachat", "red")], pops=[P("ulta", "spiral", "ULTA TAREEKA", "red"), P("bacha", "cross", "KUCH NAHI BACHA", "red")]),
+        S("Tareeka: salary wale din hi *auto debit* set karo. SIP ho ya RD, paisa khud kat jaye. Jo dikhega nahi, wo kharch nahi hoga.",
+          "तरीक़ा: सैलरी वाले दिन ही ऑटो डेबिट सेट करो। एस आई पी हो या आर डी, पैसा ख़ुद कट जाए। जो दिखेगा नहीं, वो ख़र्च नहीं होगा।",
+          [E("*Auto debit* = auto bachat")], pops=[P("auto", "calendar", "SALARY DAY AUTO DEBIT", "blue", big=True), P("dikhega", "eyes", "NAHI DIKHA = NAHI KHARCHA", "green")]),
+        # rule 2
+        S("Rule do: *emergency fund*. Teen se chhe mahine ka zaroori kharcha, alag aur aasani se nikalne wali jagah.",
+          "रूल दो: इमरजेंसी फ़ंड। तीन से छह महीने का ज़रूरी ख़र्चा, अलग और आसानी से निकलने वाली जगह।",
+          [C(2, "Rule 2: Emergency Fund"), E("*3-6 mahine* ka kharcha", at=0.3)], chapter=ch(2, "Rule 2: Emergency Fund"),
+          pops=[P("emergency", "police_car_light", "EMERGENCY FUND", "red", big=True), P("teen", "calendar", "3-6 MAHINE", "blue")]),
+        S("Kyu? Kyunki naukri jaana, bimari, ya ghar ki marammat, ye *bata ke* nahi aate.",
+          "क्यों? क्योंकि नौकरी जाना, बीमारी, या घर की मरम्मत, ये बता के नहीं आते।",
+          [E("Musibat *bata ke* nahi aati")], pops=[P("naukri", "identification_card", "NAUKRI GAYI", "red"), P("bimari", "warning", "BIMARI", "red"), P("marammat", "brick", "MARAMMAT", "gold")]),
+        S("Aur 2026 me humne dekha. Jinke paas ye fund nahi tha, unhe girawat me SIP *todni* padi, ya loan lena pada.",
+          "और दो हज़ार छब्बीस में हमने देखा। जिनके पास ये फ़ंड नहीं था, उन्हें गिरावट में एस आई पी तोड़नी पड़ी, या लोन लेना पड़ा।",
+          [E("Fund nahi = SIP *todni* padi", "red")], pops=[P("2026", "calendar", "2026", "blue"), P("todni", "collision", "SIP TODI", "red", big=True)]),
+        # rule 3
+        S("Rule teen: credit card ka *poora bill* bharo. Sirf minimum due nahi.",
+          "रूल तीन: क्रेडिट कार्ड का पूरा बिल भरो। सिर्फ़ मिनिमम ड्यू नहीं।",
+          [C(3, "Rule 3: Credit Card"), E("*Poora* bill bharo", at=0.3)], chapter=ch(3, "Rule 3: Credit Card"),
+          pops=[P("credit", "identification_card", "CREDIT CARD", "blue"), P("poora", "check", "POORA BILL", "green", big=True), P("minimum", "cross", "SIRF MIN DUE ✗", "red")]),
+        S("India me credit card ka byaaj aam taur pe mahine ka *3 se 4 percent* hota hai. Yani saal ka lagbhag 36 se 48 percent.",
+          "इंडिया में क्रेडिट कार्ड का ब्याज आम तौर पे महीने का तीन से चार परसेंट होता है। यानी साल का लगभग छत्तीस से अड़तालीस परसेंट।",
+          [E("Saal ka *36-48%*", "red")], pops=[P("3", "receipt", "3-4% / MAHINA", "red"), P("36", "fire", "36-48% / SAAL", "red", big=True)]),
+        S("Aur jaal ye hai: bill ka thoda bhi baaki raha, to interest-free period *khatam*. Phir byaaj nayi kharidari pe bhi, transaction ke din se.",
+          "और जाल ये है: बिल का थोड़ा भी बाक़ी रहा, तो इंटरेस्ट फ़्री पीरियड ख़त्म। फिर ब्याज नई ख़रीदारी पे भी, ट्रांज़ैक्शन के दिन से।",
+          [E("Thoda baaki = *free period khatam*", "red")], pops=[P("jaal", "spiral", "MIN DUE KA JAAL", "red"), P("khatam", "hourglass_not_done", "FREE PERIOD ✗", "red", big=True)]),
+        S("Socho, koi share market me saal ka 40 percent pakka de, to sab pagal ho jayenge. Card ka byaaj *ulta* aapse itna le raha hai.",
+          "सोचो, कोई शेयर मार्केट में साल का चालीस परसेंट पक्का दे, तो सब पागल हो जाएँगे। कार्ड का ब्याज उल्टा आपसे इतना ले रहा है।",
+          [E("Card *aapse* le raha ~40%")], pops=[P("40", "thinking_face", "40% PAKKA?", "gold"), P("ulta", "money_with_wings", "AAPSE LE RAHA", "red", big=True)]),
+        # rule 4
+        S("Rule chaar: investment se pehle *insurance*. Term insurance aur health insurance.",
+          "रूल चार: इन्वेस्टमेंट से पहले इंश्योरेंस। टर्म इंश्योरेंस और हेल्थ इंश्योरेंस।",
+          [C(4, "Rule 4: Insurance Pehle"), E("Pehle *insurance*", at=0.3)], chapter=ch(4, "Rule 4: Insurance Pehle"),
+          pops=[P("insurance", "shield", "INSURANCE PEHLE", "green", big=True), P("term", "shield", "TERM", "blue"), P("health", "shield", "HEALTH", "blue")]),
+        S("Ek aam thumb rule: term cover saalana income ka *10 se 15 guna*. Aur sirf office wale health cover pe poora bharosa mat karo, naukri badli to wo bhi gaya.",
+          "एक आम थम्ब रूल: टर्म कवर सालाना इनकम का दस से पंद्रह गुना। और सिर्फ़ ऑफ़िस वाले हेल्थ कवर पे पूरा भरोसा मत करो, नौकरी बदली तो वो भी गया।",
+          [E("Thumb rule: *10-15x* income")], pops=[P("thumb", "light_bulb", "THUMB RULE", "gold"), P("10", "shield", "10-15x INCOME", "green", big=True), P("office", "classical_building", "SIRF OFFICE COVER?", "red")]),
+        S("Aur insurance ko *investment* mat samjho. Bima suraksha ke liye, bachat alag. Dono ko milaane se aksar dono kamzor hote hain.",
+          "और इंश्योरेंस को इन्वेस्टमेंट मत समझो। बीमा सुरक्षा के लिए, बचत अलग। दोनों को मिलाने से अक्सर दोनों कमज़ोर होते हैं।",
+          [E("Bima ≠ *investment*")], pops=[P("investment", "cross", "BIMA ≠ INVESTMENT", "red"), P("suraksha", "shield", "BIMA = SURAKSHA", "green")]),
+        # rule 5
+        S("Rule paanch: *baant ke rakho*. 2026 ne dikhaya, share bhi girta hai, sona bhi girta hai.",
+          "रूल पाँच: बाँट के रखो। दो हज़ार छब्बीस ने दिखाया, शेयर भी गिरता है, सोना भी गिरता है।",
+          [C(5, "Rule 5: Baant Ke Rakho"), E("*Baant* ke rakho", at=0.3)], chapter=ch(5, "Rule 5: Baant Ke Rakho"),
+          pops=[P("baant", "puzzle_piece", "BAANT KE RAKHO", "gold", big=True), P("share", "chart_down", "SHARE ↓", "red"), P("sona", "chart_down", "SONA ↓", "red")]),
+        S("Isliye thoda FD ya safe jagah, thoda equity, thoda sona. Kitna kahan, ye aapki *umar* aur goal pe depend karta hai.",
+          "इसलिए थोड़ा एफ़ डी या सेफ़ जगह, थोड़ा इक्विटी, थोड़ा सोना। कितना कहाँ, ये आपकी उमर और गोल पे डिपेंड करता है।",
+          [E("Umar + goal = *mix*")], pops=[P("fd", "bank", "FD", "blue"), P("equity", "chart_up", "EQUITY", "green"), P("sona", "trophy", "SONA", "gold"), P("umar", "person", "UMAR + GOAL", "blue")]),
+        S("Ek tokri me saare ande mat rakho. Tokri giri, to sab *toot* jayenge.",
+          "एक टोकरी में सारे अंडे मत रखो। टोकरी गिरी, तो सब टूट जाएँगे।",
+          [E("Ek tokri, *saare ande*?", "red")], pops=[P("tokri", "shopping_cart", "EK TOKRI ✗", "red"), P("toot", "collision", "SAB TOOTA", "red", big=True)]),
+        # rule 6
+        S("Rule chhe: *scam* se bacho. 2027 me naye rules aa rahe hain, par sabse badi suraksha aap khud ho.",
+          "रूल छह: स्कैम से बचो। दो हज़ार सत्ताईस में नए रूल्स आ रहे हैं, पर सबसे बड़ी सुरक्षा आप ख़ुद हो।",
+          [C(6, "Rule 6: Scam Se Bacho"), E("*Scam* se bacho", "red", at=0.3)], chapter=ch(6, "Rule 6: Scam Se Bacho"),
+          pops=[P("scam", "police_car_light", "SCAM ALERT", "red", big=True), P("khud", "shield", "AAP KHUD", "green")]),
+        S("OTP aur PIN kisi ko nahi. \"Pakka double paisa\" ya \"guaranteed return\" bole, to samajh lo *khatra* hai.",
+          "ओ टी पी और पिन किसी को नहीं। \"पक्का डबल पैसा\" या \"गारंटीड रिटर्न\" बोले, तो समझ लो ख़तरा है।",
+          [E("Guaranteed return = *khatra*", "red")], pops=[P("otp", "locked", "OTP KISI KO NAHI", "green"), P("double", "money_with_wings", "DOUBLE PAISA?", "red"), P("khatra", "warning", "KHATRA", "red", big=True)]),
+        S("Fraud ho gaya, to der mat karo. *1930* cyber helpline pe call karo, aur bank ko 5 din ke andar batao.",
+          "फ़्रॉड हो गया, तो देर मत करो। उन्नीस सौ तीस साइबर हेल्पलाइन पे कॉल करो, और बैंक को पाँच दिन के अंदर बताओ।",
+          [E("Helpline *1930*")], pops=[P("1930", "mobile_phone", "CYBER HELPLINE 1930", "red", big=True), P("5", "alarm_clock", "BANK: 5 DIN", "gold")]),
+        # rule 7
+        S("Rule saat: har saal *review*. Salary badhi, to SIP bhi badhao.",
+          "रूल सात: हर साल रिव्यू। सैलरी बढ़ी, तो एस आई पी भी बढ़ाओ।",
+          [C(7, "Rule 7: Har Saal Review"), E("Har saal *review*", at=0.3)], chapter=ch(7, "Rule 7: Har Saal Review"),
+          pops=[P("review", "clipboard", "SAALANA REVIEW", "blue", big=True), P("sip", "chart_up", "SIP STEP-UP", "green")]),
+        S("Saal me ek din fix karo. Jaise 1 January. Bachat kitni, karza kitna, insurance chalu hai ya nahi, goal *kitna* paas aaya.",
+          "साल में एक दिन फ़िक्स करो। जैसे एक जनवरी। बचत कितनी, क़र्ज़ा कितना, इंश्योरेंस चालू है या नहीं, गोल कितना पास आया।",
+          [{"at": 0, "type": "roadmap", "heading": "1 Jan *checklist*", "items": [
+              {"w": "01", "t": "Bachat kitni?", "d": "Pichhle saal se"}, {"w": "02", "t": "Karza kitna?", "d": "Card, loan"},
+              {"w": "03", "t": "Insurance chalu?", "d": "Term + health"}, {"w": "04", "t": "Goal kitna paas?", "d": "Plan update"}]}], min=7),
+        S("Aur review ka matlab roz portfolio dekhna nahi. Roz dekhoge, to roz *darr* lagega.",
+          "और रिव्यू का मतलब रोज़ पोर्टफ़ोलियो देखना नहीं। रोज़ देखोगे, तो रोज़ डर लगेगा।",
+          [E("Roz dekhna = roz *darr*")], pops=[P("roz", "eyes", "ROZ PORTFOLIO?", "red"), P("darr", "face_screaming_in_fear", "ROZ DARR", "red", big=True)]),
+    ]
+    sc += quiz(8, [
+        ("Pehla sawaal. Salary aate hi pehla kaam?", "पहला सवाल। सैलरी आते ही पहला काम?",
+         "Jawab: *bachat* alag karna. Pehle khud ko pay karo.", "जवाब: बचत अलग करना। पहले ख़ुद को पे करो।",
+         "Salary ka *pehla* kaam?", ["A · Shopping", "B · Bachat alag"], 1),
+        ("Doosra. Credit card ka sirf minimum due bharne se kya hota hai?", "दूसरा। क्रेडिट कार्ड का सिर्फ़ मिनिमम ड्यू भरने से क्या होता है?",
+         "Jawab: *byaaj* lagta hai, saal ka lagbhag 36 se 48 percent tak.", "जवाब: ब्याज लगता है, साल का लगभग छत्तीस से अड़तालीस परसेंट तक।",
+         "Sirf *min due*?", ["A · Koi byaaj nahi", "B · Bhaari byaaj"], 1),
+        ("Teesra. Cyber fraud ki helpline number?", "तीसरा। साइबर फ़्रॉड की हेल्पलाइन नंबर?",
+         "Jawab: *1930*.", "जवाब: उन्नीस सौ तीस।", "Cyber *helpline*?", ["A · 1930", "B · 100"], 0)])
+    sc += outro("Ek line yaad rakho. Paisa kamaana ek hunar hai, *sambhalna* doosra.",
+                "एक लाइन याद रखो। पैसा कमाना एक हुनर है, संभालना दूसरा।",
+                T(("Ek line yaad rakho", "thin"), ("Kamaana ek hunar,", "big"), ("*Sambhalna* doosra", "big")),
+                "Kal ki video: salary aate hi ye 5 kaam karo. Subscribe kar lo, aur Happy New Year!",
+                "कल की वीडियो: सैलरी आते ही ये पाँच काम करो। सब्सक्राइब कर लो, और हैप्पी न्यू ईयर!",
+                T(("Kal ki video", "thin"), ("Salary ke *5 kaam*", "big"), ("Happy New Year", "thin")))
+    yt = {"title": "2027 Ke 7 Money Rules: Bachat, Credit Card, Insurance, Scam (Hindi) | 2026 Se Seekh",
+          "description": desc("2027 me paisa kaise sambhalein: 7 simple money rules. Pehle khud ko pay karo, 3-6 mahine ka emergency fund, credit card ka "
+                              "poora bill (byaaj ~36-48% saal), investment se pehle term + health insurance, baant ke rakho (2026 me share aur sona dono gire), "
+                              "scam se bacho (helpline 1930), har saal review. Koi tip nahi, sirf aadatein.\n\nSources: Bajaj Finserv Markets credit card "
+                              "interest data, marketcalls.in (Nifty 2026), Business Today (gold 2026).", "RULES", "#MoneyRules #PersonalFinance #NewYear2027"),
+          "tags": ["money rules 2027", "personal finance hindi", "paisa kaise bachaye", "emergency fund kya hai", "credit card minimum due",
+                   "term insurance kitna lena chahiye", "financial planning hindi", "new year money resolution", "cyber fraud helpline 1930", "saving tips hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "2027 Ke|7 Money|Rules", "small": "2026 se seekh · Hindi", "tag": "MONEY RULES"},
+                     {"variant": 2, "big": "Credit Card|40% Byaaj?", "small": "Rule 3 · min due ka jaal", "tag": "PAISA"},
+                     {"variant": 3, "big": "Naye Saal|Me Ye|7 Kaam", "small": "Bachat · insurance · scam", "tag": "NEW YEAR"}]}
+    return {}, sc, yt, "2027 Ke 7 Money Rules", "Salary Ke 5 Kaam"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1439,7 +1571,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:

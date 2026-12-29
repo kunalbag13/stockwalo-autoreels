@@ -1,0 +1,1134 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "2027 Ke 7 Money Rules",
+ "next": "Salary Ke 5 Kaam",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "2026 ne sabko ek baat sikhaayi. Share market *15 percent* se zyada gira, aur \"safe\" sona bhi peak se lagbhag 35 percent neeche aaya.",
+    "दो हज़ार छब्बीस ने सबको एक बात सिखाई। शेयर मार्केट पंद्रह परसेंट से ज़्यादा गिरा, और \"सेफ़\" सोना भी पीक से लगभग पैंतीस परसेंट नीचे आया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2026: *sabak* ka saal",
+     "hstyle": "red"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "share",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "NIFTY -15.6%"
+    },
+    {
+     "on": "sona",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "SONA ~-35%",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "To 2027 me paisa kaise sambhalein? Aaj *7 money rules*. Simple, aur har salary wale ke kaam ke.",
+    "तो दो हज़ार सत्ताईस में पैसा कैसे संभालें? आज सात मनी रूल्स। सिंपल, और हर सैलरी वाले के काम के।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "2027 ke *7 rules*",
+     "items": [
+      {
+       "w": "01 · 02",
+       "t": "Pehle bachat + emergency fund",
+       "d": "Neev"
+      },
+      {
+       "w": "03 · 04",
+       "t": "Credit card + insurance",
+       "d": "Suraksha"
+      },
+      {
+       "w": "05 · 06",
+       "t": "Baant ke rakho + scam se bacho",
+       "d": "Risk"
+      },
+      {
+       "w": "07",
+       "t": "Har saal review",
+       "d": "Badhte raho"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Koi stock tip nahi, koi product bechna nahi. Sirf aadatein. Video kaam ki lage to *subscribe* kar lo.",
+    "कोई स्टॉक टिप नहीं, कोई प्रोडक्ट बेचना नहीं। सिर्फ़ आदतें। वीडियो काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *aadatein*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO TIPS",
+     "strike": true
+    },
+    {
+     "on": "aadatein",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "AADATEIN"
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule ek: *pehle khud ko pay karo*. Salary aate hi pehle bachat alag, phir kharcha.",
+    "रूल एक: पहले ख़ुद को पे करो। सैलरी आते ही पहले बचत अलग, फिर ख़र्चा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Rule 1: Pehle Bachat"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Pehle* bachat, phir kharcha"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Rule 1: Pehle Bachat"
+   },
+   "pops": [
+    {
+     "on": "pehle",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "PEHLE KHUD KO PAY",
+     "big": true
+    },
+    {
+     "on": "bachat",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "BACHAT ALAG"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Zyada tar log ulta karte hain. Mahine bhar kharcha, aur jo *bacha*, wo bachat. Aksar kuch bachta hi nahi.",
+    "ज़्यादा तर लोग उल्टा करते हैं। महीने भर ख़र्चा, और जो बचा, वो बचत। अक्सर कुछ बचता ही नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ulta tareeka = *zero* bachat",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "ulta",
+     "col": "red",
+     "icon": "spiral",
+     "chip": "ULTA TAREEKA"
+    },
+    {
+     "on": "bacha",
+     "col": "red",
+     "icon": "cross",
+     "chip": "KUCH NAHI BACHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Tareeka: salary wale din hi *auto debit* set karo. SIP ho ya RD, paisa khud kat jaye. Jo dikhega nahi, wo kharch nahi hoga.",
+    "तरीक़ा: सैलरी वाले दिन ही ऑटो डेबिट सेट करो। एस आई पी हो या आर डी, पैसा ख़ुद कट जाए। जो दिखेगा नहीं, वो ख़र्च नहीं होगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Auto debit* = auto bachat"
+    }
+   ],
+   "pops": [
+    {
+     "on": "auto",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "SALARY DAY AUTO DEBIT",
+     "big": true
+    },
+    {
+     "on": "dikhega",
+     "col": "green",
+     "icon": "eyes",
+     "chip": "NAHI DIKHA = NAHI KHARCHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule do: *emergency fund*. Teen se chhe mahine ka zaroori kharcha, alag aur aasani se nikalne wali jagah.",
+    "रूल दो: इमरजेंसी फ़ंड। तीन से छह महीने का ज़रूरी ख़र्चा, अलग और आसानी से निकलने वाली जगह।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Rule 2: Emergency Fund"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*3-6 mahine* ka kharcha"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Rule 2: Emergency Fund"
+   },
+   "pops": [
+    {
+     "on": "emergency",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "EMERGENCY FUND",
+     "big": true
+    },
+    {
+     "on": "teen",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "3-6 MAHINE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyu? Kyunki naukri jaana, bimari, ya ghar ki marammat, ye *bata ke* nahi aate.",
+    "क्यों? क्योंकि नौकरी जाना, बीमारी, या घर की मरम्मत, ये बता के नहीं आते।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Musibat *bata ke* nahi aati"
+    }
+   ],
+   "pops": [
+    {
+     "on": "naukri",
+     "col": "red",
+     "icon": "identification_card",
+     "chip": "NAUKRI GAYI"
+    },
+    {
+     "on": "bimari",
+     "col": "red",
+     "icon": "warning",
+     "chip": "BIMARI"
+    },
+    {
+     "on": "marammat",
+     "col": "gold",
+     "icon": "brick",
+     "chip": "MARAMMAT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur 2026 me humne dekha. Jinke paas ye fund nahi tha, unhe girawat me SIP *todni* padi, ya loan lena pada.",
+    "और दो हज़ार छब्बीस में हमने देखा। जिनके पास ये फ़ंड नहीं था, उन्हें गिरावट में एस आई पी तोड़नी पड़ी, या लोन लेना पड़ा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Fund nahi = SIP *todni* padi",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "2026",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "2026"
+    },
+    {
+     "on": "todni",
+     "col": "red",
+     "icon": "collision",
+     "chip": "SIP TODI",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule teen: credit card ka *poora bill* bharo. Sirf minimum due nahi.",
+    "रूल तीन: क्रेडिट कार्ड का पूरा बिल भरो। सिर्फ़ मिनिमम ड्यू नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Rule 3: Credit Card"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Poora* bill bharo"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Rule 3: Credit Card"
+   },
+   "pops": [
+    {
+     "on": "credit",
+     "col": "blue",
+     "icon": "identification_card",
+     "chip": "CREDIT CARD"
+    },
+    {
+     "on": "poora",
+     "col": "green",
+     "icon": "check",
+     "chip": "POORA BILL",
+     "big": true
+    },
+    {
+     "on": "minimum",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SIRF MIN DUE ✗"
+    }
+   ]
+  },
+  {
+   "say": [
+    "India me credit card ka byaaj aam taur pe mahine ka *3 se 4 percent* hota hai. Yani saal ka lagbhag 36 se 48 percent.",
+    "इंडिया में क्रेडिट कार्ड का ब्याज आम तौर पे महीने का तीन से चार परसेंट होता है। यानी साल का लगभग छत्तीस से अड़तालीस परसेंट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Saal ka *36-48%*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "3",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "3-4% / MAHINA"
+    },
+    {
+     "on": "36",
+     "col": "red",
+     "icon": "fire",
+     "chip": "36-48% / SAAL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jaal ye hai: bill ka thoda bhi baaki raha, to interest-free period *khatam*. Phir byaaj nayi kharidari pe bhi, transaction ke din se.",
+    "और जाल ये है: बिल का थोड़ा भी बाक़ी रहा, तो इंटरेस्ट फ़्री पीरियड ख़त्म। फिर ब्याज नई ख़रीदारी पे भी, ट्रांज़ैक्शन के दिन से।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Thoda baaki = *free period khatam*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "jaal",
+     "col": "red",
+     "icon": "spiral",
+     "chip": "MIN DUE KA JAAL"
+    },
+    {
+     "on": "khatam",
+     "col": "red",
+     "icon": "hourglass_not_done",
+     "chip": "FREE PERIOD ✗",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Socho, koi share market me saal ka 40 percent pakka de, to sab pagal ho jayenge. Card ka byaaj *ulta* aapse itna le raha hai.",
+    "सोचो, कोई शेयर मार्केट में साल का चालीस परसेंट पक्का दे, तो सब पागल हो जाएँगे। कार्ड का ब्याज उल्टा आपसे इतना ले रहा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Card *aapse* le raha ~40%"
+    }
+   ],
+   "pops": [
+    {
+     "on": "40",
+     "col": "gold",
+     "icon": "thinking_face",
+     "chip": "40% PAKKA?"
+    },
+    {
+     "on": "ulta",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "AAPSE LE RAHA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule chaar: investment se pehle *insurance*. Term insurance aur health insurance.",
+    "रूल चार: इन्वेस्टमेंट से पहले इंश्योरेंस। टर्म इंश्योरेंस और हेल्थ इंश्योरेंस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Rule 4: Insurance Pehle"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Pehle *insurance*"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Rule 4: Insurance Pehle"
+   },
+   "pops": [
+    {
+     "on": "insurance",
+     "col": "green",
+     "icon": "shield",
+     "chip": "INSURANCE PEHLE",
+     "big": true
+    },
+    {
+     "on": "term",
+     "col": "blue",
+     "icon": "shield",
+     "chip": "TERM"
+    },
+    {
+     "on": "health",
+     "col": "blue",
+     "icon": "shield",
+     "chip": "HEALTH"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek aam thumb rule: term cover saalana income ka *10 se 15 guna*. Aur sirf office wale health cover pe poora bharosa mat karo, naukri badli to wo bhi gaya.",
+    "एक आम थम्ब रूल: टर्म कवर सालाना इनकम का दस से पंद्रह गुना। और सिर्फ़ ऑफ़िस वाले हेल्थ कवर पे पूरा भरोसा मत करो, नौकरी बदली तो वो भी गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Thumb rule: *10-15x* income"
+    }
+   ],
+   "pops": [
+    {
+     "on": "thumb",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "THUMB RULE"
+    },
+    {
+     "on": "10",
+     "col": "green",
+     "icon": "shield",
+     "chip": "10-15x INCOME",
+     "big": true
+    },
+    {
+     "on": "office",
+     "col": "red",
+     "icon": "classical_building",
+     "chip": "SIRF OFFICE COVER?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur insurance ko *investment* mat samjho. Bima suraksha ke liye, bachat alag. Dono ko milaane se aksar dono kamzor hote hain.",
+    "और इंश्योरेंस को इन्वेस्टमेंट मत समझो। बीमा सुरक्षा के लिए, बचत अलग। दोनों को मिलाने से अक्सर दोनों कमज़ोर होते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bima ≠ *investment*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "investment",
+     "col": "red",
+     "icon": "cross",
+     "chip": "BIMA ≠ INVESTMENT"
+    },
+    {
+     "on": "suraksha",
+     "col": "green",
+     "icon": "shield",
+     "chip": "BIMA = SURAKSHA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule paanch: *baant ke rakho*. 2026 ne dikhaya, share bhi girta hai, sona bhi girta hai.",
+    "रूल पाँच: बाँट के रखो। दो हज़ार छब्बीस ने दिखाया, शेयर भी गिरता है, सोना भी गिरता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Rule 5: Baant Ke Rakho"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Baant* ke rakho"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Rule 5: Baant Ke Rakho"
+   },
+   "pops": [
+    {
+     "on": "baant",
+     "col": "gold",
+     "icon": "puzzle_piece",
+     "chip": "BAANT KE RAKHO",
+     "big": true
+    },
+    {
+     "on": "share",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "SHARE ↓"
+    },
+    {
+     "on": "sona",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "SONA ↓"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Isliye thoda FD ya safe jagah, thoda equity, thoda sona. Kitna kahan, ye aapki *umar* aur goal pe depend karta hai.",
+    "इसलिए थोड़ा एफ़ डी या सेफ़ जगह, थोड़ा इक्विटी, थोड़ा सोना। कितना कहाँ, ये आपकी उमर और गोल पे डिपेंड करता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Umar + goal = *mix*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "fd",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "FD"
+    },
+    {
+     "on": "equity",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "EQUITY"
+    },
+    {
+     "on": "sona",
+     "col": "gold",
+     "icon": "trophy",
+     "chip": "SONA"
+    },
+    {
+     "on": "umar",
+     "col": "blue",
+     "icon": "person",
+     "chip": "UMAR + GOAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek tokri me saare ande mat rakho. Tokri giri, to sab *toot* jayenge.",
+    "एक टोकरी में सारे अंडे मत रखो। टोकरी गिरी, तो सब टूट जाएँगे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ek tokri, *saare ande*?",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tokri",
+     "col": "red",
+     "icon": "shopping_cart",
+     "chip": "EK TOKRI ✗"
+    },
+    {
+     "on": "toot",
+     "col": "red",
+     "icon": "collision",
+     "chip": "SAB TOOTA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule chhe: *scam* se bacho. 2027 me naye rules aa rahe hain, par sabse badi suraksha aap khud ho.",
+    "रूल छह: स्कैम से बचो। दो हज़ार सत्ताईस में नए रूल्स आ रहे हैं, पर सबसे बड़ी सुरक्षा आप ख़ुद हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Rule 6: Scam Se Bacho"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Scam* se bacho",
+     "hstyle": "red"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Rule 6: Scam Se Bacho"
+   },
+   "pops": [
+    {
+     "on": "scam",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "SCAM ALERT",
+     "big": true
+    },
+    {
+     "on": "khud",
+     "col": "green",
+     "icon": "shield",
+     "chip": "AAP KHUD"
+    }
+   ]
+  },
+  {
+   "say": [
+    "OTP aur PIN kisi ko nahi. \"Pakka double paisa\" ya \"guaranteed return\" bole, to samajh lo *khatra* hai.",
+    "ओ टी पी और पिन किसी को नहीं। \"पक्का डबल पैसा\" या \"गारंटीड रिटर्न\" बोले, तो समझ लो ख़तरा है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Guaranteed return = *khatra*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "otp",
+     "col": "green",
+     "icon": "locked",
+     "chip": "OTP KISI KO NAHI"
+    },
+    {
+     "on": "double",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "DOUBLE PAISA?"
+    },
+    {
+     "on": "khatra",
+     "col": "red",
+     "icon": "warning",
+     "chip": "KHATRA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Fraud ho gaya, to der mat karo. *1930* cyber helpline pe call karo, aur bank ko 5 din ke andar batao.",
+    "फ़्रॉड हो गया, तो देर मत करो। उन्नीस सौ तीस साइबर हेल्पलाइन पे कॉल करो, और बैंक को पाँच दिन के अंदर बताओ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Helpline *1930*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "1930",
+     "col": "red",
+     "icon": "mobile_phone",
+     "chip": "CYBER HELPLINE 1930",
+     "big": true
+    },
+    {
+     "on": "5",
+     "col": "gold",
+     "icon": "alarm_clock",
+     "chip": "BANK: 5 DIN"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Rule saat: har saal *review*. Salary badhi, to SIP bhi badhao.",
+    "रूल सात: हर साल रिव्यू। सैलरी बढ़ी, तो एस आई पी भी बढ़ाओ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 7,
+     "title": "Rule 7: Har Saal Review"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Har saal *review*"
+    }
+   ],
+   "chapter": {
+    "n": 7,
+    "title": "Rule 7: Har Saal Review"
+   },
+   "pops": [
+    {
+     "on": "review",
+     "col": "blue",
+     "icon": "clipboard",
+     "chip": "SAALANA REVIEW",
+     "big": true
+    },
+    {
+     "on": "sip",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "SIP STEP-UP"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saal me ek din fix karo. Jaise 1 January. Bachat kitni, karza kitna, insurance chalu hai ya nahi, goal *kitna* paas aaya.",
+    "साल में एक दिन फ़िक्स करो। जैसे एक जनवरी। बचत कितनी, क़र्ज़ा कितना, इंश्योरेंस चालू है या नहीं, गोल कितना पास आया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "1 Jan *checklist*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Bachat kitni?",
+       "d": "Pichhle saal se"
+      },
+      {
+       "w": "02",
+       "t": "Karza kitna?",
+       "d": "Card, loan"
+      },
+      {
+       "w": "03",
+       "t": "Insurance chalu?",
+       "d": "Term + health"
+      },
+      {
+       "w": "04",
+       "t": "Goal kitna paas?",
+       "d": "Plan update"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Aur review ka matlab roz portfolio dekhna nahi. Roz dekhoge, to roz *darr* lagega.",
+    "और रिव्यू का मतलब रोज़ पोर्टफ़ोलियो देखना नहीं। रोज़ देखोगे, तो रोज़ डर लगेगा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Roz dekhna = roz *darr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "roz",
+     "col": "red",
+     "icon": "eyes",
+     "chip": "ROZ PORTFOLIO?"
+    },
+    {
+     "on": "darr",
+     "col": "red",
+     "icon": "face_screaming_in_fear",
+     "chip": "ROZ DARR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 8,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 8,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Salary aate hi pehla kaam?",
+    "पहला सवाल। सैलरी आते ही पहला काम?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Salary ka *pehla* kaam?",
+     "options": [
+      "A · Shopping",
+      "B · Bachat alag"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *bachat* alag karna. Pehle khud ko pay karo.",
+    "जवाब: बचत अलग करना। पहले ख़ुद को पे करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Salary ka *pehla* kaam?",
+     "options": [
+      "A · Shopping",
+      "B · Bachat alag"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Credit card ka sirf minimum due bharne se kya hota hai?",
+    "दूसरा। क्रेडिट कार्ड का सिर्फ़ मिनिमम ड्यू भरने से क्या होता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sirf *min due*?",
+     "options": [
+      "A · Koi byaaj nahi",
+      "B · Bhaari byaaj"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *byaaj* lagta hai, saal ka lagbhag 36 se 48 percent tak.",
+    "जवाब: ब्याज लगता है, साल का लगभग छत्तीस से अड़तालीस परसेंट तक।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sirf *min due*?",
+     "options": [
+      "A · Koi byaaj nahi",
+      "B · Bhaari byaaj"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Cyber fraud ki helpline number?",
+    "तीसरा। साइबर फ़्रॉड की हेल्पलाइन नंबर?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Cyber *helpline*?",
+     "options": [
+      "A · 1930",
+      "B · 100"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *1930*.",
+    "जवाब: उन्नीस सौ तीस।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Cyber *helpline*?",
+     "options": [
+      "A · 1930",
+      "B · 100"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Paisa kamaana ek hunar hai, *sambhalna* doosra.",
+    "एक लाइन याद रखो। पैसा कमाना एक हुनर है, संभालना दूसरा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Kamaana ek hunar,",
+       "s": "big"
+      },
+      {
+       "t": "*Sambhalna* doosra",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: salary aate hi ye 5 kaam karo. Subscribe kar lo, aur Happy New Year!",
+    "कल की वीडियो: सैलरी आते ही ये पाँच काम करो। सब्सक्राइब कर लो, और हैप्पी न्यू ईयर!"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "Salary ke *5 kaam*",
+       "s": "big"
+      },
+      {
+       "t": "Happy New Year",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "2027 Ke 7 Money Rules: Bachat, Credit Card, Insurance, Scam (Hindi) | 2026 Se Seekh",
+  "description": "2027 me paisa kaise sambhalein: 7 simple money rules. Pehle khud ko pay karo, 3-6 mahine ka emergency fund, credit card ka poora bill (byaaj ~36-48% saal), investment se pehle term + health insurance, baant ke rakho (2026 me share aur sona dono gire), scam se bacho (helpline 1930), har saal review. Koi tip nahi, sirf aadatein.\n\nSources: Bajaj Finserv Markets credit card interest data, marketcalls.in (Nifty 2026), Business Today (gold 2026).\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#MoneyRules #PersonalFinance #NewYear2027",
+  "tags": [
+   "money rules 2027",
+   "personal finance hindi",
+   "paisa kaise bachaye",
+   "emergency fund kya hai",
+   "credit card minimum due",
+   "term insurance kitna lena chahiye",
+   "financial planning hindi",
+   "new year money resolution",
+   "cyber fraud helpline 1930",
+   "saving tips hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "2027 Ke|7 Money|Rules",
+    "small": "2026 se seekh · Hindi",
+    "tag": "MONEY RULES"
+   },
+   {
+    "variant": 2,
+    "big": "Credit Card|40% Byaaj?",
+    "small": "Rule 3 · min due ka jaal",
+    "tag": "PAISA"
+   },
+   {
+    "variant": 3,
+    "big": "Naye Saal|Me Ye|7 Kaam",
+    "small": "Bachat · insurance · scam",
+    "tag": "NEW YEAR"
+   }
+  ]
+ }
+}
