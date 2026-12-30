@@ -1,0 +1,992 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Salary Ke 5 Kaam",
+ "next": "Paper Trading",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "Mahine ki pehli tareekh. Phone pe message aata hai: *salary credited*. Aur dus din baad sawaal: paisa gaya kahan?",
+    "महीने की पहली तारीख़। फ़ोन पे मैसेज आता है: सैलरी क्रेडिटेड। और दस दिन बाद सवाल: पैसा गया कहाँ?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Salary aayi, *gayi kahan?*"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "salary",
+     "col": "green",
+     "icon": "mobile_phone",
+     "chip": "SALARY CREDITED",
+     "big": true
+    },
+    {
+     "on": "kahan",
+     "col": "red",
+     "icon": "question",
+     "chip": "GAYA KAHAN?"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Agar ye aapki kahani hai, to aaj ki video aapke liye hai. Salary aate hi, pehle *48 ghante* me, ye 5 kaam karo.",
+    "अगर ये आपकी कहानी है, तो आज की वीडियो आपके लिए है। सैलरी आते ही, पहले अड़तालीस घंटे में, ये पाँच काम करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Salary ke *5 kaam*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Bachat pehle kaato",
+       "d": "Auto debit"
+      },
+      {
+       "w": "02",
+       "t": "Zaroori bill + EMI",
+       "d": "Late fee nahi"
+      },
+      {
+       "w": "03",
+       "t": "Card ka poora bill",
+       "d": "Byaaj ka jaal"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Emergency + kharche ki limit",
+       "d": "Mazaa bhi, hisaab bhi"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Naye saal ki shuruaat hai. Isse achha time nahi. Video kaam ki lage to *subscribe* kar lo.",
+    "नए साल की शुरुआत है। इससे अच्छा टाइम नहीं। वीडियो काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Naya saal, *nayi aadat*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "naye",
+     "col": "gold",
+     "icon": "sparkles",
+     "chip": "NAYA SAAL 2027"
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam ek: *bachat pehle kaato*. Salary aate hi, kharche se pehle.",
+    "काम एक: बचत पहले काटो। सैलरी आते ही, ख़र्चे से पहले।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Kaam 1: Bachat Pehle"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Bachat *pehle*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Kaam 1: Bachat Pehle"
+   },
+   "pops": [
+    {
+     "on": "bachat",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "BACHAT PEHLE",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Maan lo salary 30,000 hai. Shuruaat me sirf *10 percent*, yani 3,000. Itna to ho hi sakta hai.",
+    "मान लो सैलरी तीस हज़ार है। शुरुआत में सिर्फ़ दस परसेंट, यानी तीन हज़ार। इतना तो हो ही सकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Maan lo: ₹30,000 → *₹3,000*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "30",
+     "col": "blue",
+     "icon": "receipt",
+     "chip": "SALARY ₹30,000"
+    },
+    {
+     "on": "10",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "10% = ₹3,000",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur dilchasp baat: India me SIP ki average kist abhi lagbhag *3,200 rupaye* hai. Yani crore log isi range se shuru karte hain.",
+    "और दिलचस्प बात: इंडिया में एस आई पी की एवरेज किस्त अभी लगभग तीन हज़ार दो सौ रुपये है। यानी करोड़ों लोग इसी रेंज से शुरू करते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Avg SIP *~₹3,200*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "average",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "AVG SIP ~₹3,200",
+     "big": true
+    },
+    {
+     "on": "crore",
+     "col": "blue",
+     "icon": "person",
+     "chip": "CRORE LOG"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Tareeka: salary ke agle din ka *auto debit*. Haath me aane se pehle hi paisa kat jaye. Phir bhoolna mushkil.",
+    "तरीक़ा: सैलरी के अगले दिन का ऑटो डेबिट। हाथ में आने से पहले ही पैसा कट जाए। फिर भूलना मुश्किल।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Auto debit* set karo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "auto",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "AUTO DEBIT",
+     "big": true
+    },
+    {
+     "on": "kat",
+     "col": "green",
+     "icon": "check",
+     "chip": "KHUD KAT GAYA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Har saal salary badhe, to bachat ka percent bhi *ek do* point badhao. Dheere dheere, bina dard ke.",
+    "हर साल सैलरी बढ़े, तो बचत का परसेंट भी एक दो पॉइंट बढ़ाओ। धीरे धीरे, बिना दर्द के।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Salary ↑ = bachat *↑*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "salary",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "SALARY ↑"
+    },
+    {
+     "on": "ek",
+     "col": "gold",
+     "icon": "footprints",
+     "chip": "+1-2% HAR SAAL"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam do: *zaroori bill aur EMI*. Kiraya, bijli, phone, loan ki kist. Ye pehle hafte me hi.",
+    "काम दो: ज़रूरी बिल और ई एम आई। किराया, बिजली, फ़ोन, लोन की किस्त। ये पहले हफ़्ते में ही।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Kaam 2: Bill + EMI"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Zaroori *bill pehle*"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Kaam 2: Bill + EMI"
+   },
+   "pops": [
+    {
+     "on": "zaroori",
+     "col": "blue",
+     "icon": "receipt",
+     "chip": "ZAROORI BILL",
+     "big": true
+    },
+    {
+     "on": "emi",
+     "col": "red",
+     "icon": "calendar",
+     "chip": "EMI"
+    },
+    {
+     "on": "kiraya",
+     "col": "gold",
+     "icon": "classical_building",
+     "chip": "KIRAYA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kyu? Kyunki late fees aur penalty *bina wajah* ka kharcha hai. Aur EMI chhooti, to credit score pe daag.",
+    "क्यों? क्योंकि लेट फ़ीस और पेनल्टी बिना वजह का ख़र्चा है। और ई एम आई छूटी, तो क्रेडिट स्कोर पे दाग़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Late fee = *faltu* kharcha",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "late",
+     "col": "red",
+     "icon": "alarm_clock",
+     "chip": "LATE FEE"
+    },
+    {
+     "on": "credit",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "CREDIT SCORE ↓",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabko ek jagah likh lo. Kaunsa bill kis tareekh ko. Jitne ho sake, *auto pay* pe daal do.",
+    "सबको एक जगह लिख लो। कौनसा बिल किस तारीख़ को। जितने हो सके, ऑटो पे पे डाल दो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Ek list, *auto pay*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "likh",
+     "col": "blue",
+     "icon": "notebook",
+     "chip": "BILL LIST"
+    },
+    {
+     "on": "auto",
+     "col": "green",
+     "icon": "check",
+     "chip": "AUTO PAY",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam teen: *credit card ka poora bill*. Sirf minimum due nahi.",
+    "काम तीन: क्रेडिट कार्ड का पूरा बिल। सिर्फ़ मिनिमम ड्यू नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Kaam 3: Card Ka Poora Bill"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Card ka *poora* bill"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Kaam 3: Card Ka Poora Bill"
+   },
+   "pops": [
+    {
+     "on": "credit",
+     "col": "blue",
+     "icon": "identification_card",
+     "chip": "CREDIT CARD"
+    },
+    {
+     "on": "poora",
+     "col": "green",
+     "icon": "check",
+     "chip": "POORA BILL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Card ka byaaj mahine ka lagbhag *3 se 4 percent*. Saal ka 36 se 48 percent. Koi bachat itna nahi deti, jitna ye le leta hai.",
+    "कार्ड का ब्याज महीने का लगभग तीन से चार परसेंट। साल का छत्तीस से अड़तालीस परसेंट। कोई बचत इतना नहीं देती, जितना ये ले लेता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Byaaj *36-48%* / saal",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "3",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "3-4% / MAHINA"
+    },
+    {
+     "on": "36",
+     "col": "red",
+     "icon": "fire",
+     "chip": "36-48% / SAAL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Agar card ka bill itna bada ho gaya ki ek baar me nahi bhar sakte, to pehla kaam: card *rok do*. Naya kharcha band, purana dheere dheere khatam.",
+    "अगर कार्ड का बिल इतना बड़ा हो गया कि एक बार में नहीं भर सकते, तो पहला काम: कार्ड रोक दो। नया ख़र्चा बंद, पुराना धीरे धीरे ख़त्म।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bada bill? Card *rok do*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bada",
+     "col": "red",
+     "icon": "warning",
+     "chip": "BADA BILL"
+    },
+    {
+     "on": "rok",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "CARD ROKO",
+     "big": true
+    },
+    {
+     "on": "dheere",
+     "col": "green",
+     "icon": "footprints",
+     "chip": "DHEERE KHATAM"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam chaar: *emergency fund* me thoda daalo. Jab tak 3 se 6 mahine ka kharcha jama na ho jaye.",
+    "काम चार: इमरजेंसी फ़ंड में थोड़ा डालो। जब तक तीन से छह महीने का ख़र्चा जमा न हो जाए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Kaam 4: Emergency Fund"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Emergency fund* top-up"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Kaam 4: Emergency Fund"
+   },
+   "pops": [
+    {
+     "on": "emergency",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "EMERGENCY FUND",
+     "big": true
+    },
+    {
+     "on": "3",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "3-6 MAHINE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Maan lo mahine ka zaroori kharcha 20,000 hai. To target 60,000 se 1,20,000. Ek mahine me nahi, *thoda thoda* karke.",
+    "मान लो महीने का ज़रूरी ख़र्चा बीस हज़ार है। तो टारगेट साठ हज़ार से एक लाख बीस हज़ार। एक महीने में नहीं, थोड़ा थोड़ा करके।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Maan lo: target *₹60K – 1.2L*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "20",
+     "col": "blue",
+     "icon": "receipt",
+     "chip": "KHARCHA ₹20,000"
+    },
+    {
+     "on": "60",
+     "col": "gold",
+     "icon": "bullseye",
+     "chip": "TARGET ₹60K-1.2L",
+     "big": true
+    },
+    {
+     "on": "thoda",
+     "col": "green",
+     "icon": "footprints",
+     "chip": "THODA THODA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur ye paisa share market me nahi, aisi jagah jahan se *turant* nikal sako. Jaise savings account ya FD.",
+    "और ये पैसा शेयर मार्केट में नहीं, ऐसी जगह जहाँ से तुरंत निकाल सको। जैसे सेविंग्स अकाउंट या एफ़ डी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Turant* nikalne wali jagah"
+    }
+   ],
+   "pops": [
+    {
+     "on": "share",
+     "col": "red",
+     "icon": "cross",
+     "chip": "SHARE MARKET ✗",
+     "strike": true
+    },
+    {
+     "on": "turant",
+     "col": "green",
+     "icon": "bank",
+     "chip": "SAVINGS / FD",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kaam paanch: *kharche ki limit* tay karo. Mazaa bhi zaroori hai, par hisaab ke saath.",
+    "काम पाँच: ख़र्चे की लिमिट तय करो। मज़ा भी ज़रूरी है, पर हिसाब के साथ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Kaam 5: Kharche Ki Limit"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Mazaa, *hisaab ke saath*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Kaam 5: Kharche Ki Limit"
+   },
+   "pops": [
+    {
+     "on": "limit",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "KHARCHE KI LIMIT",
+     "big": true
+    },
+    {
+     "on": "mazaa",
+     "col": "green",
+     "icon": "sparkles",
+     "chip": "MAZAA BHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek simple tareeka: bachat aur bill ke baad jo bacha, uska ek hissa *alag account* ya wallet me daal do. Bas wahi kharch karo.",
+    "एक सिंपल तरीक़ा: बचत और बिल के बाद जो बचा, उसका एक हिस्सा अलग अकाउंट या वॉलेट में डाल दो। बस वही ख़र्च करो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Kharche ka *alag wallet*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "alag",
+     "col": "blue",
+     "icon": "money_bag",
+     "chip": "KHARCHA WALLET",
+     "big": true
+    },
+    {
+     "on": "bas",
+     "col": "green",
+     "icon": "check",
+     "chip": "BAS WAHI"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur dhyan rakho: jab salary badhti hai, to kharche bhi chupke se badh jaate hain. Naya phone, bada order. Isko *lifestyle inflation* kehte hain.",
+    "और ध्यान रखो: जब सैलरी बढ़ती है, तो ख़र्चे भी चुपके से बढ़ जाते हैं। नया फ़ोन, बड़ा ऑर्डर। इसको लाइफ़स्टाइल इन्फ़्लेशन कहते हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Lifestyle inflation*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "salary",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "SALARY ↑"
+    },
+    {
+     "on": "kharche",
+     "col": "red",
+     "icon": "shopping_cart",
+     "chip": "KHARCHE ↑"
+    },
+    {
+     "on": "lifestyle",
+     "col": "red",
+     "icon": "warning",
+     "chip": "LIFESTYLE INFLATION",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur chhote UPI kharche ka SMS ab har bank nahi bhejega. To hafte me ek baar *app* me hisaab dekh lo.",
+    "और छोटे यू पी आई ख़र्चे का एस एम एस अब हर बैंक नहीं भेजेगा। तो हफ़्ते में एक बार ऐप में हिसाब देख लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Hafte me ek baar *app* check"
+    }
+   ],
+   "pops": [
+    {
+     "on": "upi",
+     "col": "blue",
+     "icon": "mobile_phone",
+     "chip": "CHHOTE UPI"
+    },
+    {
+     "on": "app",
+     "col": "gold",
+     "icon": "eyes",
+     "chip": "HAFTE ME CHECK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jaldi recap: bachat pehle, bill aur EMI, card ka poora bill, emergency fund, aur kharche ki *limit*.",
+    "जल्दी रीकैप: बचत पहले, बिल और ई एम आई, कार्ड का पूरा बिल, इमरजेंसी फ़ंड, और ख़र्चे की लिमिट।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Jaldi *recap*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Bachat pehle",
+       "d": "Auto debit"
+      },
+      {
+       "w": "02",
+       "t": "Bill + EMI",
+       "d": "Auto pay"
+      },
+      {
+       "w": "03",
+       "t": "Card poora",
+       "d": "Min due nahi"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Emergency + limit",
+       "d": "Hisaab se mazaa"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Salary aate hi sabse pehle kya kaatna hai?",
+    "पहला सवाल। सैलरी आते ही सबसे पहले क्या काटना है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sabse *pehle*?",
+     "options": [
+      "A · Bachat",
+      "B · Shopping"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *bachat*. Kharche se pehle.",
+    "जवाब: बचत। ख़र्चे से पहले।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sabse *pehle*?",
+     "options": [
+      "A · Bachat",
+      "B · Shopping"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Emergency fund kahan rakhna theek hai?",
+    "दूसरा। इमरजेंसी फ़ंड कहाँ रखना ठीक है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Emergency fund *kahan*?",
+     "options": [
+      "A · Savings / FD",
+      "B · Share market"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: aisi jagah jahan se *turant* nikle, jaise savings ya FD.",
+    "जवाब: ऐसी जगह जहाँ से तुरंत निकले, जैसे सेविंग्स या एफ़ डी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Emergency fund *kahan*?",
+     "options": [
+      "A · Savings / FD",
+      "B · Share market"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Salary badhne ke saath kharche chupke se badh jayein, ise kya kehte hain?",
+    "तीसरा। सैलरी बढ़ने के साथ ख़र्चे चुपके से बढ़ जाएँ, इसे क्या कहते हैं?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Iska *naam*?",
+     "options": [
+      "A · Lifestyle inflation",
+      "B · Bonus"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *lifestyle inflation*.",
+    "जवाब: लाइफ़स्टाइल इन्फ़्लेशन।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Iska *naam*?",
+     "options": [
+      "A · Lifestyle inflation",
+      "B · Bonus"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Salary aapke account me aati hai, par *rukti* tab hai jab aap plan karte ho.",
+    "एक लाइन याद रखो। सैलरी आपके अकाउंट में आती है, पर रुकती तब है जब आप प्लान करते हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Salary aati hai,",
+       "s": "big"
+      },
+      {
+       "t": "Plan se *rukti* hai",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: paper trading. Bina paisa lagaye trading kaise seekhein? Subscribe kar lo.",
+    "कल की वीडियो: पेपर ट्रेडिंग। बिना पैसा लगाए ट्रेडिंग कैसे सीखें? सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*Paper trading*",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Salary Aate Hi Ye 5 Kaam Karo | Salary Kaise Manage Karein (Hindi) 2027",
+  "description": "Salary aate hi pehle 48 ghante me 5 kaam: bachat pehle (auto debit), zaroori bill aur EMI, credit card ka poora bill (byaaj ~36-48% saal), emergency fund (3-6 mahine), aur kharche ki limit + lifestyle inflation se bacho. Koi tip nahi, sirf aadatein.\n\nSources: AMFI Nov 2026 SIP data (Upstox), Bajaj Finserv Markets credit card interest data.\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#Salary #MoneyManagement #Bachat",
+  "tags": [
+   "salary kaise manage kare",
+   "salary aate hi kya kare",
+   "salary management hindi",
+   "paise kaise bachaye",
+   "budget kaise banaye",
+   "emergency fund",
+   "credit card bill",
+   "lifestyle inflation",
+   "saving tips hindi",
+   "personal finance hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Salary Aate|Hi Ye|5 Kaam",
+    "small": "Salary management · Hindi",
+    "tag": "SALARY"
+   },
+   {
+    "variant": 2,
+    "big": "Salary|Gayi|Kahan?",
+    "small": "48 ghante ka plan",
+    "tag": "PAISA"
+   },
+   {
+    "variant": 3,
+    "big": "Pehle Bachat|Phir|Kharcha",
+    "small": "5 simple kaam",
+    "tag": "BACHAT"
+   }
+  ]
+ }
+}
