@@ -1671,6 +1671,131 @@ def salary13():
                      {"variant": 3, "big": "Pehle Bachat|Phir|Kharcha", "small": "5 simple kaam", "tag": "BACHAT"}]}
     return {}, sc, yt, "Salary Ke 5 Kaam", "Paper Trading"
 
+# ------------------------------------------------------------------ Video 14: paper trading
+# Facts (checked 30 Dec 2026): businesstoday.in (14 Nov 2026): 87.7% of F&O traders lost money in FY26 (SEBI). moneylife.in (11 Aug 2026,
+# govt Rajya Sabha reply, top-15 brokers): FY26 retail net loss Rs 91,685 cr, average loss Rs 1,16,654, 78.6 lakh traders (from 98.1 lakh).
+# morungexpress.com: 88.5% of traders under 30 lost money in FY26 (SEBI study). Rest = method (virtual money practice, journal, rules),
+# 1% risk rule from our video 4.
+def paper14():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("SEBI ke hisaab se FY 2026 me F&O karne wale *har 10 me se lagbhag 9* logon ko loss hua. Aur average loss, lagbhag 1.17 lakh rupaye.",
+          "सेबी के हिसाब से एफ़ वाई दो हज़ार छब्बीस में एफ़ एंड ओ करने वाले हर दस में से लगभग नौ लोगों को लॉस हुआ। और एवरेज लॉस, लगभग एक पॉइंट एक सात लाख रुपये।",
+          [E("10 me se *~9* ko loss", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("sebi", "classical_building", "SEBI FY26", "blue"), P("10", "chart_down", "87.7% LOSS", "red", big=True), P("average", "money_with_wings", "AVG -₹1.17 LAKH", "red")]),
+        S("Zyada tar log seekhne ki *fees* asli paise se bharte hain. Aaj ek tareeka, jisme seekhne ki fees lagbhag zero hai: paper trading.",
+          "ज़्यादा तर लोग सीखने की फ़ीस असली पैसे से भरते हैं। आज एक तरीक़ा, जिसमें सीखने की फ़ीस लगभग ज़ीरो है: पेपर ट्रेडिंग।",
+          [E("Seekhne ki fees: *zero*")], pops=[P("fees", "receipt", "SEEKHNE KI FEES", "red"), P("paper", "notebook", "PAPER TRADING", "green", big=True)]),
+        S("Paper trading kya hai, kaise karein, kitne din, aur iski *kamzori* kya hai. Sab aaj.",
+          "पेपर ट्रेडिंग क्या है, कैसे करें, कितने दिन, और इसकी कमज़ोरी क्या है। सब आज।",
+          [{"at": 0, "type": "roadmap", "heading": "Aaj *paper trading*", "items": [
+              {"w": "01", "t": "Kya hai", "d": "Nakli paisa, asli market"}, {"w": "02", "t": "Kaise karein", "d": "Rules + journal"},
+              {"w": "03", "t": "Kitne din", "d": "30 trades ka test"}, {"w": "04 · 05", "t": "Kamzori + asli paisa", "d": "Chhota shuru"}]}], min=7),
+        S("Koi tip nahi, koi stock nahi. Sirf seekhne ka tareeka. Kaam ki lage to *subscribe* kar lo.",
+          "कोई टिप नहीं, कोई स्टॉक नहीं। सिर्फ़ सीखने का तरीक़ा। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Sirf *seekhne* ka tareeka")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1
+        S("Paper trading matlab: market *asli*, paisa nakli. Aap trade lete ho, par sirf likh ke ya practice account me.",
+          "पेपर ट्रेडिंग मतलब: मार्केट असली, पैसा नक़ली। आप ट्रेड लेते हो, पर सिर्फ़ लिख के या प्रैक्टिस अकाउंट में।",
+          [C(1, "Paper Trading Kya Hai"), E("Market asli, *paisa nakli*", at=0.3)], chapter=ch(1, "Paper Trading Kya Hai"),
+          pops=[P("asli", "bar_chart", "ASLI MARKET", "blue"), P("nakli", "money_bag", "NAKLI PAISA", "gold", big=True)]),
+        S("Cricket jaisa socho. Match se pehle *nets* me practice. Wahan out hue, to score card pe kuch nahi likha jaata.",
+          "क्रिकेट जैसा सोचो। मैच से पहले नेट्स में प्रैक्टिस। वहाँ आउट हुए, तो स्कोर कार्ड पे कुछ नहीं लिखा जाता।",
+          [E("Match se pehle *nets*")], pops=[P("cricket", "cricket_game", "CRICKET", "green"), P("nets", "bullseye", "NETS PRACTICE", "gold", big=True)]),
+        S("Kai charting platforms me paper trading ka feature hota hai. Aur nahi bhi ho, to ek *notebook* kaafi hai.",
+          "कई चार्टिंग प्लैटफ़ॉर्म्स में पेपर ट्रेडिंग का फ़ीचर होता है। और नहीं भी हो, तो एक नोटबुक काफ़ी है।",
+          [E("App ya *notebook*")], pops=[P("charting", "bar_chart", "PRACTICE ACCOUNT", "blue"), P("notebook", "notebook", "YA NOTEBOOK", "gold", big=True)]),
+        S("Paper trading ka maksad paisa kamaana nahi. Maksad hai *process* seekhna: entry, stop loss, target, aur apni galtiyan.",
+          "पेपर ट्रेडिंग का मक़सद पैसा कमाना नहीं। मक़सद है प्रोसेस सीखना: एंट्री, स्टॉप लॉस, टारगेट, और अपनी ग़लतियाँ।",
+          [E("Maksad: *process*")], pops=[P("maksad", "cross", "PAISA KAMAANA ✗", "red", strike=True), P("process", "puzzle_piece", "PROCESS SEEKHO", "green", big=True)]),
+        # 2
+        S("Ab kaise karein. Step ek: apna *capital* tay karo, jitna aap asli me laga sakte ho. Maan lo 50,000.",
+          "अब कैसे करें। स्टेप एक: अपना कैपिटल तय करो, जितना आप असली में लगा सकते हो। मान लो पचास हज़ार।",
+          [C(2, "Kaise Karein"), E("Maan lo: *₹50,000*", at=0.3)], chapter=ch(2, "Kaise Karein"),
+          pops=[P("capital", "money_bag", "CAPITAL", "gold"), P("50", "receipt", "MAAN LO ₹50,000", "blue", big=True)]),
+        S("Nakli 10 lakh se mat khelo. Kyunki 10 lakh pe jo trade aasaan lagta hai, wo 50,000 pe *bilkul alag* lagta hai.",
+          "नक़ली दस लाख से मत खेलो। क्योंकि दस लाख पे जो ट्रेड आसान लगता है, वो पचास हज़ार पे बिल्कुल अलग लगता है।",
+          [E("Nakli 10 lakh *nahi*", "red")], pops=[P("10", "cross", "NAKLI ₹10 LAKH ✗", "red", strike=True), P("alag", "balance_scale", "ASLI JAISA RAKHO", "green")]),
+        S("Step do: *risk rule*. Ek trade me capital ka 1 percent se zyada risk nahi. 50,000 pe matlab 500 rupaye. Video four yaad hai?",
+          "स्टेप दो: रिस्क रूल। एक ट्रेड में कैपिटल का एक परसेंट से ज़्यादा रिस्क नहीं। पचास हज़ार पे मतलब पाँच सौ रुपये। वीडियो फ़ोर याद है?",
+          [E("Risk: *1%* = ₹500")], pops=[P("risk", "shield", "1% RISK RULE", "green", big=True), P("500", "receipt", "₹500 MAX", "gold"), P("video", "video_camera", "VIDEO 4", "blue")]),
+        S("Step teen: trade lene se *pehle* likho. Kyu le raha hoon, entry kahan, stop loss kahan, target kahan.",
+          "स्टेप तीन: ट्रेड लेने से पहले लिखो। क्यों ले रहा हूँ, एंट्री कहाँ, स्टॉप लॉस कहाँ, टारगेट कहाँ।",
+          [{"at": 0, "type": "roadmap", "heading": "Trade se *pehle* likho", "items": [
+              {"w": "01", "t": "Kyu?", "d": "Setup ka naam"}, {"w": "02", "t": "Entry", "d": "Kis price pe"},
+              {"w": "03", "t": "Stop loss", "d": "Galat hua to kahan niklunga"}, {"w": "04", "t": "Target", "d": "Kahan profit"}]}], min=7),
+        S("Step chaar: trade ke *baad* likho. Kya hua, rule toda ya nahi, aur kaisa mehsoos hua. Isko trading journal kehte hain.",
+          "स्टेप चार: ट्रेड के बाद लिखो। क्या हुआ, रूल तोड़ा या नहीं, और कैसा महसूस हुआ। इसको ट्रेडिंग जर्नल कहते हैं।",
+          [E("*Trading journal*")], pops=[P("baad", "writing_hand", "BAAD ME LIKHO", "blue"), P("rule", "straight_ruler", "RULE TODA?", "red"), P("journal", "notebook", "TRADING JOURNAL", "gold", big=True)]),
+        S("Aur sabse zaroori: paper me bhi *imaandari*. Stop loss hit hua, to loss likho. Mann me \"ye to nahi ginega\" nahi chalega.",
+          "और सबसे ज़रूरी: पेपर में भी ईमानदारी। स्टॉप लॉस हिट हुआ, तो लॉस लिखो। मन में \"ये तो नहीं गिनेगा\" नहीं चलेगा।",
+          [E("Paper me bhi *imaandari*")], pops=[P("imaandari", "balance_scale", "IMAANDARI", "gold", big=True), P("loss", "chart_down", "LOSS BHI LIKHO", "red")]),
+        # 3
+        S("Kitne din? Din nahi, *trades* gino. Kam se kam 30 trades, aur ek do mahine.",
+          "कितने दिन? दिन नहीं, ट्रेड्स गिनो। कम से कम तीस ट्रेड्स, और एक दो महीने।",
+          [C(3, "Kitne Din"), E("Kam se kam *30 trades*", at=0.3)], chapter=ch(3, "Kitne Din"),
+          pops=[P("trades", "bar_chart", "TRADES GINO", "blue"), P("30", "hundred_points", "30 TRADES", "gold", big=True)]),
+        S("Kyu 30? Kyunki 3 trade me koi bhi *lucky* ho sakta hai. 30 me pata chalta hai ki aapka tareeka sach me chalta hai ya nahi.",
+          "क्यों तीस? क्योंकि तीन ट्रेड में कोई भी लकी हो सकता है। तीस में पता चलता है कि आपका तरीक़ा सच में चलता है या नहीं।",
+          [E("3 = luck, *30* = sach")], pops=[P("lucky", "sparkles", "3 TRADES = LUCK", "gold"), P("30", "magnifier", "30 = SACH", "green", big=True)]),
+        S("30 trades ke baad teen sawaal: jeet kitne percent? Average jeet, average haar se *badi* hai? Aur rule kitni baar toda?",
+          "तीस ट्रेड्स के बाद तीन सवाल: जीत कितने परसेंट? एवरेज जीत, एवरेज हार से बड़ी है? और रूल कितनी बार तोड़ा?",
+          [E("*3 sawaal* journal se")], pops=[P("jeet", "trophy", "JEET %", "green"), P("badi", "balance_scale", "AVG JEET > AVG HAAR?", "gold"), P("rule", "straight_ruler", "RULE TODE?", "red")]),
+        S("Agar paper me hi paisa ghat raha hai, ya rule baar baar toot rahe hain, to asli paisa abhi *mat* lagao. Pehle tareeka theek karo.",
+          "अगर पेपर में ही पैसा घट रहा है, या रूल बार बार टूट रहे हैं, तो असली पैसा अभी मत लगाओ। पहले तरीक़ा ठीक करो।",
+          [E("Paper me loss = asli *mat*", "red")], pops=[P("ghat", "chart_down", "PAPER ME LOSS", "red"), P("mat", "stop_sign", "ASLI PAISA RUKO", "red", big=True)]),
+        # 4
+        S("Ab imaandari se *kamzori* bhi. Paper trading me darr aur laalach nahi hota.",
+          "अब ईमानदारी से कमज़ोरी भी। पेपर ट्रेडिंग में डर और लालच नहीं होता।",
+          [C(4, "Paper Trading Ki Kamzori"), E("Darr aur laalach *nahi*", at=0.3)], chapter=ch(4, "Paper Trading Ki Kamzori"),
+          pops=[P("kamzori", "warning", "KAMZORI", "red", big=True), P("darr", "face_screaming_in_fear", "DARR NAHI", "gold")]),
+        S("Asli paisa laga, to 500 ka loss bhi *dil* pe lagta hai. Aur wahi darr galat faisle karwata hai. Paper ye nahi sikha sakta.",
+          "असली पैसा लगा, तो पाँच सौ का लॉस भी दिल पे लगता है। और वही डर ग़लत फ़ैसले करवाता है। पेपर ये नहीं सिखा सकता।",
+          [E("Asli loss *dil* pe")], pops=[P("500", "money_with_wings", "₹500 LOSS", "red"), P("dil", "brain", "DIL PE LAGTA", "red", big=True)]),
+        S("Aur asli market me order kabhi kabhi aapke price pe nahi lagta. Thoda upar neeche, aur brokerage aur tax bhi. Paper me ye *chhoot* jaata hai.",
+          "और असली मार्केट में ऑर्डर कभी कभी आपके प्राइस पे नहीं लगता। थोड़ा ऊपर नीचे, और ब्रोकरेज और टैक्स भी। पेपर में ये छूट जाता है।",
+          [E("Asli me *kharcha* bhi")], pops=[P("order", "receipt", "PRICE UPAR-NEECHE", "gold"), P("brokerage", "receipt", "BROKERAGE + TAX", "red"), P("chhoot", "cross", "PAPER ME MISS", "red")]),
+        S("Isliye paper ke results me thoda *kharcha* ghata ke dekho. Agar phir bhi plus hai, tabhi aage badho.",
+          "इसलिए पेपर के रिज़ल्ट्स में थोड़ा ख़र्चा घटा के देखो। अगर फिर भी प्लस है, तभी आगे बढ़ो।",
+          [E("Kharcha ghata ke *phir* dekho")], pops=[P("kharcha", "receipt", "KHARCHA GHATAO", "gold"), P("plus", "check", "PHIR BHI PLUS?", "green", big=True)]),
+        # 5
+        S("Paper ke baad asli paisa? Haan, par *chhota*. Socha tha 50,000, to shuru 5,000 se.",
+          "पेपर के बाद असली पैसा? हाँ, पर छोटा। सोचा था पचास हज़ार, तो शुरू पाँच हज़ार से।",
+          [C(5, "Phir Asli Paisa"), E("*Chhota* shuru", at=0.3)], chapter=ch(5, "Phir Asli Paisa"),
+          pops=[P("chhota", "seedling", "CHHOTA SHURU", "green", big=True), P("5", "receipt", "₹50K NAHI, ₹5K", "gold")]),
+        S("Wahi rules, wahi journal. Bas ab darr bhi saath hai. Ye *doosri* practice hai.",
+          "वही रूल्स, वही जर्नल। बस अब डर भी साथ है। ये दूसरी प्रैक्टिस है।",
+          [E("Wahi rules, *wahi journal*")], pops=[P("rules", "straight_ruler", "WAHI RULES", "blue"), P("journal", "notebook", "WAHI JOURNAL", "gold")]),
+        S("Aur yaad rakho: SEBI data me 30 saal se kam umar wale traders me bhi lagbhag *88.5 percent* ko loss hua. Jaldi ameer banne ki jaldi, sabse mehngi padti hai.",
+          "और याद रखो: सेबी डेटा में तीस साल से कम उमर वाले ट्रेडर्स में भी लगभग साढ़े अठासी परसेंट को लॉस हुआ। जल्दी अमीर बनने की जल्दी, सबसे महँगी पड़ती है।",
+          [E("Under 30: *88.5%* loss", "red")], pops=[P("30", "person", "UNDER 30", "blue"), P("88", "chart_down", "88.5% LOSS", "red", big=True), P("jaldi", "dashing_away", "JALDI = MEHNGI", "red")]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. SEBI ke hisaab se FY 2026 me kitne percent F&O traders ko loss hua?", "पहला सवाल। सेबी के हिसाब से एफ़ वाई दो हज़ार छब्बीस में कितने परसेंट एफ़ एंड ओ ट्रेडर्स को लॉस हुआ?",
+         "Jawab: lagbhag *87.7 percent*.", "जवाब: लगभग सत्तासी पॉइंट सात परसेंट।", "F&O *loss* %?", ["A · 87.7%", "B · 27%"], 0),
+        ("Doosra. Paper trading kitne trades ke baad parkhein?", "दूसरा। पेपर ट्रेडिंग कितने ट्रेड्स के बाद परखें?",
+         "Jawab: kam se kam *30 trades*.", "जवाब: कम से कम तीस ट्रेड्स।", "Kitne *trades*?", ["A · 3", "B · 30+"], 1),
+        ("Teesra. Paper trading kya nahi sikha sakti?", "तीसरा। पेपर ट्रेडिंग क्या नहीं सिखा सकती?",
+         "Jawab: asli paise ka *darr* aur laalach.", "जवाब: असली पैसे का डर और लालच।", "Paper me kya *nahi*?", ["A · Chart padhna", "B · Asli darr"], 1)])
+    sc += outro("Ek line yaad rakho. Galti paper pe karo, *paise* pe nahi.",
+                "एक लाइन याद रखो। ग़लती पेपर पे करो, पैसे पे नहीं।",
+                T(("Ek line yaad rakho", "thin"), ("Galti paper pe,", "big"), ("*Paise* pe nahi", "big")),
+                "Kal ki video: DMart ki kahani. Itna sasta bech ke bhi profit kaise? Subscribe kar lo.",
+                "कल की वीडियो: डी मार्ट की कहानी। इतना सस्ता बेच के भी प्रॉफ़िट कैसे? सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("*DMart* ki kahani", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Paper Trading Kaise Karein? Bina Paisa Lagaye Trading Seekho (Hindi) | 30 Trades Rule",
+          "description": desc("Paper trading Hindi me: asli market, nakli paisa. SEBI FY26 data: 87.7% F&O traders ko loss, average loss ~₹1.17 lakh. "
+                              "Is video me: paper trading kya hai, kaise karein (capital, 1% risk, journal), kitne din (30 trades), iski kamzori (darr nahi, "
+                              "kharcha nahi), aur asli paisa chhote se kaise shuru karein. Koi tip nahi.\n\nSources: SEBI FY26 study (Business Today 14 Nov 2026), "
+                              "govt data (Moneylife 11 Aug 2026), Morung Express.", "PAPER", "#PaperTrading #TradingForBeginners #ShareMarketHindi"),
+          "tags": ["paper trading kaise kare", "paper trading hindi", "trading kaise sikhe", "bina paise trading", "trading journal", "f&o loss sebi",
+                   "trading for beginners hindi", "virtual trading", "risk management hindi", "share market sikhe", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Paper|Trading|Kaise?", "small": "Bina paisa lagaye seekho", "tag": "PAPER TRADING"},
+                     {"variant": 2, "big": "10 Me Se 9|Ko Loss!", "small": "SEBI FY26 · F&O", "tag": "SEBI DATA"},
+                     {"variant": 3, "big": "Galti|Paper Pe|Karo", "small": "30 trades rule", "tag": "TRADING"}]}
+    return {}, sc, yt, "Paper Trading", "DMart"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1686,7 +1811,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12, salary13=salary13)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12, salary13=salary13, paper14=paper14)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
