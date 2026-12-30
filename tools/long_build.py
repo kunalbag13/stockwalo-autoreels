@@ -1556,6 +1556,121 @@ def money12():
                      {"variant": 3, "big": "Naye Saal|Me Ye|7 Kaam", "small": "Bachat · insurance · scam", "tag": "NEW YEAR"}]}
     return {}, sc, yt, "2027 Ke 7 Money Rules", "Salary Ke 5 Kaam"
 
+# ------------------------------------------------------------------ Video 13: salary aate hi ye 5 kaam
+# Facts (checked 30 Dec 2026): upstox.com (14 Dec 2026, AMFI Nov 2026): average SIP instalment ~Rs 3,200. bajajfinservmarkets.in: card interest
+# ~3-4% a month (~36-48% a year). RBI 2027 fraud rule (report within 5 days, bharatsamachar 21 Dec 2026). Everything else = habits/thumb rules,
+# with example salary figures said as "maan lo".
+def salary13():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("Mahine ki pehli tareekh. Phone pe message aata hai: *salary credited*. Aur dus din baad sawaal: paisa gaya kahan?",
+          "महीने की पहली तारीख़। फ़ोन पे मैसेज आता है: सैलरी क्रेडिटेड। और दस दिन बाद सवाल: पैसा गया कहाँ?",
+          [E("Salary aayi, *gayi kahan?*")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("salary", "mobile_phone", "SALARY CREDITED", "green", big=True), P("kahan", "question", "GAYA KAHAN?", "red")]),
+        S("Agar ye aapki kahani hai, to aaj ki video aapke liye hai. Salary aate hi, pehle *48 ghante* me, ye 5 kaam karo.",
+          "अगर ये आपकी कहानी है, तो आज की वीडियो आपके लिए है। सैलरी आते ही, पहले अड़तालीस घंटे में, ये पाँच काम करो।",
+          [{"at": 0, "type": "roadmap", "heading": "Salary ke *5 kaam*", "items": [
+              {"w": "01", "t": "Bachat pehle kaato", "d": "Auto debit"}, {"w": "02", "t": "Zaroori bill + EMI", "d": "Late fee nahi"},
+              {"w": "03", "t": "Card ka poora bill", "d": "Byaaj ka jaal"}, {"w": "04 · 05", "t": "Emergency + kharche ki limit", "d": "Mazaa bhi, hisaab bhi"}]}], min=7),
+        S("Naye saal ki shuruaat hai. Isse achha time nahi. Video kaam ki lage to *subscribe* kar lo.",
+          "नए साल की शुरुआत है। इससे अच्छा टाइम नहीं। वीडियो काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Naya saal, *nayi aadat*")], pops=[P("naye", "sparkles", "NAYA SAAL 2027", "gold"), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1
+        S("Kaam ek: *bachat pehle kaato*. Salary aate hi, kharche se pehle.",
+          "काम एक: बचत पहले काटो। सैलरी आते ही, ख़र्चे से पहले।",
+          [C(1, "Kaam 1: Bachat Pehle"), E("Bachat *pehle*", at=0.3)], chapter=ch(1, "Kaam 1: Bachat Pehle"),
+          pops=[P("bachat", "money_bag", "BACHAT PEHLE", "green", big=True)]),
+        S("Maan lo salary 30,000 hai. Shuruaat me sirf *10 percent*, yani 3,000. Itna to ho hi sakta hai.",
+          "मान लो सैलरी तीस हज़ार है। शुरुआत में सिर्फ़ दस परसेंट, यानी तीन हज़ार। इतना तो हो ही सकता है।",
+          [E("Maan lo: ₹30,000 → *₹3,000*")], pops=[P("30", "receipt", "SALARY ₹30,000", "blue"), P("10", "bar_chart", "10% = ₹3,000", "green", big=True)]),
+        S("Aur dilchasp baat: India me SIP ki average kist abhi lagbhag *3,200 rupaye* hai. Yani crore log isi range se shuru karte hain.",
+          "और दिलचस्प बात: इंडिया में एस आई पी की एवरेज किस्त अभी लगभग तीन हज़ार दो सौ रुपये है। यानी करोड़ों लोग इसी रेंज से शुरू करते हैं।",
+          [E("Avg SIP *~₹3,200*")], pops=[P("average", "bar_chart", "AVG SIP ~₹3,200", "gold", big=True), P("crore", "person", "CRORE LOG", "blue")]),
+        S("Tareeka: salary ke agle din ka *auto debit*. Haath me aane se pehle hi paisa kat jaye. Phir bhoolna mushkil.",
+          "तरीक़ा: सैलरी के अगले दिन का ऑटो डेबिट। हाथ में आने से पहले ही पैसा कट जाए। फिर भूलना मुश्किल।",
+          [E("*Auto debit* set karo")], pops=[P("auto", "calendar", "AUTO DEBIT", "blue", big=True), P("kat", "check", "KHUD KAT GAYA", "green")]),
+        S("Har saal salary badhe, to bachat ka percent bhi *ek do* point badhao. Dheere dheere, bina dard ke.",
+          "हर साल सैलरी बढ़े, तो बचत का परसेंट भी एक दो पॉइंट बढ़ाओ। धीरे धीरे, बिना दर्द के।",
+          [E("Salary ↑ = bachat *↑*")], pops=[P("salary", "chart_up", "SALARY ↑", "green"), P("ek", "footprints", "+1-2% HAR SAAL", "gold")]),
+        # 2
+        S("Kaam do: *zaroori bill aur EMI*. Kiraya, bijli, phone, loan ki kist. Ye pehle hafte me hi.",
+          "काम दो: ज़रूरी बिल और ई एम आई। किराया, बिजली, फ़ोन, लोन की किस्त। ये पहले हफ़्ते में ही।",
+          [C(2, "Kaam 2: Bill + EMI"), E("Zaroori *bill pehle*", at=0.3)], chapter=ch(2, "Kaam 2: Bill + EMI"),
+          pops=[P("zaroori", "receipt", "ZAROORI BILL", "blue", big=True), P("emi", "calendar", "EMI", "red"), P("kiraya", "classical_building", "KIRAYA", "gold")]),
+        S("Kyu? Kyunki late fees aur penalty *bina wajah* ka kharcha hai. Aur EMI chhooti, to credit score pe daag.",
+          "क्यों? क्योंकि लेट फ़ीस और पेनल्टी बिना वजह का ख़र्चा है। और ई एम आई छूटी, तो क्रेडिट स्कोर पे दाग़।",
+          [E("Late fee = *faltu* kharcha", "red")], pops=[P("late", "alarm_clock", "LATE FEE", "red"), P("credit", "chart_down", "CREDIT SCORE ↓", "red", big=True)]),
+        S("Sabko ek jagah likh lo. Kaunsa bill kis tareekh ko. Jitne ho sake, *auto pay* pe daal do.",
+          "सबको एक जगह लिख लो। कौनसा बिल किस तारीख़ को। जितने हो सके, ऑटो पे पे डाल दो।",
+          [E("Ek list, *auto pay*")], pops=[P("likh", "notebook", "BILL LIST", "blue"), P("auto", "check", "AUTO PAY", "green", big=True)]),
+        # 3
+        S("Kaam teen: *credit card ka poora bill*. Sirf minimum due nahi.",
+          "काम तीन: क्रेडिट कार्ड का पूरा बिल। सिर्फ़ मिनिमम ड्यू नहीं।",
+          [C(3, "Kaam 3: Card Ka Poora Bill"), E("Card ka *poora* bill", at=0.3)], chapter=ch(3, "Kaam 3: Card Ka Poora Bill"),
+          pops=[P("credit", "identification_card", "CREDIT CARD", "blue"), P("poora", "check", "POORA BILL", "green", big=True)]),
+        S("Card ka byaaj mahine ka lagbhag *3 se 4 percent*. Saal ka 36 se 48 percent. Koi bachat itna nahi deti, jitna ye le leta hai.",
+          "कार्ड का ब्याज महीने का लगभग तीन से चार परसेंट। साल का छत्तीस से अड़तालीस परसेंट। कोई बचत इतना नहीं देती, जितना ये ले लेता है।",
+          [E("Byaaj *36-48%* / saal", "red")], pops=[P("3", "receipt", "3-4% / MAHINA", "red"), P("36", "fire", "36-48% / SAAL", "red", big=True)]),
+        S("Agar card ka bill itna bada ho gaya ki ek baar me nahi bhar sakte, to pehla kaam: card *rok do*. Naya kharcha band, purana dheere dheere khatam.",
+          "अगर कार्ड का बिल इतना बड़ा हो गया कि एक बार में नहीं भर सकते, तो पहला काम: कार्ड रोक दो। नया ख़र्चा बंद, पुराना धीरे धीरे ख़त्म।",
+          [E("Bada bill? Card *rok do*")], pops=[P("bada", "warning", "BADA BILL", "red"), P("rok", "stop_sign", "CARD ROKO", "red", big=True), P("dheere", "footprints", "DHEERE KHATAM", "green")]),
+        # 4
+        S("Kaam chaar: *emergency fund* me thoda daalo. Jab tak 3 se 6 mahine ka kharcha jama na ho jaye.",
+          "काम चार: इमरजेंसी फ़ंड में थोड़ा डालो। जब तक तीन से छह महीने का ख़र्चा जमा न हो जाए।",
+          [C(4, "Kaam 4: Emergency Fund"), E("*Emergency fund* top-up", at=0.3)], chapter=ch(4, "Kaam 4: Emergency Fund"),
+          pops=[P("emergency", "police_car_light", "EMERGENCY FUND", "red", big=True), P("3", "calendar", "3-6 MAHINE", "blue")]),
+        S("Maan lo mahine ka zaroori kharcha 20,000 hai. To target 60,000 se 1,20,000. Ek mahine me nahi, *thoda thoda* karke.",
+          "मान लो महीने का ज़रूरी ख़र्चा बीस हज़ार है। तो टारगेट साठ हज़ार से एक लाख बीस हज़ार। एक महीने में नहीं, थोड़ा थोड़ा करके।",
+          [E("Maan lo: target *₹60K – 1.2L*")], pops=[P("20", "receipt", "KHARCHA ₹20,000", "blue"), P("60", "bullseye", "TARGET ₹60K-1.2L", "gold", big=True), P("thoda", "footprints", "THODA THODA", "green")]),
+        S("Aur ye paisa share market me nahi, aisi jagah jahan se *turant* nikal sako. Jaise savings account ya FD.",
+          "और ये पैसा शेयर मार्केट में नहीं, ऐसी जगह जहाँ से तुरंत निकाल सको। जैसे सेविंग्स अकाउंट या एफ़ डी।",
+          [E("*Turant* nikalne wali jagah")], pops=[P("share", "cross", "SHARE MARKET ✗", "red", strike=True), P("turant", "bank", "SAVINGS / FD", "green", big=True)]),
+        # 5
+        S("Kaam paanch: *kharche ki limit* tay karo. Mazaa bhi zaroori hai, par hisaab ke saath.",
+          "काम पाँच: ख़र्चे की लिमिट तय करो। मज़ा भी ज़रूरी है, पर हिसाब के साथ।",
+          [C(5, "Kaam 5: Kharche Ki Limit"), E("Mazaa, *hisaab ke saath*", at=0.3)], chapter=ch(5, "Kaam 5: Kharche Ki Limit"),
+          pops=[P("limit", "straight_ruler", "KHARCHE KI LIMIT", "gold", big=True), P("mazaa", "sparkles", "MAZAA BHI", "green")]),
+        S("Ek simple tareeka: bachat aur bill ke baad jo bacha, uska ek hissa *alag account* ya wallet me daal do. Bas wahi kharch karo.",
+          "एक सिंपल तरीक़ा: बचत और बिल के बाद जो बचा, उसका एक हिस्सा अलग अकाउंट या वॉलेट में डाल दो। बस वही ख़र्च करो।",
+          [E("Kharche ka *alag wallet*")], pops=[P("alag", "money_bag", "KHARCHA WALLET", "blue", big=True), P("bas", "check", "BAS WAHI", "green")]),
+        S("Aur dhyan rakho: jab salary badhti hai, to kharche bhi chupke se badh jaate hain. Naya phone, bada order. Isko *lifestyle inflation* kehte hain.",
+          "और ध्यान रखो: जब सैलरी बढ़ती है, तो ख़र्चे भी चुपके से बढ़ जाते हैं। नया फ़ोन, बड़ा ऑर्डर। इसको लाइफ़स्टाइल इन्फ़्लेशन कहते हैं।",
+          [E("*Lifestyle inflation*", "red")], pops=[P("salary", "chart_up", "SALARY ↑", "green"), P("kharche", "shopping_cart", "KHARCHE ↑", "red"), P("lifestyle", "warning", "LIFESTYLE INFLATION", "red", big=True)]),
+        S("Aur chhote UPI kharche ka SMS ab har bank nahi bhejega. To hafte me ek baar *app* me hisaab dekh lo.",
+          "और छोटे यू पी आई ख़र्चे का एस एम एस अब हर बैंक नहीं भेजेगा। तो हफ़्ते में एक बार ऐप में हिसाब देख लो।",
+          [E("Hafte me ek baar *app* check")], pops=[P("upi", "mobile_phone", "CHHOTE UPI", "blue"), P("app", "eyes", "HAFTE ME CHECK", "gold", big=True)]),
+        S("Jaldi recap: bachat pehle, bill aur EMI, card ka poora bill, emergency fund, aur kharche ki *limit*.",
+          "जल्दी रीकैप: बचत पहले, बिल और ई एम आई, कार्ड का पूरा बिल, इमरजेंसी फ़ंड, और ख़र्चे की लिमिट।",
+          [{"at": 0, "type": "roadmap", "heading": "Jaldi *recap*", "items": [
+              {"w": "01", "t": "Bachat pehle", "d": "Auto debit"}, {"w": "02", "t": "Bill + EMI", "d": "Auto pay"},
+              {"w": "03", "t": "Card poora", "d": "Min due nahi"}, {"w": "04 · 05", "t": "Emergency + limit", "d": "Hisaab se mazaa"}]}], min=7),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. Salary aate hi sabse pehle kya kaatna hai?", "पहला सवाल। सैलरी आते ही सबसे पहले क्या काटना है?",
+         "Jawab: *bachat*. Kharche se pehle.", "जवाब: बचत। ख़र्चे से पहले।", "Sabse *pehle*?", ["A · Bachat", "B · Shopping"], 0),
+        ("Doosra. Emergency fund kahan rakhna theek hai?", "दूसरा। इमरजेंसी फ़ंड कहाँ रखना ठीक है?",
+         "Jawab: aisi jagah jahan se *turant* nikle, jaise savings ya FD.", "जवाब: ऐसी जगह जहाँ से तुरंत निकले, जैसे सेविंग्स या एफ़ डी।",
+         "Emergency fund *kahan*?", ["A · Savings / FD", "B · Share market"], 0),
+        ("Teesra. Salary badhne ke saath kharche chupke se badh jayein, ise kya kehte hain?", "तीसरा। सैलरी बढ़ने के साथ ख़र्चे चुपके से बढ़ जाएँ, इसे क्या कहते हैं?",
+         "Jawab: *lifestyle inflation*.", "जवाब: लाइफ़स्टाइल इन्फ़्लेशन।", "Iska *naam*?", ["A · Lifestyle inflation", "B · Bonus"], 0)])
+    sc += outro("Ek line yaad rakho. Salary aapke account me aati hai, par *rukti* tab hai jab aap plan karte ho.",
+                "एक लाइन याद रखो। सैलरी आपके अकाउंट में आती है, पर रुकती तब है जब आप प्लान करते हो।",
+                T(("Ek line yaad rakho", "thin"), ("Salary aati hai,", "big"), ("Plan se *rukti* hai", "big")),
+                "Kal ki video: paper trading. Bina paisa lagaye trading kaise seekhein? Subscribe kar lo.",
+                "कल की वीडियो: पेपर ट्रेडिंग। बिना पैसा लगाए ट्रेडिंग कैसे सीखें? सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("*Paper trading*", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Salary Aate Hi Ye 5 Kaam Karo | Salary Kaise Manage Karein (Hindi) 2027",
+          "description": desc("Salary aate hi pehle 48 ghante me 5 kaam: bachat pehle (auto debit), zaroori bill aur EMI, credit card ka poora bill "
+                              "(byaaj ~36-48% saal), emergency fund (3-6 mahine), aur kharche ki limit + lifestyle inflation se bacho. Koi tip nahi, sirf aadatein.\n\n"
+                              "Sources: AMFI Nov 2026 SIP data (Upstox), Bajaj Finserv Markets credit card interest data.", "SALARY", "#Salary #MoneyManagement #Bachat"),
+          "tags": ["salary kaise manage kare", "salary aate hi kya kare", "salary management hindi", "paise kaise bachaye", "budget kaise banaye",
+                   "emergency fund", "credit card bill", "lifestyle inflation", "saving tips hindi", "personal finance hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Salary Aate|Hi Ye|5 Kaam", "small": "Salary management · Hindi", "tag": "SALARY"},
+                     {"variant": 2, "big": "Salary|Gayi|Kahan?", "small": "48 ghante ka plan", "tag": "PAISA"},
+                     {"variant": 3, "big": "Pehle Bachat|Phir|Kharcha", "small": "5 simple kaam", "tag": "BACHAT"}]}
+    return {}, sc, yt, "Salary Ke 5 Kaam", "Paper Trading"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1571,7 +1686,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12, salary13=salary13)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
