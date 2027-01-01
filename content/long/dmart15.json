@@ -1,0 +1,1014 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "DMart Ki Kahani",
+ "next": "Harshad Mehta",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "DMart me jaao, to lagta hai sab kuch *sasta* hai. Aur phir bhi FY 2026 me company ka profit tha lagbhag 2,970 crore rupaye.",
+    "डी मार्ट में जाओ, तो लगता है सब कुछ सस्ता है। और फिर भी एफ़ वाई दो हज़ार छब्बीस में कंपनी का प्रॉफ़िट था लगभग दो हज़ार नौ सौ सत्तर करोड़ रुपये।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sasta maal, *₹2,970 cr* profit"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "dmart",
+     "col": "green",
+     "icon": "shopping_cart",
+     "chip": "DMART",
+     "big": true
+    },
+    {
+     "on": "sasta",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "SASTA"
+    },
+    {
+     "on": "2",
+     "col": "green",
+     "icon": "money_bag",
+     "chip": "FY26 PROFIT ₹2,970 CR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sasta bech ke itna *profit* kaise? Iska jawab ek share market wale ke dimaag me hai.",
+    "सस्ता बेच के इतना प्रॉफ़िट कैसे? इसका जवाब एक शेयर मार्केट वाले के दिमाग़ में है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sasta + *profit* = kaise?"
+    }
+   ],
+   "pops": [
+    {
+     "on": "profit",
+     "col": "gold",
+     "icon": "question",
+     "chip": "PROFIT KAISE?"
+    },
+    {
+     "on": "share",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "SHARE MARKET WALA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj DMart ki poori kahani. Shuruaat, chaar raaz, aur aapke liye seekh.",
+    "आज डी मार्ट की पूरी कहानी। शुरुआत, चार राज़, और आपके लिए सीख।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "DMart ki *kahani*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Shuruaat",
+       "d": "Damani + Powai 2002"
+      },
+      {
+       "w": "02 · 03",
+       "t": "4 raaz",
+       "d": "Apni dukaan, jaldi payment"
+      },
+      {
+       "w": "04",
+       "t": "Numbers",
+       "d": "500 stores, ₹68,821 cr"
+      },
+      {
+       "w": "05",
+       "t": "Seekh",
+       "d": "Business aur aapke liye"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Ye promotion nahi, aur koi share recommend nahi kar rahe. Sirf business ki kahani. Pasand aaye to *subscribe*.",
+    "ये प्रमोशन नहीं, और कोई शेयर रिकमेंड नहीं कर रहे। सिर्फ़ बिज़नेस की कहानी। पसंद आए तो सब्सक्राइब।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sirf *business* story"
+    }
+   ],
+   "pops": [
+    {
+     "on": "promotion",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO PROMOTION",
+     "strike": true
+    },
+    {
+     "on": "share",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO STOCK TIP",
+     "strike": true
+    },
+    {
+     "on": "subscribe",
+     "col": "gold",
+     "icon": "bell",
+     "chip": "SUBSCRIBE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Radhakishan Damani. Pehle share market ke bade investor. Safed shirt, kam bolna, aur lambi *soch*.",
+    "राधाकिशन दमानी। पहले शेयर मार्केट के बड़े इन्वेस्टर। सफ़ेद शर्ट, कम बोलना, और लंबी सोच।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Shuruaat"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Radhakishan *Damani*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Shuruaat"
+   },
+   "pops": [
+    {
+     "on": "damani",
+     "col": "blue",
+     "icon": "person",
+     "chip": "R. K. DAMANI",
+     "big": true
+    },
+    {
+     "on": "investor",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "INVESTOR"
+    },
+    {
+     "on": "soch",
+     "col": "green",
+     "icon": "brain",
+     "chip": "LAMBI SOCH"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Saal 2000 me unhone supermarket ka idea socha. Aur 2002 me Mumbai ke *Powai* me pehla DMart khula.",
+    "साल दो हज़ार में उन्होंने सुपरमार्केट का आइडिया सोचा। और दो हज़ार दो में मुंबई के पवई में पहला डी मार्ट खुला।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2002: *Powai*, Mumbai"
+    }
+   ],
+   "pops": [
+    {
+     "on": "2000",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "IDEA: 2000"
+    },
+    {
+     "on": "powai",
+     "col": "green",
+     "icon": "convenience_store",
+     "chip": "PEHLA STORE: POWAI 2002",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Share market ka ek sabak unhone dukaan me lagaya: *jaldi* mat karo. Pehle model pakka, phir dheere dheere badhao.",
+    "शेयर मार्केट का एक सबक उन्होंने दुकान में लगाया: जल्दी मत करो। पहले मॉडल पक्का, फिर धीरे धीरे बढ़ाओ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Jaldi* mat karo"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sabak",
+     "col": "blue",
+     "icon": "books",
+     "chip": "MARKET KA SABAK"
+    },
+    {
+     "on": "jaldi",
+     "col": "green",
+     "icon": "turtle",
+     "chip": "DHEERE DHEERE",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "2017 me company share market me list hui, aur IPO se lagbhag *1,870 crore* jutaaye.",
+    "दो हज़ार सत्रह में कंपनी शेयर मार्केट में लिस्ट हुई, और आई पी ओ से लगभग एक हज़ार आठ सौ सत्तर करोड़ जुटाए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2017 IPO: *₹1,870 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "2017",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "MARCH 2017"
+    },
+    {
+     "on": "1",
+     "col": "gold",
+     "icon": "rocket",
+     "chip": "IPO ₹1,870 CR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab pehla raaz: *apni dukaan*. Zyada tar stores kiraye pe nahi, company ke apne.",
+    "अब पहला राज़: अपनी दुकान। ज़्यादा तर स्टोर्स किराए पे नहीं, कंपनी के अपने।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "4 Raaz"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Raaz 1: *apni dukaan*"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "4 Raaz"
+   },
+   "pops": [
+    {
+     "on": "raaz",
+     "col": "gold",
+     "icon": "key",
+     "chip": "RAAZ 1"
+    },
+    {
+     "on": "apni",
+     "col": "green",
+     "icon": "classical_building",
+     "chip": "APNA STORE",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Socho, do dukaan wale. Ek har mahine *kiraya* bharta hai, jo har saal badhta hai. Doosre ki dukaan apni. Kaun sasta bech sakta hai?",
+    "सोचो, दो दुकान वाले। एक हर महीने किराया भरता है, जो हर साल बढ़ता है। दूसरे की दुकान अपनी। कौन सस्ता बेच सकता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Kiraya *zero* = sasta maal"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kiraya",
+     "col": "red",
+     "icon": "receipt",
+     "chip": "KIRAYA ↑"
+    },
+    {
+     "on": "apni",
+     "col": "green",
+     "icon": "key",
+     "chip": "APNI DUKAAN",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra raaz: supplier ko *jaldi paisa*. FY 2026 me DMart ne supplier ko average lagbhag 7 din me payment kiya.",
+    "दूसरा राज़: सप्लायर को जल्दी पैसा। एफ़ वाई दो हज़ार छब्बीस में डी मार्ट ने सप्लायर को एवरेज लगभग सात दिन में पेमेंट किया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Raaz 2: *~7 din* me payment"
+    }
+   ],
+   "pops": [
+    {
+     "on": "supplier",
+     "col": "blue",
+     "icon": "person",
+     "chip": "SUPPLIER"
+    },
+    {
+     "on": "7",
+     "col": "green",
+     "icon": "stopwatch",
+     "chip": "~7 DIN ME PAYMENT",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jaldi paisa milta hai, to supplier *discount* deta hai. Wahi discount grahak ko sasta daam ban ke milta hai.",
+    "जल्दी पैसा मिलता है, तो सप्लायर डिस्काउंट देता है। वही डिस्काउंट ग्राहक को सस्ता दाम बन के मिलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Jaldi payment → *discount*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "discount",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "SUPPLIER DISCOUNT",
+     "big": true
+    },
+    {
+     "on": "grahak",
+     "col": "green",
+     "icon": "shopping_cart",
+     "chip": "GRAHAK KO SASTA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra raaz: *kam kharcha, kam daam*. Isko EDLC aur EDLP kehte hain. Roz kam kharcha, roz kam daam. Fancy sale ka drama nahi.",
+    "तीसरा राज़: कम ख़र्चा, कम दाम। इसको ई डी एल सी और ई डी एल पी कहते हैं। रोज़ कम ख़र्चा, रोज़ कम दाम। फ़ैंसी सेल का ड्रामा नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Raaz 3: *roz kam daam*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "kam",
+     "col": "green",
+     "icon": "chart_down",
+     "chip": "KAM KHARCHA"
+    },
+    {
+     "on": "edlc",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "EDLC + EDLP",
+     "big": true
+    },
+    {
+     "on": "drama",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO SALE DRAMA",
+     "strike": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chautha raaz: maal *tezi* se bikta hai. Saaman store me average lagbhag 33 din hi rukta hai.",
+    "चौथा राज़: माल तेज़ी से बिकता है। सामान स्टोर में एवरेज लगभग तैंतीस दिन ही रुकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Raaz 4: *~33 din* me maal bika"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tezi",
+     "col": "green",
+     "icon": "dashing_away",
+     "chip": "TEZ BIKRI"
+    },
+    {
+     "on": "33",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "~33 DIN INVENTORY",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Chaaron ko jodo: kiraya kam, supplier se discount, kharcha kam, maal tez. Margin chhota, par *volume* bahut bada.",
+    "चारों को जोड़ो: किराया कम, सप्लायर से डिस्काउंट, ख़र्चा कम, माल तेज़। मार्जिन छोटा, पर वॉल्यूम बहुत बड़ा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Margin chhota, *volume* bada"
+    }
+   ],
+   "pops": [
+    {
+     "on": "margin",
+     "col": "gold",
+     "icon": "chart_down",
+     "chip": "CHHOTA MARGIN"
+    },
+    {
+     "on": "volume",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "BADA VOLUME",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab numbers. March 2026 tak DMart ke *500 stores* the. Ek saal pehle 415.",
+    "अब नंबर्स। मार्च दो हज़ार छब्बीस तक डी मार्ट के पाँच सौ स्टोर्स थे। एक साल पहले चार सौ पंद्रह।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Numbers"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*500* stores"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Numbers"
+   },
+   "pops": [
+    {
+     "on": "500",
+     "col": "green",
+     "icon": "convenience_store",
+     "chip": "500 STORES",
+     "big": true
+    },
+    {
+     "on": "415",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "1 SAAL PEHLE: 415"
+    }
+   ]
+  },
+  {
+   "say": [
+    "FY 2026 me kul revenue lagbhag *68,821 crore*. Pichhle saal se lagbhag 16 percent zyada.",
+    "एफ़ वाई दो हज़ार छब्बीस में कुल रेवेन्यू लगभग अड़सठ हज़ार आठ सौ इक्कीस करोड़। पिछले साल से लगभग सोलह परसेंट ज़्यादा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Revenue *₹68,821 cr*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "68",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "REVENUE ₹68,821 CR",
+     "big": true
+    },
+    {
+     "on": "16",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "+16%"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par profit 2,970 crore. Yani har *100 rupaye* ki bikri pe lagbhag 4 rupaye 30 paise ka munafa.",
+    "पर प्रॉफ़िट दो हज़ार नौ सौ सत्तर करोड़। यानी हर सौ रुपये की बिक्री पे लगभग चार रुपये तीस पैसे का मुनाफ़ा।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "₹100 bikri = *~₹4.30* munafa"
+    }
+   ],
+   "pops": [
+    {
+     "on": "100",
+     "col": "blue",
+     "icon": "receipt",
+     "chip": "₹100 BIKRI"
+    },
+    {
+     "on": "4",
+     "col": "gold",
+     "icon": "money_bag",
+     "chip": "~₹4.30 MUNAFA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur har square foot jagah se saal me lagbhag *33,422 rupaye* ki bikri. Chhoti jagah, bhari bheed.",
+    "और हर स्क्वेयर फ़ुट जगह से साल में लगभग तैंतीस हज़ार चार सौ बाईस रुपये की बिक्री। छोटी जगह, भारी भीड़।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "₹33,422 / *sq ft*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "square",
+     "col": "blue",
+     "icon": "straight_ruler",
+     "chip": "PER SQ FT"
+    },
+    {
+     "on": "33",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "₹33,422 / SAAL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur ab competition bhi tez hai. 10 minute delivery wale apps ke zamaane me DMart ka model bhi *test* pe hai.",
+    "और अब कॉम्पिटिशन भी तेज़ है। दस मिनट डिलीवरी वाले ऐप्स के ज़माने में डी मार्ट का मॉडल भी टेस्ट पे है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Model *test* pe"
+    }
+   ],
+   "pops": [
+    {
+     "on": "competition",
+     "col": "red",
+     "icon": "racing_car",
+     "chip": "COMPETITION"
+    },
+    {
+     "on": "10",
+     "col": "red",
+     "icon": "stopwatch",
+     "chip": "10 MIN DELIVERY"
+    },
+    {
+     "on": "test",
+     "col": "gold",
+     "icon": "magnifier",
+     "chip": "MODEL TEST PE",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "To seekh kya? Ek: *chhota margin* bhi bada business bana sakta hai, agar kharcha control me ho.",
+    "तो सीख क्या? एक: छोटा मार्जिन भी बड़ा बिज़नेस बना सकता है, अगर ख़र्चा कंट्रोल में हो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Seekh"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "1. Kharcha *control*"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Seekh"
+   },
+   "pops": [
+    {
+     "on": "chhota",
+     "col": "green",
+     "icon": "seedling",
+     "chip": "CHHOTA MARGIN"
+    },
+    {
+     "on": "kharcha",
+     "col": "gold",
+     "icon": "straight_ruler",
+     "chip": "KHARCHA CONTROL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: *jaldi* mat karo. DMart ne 2002 se 2017 tak, pandrah saal, list hone ka intezaar kiya.",
+    "दो: जल्दी मत करो। डी मार्ट ने दो हज़ार दो से दो हज़ार सत्रह तक, पंद्रह साल, लिस्ट होने का इंतज़ार किया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. *15 saal* ka sabar"
+    }
+   ],
+   "pops": [
+    {
+     "on": "jaldi",
+     "col": "green",
+     "icon": "turtle",
+     "chip": "JALDI NAHI"
+    },
+    {
+     "on": "pandrah",
+     "col": "gold",
+     "icon": "hourglass_not_done",
+     "chip": "15 SAAL SABAR",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen, aapke liye: jo company achhi lagti hai, zaroori nahi uska share har daam pe achha ho. Business aur *share ka daam*, do alag cheezein hain.",
+    "तीन, आपके लिए: जो कंपनी अच्छी लगती है, ज़रूरी नहीं उसका शेयर हर दाम पे अच्छा हो। बिज़नेस और शेयर का दाम, दो अलग चीज़ें हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Achha business ≠ *har daam* pe achha share",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "company",
+     "col": "green",
+     "icon": "classical_building",
+     "chip": "ACHHI COMPANY"
+    },
+    {
+     "on": "share",
+     "col": "red",
+     "icon": "warning",
+     "chip": "SHARE KA DAAM ALAG",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Pehla DMart kahan khula?",
+    "पहला सवाल। पहला डी मार्ट कहाँ खुला?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Pehla *store*?",
+     "options": [
+      "A · Powai",
+      "B · Pune"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *Powai*, Mumbai, 2002 me.",
+    "जवाब: पवई, मुंबई, दो हज़ार दो में।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Pehla *store*?",
+     "options": [
+      "A · Powai",
+      "B · Pune"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. DMart supplier ko lagbhag kitne din me payment karta hai?",
+    "दूसरा। डी मार्ट सप्लायर को लगभग कितने दिन में पेमेंट करता है?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Payment *kitne din*?",
+     "options": [
+      "A · ~7 din",
+      "B · ~90 din"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: lagbhag *7 din*. Isi se discount milta hai.",
+    "जवाब: लगभग सात दिन। इसी से डिस्काउंट मिलता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Payment *kitne din*?",
+     "options": [
+      "A · ~7 din",
+      "B · ~90 din"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. DMart ke zyada tar stores kaise hain?",
+    "तीसरा। डी मार्ट के ज़्यादा तर स्टोर्स कैसे हैं?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Stores *kaise*?",
+     "options": [
+      "A · Kiraye pe",
+      "B · Apne"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: company ke *apne*, kiraye ke nahi.",
+    "जवाब: कंपनी के अपने, किराए के नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Stores *kaise*?",
+     "options": [
+      "A · Kiraye pe",
+      "B · Apne"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Bada business shor se nahi, *kharche ke control* se banta hai.",
+    "एक लाइन याद रखो। बड़ा बिज़नेस शोर से नहीं, ख़र्चे के कंट्रोल से बनता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Shor se nahi,",
+       "s": "big"
+      },
+      {
+       "t": "*Control* se",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: Harshad Mehta. 1992 ka wo scam jisne market badal diya. Subscribe kar lo.",
+    "कल की वीडियो: हर्षद मेहता। उन्नीस सौ बानवे का वो स्कैम जिसने मार्केट बदल दिया। सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*Scam 1992*",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "DMart Ki Kahani: Sasta Bech Ke ₹2,970 Crore Profit Kaise? | DMart Business Model (Hindi)",
+  "description": "DMart success story Hindi me: Radhakishan Damani, 2002 me Powai me pehla store, 2017 IPO. 4 raaz: apne stores, supplier ko ~7 din me payment, EDLC-EDLP, tez bikri. FY26: 500 stores, revenue ₹68,821 cr, profit ₹2,970 cr. Ye promotion ya stock tip nahi.\n\nSources: DSIJ (FY26 results, 4 May 2026), CapitalVia (10 Nov 2026).\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#DMart #BusinessStory #RadhakishanDamani",
+  "tags": [
+   "dmart ki kahani",
+   "dmart business model",
+   "dmart success story hindi",
+   "radhakishan damani",
+   "avenue supermarts",
+   "dmart kaise paisa kamata hai",
+   "business case study hindi",
+   "retail business india",
+   "edlp edlc",
+   "business story hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Sasta Bech Ke|₹2,970 Cr|Profit?",
+    "small": "DMart ki kahani · Hindi",
+    "tag": "BUSINESS STORY"
+   },
+   {
+    "variant": 2,
+    "big": "DMart Ke|4 Raaz",
+    "small": "Damani ka model",
+    "tag": "DMART"
+   },
+   {
+    "variant": 3,
+    "big": "1 Store Se|500 Stores",
+    "small": "Powai 2002 se 2026",
+    "tag": "RETAIL"
+   }
+  ]
+ }
+}

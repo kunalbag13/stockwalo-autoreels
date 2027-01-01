@@ -1,0 +1,1102 @@
+{
+ "series": "Chart Padhna Seekho",
+ "day": 1,
+ "of": 7,
+ "topic": "Scam 1992",
+ "next": "Compounding",
+ "accent": "gold",
+ "composition": "Long",
+ "voice_engine": "gemini",
+ "chapter_chunks": false,
+ "data": {},
+ "scenes": [
+  {
+   "say": [
+    "23 April 1992. Times of India me ek column chhapta hai. Aur share market ka *Big Bull* ek hi din me shak ke ghere me aa jaata hai.",
+    "तेईस अप्रैल उन्नीस सौ बानवे। टाइम्स ऑफ़ इंडिया में एक कॉलम छपता है। और शेयर मार्केट का बिग बुल एक ही दिन में शक के घेरे में आ जाता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "23 April *1992*",
+     "hstyle": "red"
+    }
+   ],
+   "min": 5,
+   "chapter": {
+    "n": 0,
+    "title": "Intro"
+   },
+   "pops": [
+    {
+     "on": "23",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "23 APR 1992"
+    },
+    {
+     "on": "times",
+     "col": "gold",
+     "icon": "newspaper",
+     "chip": "TIMES OF INDIA"
+    },
+    {
+     "on": "big",
+     "col": "red",
+     "icon": "lion",
+     "chip": "BIG BULL",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Naam Harshad Mehta. Aur scam lagbhag *5,000 crore* rupaye ka. 1992 me ye raqam socho.",
+    "नाम हर्षद मेहता। और स्कैम लगभग पाँच हज़ार करोड़ रुपये का। उन्नीस सौ बानवे में ये रक़म सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Scam *~₹5,000 cr*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "harshad",
+     "col": "blue",
+     "icon": "person",
+     "chip": "HARSHAD MEHTA",
+     "big": true
+    },
+    {
+     "on": "5",
+     "col": "red",
+     "icon": "money_with_wings",
+     "chip": "~₹5,000 CR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aaj poori kahani. Aam ladka Big Bull kaise bana, paisa aaya kahan se, pakda kaise gaya, aur is scam ne aapka *market* kaise badla.",
+    "आज पूरी कहानी। आम लड़का बिग बुल कैसे बना, पैसा आया कहाँ से, पकड़ा कैसे गया, और इस स्कैम ने आपका मार्केट कैसे बदला।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "roadmap",
+     "heading": "Scam 1992 ki *kahani*",
+     "items": [
+      {
+       "w": "01",
+       "t": "Big Bull ka safar",
+       "d": "Clerk se star"
+      },
+      {
+       "w": "02",
+       "t": "Paisa kahan se",
+       "d": "Bank ka jugaad"
+      },
+      {
+       "w": "03",
+       "t": "Pardafaash + crash",
+       "d": "4,500 se 2,500"
+      },
+      {
+       "w": "04 · 05",
+       "t": "Kya badla + seekh",
+       "d": "Aaj ka market"
+      }
+     ]
+    }
+   ],
+   "min": 7
+  },
+  {
+   "say": [
+    "Koi tip nahi. Sirf itihaas, aur usse *sabak*. Kaam ki lage to subscribe kar lo.",
+    "कोई टिप नहीं। सिर्फ़ इतिहास, और उससे सबक़। काम की लगे तो सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Itihaas se *sabak*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "cross",
+     "chip": "NO TIPS",
+     "strike": true
+    },
+    {
+     "on": "itihaas",
+     "col": "blue",
+     "icon": "books",
+     "chip": "ITIHAAS"
+    },
+    {
+     "on": "sabak",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "SABAK"
+    }
+   ]
+  },
+  {
+   "say": [
+    "29 July 1954, Gujarat me janm. 1976 me B.Com. Phir insurance me *salesman* ki naukri.",
+    "उनतीस जुलाई उन्नीस सौ चौवन, गुजरात में जन्म। उन्नीस सौ छिहत्तर में बी कॉम। फिर इंश्योरेंस में सेल्समैन की नौकरी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 1,
+     "title": "Big Bull Ka Safar"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Salesman se *shuruaat*"
+    }
+   ],
+   "chapter": {
+    "n": 1,
+    "title": "Big Bull Ka Safar"
+   },
+   "pops": [
+    {
+     "on": "1954",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "JANM 1954"
+    },
+    {
+     "on": "salesman",
+     "col": "gold",
+     "icon": "identification_card",
+     "chip": "SALESMAN",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Phir ek broker ke yahan *clerk*. Wahan se market ko andar se dekha, aur khud broker ban gaye.",
+    "फिर एक ब्रोकर के यहाँ क्लर्क। वहाँ से मार्केट को अंदर से देखा, और ख़ुद ब्रोकर बन गए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Clerk → *broker*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "clerk",
+     "col": "blue",
+     "icon": "notebook",
+     "chip": "CLERK"
+    },
+    {
+     "on": "broker",
+     "col": "green",
+     "icon": "bar_chart",
+     "chip": "BROKER",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "1990 aate aate media unhe *Big Bull* bulane laga. Jis share ko chhoo lein, wo upar.",
+    "उन्नीस सौ नब्बे आते आते मीडिया उन्हें बिग बुल बुलाने लगा। जिस शेयर को छू लें, वो ऊपर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Big Bull*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "1990",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "1990-91"
+    },
+    {
+     "on": "big",
+     "col": "gold",
+     "icon": "lion",
+     "chip": "BIG BULL",
+     "big": true
+    },
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "SHARE UPAR"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Sabse mashhoor example: cement company ACC ka share lagbhag *200 rupaye* se kareeb 9,000 tak pahunch gaya.",
+    "सबसे मशहूर एग्ज़ाम्पल: सीमेंट कंपनी ए सी सी का शेयर लगभग दो सौ रुपये से क़रीब नौ हज़ार तक पहुँच गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "ACC: *₹200 → ₹9,000*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "acc",
+     "col": "blue",
+     "icon": "brick",
+     "chip": "ACC"
+    },
+    {
+     "on": "200",
+     "col": "gold",
+     "icon": "bar_chart",
+     "chip": "₹200"
+    },
+    {
+     "on": "9",
+     "col": "green",
+     "icon": "rocket",
+     "chip": "~₹9,000",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kya company ka business itna badha tha? Nahi. Daam business se nahi, *paise ke dhakke* se badh raha tha.",
+    "क्या कंपनी का बिज़नेस इतना बढ़ा था? नहीं। दाम बिज़नेस से नहीं, पैसे के धक्के से बढ़ रहा था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Business nahi, *paise ka dhakka*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "business",
+     "col": "red",
+     "icon": "cross",
+     "chip": "BUSINESS ITNA NAHI"
+    },
+    {
+     "on": "dhakke",
+     "col": "red",
+     "icon": "collision",
+     "chip": "PAISE KA DHAKKA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "To itna paisa aaya *kahan* se? Yahan kahani bank ki taraf mudti hai.",
+    "तो इतना पैसा आया कहाँ से? यहाँ कहानी बैंक की तरफ़ मुड़ती है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 2,
+     "title": "Paisa Kahan Se"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Paisa *kahan* se?"
+    }
+   ],
+   "chapter": {
+    "n": 2,
+    "title": "Paisa Kahan Se"
+   },
+   "pops": [
+    {
+     "on": "kahan",
+     "col": "gold",
+     "icon": "question",
+     "chip": "PAISA KAHAN SE?"
+    },
+    {
+     "on": "bank",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "BANK",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Us time bank aapas me sarkari bond ka chhote time ka len-den karte the. Isko *ready forward* deal kehte the.",
+    "उस टाइम बैंक आपस में सरकारी बॉन्ड का छोटे टाइम का लेन देन करते थे। इसको रेडी फ़ॉरवर्ड डील कहते थे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*Ready forward* deal"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bank",
+     "col": "blue",
+     "icon": "bank",
+     "chip": "BANK ↔ BANK"
+    },
+    {
+     "on": "bond",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "SARKARI BOND"
+    },
+    {
+     "on": "ready",
+     "col": "blue",
+     "icon": "arrow_right",
+     "chip": "READY FORWARD",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "In deals me ek kaagaz chalta tha: *bank receipt*, yani BR. Matlab, bond hamare paas hai, bharosa rakho.",
+    "इन डील्स में एक काग़ज़ चलता था: बैंक रिसीट, यानी बी आर। मतलब, बॉन्ड हमारे पास है, भरोसा रखो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*BR* = bharose ka kaagaz"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bank",
+     "col": "gold",
+     "icon": "receipt",
+     "chip": "BANK RECEIPT (BR)",
+     "big": true
+    },
+    {
+     "on": "bharosa",
+     "col": "green",
+     "icon": "shield",
+     "chip": "BHAROSA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aarop ye tha ki fake BR aur andar ke logon ki madad se bank ka paisa, bond ki jagah, *share market* me pahunch gaya.",
+    "आरोप ये था कि फ़ेक बी आर और अंदर के लोगों की मदद से बैंक का पैसा, बॉन्ड की जगह, शेयर मार्केट में पहुँच गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Bank ka paisa → *share market*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "fake",
+     "col": "red",
+     "icon": "police_car_light",
+     "chip": "FAKE BR",
+     "big": true
+    },
+    {
+     "on": "andar",
+     "col": "red",
+     "icon": "person",
+     "chip": "ANDAR KE LOG"
+    },
+    {
+     "on": "share",
+     "col": "blue",
+     "icon": "bar_chart",
+     "chip": "SHARE MARKET"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Jab tak market upar, sab theek. Paisa wapas aa jaata. Par jis din market *ruka*, poora khel khul gaya.",
+    "जब तक मार्केट ऊपर, सब ठीक। पैसा वापस आ जाता। पर जिस दिन मार्केट रुका, पूरा खेल खुल गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Market ruka = *khel khula*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "upar",
+     "col": "green",
+     "icon": "chart_up",
+     "chip": "MARKET ↑ = SAB THEEK"
+    },
+    {
+     "on": "ruka",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "MARKET RUKA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "23 April 1992. Patrakar *Sucheta Dalal* ne Times of India me ye gadbad saamne rakhi.",
+    "तेईस अप्रैल उन्नीस सौ बानवे। पत्रकार सुचेता दलाल ने टाइम्स ऑफ़ इंडिया में ये गड़बड़ सामने रखी।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 3,
+     "title": "Pardafaash + Crash"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "*Sucheta Dalal*"
+    }
+   ],
+   "chapter": {
+    "n": 3,
+    "title": "Pardafaash + Crash"
+   },
+   "pops": [
+    {
+     "on": "sucheta",
+     "col": "gold",
+     "icon": "writing_hand",
+     "chip": "SUCHETA DALAL",
+     "big": true
+    },
+    {
+     "on": "times",
+     "col": "blue",
+     "icon": "newspaper",
+     "chip": "TIMES OF INDIA"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Banks ne paisa wapas maanga, aur bechne ki hod lag gayi. Sensex lagbhag *4,500 se 2,500* tak aa gaya.",
+    "बैंक्स ने पैसा वापस माँगा, और बेचने की होड़ लग गई। सेंसेक्स लगभग चार हज़ार पाँच सौ से दो हज़ार पाँच सौ तक आ गया।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Sensex *4,500 → 2,500*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "banks",
+     "col": "red",
+     "icon": "bank",
+     "chip": "PAISA WAPAS DO"
+    },
+    {
+     "on": "4",
+     "col": "red",
+     "icon": "chart_down",
+     "chip": "4,500 → 2,500",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur jinhone Big Bull ke naam pe upar ke daam pe share liye the, unka paisa *doob* gaya. Girawat ka daur lagbhag do saal chala.",
+    "और जिन्होंने बिग बुल के नाम पे ऊपर के दाम पे शेयर लिए थे, उनका पैसा डूब गया। गिरावट का दौर लगभग दो साल चला।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "Aam investor ka *paisa dooba*",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "naam",
+     "col": "gold",
+     "icon": "lion",
+     "chip": "BIG BULL KE NAAM PE"
+    },
+    {
+     "on": "doob",
+     "col": "red",
+     "icon": "droplet",
+     "chip": "PAISA DOOBA",
+     "big": true
+    },
+    {
+     "on": "do",
+     "col": "red",
+     "icon": "calendar",
+     "chip": "~2 SAAL GIRAWAT"
+    }
+   ]
+  },
+  {
+   "say": [
+    "9 November 1992 ko CBI ne unhe *giraftaar* kiya. Unpar 72 criminal aur 600 se zyada civil case chale.",
+    "नौ नवंबर उन्नीस सौ बानवे को सी बी आई ने उन्हें गिरफ़्तार किया। उनपर बहत्तर क्रिमिनल और छह सौ से ज़्यादा सिविल केस चले।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "9 Nov 1992: *giraftaari*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "9",
+     "col": "blue",
+     "icon": "calendar",
+     "chip": "9 NOV 1992"
+    },
+    {
+     "on": "giraftaar",
+     "col": "red",
+     "icon": "locked",
+     "chip": "CBI ARREST",
+     "big": true
+    },
+    {
+     "on": "72",
+     "col": "gold",
+     "icon": "clipboard",
+     "chip": "72 + 600 CASES"
+    }
+   ]
+  },
+  {
+   "say": [
+    "1999 me Bombay High Court ne ek case me paanch saal ki saza sunaai. Aur 31 December 2001 ko, 47 saal ki umar me, hirasat me unki *maut* ho gayi.",
+    "उन्नीस सौ निन्यानवे में बॉम्बे हाई कोर्ट ने एक केस में पाँच साल की सज़ा सुनाई। और इकतीस दिसंबर दो हज़ार एक को, सैंतालीस साल की उमर में, हिरासत में उनकी मौत हो गई।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "31 Dec *2001*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "1999",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "1999: 5 SAAL SAZA"
+    },
+    {
+     "on": "31",
+     "col": "gold",
+     "icon": "calendar",
+     "chip": "31 DEC 2001"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Par is scam ne market ko *badal* diya. Aaj aap jo system use karte ho, uski kai jadein yahin hain.",
+    "पर इस स्कैम ने मार्केट को बदल दिया। आज आप जो सिस्टम यूज़ करते हो, उसकी कई जड़ें यहीं हैं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 4,
+     "title": "Kya Badla"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "Scam ne *system* badla"
+    }
+   ],
+   "chapter": {
+    "n": 4,
+    "title": "Kya Badla"
+   },
+   "pops": [
+    {
+     "on": "badal",
+     "col": "gold",
+     "icon": "spiral",
+     "chip": "SYSTEM BADLA",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "SEBI ki nigraani aur *taakat* badhi. Bank ke bond len-den ke rules Janakiraman committee ke baad sakht hue.",
+    "सेबी की निगरानी और ताक़त बढ़ी। बैंक के बॉन्ड लेन देन के रूल्स जानकीरमन कमेटी के बाद सख़्त हुए।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "SEBI *mazboot*"
+    }
+   ],
+   "pops": [
+    {
+     "on": "sebi",
+     "col": "green",
+     "icon": "classical_building",
+     "chip": "SEBI MAZBOOT",
+     "big": true
+    },
+    {
+     "on": "janakiraman",
+     "col": "blue",
+     "icon": "clipboard",
+     "chip": "JANAKIRAMAN COMMITTEE"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Aur NSE bana, jahan computer screen pe *trading* hone lagi. Aaj aap phone se trade karte ho, wo usi raaste ki agli manzil hai.",
+    "और एन एस ई बना, जहाँ कंप्यूटर स्क्रीन पे ट्रेडिंग होने लगी। आज आप फ़ोन से ट्रेड करते हो, वो उसी रास्ते की अगली मंज़िल है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "*NSE* + screen trading"
+    }
+   ],
+   "pops": [
+    {
+     "on": "nse",
+     "col": "blue",
+     "icon": "classical_building",
+     "chip": "NSE",
+     "big": true
+    },
+    {
+     "on": "computer",
+     "col": "green",
+     "icon": "mobile_phone",
+     "chip": "SCREEN TRADING"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab aapke liye *3 sabak*. Ek: daam business se tez bhaage, to poochho kyu.",
+    "अब आपके लिए तीन सबक़। एक: दाम बिज़नेस से तेज़ भागे, तो पूछो क्यों।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 5,
+     "title": "3 Sabak"
+    },
+    {
+     "at": 0.3,
+     "type": "explain",
+     "heading": "1. Daam tez, *kyu?*"
+    }
+   ],
+   "chapter": {
+    "n": 5,
+    "title": "3 Sabak"
+   },
+   "pops": [
+    {
+     "on": "sabak",
+     "col": "gold",
+     "icon": "light_bulb",
+     "chip": "3 SABAK"
+    },
+    {
+     "on": "kyu",
+     "col": "red",
+     "icon": "question",
+     "chip": "KYU?",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Do: kisi *bade naam* ke peeche aankh band karke mat bhaago. Big Bull bhi insaan tha.",
+    "दो: किसी बड़े नाम के पीछे आँख बंद करके मत भागो। बिग बुल भी इंसान था।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "2. *Bade naam* ke peeche nahi"
+    }
+   ],
+   "pops": [
+    {
+     "on": "bade",
+     "col": "gold",
+     "icon": "lion",
+     "chip": "BADA NAAM"
+    },
+    {
+     "on": "aankh",
+     "col": "green",
+     "icon": "eyes",
+     "chip": "AANKH KHOLO",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teen: aaj ke tip wale groups bhi yahi karte hain. \"Ye share 10 guna hoga\". Jahan *pakka* bola, wahan ruko.",
+    "तीन: आज के टिप वाले ग्रुप्स भी यही करते हैं। \"ये शेयर दस गुना होगा\"। जहाँ पक्का बोला, वहाँ रुको।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "explain",
+     "heading": "3. *Pakka* bola = ruko",
+     "hstyle": "red"
+    }
+   ],
+   "pops": [
+    {
+     "on": "tip",
+     "col": "red",
+     "icon": "speech_balloon",
+     "chip": "TIP GROUPS"
+    },
+    {
+     "on": "10",
+     "col": "red",
+     "icon": "rocket",
+     "chip": "\"10 GUNA\"?"
+    },
+    {
+     "on": "pakka",
+     "col": "red",
+     "icon": "stop_sign",
+     "chip": "PAKKA = RUKO",
+     "big": true
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ab quiz. Teen sawaal. Jawab dene se pehle, khud *socho*.",
+    "अब क्विज़। तीन सवाल। जवाब देने से पहले, ख़ुद सोचो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "chapter",
+     "n": 6,
+     "title": "Quiz"
+    }
+   ],
+   "chapter": {
+    "n": 6,
+    "title": "Quiz"
+   }
+  },
+  {
+   "say": [
+    "Pehla sawaal. Scam ko Times of India me kisne saamne rakha?",
+    "पहला सवाल। स्कैम को टाइम्स ऑफ़ इंडिया में किसने सामने रखा?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Pardafaash *kisne*?",
+     "options": [
+      "A · Sucheta Dalal",
+      "B · SEBI"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *Sucheta Dalal*, 23 April 1992.",
+    "जवाब: सुचेता दलाल, तेईस अप्रैल उन्नीस सौ बानवे।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Pardafaash *kisne*?",
+     "options": [
+      "A · Sucheta Dalal",
+      "B · SEBI"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Doosra. Scam me kaunsa kaagaz istemal hua?",
+    "दूसरा। स्कैम में कौनसा काग़ज़ इस्तेमाल हुआ?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Kaunsa *kaagaz*?",
+     "options": [
+      "A · Share certificate",
+      "B · Bank receipt"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: *bank receipt*, yani BR.",
+    "जवाब: बैंक रिसीट, यानी बी आर।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Kaunsa *kaagaz*?",
+     "options": [
+      "A · Share certificate",
+      "B · Bank receipt"
+     ],
+     "pick": 1,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teesra. Scam ke baad Sensex lagbhag kahan tak gira?",
+    "तीसरा। स्कैम के बाद सेंसेक्स लगभग कहाँ तक गिरा?"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sensex *kahan tak*?",
+     "options": [
+      "A · 2,500",
+      "B · 4,000"
+     ],
+     "pick": -1,
+     "label": "Quiz"
+    }
+   ],
+   "min": 6
+  },
+  {
+   "say": [
+    "Jawab: 4,500 se lagbhag *2,500*.",
+    "जवाब: चार हज़ार पाँच सौ से लगभग दो हज़ार पाँच सौ।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "pdf",
+     "question": "Sensex *kahan tak*?",
+     "options": [
+      "A · 2,500",
+      "B · 4,000"
+     ],
+     "pick": 0,
+     "label": "Quiz"
+    }
+   ]
+  },
+  {
+   "say": [
+    "Teeno sahi? Comment me likho *3 out of 3*.",
+    "तीनों सही? कमेंट में लिखो थ्री आउट ऑफ़ थ्री।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Teeno sahi?",
+       "s": "thin"
+      },
+      {
+       "t": "Comment: *3/3*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Ek line yaad rakho. Jo daam *business* se tez bhaage, wo kabhi na kabhi rukta hai.",
+    "एक लाइन याद रखो। जो दाम बिज़नेस से तेज़ भागे, वो कभी न कभी रुकता है।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Ek line yaad rakho",
+       "s": "thin"
+      },
+      {
+       "t": "Daam business se tez?",
+       "s": "big"
+      },
+      {
+       "t": "*Rukega*",
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "min": 5.5
+  },
+  {
+   "say": [
+    "Ye video sirf education ke liye hai. Koi buy ya sell *tip* nahi.",
+    "ये वीडियो सिर्फ़ एजुकेशन के लिए है। कोई बाय या सेल टिप नहीं।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Sirf education",
+       "s": "thin"
+      },
+      {
+       "t": "No buy/sell *tips*",
+       "s": "big"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "Kal ki video: SIP ka compounding kab dikhta hai? Subscribe kar lo.",
+    "कल की वीडियो: एस आई पी का कंपाउंडिंग कब दिखता है? सब्सक्राइब कर लो।"
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "title",
+     "lines": [
+      {
+       "t": "Kal ki video",
+       "s": "thin"
+      },
+      {
+       "t": "*Compounding* kab?",
+       "s": "big"
+      },
+      {
+       "t": "Subscribe",
+       "s": "thin"
+      }
+     ]
+    }
+   ],
+   "min": 5
+  }
+ ],
+ "yt": {
+  "title": "Harshad Mehta Scam 1992 Ki Poori Kahani | Big Bull Kaise Pakda Gaya? (Hindi)",
+  "description": "Harshad Mehta scam 1992 Hindi me: salesman se Big Bull, ACC ₹200 se ~₹9,000, bank receipt (BR) aur ready forward deal, 23 April 1992 Sucheta Dalal ka column, Sensex 4,500 se 2,500, 9 Nov 1992 CBI arrest, aur scam ke baad SEBI, NSE aur naye rules. Aaj ke investors ke liye 3 sabak. Koi tip nahi.\n\nSources: Wikipedia (Harshad Mehta; 1992 Indian stock market scam).\n\nChapters:\n{CHAPTERS}\n\nFree cheat sheet PDFs: https://stockwalo.pages.dev/course/\nRoz ek naya concept, 30 din: Instagram @stockwalo\n\nDisclaimer: Ye video sirf education ke liye hai. Hum SEBI registered investment adviser nahi hain. Koi buy/sell tip ya recommendation nahi. Market me risk hota hai, apna research khud karo.\n\n#HarshadMehta #Scam1992 #StockMarketHistory",
+  "tags": [
+   "harshad mehta scam",
+   "scam 1992",
+   "harshad mehta story hindi",
+   "big bull",
+   "sucheta dalal",
+   "1992 stock market scam",
+   "bank receipt scam",
+   "stock market history india",
+   "sebi history",
+   "share market scam hindi",
+   "stockwalo"
+  ],
+  "thumb_pick": 1,
+  "thumbs": [
+   {
+    "variant": 1,
+    "big": "Big Bull|Kaise|Pakda Gaya?",
+    "small": "Scam 1992 ki kahani · Hindi",
+    "tag": "SCAM 1992"
+   },
+   {
+    "variant": 2,
+    "big": "₹5,000 Crore|Ka Scam",
+    "small": "Harshad Mehta · 1992",
+    "tag": "MARKET HISTORY"
+   },
+   {
+    "variant": 3,
+    "big": "ACC ₹200 →|₹9,000?",
+    "small": "Paisa kahan se aaya",
+    "tag": "HARSHAD MEHTA"
+   }
+  ]
+ }
+}
