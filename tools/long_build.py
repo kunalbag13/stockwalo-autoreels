@@ -1796,6 +1796,246 @@ def paper14():
                      {"variant": 3, "big": "Galti|Paper Pe|Karo", "small": "30 trades rule", "tag": "TRADING"}]}
     return {}, sc, yt, "Paper Trading", "DMart"
 
+# ------------------------------------------------------------------ Video 15: DMart ki kahani
+# Facts (checked 1 Jan 2027): insights.dsij.in (4 May 2026, consolidated FY26 results): revenue from operations Rs 68,820.74 cr (FY25
+# Rs 59,358.05 cr, +15.9%), net profit Rs 2,969.86 cr (FY25 Rs 2,707.45 cr, +9.7%). capitalvia.com (10 Nov 2026, standalone FY26): 500 stores
+# at 31 Mar 2026 (415 a year before), retail area 20.6 million sq ft, revenue per sq ft Rs 33,422, gross margin 14.3%, EBITDA margin 7.85%,
+# days payable 7.2, days inventory 33.2, EDLC-EDLP, conceived 2000 by Radhakishan Damani, first store Powai (Mumbai) 2002, listed 21 Mar 2017
+# raising Rs 1,870 cr, mostly owned stores (68 on long lease per management).
+def dmart15():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("DMart me jaao, to lagta hai sab kuch *sasta* hai. Aur phir bhi FY 2026 me company ka profit tha lagbhag 2,970 crore rupaye.",
+          "डी मार्ट में जाओ, तो लगता है सब कुछ सस्ता है। और फिर भी एफ़ वाई दो हज़ार छब्बीस में कंपनी का प्रॉफ़िट था लगभग दो हज़ार नौ सौ सत्तर करोड़ रुपये।",
+          [E("Sasta maal, *₹2,970 cr* profit")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("dmart", "shopping_cart", "DMART", "green", big=True), P("sasta", "receipt", "SASTA", "gold"), P("2", "money_bag", "FY26 PROFIT ₹2,970 CR", "green")]),
+        S("Sasta bech ke itna *profit* kaise? Iska jawab ek share market wale ke dimaag me hai.",
+          "सस्ता बेच के इतना प्रॉफ़िट कैसे? इसका जवाब एक शेयर मार्केट वाले के दिमाग़ में है।",
+          [E("Sasta + *profit* = kaise?")], pops=[P("profit", "question", "PROFIT KAISE?", "gold"), P("share", "bar_chart", "SHARE MARKET WALA", "blue")]),
+        S("Aaj DMart ki poori kahani. Shuruaat, chaar raaz, aur aapke liye seekh.",
+          "आज डी मार्ट की पूरी कहानी। शुरुआत, चार राज़, और आपके लिए सीख।",
+          [{"at": 0, "type": "roadmap", "heading": "DMart ki *kahani*", "items": [
+              {"w": "01", "t": "Shuruaat", "d": "Damani + Powai 2002"}, {"w": "02 · 03", "t": "4 raaz", "d": "Apni dukaan, jaldi payment"},
+              {"w": "04", "t": "Numbers", "d": "500 stores, ₹68,821 cr"}, {"w": "05", "t": "Seekh", "d": "Business aur aapke liye"}]}], min=7),
+        S("Ye promotion nahi, aur koi share recommend nahi kar rahe. Sirf business ki kahani. Pasand aaye to *subscribe*.",
+          "ये प्रमोशन नहीं, और कोई शेयर रिकमेंड नहीं कर रहे। सिर्फ़ बिज़नेस की कहानी। पसंद आए तो सब्सक्राइब।",
+          [E("Sirf *business* story")], pops=[P("promotion", "cross", "NO PROMOTION", "red", strike=True), P("share", "cross", "NO STOCK TIP", "red", strike=True), P("subscribe", "bell", "SUBSCRIBE", "gold")]),
+        # 1
+        S("Radhakishan Damani. Pehle share market ke bade investor. Safed shirt, kam bolna, aur lambi *soch*.",
+          "राधाकिशन दमानी। पहले शेयर मार्केट के बड़े इन्वेस्टर। सफ़ेद शर्ट, कम बोलना, और लंबी सोच।",
+          [C(1, "Shuruaat"), E("Radhakishan *Damani*", at=0.3)], chapter=ch(1, "Shuruaat"),
+          pops=[P("damani", "person", "R. K. DAMANI", "blue", big=True), P("investor", "bar_chart", "INVESTOR", "gold"), P("soch", "brain", "LAMBI SOCH", "green")]),
+        S("Saal 2000 me unhone supermarket ka idea socha. Aur 2002 me Mumbai ke *Powai* me pehla DMart khula.",
+          "साल दो हज़ार में उन्होंने सुपरमार्केट का आइडिया सोचा। और दो हज़ार दो में मुंबई के पवई में पहला डी मार्ट खुला।",
+          [E("2002: *Powai*, Mumbai")], pops=[P("2000", "light_bulb", "IDEA: 2000", "gold"), P("powai", "convenience_store", "PEHLA STORE: POWAI 2002", "green", big=True)]),
+        S("Share market ka ek sabak unhone dukaan me lagaya: *jaldi* mat karo. Pehle model pakka, phir dheere dheere badhao.",
+          "शेयर मार्केट का एक सबक उन्होंने दुकान में लगाया: जल्दी मत करो। पहले मॉडल पक्का, फिर धीरे धीरे बढ़ाओ।",
+          [E("*Jaldi* mat karo")], pops=[P("sabak", "books", "MARKET KA SABAK", "blue"), P("jaldi", "turtle", "DHEERE DHEERE", "green", big=True)]),
+        S("2017 me company share market me list hui, aur IPO se lagbhag *1,870 crore* jutaaye.",
+          "दो हज़ार सत्रह में कंपनी शेयर मार्केट में लिस्ट हुई, और आई पी ओ से लगभग एक हज़ार आठ सौ सत्तर करोड़ जुटाए।",
+          [E("2017 IPO: *₹1,870 cr*")], pops=[P("2017", "calendar", "MARCH 2017", "blue"), P("1", "rocket", "IPO ₹1,870 CR", "gold", big=True)]),
+        # 2 secrets
+        S("Ab pehla raaz: *apni dukaan*. Zyada tar stores kiraye pe nahi, company ke apne.",
+          "अब पहला राज़: अपनी दुकान। ज़्यादा तर स्टोर्स किराए पे नहीं, कंपनी के अपने।",
+          [C(2, "4 Raaz"), E("Raaz 1: *apni dukaan*", at=0.3)], chapter=ch(2, "4 Raaz"),
+          pops=[P("raaz", "key", "RAAZ 1", "gold"), P("apni", "classical_building", "APNA STORE", "green", big=True)]),
+        S("Socho, do dukaan wale. Ek har mahine *kiraya* bharta hai, jo har saal badhta hai. Doosre ki dukaan apni. Kaun sasta bech sakta hai?",
+          "सोचो, दो दुकान वाले। एक हर महीने किराया भरता है, जो हर साल बढ़ता है। दूसरे की दुकान अपनी। कौन सस्ता बेच सकता है?",
+          [E("Kiraya *zero* = sasta maal")], pops=[P("kiraya", "receipt", "KIRAYA ↑", "red"), P("apni", "key", "APNI DUKAAN", "green", big=True)]),
+        S("Doosra raaz: supplier ko *jaldi paisa*. FY 2026 me DMart ne supplier ko average lagbhag 7 din me payment kiya.",
+          "दूसरा राज़: सप्लायर को जल्दी पैसा। एफ़ वाई दो हज़ार छब्बीस में डी मार्ट ने सप्लायर को एवरेज लगभग सात दिन में पेमेंट किया।",
+          [E("Raaz 2: *~7 din* me payment")], pops=[P("supplier", "person", "SUPPLIER", "blue"), P("7", "stopwatch", "~7 DIN ME PAYMENT", "green", big=True)]),
+        S("Jaldi paisa milta hai, to supplier *discount* deta hai. Wahi discount grahak ko sasta daam ban ke milta hai.",
+          "जल्दी पैसा मिलता है, तो सप्लायर डिस्काउंट देता है। वही डिस्काउंट ग्राहक को सस्ता दाम बन के मिलता है।",
+          [E("Jaldi payment → *discount*")], pops=[P("discount", "money_bag", "SUPPLIER DISCOUNT", "gold", big=True), P("grahak", "shopping_cart", "GRAHAK KO SASTA", "green")]),
+        S("Teesra raaz: *kam kharcha, kam daam*. Isko EDLC aur EDLP kehte hain. Roz kam kharcha, roz kam daam. Fancy sale ka drama nahi.",
+          "तीसरा राज़: कम ख़र्चा, कम दाम। इसको ई डी एल सी और ई डी एल पी कहते हैं। रोज़ कम ख़र्चा, रोज़ कम दाम। फ़ैंसी सेल का ड्रामा नहीं।",
+          [E("Raaz 3: *roz kam daam*")], pops=[P("kam", "chart_down", "KAM KHARCHA", "green"), P("edlc", "receipt", "EDLC + EDLP", "gold", big=True), P("drama", "cross", "NO SALE DRAMA", "red", strike=True)]),
+        S("Chautha raaz: maal *tezi* se bikta hai. Saaman store me average lagbhag 33 din hi rukta hai.",
+          "चौथा राज़: माल तेज़ी से बिकता है। सामान स्टोर में एवरेज लगभग तैंतीस दिन ही रुकता है।",
+          [E("Raaz 4: *~33 din* me maal bika")], pops=[P("tezi", "dashing_away", "TEZ BIKRI", "green"), P("33", "calendar", "~33 DIN INVENTORY", "blue", big=True)]),
+        S("Chaaron ko jodo: kiraya kam, supplier se discount, kharcha kam, maal tez. Margin chhota, par *volume* bahut bada.",
+          "चारों को जोड़ो: किराया कम, सप्लायर से डिस्काउंट, ख़र्चा कम, माल तेज़। मार्जिन छोटा, पर वॉल्यूम बहुत बड़ा।",
+          [E("Margin chhota, *volume* bada")], pops=[P("margin", "chart_down", "CHHOTA MARGIN", "gold"), P("volume", "bar_chart", "BADA VOLUME", "green", big=True)]),
+        # 3 numbers
+        S("Ab numbers. March 2026 tak DMart ke *500 stores* the. Ek saal pehle 415.",
+          "अब नंबर्स। मार्च दो हज़ार छब्बीस तक डी मार्ट के पाँच सौ स्टोर्स थे। एक साल पहले चार सौ पंद्रह।",
+          [C(3, "Numbers"), E("*500* stores", at=0.3)], chapter=ch(3, "Numbers"),
+          pops=[P("500", "convenience_store", "500 STORES", "green", big=True), P("415", "calendar", "1 SAAL PEHLE: 415", "blue")]),
+        S("FY 2026 me kul revenue lagbhag *68,821 crore*. Pichhle saal se lagbhag 16 percent zyada.",
+          "एफ़ वाई दो हज़ार छब्बीस में कुल रेवेन्यू लगभग अड़सठ हज़ार आठ सौ इक्कीस करोड़। पिछले साल से लगभग सोलह परसेंट ज़्यादा।",
+          [E("Revenue *₹68,821 cr*")], pops=[P("68", "bar_chart", "REVENUE ₹68,821 CR", "green", big=True), P("16", "chart_up", "+16%", "green")]),
+        S("Par profit 2,970 crore. Yani har *100 rupaye* ki bikri pe lagbhag 4 rupaye 30 paise ka munafa.",
+          "पर प्रॉफ़िट दो हज़ार नौ सौ सत्तर करोड़। यानी हर सौ रुपये की बिक्री पे लगभग चार रुपये तीस पैसे का मुनाफ़ा।",
+          [E("₹100 bikri = *~₹4.30* munafa")], pops=[P("100", "receipt", "₹100 BIKRI", "blue"), P("4", "money_bag", "~₹4.30 MUNAFA", "gold", big=True)]),
+        S("Aur har square foot jagah se saal me lagbhag *33,422 rupaye* ki bikri. Chhoti jagah, bhari bheed.",
+          "और हर स्क्वेयर फ़ुट जगह से साल में लगभग तैंतीस हज़ार चार सौ बाईस रुपये की बिक्री। छोटी जगह, भारी भीड़।",
+          [E("₹33,422 / *sq ft*")], pops=[P("square", "straight_ruler", "PER SQ FT", "blue"), P("33", "bar_chart", "₹33,422 / SAAL", "green", big=True)]),
+        S("Aur ab competition bhi tez hai. 10 minute delivery wale apps ke zamaane me DMart ka model bhi *test* pe hai.",
+          "और अब कॉम्पिटिशन भी तेज़ है। दस मिनट डिलीवरी वाले ऐप्स के ज़माने में डी मार्ट का मॉडल भी टेस्ट पे है।",
+          [E("Model *test* pe")], pops=[P("competition", "racing_car", "COMPETITION", "red"), P("10", "stopwatch", "10 MIN DELIVERY", "red"), P("test", "magnifier", "MODEL TEST PE", "gold", big=True)]),
+        # 4 lessons
+        S("To seekh kya? Ek: *chhota margin* bhi bada business bana sakta hai, agar kharcha control me ho.",
+          "तो सीख क्या? एक: छोटा मार्जिन भी बड़ा बिज़नेस बना सकता है, अगर ख़र्चा कंट्रोल में हो।",
+          [C(4, "Seekh"), E("1. Kharcha *control*", at=0.3)], chapter=ch(4, "Seekh"),
+          pops=[P("chhota", "seedling", "CHHOTA MARGIN", "green"), P("kharcha", "straight_ruler", "KHARCHA CONTROL", "gold", big=True)]),
+        S("Do: *jaldi* mat karo. DMart ne 2002 se 2017 tak, pandrah saal, list hone ka intezaar kiya.",
+          "दो: जल्दी मत करो। डी मार्ट ने दो हज़ार दो से दो हज़ार सत्रह तक, पंद्रह साल, लिस्ट होने का इंतज़ार किया।",
+          [E("2. *15 saal* ka sabar")], pops=[P("jaldi", "turtle", "JALDI NAHI", "green"), P("pandrah", "hourglass_not_done", "15 SAAL SABAR", "gold", big=True)]),
+        S("Teen, aapke liye: jo company achhi lagti hai, zaroori nahi uska share har daam pe achha ho. Business aur *share ka daam*, do alag cheezein hain.",
+          "तीन, आपके लिए: जो कंपनी अच्छी लगती है, ज़रूरी नहीं उसका शेयर हर दाम पे अच्छा हो। बिज़नेस और शेयर का दाम, दो अलग चीज़ें हैं।",
+          [E("Achha business ≠ *har daam* pe achha share", "red")], pops=[P("company", "classical_building", "ACHHI COMPANY", "green"), P("share", "warning", "SHARE KA DAAM ALAG", "red", big=True)]),
+    ]
+    sc += quiz(5, [
+        ("Pehla sawaal. Pehla DMart kahan khula?", "पहला सवाल। पहला डी मार्ट कहाँ खुला?",
+         "Jawab: *Powai*, Mumbai, 2002 me.", "जवाब: पवई, मुंबई, दो हज़ार दो में।", "Pehla *store*?", ["A · Powai", "B · Pune"], 0),
+        ("Doosra. DMart supplier ko lagbhag kitne din me payment karta hai?", "दूसरा। डी मार्ट सप्लायर को लगभग कितने दिन में पेमेंट करता है?",
+         "Jawab: lagbhag *7 din*. Isi se discount milta hai.", "जवाब: लगभग सात दिन। इसी से डिस्काउंट मिलता है।", "Payment *kitne din*?", ["A · ~7 din", "B · ~90 din"], 0),
+        ("Teesra. DMart ke zyada tar stores kaise hain?", "तीसरा। डी मार्ट के ज़्यादा तर स्टोर्स कैसे हैं?",
+         "Jawab: company ke *apne*, kiraye ke nahi.", "जवाब: कंपनी के अपने, किराए के नहीं।", "Stores *kaise*?", ["A · Kiraye pe", "B · Apne"], 1)])
+    sc += outro("Ek line yaad rakho. Bada business shor se nahi, *kharche ke control* se banta hai.",
+                "एक लाइन याद रखो। बड़ा बिज़नेस शोर से नहीं, ख़र्चे के कंट्रोल से बनता है।",
+                T(("Ek line yaad rakho", "thin"), ("Shor se nahi,", "big"), ("*Control* se", "big")),
+                "Kal ki video: Harshad Mehta. 1992 ka wo scam jisne market badal diya. Subscribe kar lo.",
+                "कल की वीडियो: हर्षद मेहता। उन्नीस सौ बानवे का वो स्कैम जिसने मार्केट बदल दिया। सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("*Scam 1992*", "big"), ("Subscribe", "thin")))
+    yt = {"title": "DMart Ki Kahani: Sasta Bech Ke ₹2,970 Crore Profit Kaise? | DMart Business Model (Hindi)",
+          "description": desc("DMart success story Hindi me: Radhakishan Damani, 2002 me Powai me pehla store, 2017 IPO. 4 raaz: apne stores, supplier "
+                              "ko ~7 din me payment, EDLC-EDLP, tez bikri. FY26: 500 stores, revenue ₹68,821 cr, profit ₹2,970 cr. Ye promotion ya stock tip nahi.\n\n"
+                              "Sources: DSIJ (FY26 results, 4 May 2026), CapitalVia (10 Nov 2026).", "DMART", "#DMart #BusinessStory #RadhakishanDamani"),
+          "tags": ["dmart ki kahani", "dmart business model", "dmart success story hindi", "radhakishan damani", "avenue supermarts",
+                   "dmart kaise paisa kamata hai", "business case study hindi", "retail business india", "edlp edlc", "business story hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Sasta Bech Ke|₹2,970 Cr|Profit?", "small": "DMart ki kahani · Hindi", "tag": "BUSINESS STORY"},
+                     {"variant": 2, "big": "DMart Ke|4 Raaz", "small": "Damani ka model", "tag": "DMART"},
+                     {"variant": 3, "big": "1 Store Se|500 Stores", "small": "Powai 2002 se 2026", "tag": "RETAIL"}]}
+    return {}, sc, yt, "DMart Ki Kahani", "Harshad Mehta"
+
+
+# ------------------------------------------------------------------ Video 16: Harshad Mehta, Scam 1992
+# Facts (checked 1 Jan 2027): en.wikipedia.org/wiki/Harshad_Mehta: born 29 Jul 1954 (Paneli Moti, Gujarat), B.Com 1976, early jobs (New India
+# Assurance sales, clerical job at a broking firm), "Big Bull" 1990-91, exposed by Sucheta Dalal in The Times of India on 23 Apr 1992, died
+# 31 Dec 2001 aged 47 (Thane, in custody). en.wikipedia.org/wiki/1992_Indian_stock_market_scam: ~Rs 5,000 cr scam (banks lost ~Rs 4,000 cr),
+# fake bank receipts in ready-forward deals, ACC ~Rs 200 -> ~Rs 9,000, Sensex fell 4,500 -> 2,500, arrested by CBI 9 Nov 1992, 72 criminal
+# offences + 600+ civil suits, Bombay HC convicted him Sep 1999 (5 yrs), Janakiraman committee, NSE formed, SEBI oversight strengthened.
+def harshad16():
+    ch = lambda n, t: {"n": n, "title": t}
+    sc = [
+        S("23 April 1992. Times of India me ek column chhapta hai. Aur share market ka *Big Bull* ek hi din me shak ke ghere me aa jaata hai.",
+          "तेईस अप्रैल उन्नीस सौ बानवे। टाइम्स ऑफ़ इंडिया में एक कॉलम छपता है। और शेयर मार्केट का बिग बुल एक ही दिन में शक के घेरे में आ जाता है।",
+          [E("23 April *1992*", "red")], min=5, chapter=ch(0, "Intro"),
+          pops=[P("23", "calendar", "23 APR 1992", "blue"), P("times", "newspaper", "TIMES OF INDIA", "gold"), P("big", "lion", "BIG BULL", "red", big=True)]),
+        S("Naam Harshad Mehta. Aur scam lagbhag *5,000 crore* rupaye ka. 1992 me ye raqam socho.",
+          "नाम हर्षद मेहता। और स्कैम लगभग पाँच हज़ार करोड़ रुपये का। उन्नीस सौ बानवे में ये रक़म सोचो।",
+          [E("Scam *~₹5,000 cr*", "red")], pops=[P("harshad", "person", "HARSHAD MEHTA", "blue", big=True), P("5", "money_with_wings", "~₹5,000 CR", "red")]),
+        S("Aaj poori kahani. Aam ladka Big Bull kaise bana, paisa aaya kahan se, pakda kaise gaya, aur is scam ne aapka *market* kaise badla.",
+          "आज पूरी कहानी। आम लड़का बिग बुल कैसे बना, पैसा आया कहाँ से, पकड़ा कैसे गया, और इस स्कैम ने आपका मार्केट कैसे बदला।",
+          [{"at": 0, "type": "roadmap", "heading": "Scam 1992 ki *kahani*", "items": [
+              {"w": "01", "t": "Big Bull ka safar", "d": "Clerk se star"}, {"w": "02", "t": "Paisa kahan se", "d": "Bank ka jugaad"},
+              {"w": "03", "t": "Pardafaash + crash", "d": "4,500 se 2,500"}, {"w": "04 · 05", "t": "Kya badla + seekh", "d": "Aaj ka market"}]}], min=7),
+        S("Koi tip nahi. Sirf itihaas, aur usse *sabak*. Kaam ki lage to subscribe kar lo.",
+          "कोई टिप नहीं। सिर्फ़ इतिहास, और उससे सबक़। काम की लगे तो सब्सक्राइब कर लो।",
+          [E("Itihaas se *sabak*")], pops=[P("tip", "cross", "NO TIPS", "red", strike=True), P("itihaas", "books", "ITIHAAS", "blue"), P("sabak", "light_bulb", "SABAK", "gold")]),
+        # 1
+        S("29 July 1954, Gujarat me janm. 1976 me B.Com. Phir insurance me *salesman* ki naukri.",
+          "उनतीस जुलाई उन्नीस सौ चौवन, गुजरात में जन्म। उन्नीस सौ छिहत्तर में बी कॉम। फिर इंश्योरेंस में सेल्समैन की नौकरी।",
+          [C(1, "Big Bull Ka Safar"), E("Salesman se *shuruaat*", at=0.3)], chapter=ch(1, "Big Bull Ka Safar"),
+          pops=[P("1954", "calendar", "JANM 1954", "blue"), P("salesman", "identification_card", "SALESMAN", "gold", big=True)]),
+        S("Phir ek broker ke yahan *clerk*. Wahan se market ko andar se dekha, aur khud broker ban gaye.",
+          "फिर एक ब्रोकर के यहाँ क्लर्क। वहाँ से मार्केट को अंदर से देखा, और ख़ुद ब्रोकर बन गए।",
+          [E("Clerk → *broker*")], pops=[P("clerk", "notebook", "CLERK", "blue"), P("broker", "bar_chart", "BROKER", "green", big=True)]),
+        S("1990 aate aate media unhe *Big Bull* bulane laga. Jis share ko chhoo lein, wo upar.",
+          "उन्नीस सौ नब्बे आते आते मीडिया उन्हें बिग बुल बुलाने लगा। जिस शेयर को छू लें, वो ऊपर।",
+          [E("*Big Bull*")], pops=[P("1990", "calendar", "1990-91", "blue"), P("big", "lion", "BIG BULL", "gold", big=True), P("upar", "rocket", "SHARE UPAR", "green")]),
+        S("Sabse mashhoor example: cement company ACC ka share lagbhag *200 rupaye* se kareeb 9,000 tak pahunch gaya.",
+          "सबसे मशहूर एग्ज़ाम्पल: सीमेंट कंपनी ए सी सी का शेयर लगभग दो सौ रुपये से क़रीब नौ हज़ार तक पहुँच गया।",
+          [E("ACC: *₹200 → ₹9,000*")], pops=[P("acc", "brick", "ACC", "blue"), P("200", "bar_chart", "₹200", "gold"), P("9", "rocket", "~₹9,000", "green", big=True)]),
+        S("Kya company ka business itna badha tha? Nahi. Daam business se nahi, *paise ke dhakke* se badh raha tha.",
+          "क्या कंपनी का बिज़नेस इतना बढ़ा था? नहीं। दाम बिज़नेस से नहीं, पैसे के धक्के से बढ़ रहा था।",
+          [E("Business nahi, *paise ka dhakka*", "red")], pops=[P("business", "cross", "BUSINESS ITNA NAHI", "red"), P("dhakke", "collision", "PAISE KA DHAKKA", "red", big=True)]),
+        # 2
+        S("To itna paisa aaya *kahan* se? Yahan kahani bank ki taraf mudti hai.",
+          "तो इतना पैसा आया कहाँ से? यहाँ कहानी बैंक की तरफ़ मुड़ती है।",
+          [C(2, "Paisa Kahan Se"), E("Paisa *kahan* se?", at=0.3)], chapter=ch(2, "Paisa Kahan Se"),
+          pops=[P("kahan", "question", "PAISA KAHAN SE?", "gold"), P("bank", "bank", "BANK", "blue", big=True)]),
+        S("Us time bank aapas me sarkari bond ka chhote time ka len-den karte the. Isko *ready forward* deal kehte the.",
+          "उस टाइम बैंक आपस में सरकारी बॉन्ड का छोटे टाइम का लेन देन करते थे। इसको रेडी फ़ॉरवर्ड डील कहते थे।",
+          [E("*Ready forward* deal")], pops=[P("bank", "bank", "BANK ↔ BANK", "blue"), P("bond", "receipt", "SARKARI BOND", "gold"), P("ready", "arrow_right", "READY FORWARD", "blue", big=True)]),
+        S("In deals me ek kaagaz chalta tha: *bank receipt*, yani BR. Matlab, bond hamare paas hai, bharosa rakho.",
+          "इन डील्स में एक काग़ज़ चलता था: बैंक रिसीट, यानी बी आर। मतलब, बॉन्ड हमारे पास है, भरोसा रखो।",
+          [E("*BR* = bharose ka kaagaz")], pops=[P("bank", "receipt", "BANK RECEIPT (BR)", "gold", big=True), P("bharosa", "shield", "BHAROSA", "green")]),
+        S("Aarop ye tha ki fake BR aur andar ke logon ki madad se bank ka paisa, bond ki jagah, *share market* me pahunch gaya.",
+          "आरोप ये था कि फ़ेक बी आर और अंदर के लोगों की मदद से बैंक का पैसा, बॉन्ड की जगह, शेयर मार्केट में पहुँच गया।",
+          [E("Bank ka paisa → *share market*", "red")], pops=[P("fake", "police_car_light", "FAKE BR", "red", big=True), P("andar", "person", "ANDAR KE LOG", "red"), P("share", "bar_chart", "SHARE MARKET", "blue")]),
+        S("Jab tak market upar, sab theek. Paisa wapas aa jaata. Par jis din market *ruka*, poora khel khul gaya.",
+          "जब तक मार्केट ऊपर, सब ठीक। पैसा वापस आ जाता। पर जिस दिन मार्केट रुका, पूरा खेल खुल गया।",
+          [E("Market ruka = *khel khula*")], pops=[P("upar", "chart_up", "MARKET ↑ = SAB THEEK", "green"), P("ruka", "stop_sign", "MARKET RUKA", "red", big=True)]),
+        # 3
+        S("23 April 1992. Patrakar *Sucheta Dalal* ne Times of India me ye gadbad saamne rakhi.",
+          "तेईस अप्रैल उन्नीस सौ बानवे। पत्रकार सुचेता दलाल ने टाइम्स ऑफ़ इंडिया में ये गड़बड़ सामने रखी।",
+          [C(3, "Pardafaash + Crash"), E("*Sucheta Dalal*", at=0.3)], chapter=ch(3, "Pardafaash + Crash"),
+          pops=[P("sucheta", "writing_hand", "SUCHETA DALAL", "gold", big=True), P("times", "newspaper", "TIMES OF INDIA", "blue")]),
+        S("Banks ne paisa wapas maanga, aur bechne ki hod lag gayi. Sensex lagbhag *4,500 se 2,500* tak aa gaya.",
+          "बैंक्स ने पैसा वापस माँगा, और बेचने की होड़ लग गई। सेंसेक्स लगभग चार हज़ार पाँच सौ से दो हज़ार पाँच सौ तक आ गया।",
+          [E("Sensex *4,500 → 2,500*", "red")], pops=[P("banks", "bank", "PAISA WAPAS DO", "red"), P("4", "chart_down", "4,500 → 2,500", "red", big=True)]),
+        S("Aur jinhone Big Bull ke naam pe upar ke daam pe share liye the, unka paisa *doob* gaya. Girawat ka daur lagbhag do saal chala.",
+          "और जिन्होंने बिग बुल के नाम पे ऊपर के दाम पे शेयर लिए थे, उनका पैसा डूब गया। गिरावट का दौर लगभग दो साल चला।",
+          [E("Aam investor ka *paisa dooba*", "red")], pops=[P("naam", "lion", "BIG BULL KE NAAM PE", "gold"), P("doob", "droplet", "PAISA DOOBA", "red", big=True), P("do", "calendar", "~2 SAAL GIRAWAT", "red")]),
+        S("9 November 1992 ko CBI ne unhe *giraftaar* kiya. Unpar 72 criminal aur 600 se zyada civil case chale.",
+          "नौ नवंबर उन्नीस सौ बानवे को सी बी आई ने उन्हें गिरफ़्तार किया। उनपर बहत्तर क्रिमिनल और छह सौ से ज़्यादा सिविल केस चले।",
+          [E("9 Nov 1992: *giraftaari*")], pops=[P("9", "calendar", "9 NOV 1992", "blue"), P("giraftaar", "locked", "CBI ARREST", "red", big=True), P("72", "clipboard", "72 + 600 CASES", "gold")]),
+        S("1999 me Bombay High Court ne ek case me paanch saal ki saza sunaai. Aur 31 December 2001 ko, 47 saal ki umar me, hirasat me unki *maut* ho gayi.",
+          "उन्नीस सौ निन्यानवे में बॉम्बे हाई कोर्ट ने एक केस में पाँच साल की सज़ा सुनाई। और इकतीस दिसंबर दो हज़ार एक को, सैंतालीस साल की उमर में, हिरासत में उनकी मौत हो गई।",
+          [E("31 Dec *2001*")], pops=[P("1999", "classical_building", "1999: 5 SAAL SAZA", "blue"), P("31", "calendar", "31 DEC 2001", "gold")]),
+        # 4 changes
+        S("Par is scam ne market ko *badal* diya. Aaj aap jo system use karte ho, uski kai jadein yahin hain.",
+          "पर इस स्कैम ने मार्केट को बदल दिया। आज आप जो सिस्टम यूज़ करते हो, उसकी कई जड़ें यहीं हैं।",
+          [C(4, "Kya Badla"), E("Scam ne *system* badla", at=0.3)], chapter=ch(4, "Kya Badla"),
+          pops=[P("badal", "spiral", "SYSTEM BADLA", "gold", big=True)]),
+        S("SEBI ki nigraani aur *taakat* badhi. Bank ke bond len-den ke rules Janakiraman committee ke baad sakht hue.",
+          "सेबी की निगरानी और ताक़त बढ़ी। बैंक के बॉन्ड लेन देन के रूल्स जानकीरमन कमेटी के बाद सख़्त हुए।",
+          [E("SEBI *mazboot*")], pops=[P("sebi", "classical_building", "SEBI MAZBOOT", "green", big=True), P("janakiraman", "clipboard", "JANAKIRAMAN COMMITTEE", "blue")]),
+        S("Aur NSE bana, jahan computer screen pe *trading* hone lagi. Aaj aap phone se trade karte ho, wo usi raaste ki agli manzil hai.",
+          "और एन एस ई बना, जहाँ कंप्यूटर स्क्रीन पे ट्रेडिंग होने लगी। आज आप फ़ोन से ट्रेड करते हो, वो उसी रास्ते की अगली मंज़िल है।",
+          [E("*NSE* + screen trading")], pops=[P("nse", "classical_building", "NSE", "blue", big=True), P("computer", "mobile_phone", "SCREEN TRADING", "green")]),
+        # 5 lessons
+        S("Ab aapke liye *3 sabak*. Ek: daam business se tez bhaage, to poochho kyu.",
+          "अब आपके लिए तीन सबक़। एक: दाम बिज़नेस से तेज़ भागे, तो पूछो क्यों।",
+          [C(5, "3 Sabak"), E("1. Daam tez, *kyu?*", at=0.3)], chapter=ch(5, "3 Sabak"),
+          pops=[P("sabak", "light_bulb", "3 SABAK", "gold"), P("kyu", "question", "KYU?", "red", big=True)]),
+        S("Do: kisi *bade naam* ke peeche aankh band karke mat bhaago. Big Bull bhi insaan tha.",
+          "दो: किसी बड़े नाम के पीछे आँख बंद करके मत भागो। बिग बुल भी इंसान था।",
+          [E("2. *Bade naam* ke peeche nahi")], pops=[P("bade", "lion", "BADA NAAM", "gold"), P("aankh", "eyes", "AANKH KHOLO", "green", big=True)]),
+        S("Teen: aaj ke tip wale groups bhi yahi karte hain. \"Ye share 10 guna hoga\". Jahan *pakka* bola, wahan ruko.",
+          "तीन: आज के टिप वाले ग्रुप्स भी यही करते हैं। \"ये शेयर दस गुना होगा\"। जहाँ पक्का बोला, वहाँ रुको।",
+          [E("3. *Pakka* bola = ruko", "red")], pops=[P("tip", "speech_balloon", "TIP GROUPS", "red"), P("10", "rocket", "\"10 GUNA\"?", "red"), P("pakka", "stop_sign", "PAKKA = RUKO", "red", big=True)]),
+    ]
+    sc += quiz(6, [
+        ("Pehla sawaal. Scam ko Times of India me kisne saamne rakha?", "पहला सवाल। स्कैम को टाइम्स ऑफ़ इंडिया में किसने सामने रखा?",
+         "Jawab: *Sucheta Dalal*, 23 April 1992.", "जवाब: सुचेता दलाल, तेईस अप्रैल उन्नीस सौ बानवे।", "Pardafaash *kisne*?", ["A · Sucheta Dalal", "B · SEBI"], 0),
+        ("Doosra. Scam me kaunsa kaagaz istemal hua?", "दूसरा। स्कैम में कौनसा काग़ज़ इस्तेमाल हुआ?",
+         "Jawab: *bank receipt*, yani BR.", "जवाब: बैंक रिसीट, यानी बी आर।", "Kaunsa *kaagaz*?", ["A · Share certificate", "B · Bank receipt"], 1),
+        ("Teesra. Scam ke baad Sensex lagbhag kahan tak gira?", "तीसरा। स्कैम के बाद सेंसेक्स लगभग कहाँ तक गिरा?",
+         "Jawab: 4,500 se lagbhag *2,500*.", "जवाब: चार हज़ार पाँच सौ से लगभग दो हज़ार पाँच सौ।", "Sensex *kahan tak*?", ["A · 2,500", "B · 4,000"], 0)])
+    sc += outro("Ek line yaad rakho. Jo daam *business* se tez bhaage, wo kabhi na kabhi rukta hai.",
+                "एक लाइन याद रखो। जो दाम बिज़नेस से तेज़ भागे, वो कभी न कभी रुकता है।",
+                T(("Ek line yaad rakho", "thin"), ("Daam business se tez?", "big"), ("*Rukega*", "big")),
+                "Kal ki video: SIP ka compounding kab dikhta hai? Subscribe kar lo.",
+                "कल की वीडियो: एस आई पी का कंपाउंडिंग कब दिखता है? सब्सक्राइब कर लो।",
+                T(("Kal ki video", "thin"), ("*Compounding* kab?", "big"), ("Subscribe", "thin")))
+    yt = {"title": "Harshad Mehta Scam 1992 Ki Poori Kahani | Big Bull Kaise Pakda Gaya? (Hindi)",
+          "description": desc("Harshad Mehta scam 1992 Hindi me: salesman se Big Bull, ACC ₹200 se ~₹9,000, bank receipt (BR) aur ready forward deal, "
+                              "23 April 1992 Sucheta Dalal ka column, Sensex 4,500 se 2,500, 9 Nov 1992 CBI arrest, aur scam ke baad SEBI, NSE aur naye rules. "
+                              "Aaj ke investors ke liye 3 sabak. Koi tip nahi.\n\nSources: Wikipedia (Harshad Mehta; 1992 Indian stock market scam).",
+                              "SCAM", "#HarshadMehta #Scam1992 #StockMarketHistory"),
+          "tags": ["harshad mehta scam", "scam 1992", "harshad mehta story hindi", "big bull", "sucheta dalal", "1992 stock market scam",
+                   "bank receipt scam", "stock market history india", "sebi history", "share market scam hindi", "stockwalo"],
+          "thumb_pick": 1,
+          "thumbs": [{"variant": 1, "big": "Big Bull|Kaise|Pakda Gaya?", "small": "Scam 1992 ki kahani · Hindi", "tag": "SCAM 1992"},
+                     {"variant": 2, "big": "₹5,000 Crore|Ka Scam", "small": "Harshad Mehta · 1992", "tag": "MARKET HISTORY"},
+                     {"variant": 3, "big": "ACC ₹200 →|₹9,000?", "small": "Paisa kahan se aaya", "tag": "HARSHAD MEHTA"}]}
+    return {}, sc, yt, "Scam 1992", "Compounding"
+
 # one Gemini TTS call per chapter (cache reuse for the full course) only for these; newer videos use ~850-char
 # chunks so a video fits the free tier (~10 TTS calls/day): fib6 with 12 chapter calls needed two days.
 OLD_CHUNKS = {"week2", "week3", "week4", "full", "roadmap5", "fib6"}
@@ -1811,7 +2051,7 @@ def write(name, fn):
           f"chapters {[s['chapter']['title'] for s in scenes if 'chapter' in s]}")
 
 
-SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12, salary13=salary13, paper14=paper14)
+SPECS.update(week2=week2, week3=week3, week4=week4, roadmap5=roadmap5, fib6=fib6, crash7=crash7, sip8=sip8, gold9=gold9, zerodha10=zerodha10, rules11=rules11, money12=money12, salary13=salary13, paper14=paper14, dmart15=dmart15, harshad16=harshad16)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or SPECS:
