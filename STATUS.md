@@ -13,7 +13,7 @@ Last updated: 16 Dec 2026 (live from 17 Dec)
 Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 Jan 2027, checklist carousel 17 Jan).
 | IST | What | Where |
 |---|---|---|
-| 10:00 | Cheat-sheet carousel (topic of the previous day's reel) | IG, FB, Telegram, Threads |
+| 10:00 | Cartoon psychology carousel, animated slides + music on IG, stills elsewhere (26 Dec 2026 to 4 Apr 2027) | IG, FB, Telegram, Threads |
 | 12:30 | Gold & silver rate post (IBJA, made live; skipped if data is missing or not sane) | IG, FB, Telegram, Threads |
 | 09:00 | 60 Second Trading Challenge story, that day's chart (`game_story.py`) | IG, FB stories |
 | 17:00 | Extra one-off reel, only if `<date>/extra/` is in the `queue` branch (`publish.py extra`) | IG, FB, Telegram, Threads, YouTube Shorts |
@@ -32,6 +32,7 @@ Series **"Chart Padhna Seekho · 30 Din"** (Day 0 on 17 Dec 2026, Day 30 on 16 J
 - Episodes: `content/series30/dayNN.json`, written by `tools/week2.py`, `week3.py`, `week4.py` with helpers in `tools/sgen.py` (chart data, MA/EMA/RSI/MACD/Bollinger).
 - Render: `series-reel.yml` (dispatch only, from main; checks ElevenLabs credits first) → `cine.py` (ElevenLabs "Aarush", eleven_v4, voice 13) + Remotion (`remotion/`) → additive `samples` branch.
 - Carousels: `content/carousels/<name>.json` (Tips template), day 7-30 written by `tools/carousels2.py`; render with `carousel.py <name> out`.
+- Cartoon carousels: text in `content/toon/set*.txt` → `node toon/build.js` → `toon.json`; dates in `content/toon/schedule.json` (`python toonday.py plan <start>` rewrites it). `publish.py` renders the day's carousel at posting time (`toonday.py`, about 40 s); if that fails it posts the queue's carousel. To skip a day, delete its line from `schedule.json`.
 - Captions v2: `tools/captions_v2.py` (search keywords up top, easy comment question, max 5 hashtags, Threads short text, YouTube title/tags). `recaption.yml` rewrites queued captions.
 - Queue: add `content/schedule/<name>.json` (date → reel + carousel) and push → `enqueue.yml` (only new/changed schedule files). The reels must be in `samples` at that time.
 - Local preview: `CHROME_PATH=<chromium>` + `npx remotion still`.

@@ -103,6 +103,30 @@ def mux(video, music, dur, out):
          "-movflags", "+faststart", out])
 
 
+def length(media):
+    """Duration in seconds, read from ffmpeg's own header line (imageio-ffmpeg ships no ffprobe)."""
+    err = subprocess.run([ffmpeg(), "-i", media], capture_output=True, text=True).stderr
+    h, m, s = err.split("Duration: ")[1].split(",")[0].split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def score(videos, music, outdir):
+    """Lay the track over the silent slide videos, running on from slide to slide.
+    Without a track the slides get a silent audio stream. Returns the new paths."""
+    durs = [length(v) for v in videos]
+    at = min(best_start(music, 20), max(0, length(music) - sum(durs))) if music else 0
+    outs = []
+    for v, dur in zip(videos, durs):
+        out = os.path.join(outdir, os.path.basename(v))
+        src = ["-ss", f"{at:.2f}", "-i", music] if music else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        run(["-i", v, *src, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+             "-af", f"volume=0.85,afade=t=in:d=0.15,afade=t=out:st={dur - 0.3:.2f}:d=0.3,apad", "-c:a", "aac", "-b:a", "128k",
+             "-t", f"{dur:.2f}", "-movflags", "+faststart", out])
+        at += dur
+        outs.append(out)
+    return outs
+
+
 def cover(slide, music, out, dur=7):
     t = tempfile.mkdtemp()
     zoom(slide, 1080, 1350, dur, f"{t}/v.mp4", 1.0, 1.08)

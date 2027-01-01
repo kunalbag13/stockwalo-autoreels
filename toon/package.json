@@ -1,0 +1,8 @@
+{
+  "name": "stockwalo-toon",
+  "private": true,
+  "description": "Cartoon carousel renderer (toon/render.js)",
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

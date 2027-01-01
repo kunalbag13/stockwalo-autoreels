@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish   # shares the 'media' branch with real posts, so never at the same time
+  cancel-in-progress: false
+
 jobs:
   music:
     runs-on: ubuntu-latest
@@ -23,12 +27,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests numpy && (which ffmpeg || sudo apt-get install -y -qq ffmpeg)
-      - name: Inputs (tomorrow's carousel, 16 Dec gold image)
+      - name: Inputs (tomorrow's carousel, newest gold image)
         run: |
           mkdir -p in out
           git fetch -q --depth=1 origin queue
           for f in $(git ls-tree -r --name-only FETCH_HEAD "$DAY/carousel/"); do git show "FETCH_HEAD:$f" > "in/$(basename $f)"; done
-          git fetch -q --depth=1 origin rates-samples && git show FETCH_HEAD:rates_2026-12-16.jpg > in/rates.jpg
+          git fetch -q --depth=1 origin rates-samples && git show "FETCH_HEAD:$(git ls-tree --name-only FETCH_HEAD | grep -E '^rates_[0-9-]+\.jpg$' | tail -1)" > in/rates.jpg
       - name: Render
         run: |
           python musicpost.py preview out/0_saare_6_music_preview.mp3

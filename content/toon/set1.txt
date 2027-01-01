@@ -1,0 +1,193 @@
+# raat3baje || night || 6,8,3,2,1,3,6,8 || Raat ke 3 baje phone check kiya hai kabhi? Ye carousel aapke liye hai. || Aapki neend kabhi chart ne churayi hai? Haan ya Na || jo raat ko bhi chart dekhta hai
+C Sach batana || Raat ke *3 baje* chart check kiya hai kabhi? || night f=worry || 3:07 AM~Bas ek baar|dekh leta hu
+B Market toh *band* hai. || Phir bhi phone khul raha hai. Problem chart mein nahi hai. || clock f=worry || MARKET BAND
+B Dimaag ko *jawab* chahiye. || "Kal kya hoga?" Is sawaal ka jawab kisi ke paas nahi. Isliye neend nahi aati. || brain f=worry || Kal kya hoga?~KOI NAHI JAANTA
+B Position *size* bol rahi hai || Jitna paisa neend uda de, utna paisa trade mein zyada hai. Simple. || scale || PAISA~NEEND
+B Purane trader ka *test* || "Agar so nahi pa rahe, toh size aadha karo. Tab tak, jab tak neend aa jaye." || talk f=worry c2=old f2=calm || Kitna lagau?~Jitne mein|neend aaye
+Q Achha trade wo hai *jise laga ke neend aa jaye.* || || night f=sleepy g=1 || 11:00 PM
+# ghatakhushi || paper || 5,8,8,2,1,4,7 || ₹1,000 ka loss, ₹1,000 ke profit se zyada kyun chubhta hai? || Aapko zyada yaad kya rehta hai: sabse bada profit ya sabse bada loss? || jo ek loss ke baad poora din udaas rehta hai
+C Dimaag ka khel || *₹1,000 ka loss* zyada dard kyun deta hai? || heartpain || +₹1,000~-₹1,000~khushi~dard
+B Subah ₹1,000 *mile.* || Achha laga. 10 minute baad bhool gaye. || solo pose=cheer f=happy || Mast!
+B Shaam ko ₹1,000 *gaye.* || Poora dinner kharab. Raat ko bhi wahi soch. || desk f=cry k=down || Kyun liya|ye trade!
+B Iska naam hai *Loss Aversion* || Kahneman aur Tversky ki research: loss ka dard, barabar profit ki khushi se lagbhag 2 guna lagta hai. || bars v=1,2 col=gr || 1x=KHUSHI~2x=DARD
+B Isi dard se *galti* hoti hai || Loss book nahi karte, kyunki book karna matlab maan lena ki galat the. || cage f=sad || "WAPAS AAYEGA"
+B Ilaaj: loss ko *fees* samjho || Pehle se tay karo kitna loss manzoor hai. Tay kiya hua loss kam chubhta hai. || list || Max loss pehle likho~Ek trade, chhota risk~xLoss dekh ke plan badalna
+Q Loss se bhaagne wala *zyada bada loss* karta hai. || || hole f=worry || 
+# bhagtitrain || sky || 5,9,9,3,2,4,7 || FOMO ki asli kahani: train jo hamesha aapke chadhne ke baad rukti hai. || Aapne kabhi top pe entry li hai? Imaandaari se batao || jo har badi green candle ke peeche bhaagta hai
+C FOMO || Jis train ke peeche bhaage, *wahi ruk gayi* || train f=worry || GREEN CANDLE~Ruko! Mai bhi!
+B 10:15 AM: price *bhaag raha hai* || "Aaj toh sab kama rahe hain. Mai hi reh gaya." || chart k=pump x=300 || Sab kama rahe!
+B Dil bola: *kood ja* || Na plan, na level. Bas dar ki reh na jau. || solo pose=run f=greed || Ab nahi toh|kabhi nahi!
+B Entry ke 4 minute baad *...* || Price wahi se palat gaya. Universe ko pata chal gaya ki aap aa gaye. || cliff || SABKI ENTRY~AAPKI ENTRY
+B Sach ye hai || Jab tak sabko dikh gaya, tab tak pehle wale *nikal rahe hote hain.* || crowd || PEHLE WALE~AB AANE WALE
+B FOMO ka *10 minute rule* || Mann kare turant lene ka? 10 minute ka timer lagao. Phir bhi plan mein fit ho, tab socho. || clock pose=zen f=calm || 10 MINUTE
+Q Train har roz aati hai. *Paisa ek baar jata hai.* || || solo pose=zen f=calm || 
+# revengetrade || red || 6,2,1,0,1,4,7 || Ek loss ne poora din kha liya. Isko revenge trading kehte hain. || Revenge trade kiya hai kabhi? Kitni baar? || jise loss ke baad gussa aata hai
+C 11:20 AM se 11:52 AM || *32 minute* jisne poora mahina kha liya || desk f=angry pose=sithead || Wapas laana hai!
+B 11:20 · Loss: *₹1,500* || Chhota sa. Plan ke andar. Yahan laptop band karna tha. || phone || Loss -₹1,500~Theek hai|plan mein tha
+B 11:31 · "Market ne *mera* paisa liya" || Ab ye trade nahi raha. Ye badla ban gaya. || giant k=down pose=point f=angry || LOSS~Chhodunga nahi!
+B 11:40 · Size *double* || Loss jaldi wapas laane ke liye. Loss aur jaldi aaya. || weight f=worry || 2x~GUSSA
+B 11:52 · Loss: *₹14,000* || 1,500 ka zakhm, 14,000 ki surgery. || burn || -₹14,000
+B Market ko aapka *naam bhi nahi pata* || Usne kuch nahi chheena. Badla kis se le rahe ho? || talk c2=boss f=angry f2=neutral || Mera paisa de!~Aap kaun?
+B *2 loss rule* || Din mein 2 loss = app band. Gussa 20 minute ka hota hai, loss mahino ka. || list || 2 loss = din khatam~Phone doosre kamre mein~xSize badhana
+Q Gusse mein liya trade *kabhi trade nahi hota.* || || puppet f=angry || GUSSA
+# papakasawaal || paper || 6,5,4,2,1,3,5,8 || Papa ne bas itna poocha: "Beta, sab theek hai na?" || Kya aapke ghar walon ko pata hai aap trade karte ho? || jo ghar pe loss chhupata hai
+C Ek sachhi feeling || Papa ne poocha: *"Beta, share market kaisa chal raha hai?"* || talk c2=papa f=worry f2=happy || ...~Sab theek?
+B Maine bola: *"Mast chal raha hai"* || Phone mein -₹38,000 dikh raha tha. || mask || BAHAR~ANDAR
+B Loss se zyada *jhooth* bhaari tha || Ab paisa bhi wapas laana tha, aur jhooth bhi sach karna tha. || weight f=sad || LOSS~JHOOTH
+B Isi pressure mein *aur bade* trade || Dar se liya trade, dhyan se nahi liya jata. || boat || DAR~PRESSURE
+B Ek raat *sach bol diya* || Socha tha daant padegi. || talk c2=papa f=cry f2=neutral || 38 hazaar gaye|papa...
+B Papa ne bola: || "Paisa phir aa jayega. *Tu akele mat jhel.*" || talk c2=papa f=cry f2=calm pose=stand || ~Bas seekh ke kar
+Q Jo loss ghar pe bata nahi sakte, *wo size aapke liye bada hai.* || || solo pose=stand f=calm || 
+# 50ka100 || legal || 6,5,2,1,1,4,7 || 50% loss ke baad 50% profit se paisa wapas nahi aata. Check karo. || Aapne pehle guess kya kiya tha: 50 ya 100? || jise lagta hai loss jaldi recover ho jayega
+C Maths jo school ne nahi padhaya || 50% loss hua. Wapas aane ke liye *kitna profit* chahiye? || solo pose=think f=worry || 50%...|na?
+B Pehla jawab *galat* hota hai || Zyadatar log bolte hain 50%. Chalo hisaab karte hain. || sum || ₹1,00,000~50% loss~= ₹50,000
+B Ab 50% *profit* lagao || Abhi bhi ₹25,000 kam hain. || sum || ₹50,000~50% profit~= ₹75,000
+B Asli jawab: *100%* || Aadha gaya toh double karna padta hai. || bars v=50,100 col=rg || -50%=GIRNA~+100%=WAPAS AANA
+B Jitna gehra gadda, *utni lambi seedhi* || Chhota loss chhota rehta hai. Bada loss pahaad ban jata hai. || bars v=11,25,43,100 col=yyrr || +11%=-10%~+25%=-20%~+43%=-30%~+100%=-50%
+B Isliye pro ka pehla sawaal || "Kitna kamaunga?" nahi. *"Kitna gawa sakta hu?"* || talk c2=old f=greed f2=calm || Kitna|banega?~Kitna|jayega?
+Q Paisa kamane ka pehla step: *bada gadda mat khodo.* || || hole ||
+# screenshotguru || night || 5,8,8,4,2,3,6 || Profit screenshot ke peeche kya chhupa hota hai? Swipe karo. || Kabhi screenshot dekh ke trade liya hai? || jo Telegram groups pe bharosa karta hai
+C Screenshot ka sach || Usne *profit* dikhaya. Ye nahi dikhaya. || iceberg || +₹82,000~14 loss~Demo account~Edited photo~Course bechna hai
+B Screenshot *sach* bhi ho sakta hai || Aur 1 din ka ho sakta hai, 200 din mein se. || cal bad=0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19 pose=point f=neutral || USKE 20 DIN
+B Do group, *do message* || Aadhe logon ko bolo "upar", aadhon ko "neeche". Ek group hamesha khush rahega. || fork || GROUP A~GROUP B
+B Khush group ko phir baanto || 1000 log > 500 > 250 > 125. Un 125 ko lagta hai ye banda *bhagwan* hai. || bars v=1000,500,250,125 col=yyyg || 1000=Din 1~500=Din 2~250=Din 3~125=Din 4
+B Phir aata hai *asli product* || "Premium group, sirf aaj offer." Kamai market se nahi, aapse hoti hai. || guru || Sirf 5 seat|bachi hain!~PREMIUM
+B 3 sawaal poocho || Jawab ghuma diya? Seedha block. || list || SEBI registration number?~Poore saal ka record?~Loss wale din dikhao?
+Q Jo sach mein kama raha hai, *use aapki fees ki zarurat kam hoti hai.* || || iceberg solo=1 || PROFIT~SACH
+# pehla5000 || sky || 5,9,10,6,2,1,5,7 || Pehla profit sabse khatarnak kyun hota hai? || Aapka pehla trade profit tha ya loss? || jo abhi abhi market mein aaya hai
+C Rohan ki kahani || Pehla trade: *₹5,000 profit.* Yahin se barbaadi shuru hui. || solo pose=cheer f=greed || Itna aasaan?!
+B Din 1: *"Mai toh natural hu"* || 20 minute, ₹5,000. Office mein mahine bhar ka dimaag garam. || king || GENIUS~20 MIN~₹5,000
+B Din 3: hisaab lagaya || "Roz 5,000 matlab mahine ka 1 lakh. *Naukri chhod deta hu.*" || talk f=greed c2=dost f2=shock || Resignation|de du?~Pagal hai?
+B Din 9: size *5 guna* || Skill wahi thi. Sirf confidence badha tha. || balloon pin=1 || CONFIDENCE~SKILL
+B Din 14: ek din mein *sab wapas* || Aur saath mein ₹22,000 extra. || cliff || 14 DIN~1 DIN
+B Usne *seekha* nahi tha, *jeeta* tha || Pehla profit luck bhi ho sakta hai. Market baad mein bill bhejta hai. || slot || LUCK
+B Agar pehla trade profit hai || Khush raho, par size mat badhao. Pehle *30 trade* ka record banao. || list || 30 trade likho~Win aur loss dono~x3 din mein size double
+Q Beginner ka sabse mehenga gift: *pehla easy profit.* || || trap || PEHLA PROFIT
+# sherakela || red || 4,4,5,3,5,7,8 || Sab ek taraf bhaag rahe hain. Aap kya karoge? || Bheed ke saath chalna aasaan hai ya akele rukna? || jo sabse pooch ke trade leta hai
+C Aap kaun ho? || Sab bhaag rahe hain. *Aap bhi bhaagoge?* || crowd || AAP~SAB LOG
+B 1951, ek room, ek *aasaan sawaal* || "Saamne wali line jaisi kaunsi hai?" Baaki sab log jaan boojh ke galat bole. || bars v=5,8,6 || ?=A~?=B~?=C
+B Phir asli bande ki *baari* aayi || Lagbhag 4 mein se 3 log kam se kam ek baar bheed ke galat jawab ke saath gaye. (Asch experiment) || crowd f=worry pose=think || B hai...~SAB BOLE: C
+B Aankhen *sahi* thi || Phir bhi haan bola. Kyunki akela galat hona, sabke saath galat hone se zyada darata hai. || puppet || BHEED
+B Market mein yahi hota hai || Group mein sab "le lo" bole, aap apna chart *bhool gaye.* || chat || Sab le rahe hain~Tu reh gaya kya?~>Chart toh weak hai...~>Theek hai le liya
+B Apna jawab *pehle likho* || Kisi se poochne se pehle. Ek line. Wahi aapki aankh hai. || list || Mera view kya hai~Kyun hai~Kab galat maanunga
+Q Bheed aapke loss mein *hissa nahi degi.* || || solo pose=zen f=calm ||
+# chaiwala || legal || 5,5,6,7,6,8,8 || Tapri wale bhaiya ne trading ka sabse bada rule 1 line mein samjha diya. || Aapko zindagi ka sabse achha business sabak kisne diya? || jo business samajhna chahta hai
+C ₹10 ki chai, lakhon ka gyaan || Chai wale bhaiya ne *risk management* samjha diya || chai c=dost || Bhaiya risk|kya hota hai?~
+B "Mai roz *20 litre* doodh leta hu" || "200 litre kyun nahi?" Maine poocha. || talk c=hero c2=papa f=happy f2=neutral || Zyada lo|zyada kamao!~Aur baarish|ho gayi toh?
+B "Ek din *baarish* aayegi" || "20 litre kharab hua toh kal phir dukaan khulegi. 200 kharab hua toh nahi." || rain || 20 LITRE
+B Yahi hai *position sizing* || Itna lagao ki galat din bhi dukaan band na kare. || scale d=r || 1 DIN~KAL PHIR
+B "Har grahak ko *rokta nahi*" || "Jo gaya usko jaane do. Bhaag ke pakdunga toh chai jal jayegi." Hello FOMO. || train c=papa pose=run || GRAHAK~Jaane do
+B "Roz ka *hisaab* likhta hu" || Kitna bika, kitna phika. Kitne trader roz likhte hain? || list || Aaj kya liya~Kyun liya~Kitna gaya, kitna aaya
+Q Dukaan wahi chalti hai *jo kal bhi khul sake.* || || king c=papa f=calm || KAL BHI
+# teenlakh || paper || 7,8,4,2,1,3,6 || SEBI ka data padh ke bhi log kyun nahi rukte? || Aapko kya lagta hai, 100 mein se kitne F&O trader loss mein the? || jo option trading full time karna chahta hai
+C SEBI ka apna data || 10 mein se *9 log.* Aur sabko lagta hai wo 10va hai. || survive || MAI?~9 LOG
+B FY22 se FY24: *93%* || Individual F&O traders ko 3 saal mein net loss hua. (SEBI study, Sept 2024) || bars v=93,7 col=rg || 93%=LOSS~7%=PROFIT
+B FY26 mein bhi: *87.7%* || Average loss lagbhag ₹1.17 lakh per trader. || wallet || ₹1.17 LAKH
+B Phir log aate *kyun* hain? || Kyunki jeetne wala post karta hai. Haarne wala chup rehta hai. || iceberg || 1 JEETA~9 chup hain
+B "Par mai *alag* hu" || Ye line un 9 ne bhi boli thi. Isko overconfidence bias kehte hain. || mirror p2=cheer f2=greed || SACH~DIMAAG
+B Toh kya karein? || Pehle seekho, phir bina paise ke practice, phir chhota size. *Jaldi kisi ko nahi hai.* || stairs || SEEKHO~PRACTICE~CHHOTA~BADA
+Q Data darane ke liye nahi hai. *Rokne ke liye hai.* || || solo pose=stand f=calm ||
+# averagedown || sky || 6,4,3,2,1,4,7 || "Aur gir gaya, aur le leta hu." Is aadat ne accounts khatam kiye hain. || Averaging kiya hai kabhi loss mein? Kya hua tha? || jo girte hue share ko average karta hai
+C Averaging ka sach || Gadde mein ho? *Khodna band karo.* || hole || ₹100~₹60~Bas thoda aur...
+B ₹100 pe liya. *₹80 ho gaya.* || "Sasta mil raha hai. Aur le leta hu." || chart k=down || ₹100~₹80
+B ₹60 pe *phir liya* || Ab average ₹80. Feel achha. Paisa 3 guna phasa hua. || sum || 1 share x ₹100~1 x ₹80 + 1 x ₹60~3 guna risk
+B Dimaag ka trick: *anchoring* || ₹100 yaad hai, isliye ₹60 sasta lagta hai. Par ₹30 bhi ho sakta hai. || brain || ₹100!~ASLI KEEMAT?
+B Asli sawaal || "Agar mere paas ye na hota, *kya aaj mai ise leta?*" || doors || NAHI = RUKO~HAAN = SOCHO
+B Pehle se likha plan *alag* cheez hai || Tay amount, tay time, tay limit. Dar mein liya average plan nahi hota. || list || Plan pehle se tha~Total limit tay hai~xLoss chhupane ke liye
+Q Har girti cheez sasti nahi hoti. *Kuch bas gir rahi hoti hain.* || || cliff ||
+# sholaydialogue || red || 5,7,3,4,6,5,8 || Agar Gabbar trader hota toh kya bolta? || Inmein se kaunsa dialogue aapka hai? || jo filmy hai aur trader bhi
+C Filmy trader || Agar market ke *dialogue* hote || king c=guru f=angry || GABBAR~Kitne lot|the?~Sardar, 2|aur SL nahi
+B "Kitne *trade* the?" || "Sardar... aath." "Aur plan mein?" "Ek." "Bahut nainsaafi hai." || talk c=guru f=angry f2=cry c2=hero || Kitne trade|the?~Aath...
+B "Jo *darr* gaya..." || ...aur stop-loss pe nikal gaya, wo agle din phir khel paya. || chute || DARR GAYA~NAHI DARRA
+B "Mere paas *tips* hai, group hai..." || "Tumhare paas kya hai?" "Mere paas risk management hai." || talk c=guru c2=hero f=smug f2=calm || Mere paas tips,|group, VIP hai~Mere paas|plan hai
+B "Tareekh pe *tareekh*" || Loss trade ka hota hai: "Kal nikal jaunga." Kal, parso, narso. || cal bad=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 f=sad || KAL PAKKA
+B "Picture abhi *baaki* hai" || Ek kharab din, poora career nahi hota. || mount || AAJ~SAFAR~KAL
+Q Hero wo nahi jo har scene jeete. *Hero wo hai jo climax tak zinda rahe.* || || solo pose=cross f=smug ||
+# paisapighla || legal || 7,6,4,3,2,4,7 || Aapke ₹1 lakh chup chaap aadhe ho rahe hain. Kisi ne churaya nahi. || Aapke ghar mein 10 saal pehle doodh kitne ka tha? || jo sirf cash bachata hai
+C Chup chaap chori || Almaari ke ₹1 lakh *aadhe ho gaye.* Taala toota hi nahi. || wallet || ₹1 LAKH
+B Note utne hi hain || Par unse aane wala saaman *aadha* ho gaya. || scale || SAAMAN~PAISA
+B Chor ka naam: *mehengai* || Maan lo 6% har saal. Dikhta nahi, roz thoda leta hai. || bucket || BACHAT~doodh~fees
+B *72 ka rule* || 72 ko mehengai se baanto. 72 / 6 = 12 saal mein paise ki taaqat aadhi. || sum || 72 / 6~= 12 saal~TAAQAT AADHI
+B Papa ka zamana || "Humare time 10 rupaye mein..." Wo kahani nahi, *mehengai ka proof* hai. || talk c=papa c2=hero f=happy f2=neutral || 10 rupaye mein|poora thela!~Ab 1 samosa
+B Toh samajhna kya hai? || Bachat zaroori hai. Par paisa kahan rakha hai aur *kitna badhta hai*, wo bhi dekho. || tree || Bachat~Samajh~Time
+Q Kuch na karna *bhi ek risk hai.* || || clock f=worry || HAR SAAL
+# teenghante || night || 4,3,2,1,3,6,8 || Overtrading: jab trade nahi, bore ho rahe hote ho. || Ek din mein aapke max kitne trade hue hain? || jo din bhar app khol ke baitha rehta hai
+C Khud se poocho || Trade le rahe ho ya *bore* ho rahe ho? || wheel || 14 TRADE~PROFIT: 0
+B Setup nahi mila || Toh haath ne *bana liya.* 5 minute chart, phir 3, phir 1. || desk pose=sitphone f=sleepy k=side || Kuch toh milega
+B Har click ki *keemat* hai || Maan lo ₹60 per trade. Roz 4 trade, 20 din = ₹4,800. Galat ya sahi, dono mein. || sum || ₹60 x 4 trade~x 20 din~= ₹4,800
+B 66,000 gharon ki *study* || Sabse zyada trade karne wale 11.4% saal, market 17.9%. (Barber & Odean, 1991-96) || bars v=11.4,17.9 col=rg || 11.4%=BUSY~17.9%=MARKET
+B Kasai aur *shikari* || Ek din bhar chaku chalata hai. Ek ghanto rukta hai, ek baar chalata hai. || crowd pose=zen || SHIKARI~BUSY LOG
+B Din ki *limit* || 2 trade. Khatam toh khatam, chahe setup kitna bhi pyara ho. || list || Max 2 trade~Setup likha ho tabhi~xBoredom entry
+Q Kuch na karna *bhi ek position hai.* || || solo pose=zen f=calm ||
+# cricketrisk || sky || 5,6,8,3,5,7,8 || Last over ka chase aur trading: dono mein last tak khade rehna padta hai. || Aap T20 wale ho ya Test wale? || jo cricket ke bina jee nahi sakta
+C Cricket mein trading || Har ball pe *chhakka* maarne wala kitni der tikta hai? || cricket || Ye bhi six!~BALL 3
+B Wicket = *capital* || Run phir ban jayenge. Wicket gaya toh pavilion. || talk c2=papa f=worry f2=calm || Capital gaya|toh?~Match khatam
+B Har ball khelna *zaroori nahi* || Achhe batsman wide chhodte hain. Achhe trader kharab setup. || cricket f=calm || Jaane do~LEAVE
+B 40% hit rate bhi *jeet* sakta hai || Loss 1 ka, win 2 ka. 10 mein 4 sahi: 8 - 6 = +2. || sum || 4 win x 2 = 8~6 loss x 1 = 6~= +2
+B Aur 70% hit rate *haar* sakta hai || Win 0.3 ka, loss 1 ka. 10 mein 7 sahi: 2.1 - 3 = -0.9. || sum || 7 win x 0.3 = 2.1~3 loss x 1 = 3~= -0.9
+B Yaani strike rate akela *jhooth* bolta hai || Dekho kitna jeete jab sahi the, kitna haare jab galat the. || scale d=r || KITNI BAAR~KITNA
+Q Match wo jeetta hai *jo last over tak crease pe hai.* || || cricket f=happy || Not out!
+# chartblank1 || paper || 5,6,6,4,3,5,7 || Is chart pe aap kya karte? A ya B? Pehle jawab do, phir swipe karo. || Sach batao, A bola tha ya B? || jo khud ko chart ka expert maanta hai
+C Pehle jawab do, phir swipe || Aage kya hoga? *A ya B?* || chart k=up q=1 n=14 x=300 x2=640 || A: UPAR~B: NEECHE
+B Dimaag ne kya *kiya?* || 4 second mein jawab de diya. Volume nahi poocha, timeframe nahi poocha. || brain || UPAR!~4 SECOND
+B Isko kehte hain *recency bias* || Jo abhi abhi hua, dimaag maan leta hai wahi chalta rahega. || line k=up || Upar tha~Toh upar hi hoga?
+B Wahi chart, *zoom out* || Badi tasveer mein ye girte market ka chhota sa bounce tha. || line k=down x=640 y=130 x2=300 || GIRAWAT~Ye wala hissa
+B Toh sahi jawab? || *"Abhi pata nahi."* Ye trading ka sabse mushkil teen shabd hai. || solo pose=shrug f=calm || Abhi pata|nahi
+B Jawab dene se pehle *4 cheez* || Agli baar chart dikhe, ye chaar pehle. || list || Bada timeframe~Trend kis taraf~Level kahan hai~Volume saath hai ya nahi
+Q Jaldi jawab dena *skill nahi hai. Rukna skill hai.* || || clock pose=zen f=calm || RUKO
+# newtonsir || night || 5,8,4,9,1,2,6 || Duniya ka sabse bada genius bhi FOMO mein paisa haar gaya tha. || Newton haar sakta hai toh hum kya? Aapko kya lagta hai || jise lagta hai IQ se market jeet jaate hain
+C Sachhi kahani, 1720 || *Gravity* samajhne wala, *greed* nahi samajh paya || solo c=old pose=think f=worry || Gir kaise|gaya?
+B Newton ne shares *liye* || South Sea Company. Daam badhe, achhe profit pe nikal bhi gaye. Smart. || chart k=up || LIYA~NIKLA
+B Phir bhi price *badhta raha* || Dost ameer ho rahe the. Newton bahar baithke dekh rahe the. || crowd c=old f=worry pose=think || NEWTON~DOST LOG
+B Wo *wapas aaye* || Is baar top ke paas, aur kahin zyada paisa lekar. || train c=old || SOUTH SEA~Mai bhi!
+B Phir bubble *phoota* || Kaha jata hai unhe lagbhag £20,000 ka nuksaan hua. Us zamane ki badi daulat. || balloon pin=1 c=old f=shock || £££~1720
+B Unke naam se mashhoor line || "Taaron ki chaal naap sakta hu, *logon ka pagalpan nahi.*" || solo c=old pose=shrug f=sad ||
+Q Market IQ test nahi hai. *Sabr ka test hai.* || || solo c=old pose=zen f=calm ||
+# salaryday || legal || 9,8,6,4,2,4,7 || Salary 1 tareekh ko aati hai, 10 tak kahan gayab ho jaati hai? || Aapki salary kis tareekh tak chalti hai? || jiska mahina 20 tareekh ko khatam ho jata hai
+C Har mahine ki movie || 1 tareekh: *Raja.* 20 tareekh: *Kabhi khushi kabhi gham.* || king pose=cheer f=happy || SALARY~1 TAREEKH
+B 1 se 5: *"Treat meri taraf se"* || Dimaag ko lagta hai ye paisa khatam nahi hoga. || slot || PARTY
+B 6 se 12: chhote chhote *swipe* || ₹199, ₹349, ₹499. Akela koi bada nahi. Saath mein sab bade. || bucket || SALARY~₹199~₹499
+B 13 se 20: *"Itna kahan gaya?"* || Kisi ne liya nahi. Aapne hi thoda thoda diya. || wallet || KHAALI
+B Ulta karke dekho || Kharch ke baad bachao, nahi. *Bacha ke kharch karo.* || fork || KHARCH PEHLE~BACHAT PEHLE
+B Simple 3 dabbe || Percent apne hisaab se rakho, par *dabbe pakke* rakho. || bars v=5,3,2 col=yyg || 50=ZARURAT~30=SHAUK~20=BACHAT
+Q Kitna kamate ho *se zyada zaroori hai kitna rukta hai.* || || tree || 1 mahina~1 saal~10 saal
+# stoplosshataya || red || 6,5,3,2,0,3,7 || "Bas is baar stop-loss hata deta hu." Famous last words. || Stop-loss hata ke pachtaye ho kabhi? || jo stop-loss ko dushman samajhta hai
+C Famous last words || "Bas *is baar* stop-loss hata deta hu" || desk pose=sitphone f=worry k=down || Wapas aayega...
+B Stop-loss tha *₹500* pe || Price paas aaya. Dil dhadka. Haath gaya. || chart k=down lvl=.62 x=700 y=130 x2=300 y2=440 || PRICE~STOP-LOSS
+B "Thoda *space* deta hu" || ₹500 se ₹1,200. Phir ₹2,500. Phir hata hi diya. || stairs pose=head f=worry || ₹500~₹1,200~₹2,500~HATA DIYA
+B Seatbelt *accident se pehle* pehni jaati hai || Beech mein nahi. Aur utaari toh bilkul nahi jaati. || car f=shock || SEATBELT OFF~BRAKE?
+B Kabhi kabhi *wapas aa jata hai* || Yahi sabse khatarnak hai. Dimaag seekh leta hai: "hatana sahi tha." || trap || IS BAAR BACHA~AGLI BAAR
+B Aur ek din *wapas nahi aata* || Us ek din mein pichle 20 bache hue din nikal jaate hain. || cliff || 20 DIN~1 DIN
+Q Stop-loss loss nahi hai. *Loss ki boundary hai.* || || chute || STOP-LOSS~BINA STOP
+# 5candle || sky || 5,6,7,7,6,7,8 || 5 candles jo har beginner ko pehchaan'ni chahiye. Save kar lo. || Inmein se kaunsi candle aapko confuse karti hai? || jisne chart padhna abhi shuru kiya hai
+C Save karne layak || 5 candle, *5 kahani.* Ratta nahi, matlab samjho. || chart k=vshape n=12 || HAR CANDLE~KUCH BOLTI HAI
+B 1. *Hammer* || Sellers ne neeche dhakela, buyers wapas le aaye. Neeche lambi poonchh = lautne ki koshish. || candle k=hammer || Chhoti body~Lambi poonchh~Buyers wapas aaye
+B 2. *Doji* || Dono thak gaye. Open aur close lagbhag barabar. Matlab: market confuse hai. || candle k=doji || Buyers thake~Barabar~Sellers thake
+B 3. *Badi green* || Poora din buyers ka. Par dhyan: iske peeche bhaagna alag galti hai. || candle k=marubozu || Close top pe~Buyers ka control~Open neeche
+B 4. *Shooting star* || Upar gaya, wahan tik nahi paya. Upar lambi baal = upar se dhakka. || candle k=star || Lambi baal~Upar se dhakka~Close neeche
+B 5. *Badi red* || Poora din sellers ka. Khabar, dar ya dono. || candle k=redbig || Open upar~Sellers ka control~Close neeche
+Q Akeli candle afwaah hai. *Location aur volume milke khabar banti hai.* || || chart k=dip ||
+# lakhpatidost || paper || 6,8,3,2,3,5,7 || Dost ne 2 lakh kamaye. Aapko khushi hui ya jalan? || Dost ke profit pe pehla reaction kya hota hai? || jo aapko apne profit ke screenshot bhejta hai
+C Imaandaar sawaal || Dost ne *₹2 lakh* kamaye. Pehla feeling kya tha? || talk c=dost c2=hero f=happy f2=worry || Bhai 2 lakh|ban gaye!~Wah... mast
+B Muh se: *"Congrats bhai!"* || Andar se: "Mai peeche reh gaya." || mask f=worry || CONGRATS~JALAN
+B Kal tak aap *khush* the || Aapka kuch gaya nahi. Phir bhi gareeb feel hone laga. || mirror f=sad p2=stand f2=worry || KAL~AAJ
+B Compare karne ki *aadat* || Dimaag paisa nahi naapta. Padosi se *doori* naapta hai. || bars v=4,9 col=yr || AAP=~DOST=
+B Phir hota hai *galat trade* || Uske result ke peeche, apna plan chhod ke. Uska loss wala din dikha hi nahi. || iceberg || +2 LAKH~jo bataya nahi
+B Sahi muqabla || Dost se nahi. *Pichhle mahine wale khud se.* || stairs || APRIL~MAY~JUNE
+Q Kisi aur ki speed dekh ke *apni gaadi mat thoko.* || || car f=calm || APNI SPEED
+# leeson || red || 5,7,6,3,1,0,4 || Ek ladke ne 233 saal purana bank dubo diya. Kaise? || Agar aap Leeson ke boss hote, kya pakad lete? || jo loss chhupata hai
+C Sachhi kahani, 1995 || Ek 28 saal ke ladke ne *233 saal purana bank* dubo diya || solo c=boss pose=head f=shock || Bas chhota sa|loss tha...
+B Nick Leeson, *Barings Bank* || Singapore mein star trader. Boss log uske profit se khush. || king c=boss || STAR~PROFIT!~BONUS!
+B Ek secret account: *88888* || Pehle ek chhoti galti chhupayi. Phir doosri. || iceberg || PROFIT~88888~loss~loss~loss
+B Loss chhupane ke liye *aur bade daav* || "Ek baar recover ho jaye, phir band." Suna hua lagta hai? || slot c=boss f=worry || BAS EK BAAR
+B January 1995: *Kobe earthquake* || Market gira. Uske daav ulte pad gaye. || boat c=boss f=shock || BARINGS~DAAV ULTA
+B Total loss: *£827 million* || Bank khatam. Sirf £1 mein bika. || sum || 233 SAAL~£827 MILLION LOSS~BIKA: £1
+Q Loss ne bank nahi dubaya. *Chhupaane ne dubaya.* || || cage c=boss f=sad || CHHUPAYA HUA LOSS
+# maakabatua || legal || 5,6,7,7,8,8,9 || Maa ne bina MBA ke portfolio diversification sikha diya tha. || Aapki maa paisa kahan chhupati thi? || jiski maa ghar ki finance minister hai
+C Ghar ki Finance Minister || Maa ka *daal ka dabba* asli wealth management tha || solo c=maa pose=cross f=smug || Kisi ko mat|batana
+B Paisa *ek jagah* kabhi nahi || Daal ka dabba, saree ke neeche, mandir ke paas. Isko kehte hain diversification. || bars v=4,5,3 || 1=DAAL~2=SAREE~3=MANDIR
+B Emergency fund *hamesha ready* || Papa: "Paise nahi hain." Maa: "Ruko." || talk c=papa c2=maa f=worry f2=smug || Fees kaise|bharenge?~Ruko...
+B Impulse buying: *zero* || Sabzi wale se 5 rupaye pe 10 minute ki negotiation. || talk c=maa c2=dost f=angry f2=shock || 40? Pagal|samjha hai?~Theek hai 30
+B Long term *vision* || Aapke paida hone se pehle aapki shaadi ka gold. || tree c=maa f=calm || Gullak~Gold~Beti ki fees
+B Panic? *Kabhi nahi* || Ghar mein sab gheraye hue the. Maa ne hisaab lagaya aur bola: ho jayega. || boat c=maa f=calm pose=cross || HO JAYEGA~MUSHKIL TIME
+Q MBA nahi kiya. *Par ghar kabhi doobne nahi diya.* || || king c=maa f=happy || BOSS

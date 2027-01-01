@@ -6,6 +6,10 @@ on:
     paths: ['meta_post.py', '.github/workflows/meta-post-test.yml']
 permissions:
   contents: write
+concurrency:
+  group: publish   # shares the 'media' branch with real posts, so never at the same time
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,7 +22,7 @@ jobs:
           git fetch -q origin samples rates-samples
           git show origin/samples:series_day04.mp4 > /tmp/m/reel.mp4
           git show origin/samples:series_day04_cover.jpg > /tmp/m/story.jpg
-          git show origin/rates-samples:rates_2026-12-16.jpg > /tmp/m/a.jpg
+          git show "origin/rates-samples:$(git ls-tree --name-only origin/rates-samples | grep -E '^rates_[0-9-]+\.jpg$' | tail -1)" > /tmp/m/a.jpg
           cp /tmp/m/a.jpg /tmp/m/b.jpg
           ls -la /tmp/m
       - run: python meta_post.py test /tmp/m/reel.mp4 /tmp/m/story.jpg /tmp/m/a.jpg /tmp/m/b.jpg
